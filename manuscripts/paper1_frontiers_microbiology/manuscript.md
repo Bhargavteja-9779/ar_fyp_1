@@ -138,67 +138,33 @@ present, the laboratory typing method, and the genome identifier.
 
 A breakpoint expressed in mg/L cannot be applied to a disc-diffusion zone diameter in
 millimetres, so records that do not carry an MIC must be excluded from any analysis that
-re-derives a label. The obvious way to enforce this is to require `measurement_unit = "mg/L"`.
-That filter is not sufficient, and the reason is a property of the archive rather than of our
-pipeline. Of the 207,394 laboratory-evidence records declaring the unit mg/L, 28,960 (13.96%)
-name a method that cannot produce an MIC: 28,728 name disc diffusion and 232 name the string
-`measurement_unit_mm`, which states the true unit outright while the unit field contradicts
-it. The method field and the unit field disagree, and the unit field is the one that is
-wrong.
+re-derives a label. The obvious way to enforce this is to require `measurement_unit = "mg/L"`,
+and that filter is **not sufficient** for this archive: the declared testing method and the
+declared measurement unit disagree for a substantial block of records, and the unit field is
+the one that is wrong. Of the 207,394 laboratory-evidence records declaring mg/L, **28,960
+(13.96%) name a method that cannot have produced an MIC** — 28,728 name disc diffusion and 232
+name the string `measurement_unit_mm`, which states the true unit outright while the unit field
+contradicts it. The values those records carry are zone diameters, and admitting them as MICs
+does not add noise: it assigns the opposite label, because a large zone of inhibition indicates
+a susceptible isolate whereas a large MIC indicates a resistant one.
 
-Three independent signatures establish this, and all are reported from the full disputed
-block rather than from inspection of selected records. First, the distribution of values is
-that of a zone diameter and not of a concentration: 81.69% are integers, whereas MICs are
-read on a doubling dilution series whose steps are mostly not integers. Second, the modal
-value is exactly 6 at 7.68% of the block, and 6 mm is the diameter of the antibiotic disc
-itself, which is the reading recorded for an isolate that produces no zone of inhibition;
-there is no reading of 6 mg/L that would be modal across unrelated antibiotics. Third, taking
-ciprofloxacin as a worked example, records in the disputed block have a median value of 31
-(interquartile range 6 to 34, maximum 45) while records from genuine MIC methods have a
-median of 2 (interquartile range 0.03 to 4). These are not two noisy measurements of the same
-quantity.
-
-The consequence is not noise but sign inversion. CLSI M100 ED36:2026 places ciprofloxacin at
-S ≤ 0.25 and R ≥ 1 mg/L. Read as an MIC, a value of 31 is categorised Resistant with wide
-margin; read correctly, a 31 mm zone of inhibition is a susceptible isolate. Every record in
-this block that is admitted on the strength of its unit field therefore enters training with
-the opposite of its true label, and nothing in the archive flags it.
-
-The archive's own schema documentation supports this reading rather than contradicting it,
-which is worth stating because it means the disputed records are a population problem and not a
-schema misunderstanding on our part. The public API documentation for the susceptibility
-collection defines `measurement` as "Raw text representing MIC, disk diameter, PCR Ct, etc."
-and `measurement_unit` as "µg/ml, mm, Ct, depending on measurement" — that is, zone diameters
-in millimetres are an expected inhabitant of these fields. It further defines
+We therefore admit a record only if its testing method is **not** on an explicit denylist of
+methods that cannot produce an MIC, and this check is applied *before* the unit check, because
+the unit field is the untrustworthy one. Gradient diffusion (Etest) is deliberately absent from
+the denylist: it is a diffusion method, but it reads a genuine MIC in mg/L, and excluding it
+would discard valid data. The archive's own API schema is consistent with this ordering rather
+than against it — it defines `measurement` as "Raw text representing MIC, disk diameter, PCR Ct,
+etc.", `measurement_unit` as "µg/ml, mm, Ct, depending on measurement", and
 `laboratory_typing_method` as "Disk diffusion, Broth microdilution, VITEK 2, etc.; supports
-method-specific breakpoints", which makes the method field the one the schema intends to
-determine which breakpoint table applies. The schema therefore anticipates exactly the
-distinction we enforce; what it does not anticipate is records in which the two fields
-disagree. We found no statement in the documentation we could retrieve acknowledging that
-`measurement_unit` may contradict `laboratory_typing_method`, and we note the limits of that
-search honestly: two further documentation pages returned HTTP 403 and could not be read, so
-this is an absence of evidence in the retrievable documentation rather than a confirmed
-absence of any such statement.
+method-specific breakpoints", so the method field is the one the schema intends to determine
+which breakpoint table applies.
 
-One further mismatch between documentation and data is recorded for completeness, because it
-affects how much the documentation can be relied on. The API documentation lists the permitted
-values of `evidence` as "Phenotype, Genotype, Literature, Comment". The values actually present
-in the collection are `Laboratory Method` and `Computational Method`, which is what the
-evidence filter of this study is written against. We follow the data.
-
-We therefore admit a record only if its method is **not** on an explicit denylist of methods
-that cannot have produced an MIC, and this check is applied *before* the unit check, because
-the unit field is the untrustworthy one. Gradient diffusion (Etest) is deliberately absent
-from the denylist: it is a diffusion method, but it reads a genuine MIC in mg/L, and
-excluding it would discard valid data. The audit supporting this subsection is generated by
-`scripts/method_unit_audit.py` and recorded in `results/method_unit_audit.json`.
-
-We report this at length for two reasons. It materially changed our own study — the affected
-records were concentrated in the largest cohorts, so an earlier version of this analysis was
-contaminated at its most heavily weighted points and was discarded in full (Section 2.9) —
-and it is invisible to the unit-based filter that a reader would most naturally write. A
-pipeline that trusts the unit field of this archive silently inverts tens of thousands of
-labels, and reports an accuracy figure without complaint.
+This exclusion is stated here as a filter with its count and its rationale, which is what this
+study needs of it. It had a larger consequence for the work: the affected records were
+concentrated in the largest cohorts, so an earlier execution of this analysis was contaminated
+at its most heavily weighted points, and the entire set of completed experimental cells was
+deleted and the grid re-run from the beginning rather than patched or partially reused
+(Section 2.9).
 
 *Mycobacterium tuberculosis* is excluded by design. Its susceptibility testing uses critical
 concentrations rather than the breakpoint structure examined here, and the archived records

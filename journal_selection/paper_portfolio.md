@@ -203,3 +203,93 @@ reproduce the signature table, the per-method counts, or the ciprofloxacin worke
 Paper 2's results are software measurements that appear nowhere in Paper 1: constructible
 coverage across species, antibiotics and guideline versions; throughput and parallel scaling;
 determinism and the test suite; and interface behaviour. Paper 1 reports none of these.
+
+---
+
+## 8. Paper 2 retargeted (2026-12-28), after the author chose to keep the repository private
+
+The author was asked whether the repository would be public at submission, because Frontiers'
+**Technology and Code** type states that software "should be placed online in a repository, with
+an associated DOI/URI for retrieval." The answer was **keep it private**.
+
+That is a legitimate choice and it is accepted. It also ends Paper 2 as previously scoped, and
+this section records why, what was tried in its place, and what Paper 2 is now — written before
+the replacement was drafted, so the reasoning cannot be reverse-engineered from the output.
+
+### 8.1 Why the artefact paper cannot proceed
+
+§1 of this file defined Paper 2's unit of contribution as "a usable artefact: pipeline,
+evaluation harness, interface". An artefact a reader cannot obtain is not a usable artefact.
+The article type requires retrievability, and a licence restriction — which the type does
+permit, if disclosed — is not the same as no access at all. Submitting a tool paper without the
+tool would also be exactly what this project exists to avoid: a claim whose evidence the reader
+is asked to take on trust.
+
+Changing only the article type does not rescue it. The weakness is not the label on the
+submission; it is that the contribution *is* the software.
+
+### 8.2 First replacement considered, and CLOSED as occupied
+
+A breakpoint-standards paper was considered: taxonomic rank distribution across the 32 guideline
+versions in hand, site-qualified pairs that disagree, the CLSI `>=` versus EUCAST `>` asymmetry,
+and how categorisation shifts between guideline versions.
+
+**Closed.** The categorisation-shift question is heavily occupied and has been since 2011. A
+systematic review of 53 further articles already concludes that CLSI/EUCAST discrepancies
+significantly affect susceptibility interpretation, with generally lower susceptibility under
+EUCAST; separate studies exist for cefepime in Enterobacteriaceae, for CLSI 2009 to EUCAST 2011
+in Gram-negative rods, and for a decade of CLSI revisions. Proposing it would breach Rule 9 —
+never claim novelty without investigating prior work. Recorded as closed rather than quietly
+dropped.
+
+### 8.3 What Paper 2 is now
+
+**An archive label-integrity report**: the finding that this public archive's
+`laboratory_typing_method` and `measurement_unit` fields disagree for 28,960 records, that the
+unit field is the wrong one, and that admitting those records on the strength of it assigns the
+**inverted** label with no error raised.
+
+Novelty was checked before adopting it. No source found addresses this. The closest prior
+statements are general caveats — one 2026 study notes BV-BRC labels "may include variability in
+AST methods, reporting standards, antibiotic panels, and metadata completeness", and a
+*Klebsiella* paper notes the data is "prone to label errors related to testing and reporting
+practices in different geographies". Neither identifies a specific, quantified, sign-inverting
+field inconsistency, and the archive's own API documentation does not acknowledge one. Marked
+**novel as far as verifiable**, with the limits of the search stated: two BV-BRC documentation
+pages returned HTTP 403 and could not be read.
+
+This replacement needs **no distributed code**, which is what makes it viable under the author's
+choice. It is an audit of public data, reproducible by a stranger from the archive's own public
+API using the queries printed in the paper.
+
+### 8.4 The overlap boundary, revised — this supersedes section 7
+
+Section 7 assigned the method–unit census to Paper 1. That assignment was made when Paper 2 was
+a tool paper and is now revised. The rule that a given results table appears in exactly one
+paper is unchanged; only its allocation moves.
+
+The split is conceptual, not a division of one result:
+
+| | Paper 1 | Paper 2 |
+| --- | --- | --- |
+| **Claim** | Construction choices change measured accuracy | This archive's unit field contradicts its method field, inverting labels |
+| **Needs** | the *filter* | the *proof that the filter is necessary* |
+| **Carries** | a Methods statement of the exclusion, with its headline count and rationale | the full census: per-method counts, the three value signatures, the worked example, the consequences for derivability |
+| **Genre** | modelling study | data report |
+
+Paper 1 is not left undefended by this. A reviewer asking "how do you know your labels are
+correct?" is answered by a stated method filter with a count and a rationale, which is an
+ordinary and sufficient Methods move. What Paper 1 gives up is the forensic case that the
+archive is *wrong*, and that case is Paper 2's thesis, not Paper 1's.
+
+### 8.5 A cost of the private repository, recorded rather than minimised
+
+Keeping the repository private weakens **both** papers, not only the one retargeted. Neither
+Frontiers journal mandates public code for Original Research, so neither submission is blocked.
+But Paper 1 claims that every reported number traces to a machine-generated file, and a reviewer
+cannot check that claim without the code. Reviewers in this field do check accessions, and
+cohort overlap between published studies is a known problem here.
+
+This is carried to the Phase L risk report as an open, author-owned risk. It is not presented as
+solved, and it was not the recommendation; it is the author's call as the responsible party, and
+it is recorded as having been made with the cost stated.
