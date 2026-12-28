@@ -172,3 +172,28 @@ Without this the incomparable comparison could reappear at any later re-run.
 category exists at all for a given organism-drug pair differs between standards, so comparing
 model performance across standards on any class-averaged metric silently conflates "better labels"
 with "fewer classes". That is directly on the project's thesis.
+
+---
+
+## D-008 — Pair count raised from 12 to 23, and species from 4 to 8
+
+**Pre-registered:** the grid was to cover the species-antibiotic pairs meeting a minimum
+cohort size of 150 genomes with at least 20 in the minority class, selected **by cohort size
+only and never by score**.
+
+**Changed to:** nothing in the rule. The rule was always 23 pairs; the runs were capped at 12.
+
+**Why this is recorded as a deviation anyway.** The cap was not a decision. `--pairs 12` was
+typed during debugging, when the breakpoint taxonomy defect (D-003) meant only 6 pairs
+qualified and 12 was a generous ceiling. After that defect was fixed the ceiling was never
+revisited, so the grid silently ran a subset of the pre-registered cohort while appearing to
+run all of it. That is exactly the kind of undocumented narrowing the pre-registration exists
+to prevent, and it is recorded for that reason rather than quietly corrected.
+
+**Effect.** 12 pairs across 4 species becomes **23 pairs across all 8 species**, adding
+*S. aureus*, *P. aeruginosa*, *N. gonorrhoeae* and *A. baumannii*. Selection remains by cohort
+size alone; no score was consulted, and the previous 12 are the first 12 of the 23 under the
+same ordering, so every completed cell remains valid and is reused rather than recomputed.
+
+**No result from the 12-pair runs is reported as if it covered the full cohort.** Figures and
+the dashboard state their own paired-cell counts, which move with the data.
