@@ -69,4 +69,6 @@ that Etest and broth/agar dilution are accepted.
 
 - Throughput was **not** measured at this point; the figure carried forward from Phase D was
   later found to be wrong by ~8× (see `phase_D.md`).
-- The GLM baseline remains not attempted.
+- Four of the eight pre-registered baselines remain not attempted; see
+  `REVIEW/baselines_status.md`. The catalogue baseline (number 2, the clinical incumbent) has
+  **no** pre-registered escape clause and is the most serious of the four.

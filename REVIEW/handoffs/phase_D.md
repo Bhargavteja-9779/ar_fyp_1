@@ -62,8 +62,10 @@ pre-registration should be trusted as a predictor of feasibility:
 
 ## Open at hand-off to Phase E
 
-- The GLM baseline (7th of 8) is **not attempted**, and must be reported as not attempted with
-  its reason in the baseline table rather than omitted.
+- **Four of the eight pre-registered baselines are not attempted**, and only two of the four
+  have a pre-registered escape clause. The full status, and the correction of an earlier
+  mistaken note in this file that described baseline 7 as a GLM when it is the pretrained
+  genomic language model, are in `REVIEW/baselines_status.md`.
 - Point-mutation features (gyrA/parC/rpoB) are **not** in the registered grid. They are the
   strongest available answer to "your features are too weak" and remain an optional extension,
   not a registered contribution.
