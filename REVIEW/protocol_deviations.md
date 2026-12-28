@@ -306,3 +306,98 @@ the baseline's favour**, and must not be presented as though it were.
 **Also not pre-registered:** the catalogue cannot produce an Intermediate call, so in
 three-class cells it is necessarily wrong about every Intermediate isolate. This too is a
 property of the incumbent and is reported with it rather than corrected for.
+
+---
+
+## D-011 — Cells whose split regime is undefined were silently dropped; now recorded
+
+**Found:** 28 Dec 2026, when the grid reported exit code 0 but a `--dry-run` re-enumeration
+still listed 255 e2 and 102 e3 cells as "to run". Every shard had reported done, and no shard
+log contained an error.
+
+**Cause.** The driver chose folds and then dropped the cell if none could be made:
+
+```python
+folds = make_folds(cell.split_regime, gids, meta, cell.seed)
+if not folds:
+    continue          # nothing written, no reason recorded
+```
+
+A grouped split needs enough distinct groups to form folds and a temporal split needs enough
+dated isolates. Where the archive's provenance metadata is too sparse, neither is defined. The
+bare `continue` wrote nothing, so such a cell was **indistinguishable from a cell that had
+never been attempted**: it reappeared as "to run" on every subsequent invocation, the grid
+could never report itself complete, and the cell was absent from the results with no recorded
+reason. That is precisely the silent exclusion this protocol forbids elsewhere.
+
+**Which cells.** Counted over the completed grid, from the written records themselves
+(`results/experiment_logs/`), **357 of 14,212 cells (2.51%)** are unrunnable — 170 study and
+187 temporal. No random or lineage cell is affected. By arm:
+
+| Arm | Split regime | Usable | Unrunnable | Lost |
+| --- | --- | --- | --- | --- |
+| free genome set | study | 1,836 | 34 | 1.8% |
+| free genome set | temporal | 1,802 | 68 | 3.6% |
+| fixed genome set | study | 1,547 | 136 | **8.1%** |
+| fixed genome set | temporal | 1,564 | 119 | **7.1%** |
+
+The two affected regimes are exactly the two that depend on provenance metadata, which is
+incomplete in the archive: BioProject is present for 57.4% of genomes and collection year for
+73.8%. The losses are therefore **not random** — they fall on the cohorts whose provenance is
+sparsest, and they fall about four times harder on the fixed-genome-set arm, because
+intersecting cohorts across label conventions shrinks each cohort and so removes the distinct
+BioProjects and collection years that a grouped or temporal split needs.
+
+**A correction to an earlier figure in this entry.** When the defect was first found, a
+diagnostic that enumerated distinct *pair × convention × seed combinations* reported 50 of 110
+study and 45 of 110 temporal combinations undefined, and those figures were briefly recorded
+here as the loss. They are not: a combination is not a cell, and that basis excluded the arms
+where the regimes are mostly defined. The cell-level rates above, read from the records, are
+the correct ones and supersede them. The earlier figures overstated the loss roughly sixfold.
+
+**Fix.** `write_unrunnable()` in `src/training/runner.py` now writes a record carrying
+`"unrunnable": "no_folds_for_<regime>"`, no metrics, and the cohort size. The cell is counted,
+is not retried forever, and carries a machine-readable reason. Aggregation must exclude records
+with `unrunnable` set rather than treat them as results.
+
+**Consequence for the analysis, which is not merely bookkeeping.** The split-regime comparison
+is **unbalanced by construction**: study- and temporal-aware evaluation is available for only
+about half the cells for which random and lineage-aware evaluation is available. Any statement
+of the form "leakage-controlled splitting costs X balanced-accuracy points" must therefore be
+computed on the **paired subset where both regimes are defined**, never by comparing marginal
+means across regimes with different denominators. The missing-cell count is itself a reportable
+result: on this archive, leakage-controlled evaluation is simply not always possible, and a
+study that reports only the cells that worked would overstate how often it is.
+
+### D-011a — Full accounting of the grid, and the denominator papers must quote
+
+Completing the grid exposed a third category that neither "done" nor "unrunnable" describes.
+The exact accounting, read from `results/experiment_logs/`:
+
+| Category | Cells | Meaning |
+| --- | --- | --- |
+| Unrunnable | 357 | Split regime undefined for the cohort; no folds. Carries `unrunnable`. |
+| Ran, no metrics | 544 | Folds existed, but **every** fold was skipped `empty_vocabulary`. |
+| **Genuinely usable** | **13,311** | Produced pooled metrics. |
+| Total records | 14,212 | |
+
+**The 544 are not a defect.** A fold is skipped when the training genomes yield no features at
+all, and 3,645 of 17,449 genomes in the archive carry zero AMR gene annotations. Where a cohort
+is dominated by such genomes there is nothing for a gene-presence model to learn from. The
+reason is already machine-readable in each record's `per_fold`, so nothing was hidden — but
+these cells have an empty `pooled`, contribute to no average, and must not be counted as
+results.
+
+**Consequence.** The denominator for any statement about how many cells support a finding is
+**13,311**, not 14,212 and not 13,855. An earlier working note in this session quoted 13,855
+usable; that figure included the 544 and was wrong.
+
+**Thin cells are disclosed, not filtered.** Test coverage was also measured per cell
+(`test_coverage` in `results/paired_regime_analysis.json`). Under random, lineage and study
+splitting mean coverage is 0.995 — essentially every isolate is tested exactly once. Under
+temporal splitting it is **0.448**, because forward-chaining never tests the earliest block;
+a temporal number therefore rests on a later and smaller set of isolates than a random,
+lineage or study number for the same cohort, and the two are not interchangeable. Separately,
+85 cells produce metrics from under 10% of their cohort. No coverage threshold has been added:
+the pre-registration specifies none, and introducing one after seeing the results would be
+selection on outcome. The counts are reported so a reader can judge them.

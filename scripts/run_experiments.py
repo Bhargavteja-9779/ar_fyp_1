@@ -33,7 +33,7 @@ from data.cohort import CohortSpec, build_cohort, fixed_genome_set, load_breakpo
 from splits.regimes import (  # noqa: E402
     grouped_folds, leave_one_group_out, random_folds, temporal_folds,
 )
-from training.runner import Cell, run_cell  # noqa: E402
+from training.runner import Cell, run_cell, write_unrunnable  # noqa: E402
 
 RECORDS = "data/interim/ast_records.csv"
 GENES = "data/interim/features_amr_genes.jsonl"
@@ -323,6 +323,13 @@ def main() -> int:
     for i, (cell, gids, labs, extra) in enumerate(todo, 1):
         folds = make_folds(cell.split_regime, gids, meta, cell.seed)
         if not folds:
+            # NOT a silent skip. A grouped or temporal split can be undefined
+            # for a cohort whose provenance metadata is too sparse, and that
+            # fact is a result: it says leakage-controlled evaluation is not
+            # always available on this archive. Record it so the cell is
+            # accounted for and is not retried forever.
+            write_unrunnable(cell, f"no_folds_for_{cell.split_regime}",
+                             n_genomes=len(gids), extra=extra)
             continue
         run_cell(cell, gids, labs, genes, folds, extra=extra)
         if i % 25 == 0 or i == len(todo):

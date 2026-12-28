@@ -1,0 +1,938 @@
+{
+ "source_table": "results/tables/e3_cohort_effect.csv",
+ "n_table_rows": 2170,
+ "regimes": [
+  "random",
+  "lineage",
+  "study",
+  "temporal"
+ ],
+ "note": "All comparisons are within-cohort. A cohort enters a comparison only when every regime in that comparison is defined for it.",
+ "q1_regime_effect": {
+  "majority": {
+   "balanced_accuracy": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.498142,
+     "lineage": 0.491669,
+     "study": 0.472392,
+     "temporal": 0.488208
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.006473,
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.004948477274859319,
+      "n_pairs": 93,
+      "median_difference": 0.0
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": 0.025749,
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 8.621447994652249e-05,
+      "n_pairs": 93,
+      "median_difference": 0.0
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.009934,
+     "wilcoxon": {
+      "statistic": 62.0,
+      "p_value": 0.06279241247411116,
+      "n_pairs": 93,
+      "median_difference": 0.0
+     }
+    }
+   },
+   "very_major_error": {
+    "n_cohorts": 91,
+    "mean": {
+     "random": 0.711849,
+     "lineage": 0.69403,
+     "study": 0.647782,
+     "temporal": 0.708935
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.01782,
+     "wilcoxon": {
+      "statistic": 6.0,
+      "p_value": 0.028006354050222716,
+      "n_pairs": 91,
+      "median_difference": 0.0
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": 0.064067,
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 8.658390851382302e-05,
+      "n_pairs": 91,
+      "median_difference": 0.0
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.002914,
+     "wilcoxon": {
+      "statistic": 90.0,
+      "p_value": 0.8404220789616321,
+      "n_pairs": 91,
+      "median_difference": 0.0
+     }
+    }
+   },
+   "major_error": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.285668,
+     "lineage": 0.316051,
+     "study": 0.39986,
+     "temporal": 0.329894
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.030383,
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.004948477274859319,
+      "n_pairs": 93,
+      "median_difference": 0.0
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.114192,
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 8.658390851382302e-05,
+      "n_pairs": 93,
+      "median_difference": 0.0
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.044226,
+     "wilcoxon": {
+      "statistic": 66.0,
+      "p_value": 0.24286687567443443,
+      "n_pairs": 93,
+      "median_difference": 0.0
+     }
+    }
+   }
+  },
+  "catalogue": {
+   "balanced_accuracy": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.618697,
+     "lineage": 0.618697,
+     "study": 0.618697,
+     "temporal": 0.609758
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.0,
+     "wilcoxon": null
+    },
+    "random_vs_study": {
+     "mean_difference": 0.0,
+     "wilcoxon": null
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.008939,
+     "wilcoxon": {
+      "statistic": 1818.0,
+      "p_value": 0.21128703165709128,
+      "n_pairs": 93,
+      "median_difference": 0.000500000000000056
+     }
+    }
+   },
+   "very_major_error": {
+    "n_cohorts": 91,
+    "mean": {
+     "random": 0.424336,
+     "lineage": 0.424336,
+     "study": 0.424336,
+     "temporal": 0.422135
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.0,
+     "wilcoxon": null
+    },
+    "random_vs_study": {
+     "mean_difference": 0.0,
+     "wilcoxon": null
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.002201,
+     "wilcoxon": {
+      "statistic": 1857.0,
+      "p_value": 0.4433343806101614,
+      "n_pairs": 91,
+      "median_difference": 0.0029000000000000067
+     }
+    }
+   },
+   "major_error": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.345465,
+     "lineage": 0.345465,
+     "study": 0.345465,
+     "temporal": 0.367433
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.0,
+     "wilcoxon": null
+    },
+    "random_vs_study": {
+     "mean_difference": 0.0,
+     "wilcoxon": null
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.021969,
+     "wilcoxon": {
+      "statistic": 731.0,
+      "p_value": 3.293195173139688e-07,
+      "n_pairs": 93,
+      "median_difference": -0.0103
+     }
+    }
+   }
+  },
+  "logreg_elasticnet": {
+   "balanced_accuracy": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.79091,
+     "lineage": 0.74971,
+     "study": 0.688671,
+     "temporal": 0.690739
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.0412,
+     "wilcoxon": {
+      "statistic": 148.0,
+      "p_value": 8.97954269195928e-15,
+      "n_pairs": 93,
+      "median_difference": 0.019299999999999984
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": 0.102239,
+     "wilcoxon": {
+      "statistic": 1.0,
+      "p_value": 1.2312081534107345e-16,
+      "n_pairs": 93,
+      "median_difference": 0.07299999999999995
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.100171,
+     "wilcoxon": {
+      "statistic": 247.5,
+      "p_value": 1.1213630704894232e-13,
+      "n_pairs": 93,
+      "median_difference": 0.06860000000000005
+     }
+    }
+   },
+   "very_major_error": {
+    "n_cohorts": 91,
+    "mean": {
+     "random": 0.240324,
+     "lineage": 0.287018,
+     "study": 0.318715,
+     "temporal": 0.384641
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.046693,
+     "wilcoxon": {
+      "statistic": 280.0,
+      "p_value": 1.1437370502296636e-12,
+      "n_pairs": 91,
+      "median_difference": -0.0169
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.078391,
+     "wilcoxon": {
+      "statistic": 1023.0,
+      "p_value": 0.00010003744108037796,
+      "n_pairs": 91,
+      "median_difference": -0.012199999999999989
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.144316,
+     "wilcoxon": {
+      "statistic": 609.0,
+      "p_value": 4.259842377179232e-09,
+      "n_pairs": 91,
+      "median_difference": -0.06369999999999999
+     }
+    }
+   },
+   "major_error": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.180826,
+     "lineage": 0.216729,
+     "study": 0.308017,
+     "temporal": 0.242149
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.035903,
+     "wilcoxon": {
+      "statistic": 148.5,
+      "p_value": 1.8778207007133188e-13,
+      "n_pairs": 93,
+      "median_difference": -0.007799999999999998
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.127191,
+     "wilcoxon": {
+      "statistic": 553.0,
+      "p_value": 1.8136882228780568e-09,
+      "n_pairs": 93,
+      "median_difference": -0.041999999999999996
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.061324,
+     "wilcoxon": {
+      "statistic": 962.0,
+      "p_value": 2.7563632979882182e-06,
+      "n_pairs": 93,
+      "median_difference": -0.0154
+     }
+    }
+   }
+  },
+  "random_forest": {
+   "balanced_accuracy": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.789098,
+     "lineage": 0.743403,
+     "study": 0.669574,
+     "temporal": 0.678999
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.045695,
+     "wilcoxon": {
+      "statistic": 64.0,
+      "p_value": 1.4444785484594604e-15,
+      "n_pairs": 93,
+      "median_difference": 0.020100000000000007
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": 0.119524,
+     "wilcoxon": {
+      "statistic": 26.0,
+      "p_value": 1.898245411237686e-16,
+      "n_pairs": 93,
+      "median_difference": 0.06430000000000002
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.110099,
+     "wilcoxon": {
+      "statistic": 241.0,
+      "p_value": 9.261736257222651e-14,
+      "n_pairs": 93,
+      "median_difference": 0.0706
+     }
+    }
+   },
+   "very_major_error": {
+    "n_cohorts": 91,
+    "mean": {
+     "random": 0.236656,
+     "lineage": 0.286654,
+     "study": 0.348015,
+     "temporal": 0.394156
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.049998,
+     "wilcoxon": {
+      "statistic": 179.0,
+      "p_value": 1.334199645231986e-13,
+      "n_pairs": 91,
+      "median_difference": -0.02729999999999999
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.111359,
+     "wilcoxon": {
+      "statistic": 1007.0,
+      "p_value": 7.580333316083669e-05,
+      "n_pairs": 91,
+      "median_difference": -0.04769999999999999
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.1575,
+     "wilcoxon": {
+      "statistic": 718.0,
+      "p_value": 5.2514683651909404e-08,
+      "n_pairs": 91,
+      "median_difference": -0.043300000000000005
+     }
+    }
+   },
+   "major_error": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.187974,
+     "lineage": 0.229642,
+     "study": 0.317439,
+     "temporal": 0.256312
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.041668,
+     "wilcoxon": {
+      "statistic": 439.0,
+      "p_value": 1.1681183892279034e-09,
+      "n_pairs": 93,
+      "median_difference": -0.01079999999999999
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.129465,
+     "wilcoxon": {
+      "statistic": 795.0,
+      "p_value": 1.3021468647490202e-06,
+      "n_pairs": 93,
+      "median_difference": -0.0487
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.068338,
+     "wilcoxon": {
+      "statistic": 1095.0,
+      "p_value": 2.9325722577068368e-05,
+      "n_pairs": 93,
+      "median_difference": -0.0034000000000000002
+     }
+    }
+   }
+  },
+  "lightgbm": {
+   "balanced_accuracy": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.789718,
+     "lineage": 0.742523,
+     "study": 0.668031,
+     "temporal": 0.661641
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.047196,
+     "wilcoxon": {
+      "statistic": 261.0,
+      "p_value": 1.6499185296820833e-13,
+      "n_pairs": 93,
+      "median_difference": 0.023600000000000065
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": 0.121687,
+     "wilcoxon": {
+      "statistic": 5.0,
+      "p_value": 6.525644319279245e-17,
+      "n_pairs": 93,
+      "median_difference": 0.08210000000000006
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.128077,
+     "wilcoxon": {
+      "statistic": 272.0,
+      "p_value": 2.263741128823896e-13,
+      "n_pairs": 93,
+      "median_difference": 0.07929999999999998
+     }
+    }
+   },
+   "very_major_error": {
+    "n_cohorts": 91,
+    "mean": {
+     "random": 0.242321,
+     "lineage": 0.297841,
+     "study": 0.357985,
+     "temporal": 0.429515
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.05552,
+     "wilcoxon": {
+      "statistic": 435.0,
+      "p_value": 8.661197661759378e-11,
+      "n_pairs": 91,
+      "median_difference": -0.029799999999999993
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.115664,
+     "wilcoxon": {
+      "statistic": 999.0,
+      "p_value": 4.026833539256607e-05,
+      "n_pairs": 91,
+      "median_difference": -0.0232
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.187195,
+     "wilcoxon": {
+      "statistic": 667.0,
+      "p_value": 1.658068257939747e-08,
+      "n_pairs": 91,
+      "median_difference": -0.04490000000000001
+     }
+    }
+   },
+   "major_error": {
+    "n_cohorts": 93,
+    "mean": {
+     "random": 0.180303,
+     "lineage": 0.220432,
+     "study": 0.310641,
+     "temporal": 0.256444
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.040129,
+     "wilcoxon": {
+      "statistic": 134.0,
+      "p_value": 1.789600441771993e-13,
+      "n_pairs": 93,
+      "median_difference": -0.012399999999999967
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.130338,
+     "wilcoxon": {
+      "statistic": 1055.0,
+      "p_value": 1.4776232022139573e-05,
+      "n_pairs": 93,
+      "median_difference": -0.0234
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.076141,
+     "wilcoxon": {
+      "statistic": 866.0,
+      "p_value": 4.2786872030831946e-07,
+      "n_pairs": 93,
+      "median_difference": -0.0322
+     }
+    }
+   }
+  }
+ },
+ "q2_advantage_over_catalogue": {
+  "logreg_elasticnet": {
+   "balanced_accuracy": {
+    "n_cohorts": 93,
+    "mean_margin": {
+     "random": 0.172213,
+     "lineage": 0.131013,
+     "study": 0.069974,
+     "temporal": 0.080981
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.0412,
+     "wilcoxon": {
+      "statistic": 148.0,
+      "p_value": 8.97954269195928e-15,
+      "n_pairs": 93,
+      "median_difference": 0.019299999999999984
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": 0.102239,
+     "wilcoxon": {
+      "statistic": 1.0,
+      "p_value": 1.2312081534107345e-16,
+      "n_pairs": 93,
+      "median_difference": 0.07299999999999995
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.091232,
+     "wilcoxon": {
+      "statistic": 354.0,
+      "p_value": 2.2558371347127844e-12,
+      "n_pairs": 93,
+      "median_difference": 0.055600000000000094
+     }
+    }
+   },
+   "very_major_error": {
+    "n_cohorts": 91,
+    "mean_margin": {
+     "random": -0.184012,
+     "lineage": -0.137319,
+     "study": -0.105621,
+     "temporal": -0.037495
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.046693,
+     "wilcoxon": {
+      "statistic": 280.0,
+      "p_value": 1.1436773958958123e-12,
+      "n_pairs": 91,
+      "median_difference": -0.016899999999999984
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.078391,
+     "wilcoxon": {
+      "statistic": 1023.0,
+      "p_value": 0.00010002182075751395,
+      "n_pairs": 91,
+      "median_difference": -0.012199999999999989
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.146518,
+     "wilcoxon": {
+      "statistic": 914.0,
+      "p_value": 3.0640918313166744e-06,
+      "n_pairs": 91,
+      "median_difference": -0.0856
+     }
+    }
+   },
+   "major_error": {
+    "n_cohorts": 93,
+    "mean_margin": {
+     "random": -0.164639,
+     "lineage": -0.128735,
+     "study": -0.037447,
+     "temporal": -0.125284
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.035903,
+     "wilcoxon": {
+      "statistic": 149.0,
+      "p_value": 1.90736666559365e-13,
+      "n_pairs": 93,
+      "median_difference": -0.007800000000000001
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.127191,
+     "wilcoxon": {
+      "statistic": 553.0,
+      "p_value": 1.8136882228780568e-09,
+      "n_pairs": 93,
+      "median_difference": -0.041999999999999926
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.039355,
+     "wilcoxon": {
+      "statistic": 1345.0,
+      "p_value": 0.0047017973193384174,
+      "n_pairs": 93,
+      "median_difference": -0.0016000000000000007
+     }
+    }
+   }
+  },
+  "random_forest": {
+   "balanced_accuracy": {
+    "n_cohorts": 93,
+    "mean_margin": {
+     "random": 0.170401,
+     "lineage": 0.124706,
+     "study": 0.050877,
+     "temporal": 0.069241
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.045695,
+     "wilcoxon": {
+      "statistic": 64.0,
+      "p_value": 1.4444785484594604e-15,
+      "n_pairs": 93,
+      "median_difference": 0.020100000000000007
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": 0.119524,
+     "wilcoxon": {
+      "statistic": 26.0,
+      "p_value": 1.898245411237686e-16,
+      "n_pairs": 93,
+      "median_difference": 0.06430000000000002
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.10116,
+     "wilcoxon": {
+      "statistic": 407.0,
+      "p_value": 9.431601039900824e-12,
+      "n_pairs": 93,
+      "median_difference": 0.047800000000000065
+     }
+    }
+   },
+   "very_major_error": {
+    "n_cohorts": 91,
+    "mean_margin": {
+     "random": -0.18768,
+     "lineage": -0.137682,
+     "study": -0.076321,
+     "temporal": -0.027979
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.049998,
+     "wilcoxon": {
+      "statistic": 177.0,
+      "p_value": 1.2530781426484822e-13,
+      "n_pairs": 91,
+      "median_difference": -0.02729999999999999
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.111359,
+     "wilcoxon": {
+      "statistic": 1007.0,
+      "p_value": 7.580333316083669e-05,
+      "n_pairs": 91,
+      "median_difference": -0.04769999999999999
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.159701,
+     "wilcoxon": {
+      "statistic": 860.0,
+      "p_value": 1.0585858048396586e-06,
+      "n_pairs": 91,
+      "median_difference": -0.09909999999999997
+     }
+    }
+   },
+   "major_error": {
+    "n_cohorts": 93,
+    "mean_margin": {
+     "random": -0.15749,
+     "lineage": -0.115823,
+     "study": -0.028026,
+     "temporal": -0.111122
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.041668,
+     "wilcoxon": {
+      "statistic": 439.0,
+      "p_value": 1.1681183892279034e-09,
+      "n_pairs": 93,
+      "median_difference": -0.01079999999999992
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.129465,
+     "wilcoxon": {
+      "statistic": 795.0,
+      "p_value": 1.3021468647490202e-06,
+      "n_pairs": 93,
+      "median_difference": -0.04869999999999999
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.046369,
+     "wilcoxon": {
+      "statistic": 1307.0,
+      "p_value": 0.0018637843631629947,
+      "n_pairs": 93,
+      "median_difference": -0.0082
+     }
+    }
+   }
+  },
+  "lightgbm": {
+   "balanced_accuracy": {
+    "n_cohorts": 93,
+    "mean_margin": {
+     "random": 0.171022,
+     "lineage": 0.123826,
+     "study": 0.049334,
+     "temporal": 0.051883
+    },
+    "random_vs_lineage": {
+     "mean_difference": 0.047196,
+     "wilcoxon": {
+      "statistic": 261.0,
+      "p_value": 1.6499185296820833e-13,
+      "n_pairs": 93,
+      "median_difference": 0.023600000000000065
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": 0.121687,
+     "wilcoxon": {
+      "statistic": 5.0,
+      "p_value": 6.525644319279245e-17,
+      "n_pairs": 93,
+      "median_difference": 0.08210000000000006
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": 0.119139,
+     "wilcoxon": {
+      "statistic": 393.0,
+      "p_value": 6.485044738190986e-12,
+      "n_pairs": 93,
+      "median_difference": 0.05800000000000005
+     }
+    }
+   },
+   "very_major_error": {
+    "n_cohorts": 91,
+    "mean_margin": {
+     "random": -0.182015,
+     "lineage": -0.126496,
+     "study": -0.066352,
+     "temporal": 0.00738
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.05552,
+     "wilcoxon": {
+      "statistic": 435.0,
+      "p_value": 8.661197661759378e-11,
+      "n_pairs": 91,
+      "median_difference": -0.029799999999999938
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.115664,
+     "wilcoxon": {
+      "statistic": 999.0,
+      "p_value": 4.026833539256607e-05,
+      "n_pairs": 91,
+      "median_difference": -0.0232
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.189396,
+     "wilcoxon": {
+      "statistic": 843.0,
+      "p_value": 7.5090975986283e-07,
+      "n_pairs": 91,
+      "median_difference": -0.08429999999999999
+     }
+    }
+   },
+   "major_error": {
+    "n_cohorts": 93,
+    "mean_margin": {
+     "random": -0.165161,
+     "lineage": -0.125032,
+     "study": -0.034824,
+     "temporal": -0.110989
+    },
+    "random_vs_lineage": {
+     "mean_difference": -0.040129,
+     "wilcoxon": {
+      "statistic": 134.0,
+      "p_value": 1.7892320905309163e-13,
+      "n_pairs": 93,
+      "median_difference": -0.012399999999999967
+     }
+    },
+    "random_vs_study": {
+     "mean_difference": -0.130338,
+     "wilcoxon": {
+      "statistic": 1055.0,
+      "p_value": 1.4776232022139573e-05,
+      "n_pairs": 93,
+      "median_difference": -0.023399999999999997
+     }
+    },
+    "random_vs_temporal": {
+     "mean_difference": -0.054172,
+     "wilcoxon": {
+      "statistic": 1245.0,
+      "p_value": 0.0007892781749776316,
+      "n_pairs": 93,
+      "median_difference": -0.01629999999999998
+     }
+    }
+   }
+  }
+ },
+ "catalogue_invariance": {
+  "balanced_accuracy": {
+   "n_cohorts": 93,
+   "mean": {
+    "random": 0.618697,
+    "lineage": 0.618697,
+    "study": 0.618697,
+    "temporal": 0.609758
+   },
+   "max_abs_change_vs_random": 0.008939,
+   "identical_to_random": [
+    "random",
+    "lineage",
+    "study"
+   ]
+  },
+  "very_major_error": {
+   "n_cohorts": 91,
+   "mean": {
+    "random": 0.424336,
+    "lineage": 0.424336,
+    "study": 0.424336,
+    "temporal": 0.422135
+   },
+   "max_abs_change_vs_random": 0.002201,
+   "identical_to_random": [
+    "random",
+    "lineage",
+    "study"
+   ]
+  },
+  "major_error": {
+   "n_cohorts": 93,
+   "mean": {
+    "random": 0.345465,
+    "lineage": 0.345465,
+    "study": 0.345465,
+    "temporal": 0.367433
+   },
+   "max_abs_change_vs_random": 0.021969,
+   "identical_to_random": [
+    "random",
+    "lineage",
+    "study"
+   ]
+  }
+ },
+ "test_coverage": {
+  "lineage": {
+   "n_cells": 3553,
+   "mean_fraction_of_cohort_tested": 0.995215,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "random": {
+   "n_cells": 3553,
+   "mean_fraction_of_cohort_tested": 0.995215,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "study": {
+   "n_cells": 3383,
+   "mean_fraction_of_cohort_tested": 0.995032,
+   "min": 0.011407,
+   "max": 1.0
+  },
+  "temporal": {
+   "n_cells": 3366,
+   "mean_fraction_of_cohort_tested": 0.448214,
+   "min": 0.0,
+   "max": 0.873926
+  }
+ }
+}

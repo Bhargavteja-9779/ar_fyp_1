@@ -170,6 +170,45 @@ def _fit_predict(model: str, X_tr, y_tr, X_te, seed: int,
     return np.asarray(clf.predict(X_te), dtype=object)
 
 
+def write_unrunnable(cell: Cell, reason: str, n_genomes: int = 0,
+                     extra: dict | None = None) -> dict:
+    """Record a cell that CANNOT be run, so that it is accounted for.
+
+    Some cells have no valid evaluation: a grouped split needs enough distinct
+    groups to form folds, and a temporal split needs enough dated isolates, and
+    where the archive's provenance metadata is too sparse neither is defined.
+
+    Before this existed the driver skipped such cells with a bare `continue`.
+    Nothing was written, so the cell reappeared as "to run" on every subsequent
+    invocation, the grid could never report itself complete, and -- worse -- the
+    cell was absent from the results with no recorded reason, which is exactly
+    the silent exclusion this project's protocol forbids. An absent cell and an
+    impossible cell looked identical.
+
+    The record written here carries `unrunnable` and no metrics, so aggregation
+    can count it and exclude it without mistaking it for a result.
+    """
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    result = {
+        "cell_id": cell.cell_id(),
+        "cell": asdict(cell),
+        "n_genomes": int(n_genomes),
+        "unrunnable": reason,
+        "pooled": {},
+        "bootstrap_ci": {},
+        "per_fold": [],
+        "runtime_s": 0.0,
+        "extra": extra or {},
+    }
+    tmp = cell.path() + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(result, fh, indent=1, default=str)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, cell.path())
+    return result
+
+
 def run_cell(cell: Cell, genome_ids: Sequence[str], labels: Sequence[str],
              genes_by_genome: dict[str, list[str]],
              folds: Sequence[tuple[np.ndarray, np.ndarray]],

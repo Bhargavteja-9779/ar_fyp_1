@@ -39,13 +39,29 @@ METRICS = ["balanced_accuracy", "macro_f1", "very_major_error", "major_error"]
 
 
 def load_cells() -> list[dict]:
-    out = []
+    """Load every completed cell, EXCLUDING cells that could not be run.
+
+    A cell carrying `unrunnable` has no folds and therefore no metrics: its
+    split regime is undefined for that cohort (see REVIEW/protocol_deviations.md
+    D-011). Such a record must never reach aggregation. Its empty `pooled` would
+    contribute no value to a mean -- but it would still be counted in any group
+    size, silently inflating the number of seeds or cells a figure claims to
+    rest on. They are dropped here, once, and the count is reported so that the
+    exclusion is visible rather than implicit.
+    """
+    out, unrunnable = [], 0
     for f in glob.glob(LOGS):
         try:
             with open(f) as fh:
-                out.append(json.load(fh))
+                d = json.load(fh)
         except (json.JSONDecodeError, OSError):
             continue
+        if d.get("unrunnable"):
+            unrunnable += 1
+            continue
+        out.append(d)
+    print(f"loaded {len(out):,} runnable cells; "
+          f"excluded {unrunnable:,} unrunnable (no valid folds)")
     return out
 
 
