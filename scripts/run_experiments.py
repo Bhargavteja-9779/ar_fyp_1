@@ -159,6 +159,15 @@ def main() -> int:
     ap.add_argument("--pairs", type=int, default=12)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-cells", type=int, default=0)
+    ap.add_argument("--shard", default="",
+                    help="i/n: run only shard i of n, for running several "
+                         "processes in parallel. Sharding is on the cell id, "
+                         "which is a hash of the cell's own parameters, so the "
+                         "partition is deterministic and independent of pair "
+                         "order, --pairs or how many shards are used. Each cell "
+                         "writes its own file atomically, so shards never "
+                         "contend. Purely an execution device: it cannot change "
+                         "any result.")
     a = ap.parse_args()
 
     print("loading inputs ...", flush=True)
@@ -281,6 +290,16 @@ def main() -> int:
                                                "has_mic", ir, regime, model,
                                                seed, True), gids, labs,
                                           {"n_retained": len(retained)}))
+
+    if a.shard:
+        i, n = (int(x) for x in a.shard.split("/"))
+        if not 0 <= i < n:
+            print(f"bad shard {a.shard}")
+            return 1
+        before = len(cells)
+        cells = [c for c in cells
+                 if int(c[0].cell_id(), 16) % n == i]
+        print(f"shard {i}/{n}: {len(cells)} of {before} cells")
 
     todo = [c for c in cells if not c[0].done()]
     print(f"\n{a.experiment}: {len(cells)} cells, {len(cells) - len(todo)} already "
