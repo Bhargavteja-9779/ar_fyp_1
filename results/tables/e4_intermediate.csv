@@ -1,0 +1,9 @@
+species,drug,intermediate,split_regime,model,n_seeds,n_genomes,n_folds,balanced_accuracy,balanced_accuracy_sd,balanced_accuracy_ci_lo,balanced_accuracy_ci_hi,macro_f1,macro_f1_sd,macro_f1_ci_lo,macro_f1_ci_hi,very_major_error,very_major_error_sd,very_major_error_ci_lo,very_major_error_ci_hi,major_error,major_error_sd,major_error_ci_lo,major_error_ci_hi
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,exclude,lineage,lightgbm,5,1336,5,0.5385,0.014,0.5119,0.567,0.5415,0.0156,0.5115,0.5722,0.8221,0.0253,0.7679,0.8723,0.1008,0.005,0.0837,0.1184
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,exclude,lineage,logreg_elasticnet,5,1336,5,0.5558,0.0102,0.5275,0.5864,0.5602,0.0111,0.529,0.5925,0.7879,0.0179,0.7294,0.8432,0.1004,0.0049,0.083,0.1182
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,exclude,lineage,majority,1,1336,5,0.5,0.0,0.5,0.5,0.4598,0.0,0.454,0.4652,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,exclude,lineage,random_forest,5,1336,5,0.542,0.0149,0.5148,0.5709,0.5453,0.0165,0.5148,0.5767,0.8151,0.0257,0.7593,0.8667,0.101,0.0052,0.0839,0.1186
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,exclude,random,lightgbm,5,1336,5,0.6038,0.0061,0.5751,0.6333,0.6334,0.0079,0.5933,0.6715,0.7739,0.0128,0.7154,0.8302,0.0185,0.0011,0.0109,0.0265
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,exclude,random,logreg_elasticnet,5,1336,5,0.5974,0.0068,0.5696,0.6267,0.6248,0.0091,0.5857,0.664,0.7869,0.0145,0.7289,0.8416,0.0183,0.0023,0.011,0.0266
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,exclude,random,majority,1,1336,5,0.5,0.0,0.5,0.5,0.4598,0.0,0.4542,0.4652,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,exclude,random,random_forest,5,1336,5,0.5994,0.0053,0.5714,0.6289,0.6282,0.0071,0.5884,0.6671,0.7849,0.0115,0.7266,0.8406,0.0162,0.0031,0.009,0.0239

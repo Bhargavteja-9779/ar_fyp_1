@@ -1,15 +1,15 @@
 {
- "generated_utc": "2026-12-28T09:17:49.024093+00:00",
+ "generated_utc": "2026-12-28T11:25:46.881671+00:00",
  "source_dataset": "AMR R package, data-raw/datasets/clinical_breakpoints.txt",
  "source_url": "https://raw.githubusercontent.com/msberends/AMR/main/data-raw/datasets/clinical_breakpoints.txt",
  "citation": "Berends MS, Luz CF, Friedrich AW, Sinha BNM, Albers CJ, Glasner C. AMR: An R Package for Working with Antimicrobial Resistance Data. J Stat Softw. 2022;104(3):1-31. doi:10.18637/jss.v104.i03",
  "limitation": "THIRD-PARTY ENCODING of CLSI/EUCAST, not the primary standards. CLSI M100 is paywalled; eucast.org returned HTTP 403 to every request from this environment, so the primary documents could not be retrieved for independent verification here. Transcription errors in the source would propagate into these labels.",
  "penicillin_interpretation": "BV-BRC 'penicillin' mapped to benzylpenicillin (PEN). An interpretation, not a fact in the source data.",
- "sentinel_rows_flagged": 4,
- "non_systemic_rows_flagged": 35,
+ "sentinel_rows_flagged": 39,
+ "non_systemic_rows_flagged": 91,
  "sentinel_note": "EUCAST encodes 'no susceptible category' with an S value below any testable dilution (1e-04 in this dataset). Such rows are flagged and excluded from the reclassification conventions; using one would call nearly every isolate non-susceptible.",
  "variation_note": "Breakpoint variation is computed WITHIN type. Pooling human clinical breakpoints with ECOFFs inflates the apparent spread, because they answer different questions.",
- "rows_kept": 1592,
+ "rows_kept": 3983,
  "guidelines_available": [
   "CLSI 2011",
   "CLSI 2012",
@@ -55,6 +55,42 @@
   "Staphylococcus aureus",
   "Streptococcus pneumoniae"
  ],
+ "taxonomic_chains": {
+  "Escherichia coli": [
+   "B_ESCHR_COLI",
+   "B_[ORD]_ENTRBCTR"
+  ],
+  "Klebsiella pneumoniae": [
+   "B_KLBSL_PNMN",
+   "B_KLBSL",
+   "B_[ORD]_ENTRBCTR"
+  ],
+  "Streptococcus pneumoniae": [
+   "B_STRPT_PNMN",
+   "B_STRPT"
+  ],
+  "Neisseria gonorrhoeae": [
+   "B_NESSR_GNRR"
+  ],
+  "Acinetobacter baumannii": [
+   "B_ACNTB_BMNN",
+   "B_ACNTB"
+  ],
+  "Staphylococcus aureus": [
+   "B_STPHY_AURS",
+   "B_STPHY"
+  ],
+  "Pseudomonas aeruginosa": [
+   "B_PSDMN_AERG",
+   "B_PSDMN"
+  ],
+  "Salmonella enterica": [
+   "B_SLMNL_ENTR",
+   "B_SLMNL",
+   "B_[ORD]_ENTRBCTR"
+  ]
+ },
+ "taxonomy_note": "CLSI and EUCAST define many breakpoints above species rank. Each species resolves through its chain, most specific first; taxonomic_depth records which rank a row came from (0 = species).",
  "drugs": [
   "amikacin",
   "ampicillin",

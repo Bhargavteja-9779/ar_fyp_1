@@ -59,7 +59,19 @@ class CohortSpec:
     intermediate: IntermediateRule = "exclude"
     merge: MergeRule = "worst_case"
     uniform_year: str = "2026"
-    site_preference: str = ""
+    #: Many breakpoints exist ONLY as site-qualified rows with no siteless
+    #: fallback -- EUCAST 2026 meropenem for Enterobacterales is published as
+    #: Meningitis (S<=2, R>=2) and Non-meningitis (S<=2, R>=8) and nothing else.
+    #: The lookup refuses to choose arbitrarily between site-specific rows that
+    #: disagree, so without a stated preference those pairs resolve to nothing
+    #: and the cohort comes back empty.
+    #:
+    #: Non-meningitis is the default: these are predominantly bloodstream and
+    #: general clinical isolates, it is the broader indication, and it is the
+    #: specification the nearest prior work used, which keeps the cohorts
+    #: comparable. This is an INTERPRETIVE CHOICE, not a fact in the data, and
+    #: meningitis is run as a sensitivity arm.
+    site_preference: str = "Non-meningitis"
 
     def key(self) -> str:
         return "|".join([self.species, self.drug, self.label_convention,
@@ -96,7 +108,16 @@ def _breakpoint_for(bps: dict, spec: CohortSpec, body: str, year: str,
 
 
 def load_breakpoints(path: str = "data/reference/breakpoints.csv") -> dict:
+    """Load breakpoints, preferring the MOST SPECIFIC taxonomic rank.
+
+    A species can inherit a breakpoint from its genus, family or order, so the
+    same (species, drug, body, year, site) key may appear at several ranks. The
+    most specific one wins; without this the dict would silently keep whichever
+    row happened to be read last, which is arbitrary and could substitute an
+    order-level breakpoint for a species-level one.
+    """
     bps: dict = {}
+    depths: dict = {}
     with open(path) as fh:
         for r in csv.DictReader(fh):
             if r["type"] != "human" or r["uti"] == "TRUE":
@@ -105,9 +126,13 @@ def load_breakpoints(path: str = "data/reference/breakpoints.csv") -> dict:
                 continue
             if r["breakpoint_S"] in ("", "NA") or r["breakpoint_R"] in ("", "NA"):
                 continue
-            bps[(r["species"], r["drug"], r["standard_body"],
-                 r["standard_year"], r["site"])] = (float(r["breakpoint_S"]),
-                                                    float(r["breakpoint_R"]))
+            key = (r["species"], r["drug"], r["standard_body"],
+                   r["standard_year"], r["site"])
+            depth = int(r.get("taxonomic_depth") or 0)
+            if key in depths and depths[key] <= depth:
+                continue
+            depths[key] = depth
+            bps[key] = (float(r["breakpoint_S"]), float(r["breakpoint_R"]))
     return bps
 
 

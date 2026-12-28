@@ -45,16 +45,31 @@ from datetime import datetime, timezone
 
 OUT = "data/reference"
 
-SPECIES_MO = {
-    "Escherichia coli": "B_ESCHR_COLI",
-    "Klebsiella pneumoniae": "B_KLBSL_PNMN",
-    "Streptococcus pneumoniae": "B_STRPT_PNMN",
-    "Neisseria gonorrhoeae": "B_NESSR_GNRR",
-    "Acinetobacter baumannii": "B_ACNTB_BMNN",
-    "Staphylococcus aureus": "B_STPHY_AURS",
-    "Pseudomonas aeruginosa": "B_PSDMN_AERG",
-    "Salmonella enterica": "B_SLMNL_ENTR",
+#: Ordered most-specific-first. CLSI and EUCAST define many breakpoints at a
+#: rank ABOVE species -- Enterobacterales carries the Enterobacteriaceae
+#: breakpoints, Acinetobacter the A. baumannii ones -- so a species-only lookup
+#: silently finds nothing for them.
+#:
+#: An earlier version of this script kept only exact species matches. The
+#: consequence was severe and silent: E. coli, K. pneumoniae and S. enterica had
+#: ZERO usable breakpoints, so every uniform-reclassification cohort for them
+#: was empty and those three species dropped out of pair selection entirely,
+#: leaving only S. pneumoniae and N. gonorrhoeae. S. enterica has no
+#: species-level MIC breakpoint rows at all and depends wholly on its ancestors.
+#:
+#: Each chain was read from the package's own taxonomy (genus, family, order
+#: fields) and checked to carry MIC rows, not assumed.
+SPECIES_CHAIN = {
+    "Escherichia coli": ["B_ESCHR_COLI", "B_[ORD]_ENTRBCTR"],
+    "Klebsiella pneumoniae": ["B_KLBSL_PNMN", "B_KLBSL", "B_[ORD]_ENTRBCTR"],
+    "Streptococcus pneumoniae": ["B_STRPT_PNMN", "B_STRPT"],
+    "Neisseria gonorrhoeae": ["B_NESSR_GNRR"],
+    "Acinetobacter baumannii": ["B_ACNTB_BMNN", "B_ACNTB"],
+    "Staphylococcus aureus": ["B_STPHY_AURS", "B_STPHY"],
+    "Pseudomonas aeruginosa": ["B_PSDMN_AERG", "B_PSDMN"],
+    "Salmonella enterica": ["B_SLMNL_ENTR", "B_SLMNL", "B_[ORD]_ENTRBCTR"],
 }
+SPECIES_MO = {k: v[0] for k, v in SPECIES_CHAIN.items()}
 
 #: BV-BRC antibiotic string -> AMR package `ab` code.
 #: 'penicillin' maps to benzylpenicillin (PEN): for S. pneumoniae and
@@ -83,7 +98,8 @@ SENTINEL_S_BELOW = 0.002
 NON_SYSTEMIC_SITES = {"Topical"}
 
 COLS = ["guideline", "standard_body", "standard_year", "type", "host", "method",
-        "site", "mo", "species", "ab", "drug", "ref_tbl", "breakpoint_S",
+        "site", "mo", "species", "taxonomic_depth", "ab", "drug", "ref_tbl",
+        "breakpoint_S",
         "breakpoint_R", "uti", "is_SDD", "note", "flag_no_S_category", "flag_non_systemic"]
 
 
@@ -110,7 +126,11 @@ def main() -> int:
     os.makedirs(OUT, exist_ok=True)
 
     bp = load_tsv(os.path.join(src, "clinical_breakpoints.txt"))
-    mo_to_species = {v: k for k, v in SPECIES_MO.items()}
+    # mo code -> every species for which it is in the chain, with its depth
+    mo_to_species: dict[str, list[tuple[str, int]]] = {}
+    for sp, chain in SPECIES_CHAIN.items():
+        for depth, code in enumerate(chain):
+            mo_to_species.setdefault(code, []).append((sp, depth))
     ab_to_drug: dict[str, str] = {}
     for drug, ab in DRUG_AB.items():
         ab_to_drug.setdefault(ab, drug)
@@ -124,10 +144,12 @@ def main() -> int:
         g = r["guideline"].split()
         body = g[0] if g else ""
         year = g[1] if len(g) > 1 else ""
-        kept.append({
+        for species, depth in mo_to_species[r["mo"]]:
+          kept.append({
             "guideline": r["guideline"], "standard_body": body, "standard_year": year,
             "type": r["type"], "host": r["host"], "method": r["method"],
-            "site": r["site"], "mo": r["mo"], "species": mo_to_species[r["mo"]],
+            "site": r["site"], "mo": r["mo"], "species": species,
+            "taxonomic_depth": depth,
             "ab": r["ab"], "drug": ab_to_drug[r["ab"]], "ref_tbl": r["ref_tbl"],
             "breakpoint_S": r["breakpoint_S"], "breakpoint_R": r["breakpoint_R"],
             "uti": r["uti"], "is_SDD": r["is_SDD"], "note": r.get("note", ""),
@@ -214,7 +236,12 @@ def main() -> int:
         "rows_kept": len(kept),
         "guidelines_available": guidelines,
         "n_guidelines": len(guidelines),
-        "species": sorted(SPECIES_MO),
+        "species": sorted(SPECIES_CHAIN),
+        "taxonomic_chains": SPECIES_CHAIN,
+        "taxonomy_note": ("CLSI and EUCAST define many breakpoints above species "
+                          "rank. Each species resolves through its chain, most "
+                          "specific first; taxonomic_depth records which rank a "
+                          "row came from (0 = species)."),
         "drugs": sorted(DRUG_AB),
     }
     with open(os.path.join(OUT, "breakpoints_provenance.json"), "w") as fh:

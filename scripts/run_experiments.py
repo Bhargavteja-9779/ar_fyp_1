@@ -41,6 +41,17 @@ META = "data/interim/genome_metadata.jsonl"
 
 LABEL_CONVENTIONS = ["deposited", "uniform_clsi", "uniform_eucast",
                      "record_own_standard"]
+
+#: Conventions required of every selected pair. PROTOCOL DEVIATION, recorded in
+#: REVIEW/protocol_deviations.md: the pre-registration required all four, but
+#: record_own_standard needs the record to name BOTH a standard body and a year,
+#: and only about 53% of dual-labelled records carry a year. Requiring it for
+#: selection excluded E. coli and K. pneumoniae entirely, leaving a cohort of
+#: only S. pneumoniae and N. gonorrhoeae and badly weakening generality.
+#: Selection now requires the three year-independent conventions;
+#: record_own_standard is still run as an additional arm wherever it is defined,
+#: and pairs where it is unavailable are reported as such rather than dropped.
+CORE_CONVENTIONS = ["deposited", "uniform_clsi", "uniform_eucast"]
 ADMISSION_RULES = ["all_lab", "has_mic", "names_standard", "single_standard",
                    "qc_pass"]
 INTERMEDIATE_RULES = ["exclude", "merge_to_r", "merge_to_s", "three_class"]
@@ -124,7 +135,7 @@ def select_pairs(records: list[dict], genes: dict, meta: dict, bps: dict,
     for (sp, drug), _n in by_pair.items():
         cohorts = []
         ok = True
-        for conv in LABEL_CONVENTIONS:
+        for conv in CORE_CONVENTIONS:
             c = build_cohort(records, CohortSpec(sp, drug, conv, "has_mic",
                                                  "three_class"), bps, meta)
             if len(c) < MIN_GENOMES:
@@ -167,18 +178,55 @@ def main() -> int:
     cells: list[tuple] = []
     for sp, drug in pairs:
         if a.experiment == "e2":
-            base = dict(admission="has_mic", intermediate="exclude")
-            cohorts = {conv: build_cohort(
-                records, CohortSpec(sp, drug, conv, "has_mic", "exclude"),
-                bps, meta) for conv in LABEL_CONVENTIONS}
-            fixed = fixed_genome_set(cohorts.values()) & set(genes)
+            # E2's intermediate rule is three_class, NOT exclude. Excluding
+            # Intermediate is self-defeating here: a genome near a breakpoint
+            # is exactly where conventions disagree, so dropping I removes the
+            # disagreement and forces the measured label effect toward zero.
+            # Verified: under exclude the fixed set showed 0.00% label
+            # disagreement on every pair; under three_class the same pairs show
+            # real disagreement, concentrated in CLSI-versus-EUCAST
+            # (S. pneumoniae/tetracycline 1.56%, N. gonorrhoeae/penicillin
+            # 1.30%, S. pneumoniae/trimethoprim-sulfamethoxazole ~9%).
+            # The effect of the intermediate rule itself is E4's question.
+            base = dict(admission="has_mic", intermediate="three_class")
+            # The fixed genome set MUST be computed under a rule that retains
+            # every genome. An earlier version intersected cohorts built with
+            # intermediate="exclude", which made the label effect unmeasurable
+            # BY CONSTRUCTION: a genome near a breakpoint becomes I under one
+            # convention, is dropped from that cohort, and therefore falls out
+            # of the intersection -- so the intersection could only ever hold
+            # genomes on which every convention already agreed, and the measured
+            # effect was forced to 0.00%. Verified on S. pneumoniae /
+            # trimethoprim-sulfamethoxazole: cohorts of 1,610 / 7,109 / 8,097 /
+            # 1,946 intersected to 1,336 genomes with zero label disagreement.
+            retaining = {}
+            for conv in LABEL_CONVENTIONS:
+                c = build_cohort(records, CohortSpec(sp, drug, conv, "has_mic",
+                                                     "three_class"), bps, meta)
+                # Keep an arm only if it is actually defined for this pair;
+                # a near-empty record_own_standard arm would otherwise shrink
+                # the intersection for every other convention.
+                if conv in CORE_CONVENTIONS or len(c) >= MIN_GENOMES:
+                    retaining[conv] = c
+            fixed = fixed_genome_set(retaining.values()) & set(genes)
             if len(fixed) < MIN_GENOMES:
                 continue
-            for conv, coh in cohorts.items():
+            # Now apply each convention's labels on that fixed set, and apply
+            # the intermediate rule WITHIN it rather than before intersecting.
+            cohorts = {}
+            for conv, coh in retaining.items():
                 keep = [(g, l) for g, l in zip(coh.genome_ids, coh.labels)
                         if g in fixed]
-                gids = [g for g, _ in keep]
-                labs = [l for _, l in keep]
+                cohorts[conv] = keep
+            # three_class retains every genome, so the intersection already
+            # holds the same genomes under every convention.
+            common = set.intersection(*[{g for g, _ in v} for v in cohorts.values()])
+            if len(common) < MIN_GENOMES:
+                continue
+            for conv, keep in cohorts.items():
+                sel = [(g, l) for g, l in keep if g in common]
+                gids = [g for g, _ in sel]
+                labs = [l for _, l in sel]
                 if len(set(labs)) < 2 or min(
                         np.unique(labs, return_counts=True)[1]) < MIN_MINORITY:
                     continue
@@ -186,9 +234,9 @@ def main() -> int:
                     for model in MODELS:
                         for seed in seeds_for(model):
                             cells.append((Cell(sp, drug, conv, "has_mic",
-                                               "exclude", regime, model, seed,
-                                               True), gids, labs,
-                                          {"n_fixed": len(fixed), **base}))
+                                               "three_class", regime, model,
+                                               seed, True), gids, labs,
+                                          {"n_fixed": len(common), **base}))
         elif a.experiment == "e3":
             for rule in ADMISSION_RULES:
                 coh = build_cohort(records, CohortSpec(sp, drug, "uniform_clsi",
