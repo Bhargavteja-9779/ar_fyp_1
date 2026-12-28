@@ -90,3 +90,51 @@ Each is proportional and can be applied without changing the design:
 Hyperparameters are fixed a priori and documented rather than searched, which keeps the grid
 from multiplying by a tuning budget. The pre-registered requirement is that the budget be
 *identical across conventions*, and a fixed setting satisfies that.
+
+---
+
+## Correction, written after the grid had actually run
+
+Everything above this line was a projection made before the corrected cohorts existed. It is
+left in place rather than edited, because a budget that is quietly rewritten to match what
+happened is not a record of anything. The measured figures are these.
+
+### Per-cell cost was wrong by roughly 8x, and in the direction that matters
+
+The original estimate of **2.2 s per cell** was measured on cohorts of about 1,500 genomes,
+which were the only cohorts that existed at the time. They were that small because of a defect
+in breakpoint resolution (see `REVIEW/protocol_deviations.md`, D-003) that silently excluded
+*E. coli*, *K. pneumoniae* and *S. enterica* entirely. Fixing it brought in cohorts of 5,000 to
+9,600 genomes.
+
+| Quantity | Pre-fix projection | Measured after the fix |
+| --- | --- | --- |
+| Cohort size, typical | ~1,500 genomes | 1,471 to 9,588 genomes |
+| Per cell, one process | 2.2 s | **16.7 s** |
+| Remaining grid, one process | ~3.7 h | **~27 h** |
+| Per cell, four shards | not considered | **3.2 s effective** |
+| Remaining grid, four shards | — | **~5.1 h** |
+
+The lesson is not that the estimate was imprecise. It is that the estimate was measured on a
+cohort that a bug had made unrepresentative, so it was an accurate measurement of the wrong
+thing. A timing probe inherits every defect of the data it probes.
+
+### The parallel speedup was 5.2x on four cores
+
+Sharding the grid across four processes raised throughput from 3.6 to 18.9 cells per minute.
+The speedup exceeds the core count because the single-process measurement was taken while the
+largest cohorts were in flight, so the two numbers are not a clean controlled comparison; the
+useful figure is the absolute one, 18.9 cells/min.
+
+Parallelism was available the whole time and was not used, because the models were already
+configured single-threaded and the driver had simply never been asked to run more than one
+cell at once. Before cutting any experiment from the grid on cost grounds, the cheaper
+question is whether the machine is actually being used.
+
+### What this did not require
+
+No experiment was dropped, no seed count reduced, no cohort subsampled and no model removed to
+make the budget fit. Sharding is an execution device: the same cells are computed with the same
+seeds and written to the same paths. Had the grid still not fit, the pre-registered order of
+cuts was to reduce seeds on the supporting experiments before touching the primary one -- but
+that order was never reached.
