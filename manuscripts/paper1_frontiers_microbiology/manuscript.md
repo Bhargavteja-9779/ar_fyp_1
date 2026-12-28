@@ -76,6 +76,22 @@ could reasonably make differently:
    in archives as study-shaped clusters, so a random split routinely places near-identical
    isolates on both sides of the partition.
 
+It would be easy to present this list as a hypothetical concern. It is not. A 2026 study in
+this journal predicted resistance in *Escherichia coli* from whole-genome data, drawing its
+phenotypes from the same public archive used here, and reported areas under the curve ranging
+to 0.9879 across ten antibiotics. That study is careful on one axis that many are not: its
+feature selection is performed strictly within training folds, explicitly to avoid leakage.
+On the five axes above, however, its Methods state that phenotypes were acquired from the
+archive, and report a random 60:40 partition. They do not name the breakpoint standard, do not
+name its version, and do not state how the Intermediate category was treated; the task is
+described as binary susceptible-versus-resistant without MIC modelling. We cite this not as a
+criticism of the authors — the paper is explicit about its own limitations, including the
+absence of external validation — but because it is the clearest available demonstration of the
+problem. A current paper can report an AUC of 0.9879 on archive-derived labels, in a
+peer-reviewed journal, without the reader being able to determine which breakpoint document
+produced those labels. If that figure were compared against another study's, the comparison
+would be uninterpretable, and nothing in either paper would reveal it.
+
 Each of these is known individually. Leakage in particular has been examined carefully, and
 the discrepancy between CLSI and EUCAST categorisation has been quantified directly. What has
 not been established is their **relative magnitude on a common scale**: whether a reader
@@ -147,6 +163,28 @@ S ≤ 0.25 and R ≥ 1 mg/L. Read as an MIC, a value of 31 is categorised Resist
 margin; read correctly, a 31 mm zone of inhibition is a susceptible isolate. Every record in
 this block that is admitted on the strength of its unit field therefore enters training with
 the opposite of its true label, and nothing in the archive flags it.
+
+The archive's own schema documentation supports this reading rather than contradicting it,
+which is worth stating because it means the disputed records are a population problem and not a
+schema misunderstanding on our part. The public API documentation for the susceptibility
+collection defines `measurement` as "Raw text representing MIC, disk diameter, PCR Ct, etc."
+and `measurement_unit` as "µg/ml, mm, Ct, depending on measurement" — that is, zone diameters
+in millimetres are an expected inhabitant of these fields. It further defines
+`laboratory_typing_method` as "Disk diffusion, Broth microdilution, VITEK 2, etc.; supports
+method-specific breakpoints", which makes the method field the one the schema intends to
+determine which breakpoint table applies. The schema therefore anticipates exactly the
+distinction we enforce; what it does not anticipate is records in which the two fields
+disagree. We found no statement in the documentation we could retrieve acknowledging that
+`measurement_unit` may contradict `laboratory_typing_method`, and we note the limits of that
+search honestly: two further documentation pages returned HTTP 403 and could not be read, so
+this is an absence of evidence in the retrievable documentation rather than a confirmed
+absence of any such statement.
+
+One further mismatch between documentation and data is recorded for completeness, because it
+affects how much the documentation can be relied on. The API documentation lists the permitted
+values of `evidence` as "Phenotype, Genotype, Literature, Comment". The values actually present
+in the collection are `Laboratory Method` and `Computational Method`, which is what the
+evidence filter of this study is written against. We follow the data.
 
 We therefore admit a record only if its method is **not** on an explicit denylist of methods
 that cannot have produced an MIC, and this check is applied *before* the unit check, because

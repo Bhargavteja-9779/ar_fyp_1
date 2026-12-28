@@ -248,10 +248,104 @@ Recorded now, before any result exists, so they are not discovered later by a re
 1. **Obtain and read the *Klebsiella* meropenem preprint** that reclassifies BV-BRC records
    under CLSI M100-Ed36. Highest priority.
 2. **Read PLOS CB 2019 (`PMC6743791`) in full.**
-3. Read the 2026 *Frontiers in Microbiology* *E. coli* paper and check whether its 1,952-isolate
-   cohort overlaps the 2018 PLOS CB 1,936-isolate cohort.
+3. ~~Read the 2026 *Frontiers in Microbiology* *E. coli* paper and check whether its 1,952-isolate
+   cohort overlaps the 2018 PLOS CB 1,936-isolate cohort.~~ **CLOSED — see §5.** Paper read;
+   the overlap question itself is UNRESOLVED and recorded as such.
 4. Obtain the CMI 2022 external-validation paper and the 2021 *Briefings* data-resource paper
    (neither is open access in PMC).
-5. Confirm from the BV-BRC documentation how `testing_standard` and `measurement` are
+5. ~~Confirm from the BV-BRC documentation how `testing_standard` and `measurement` are
    populated, and whether the computational-evidence records were themselves trained on the
-   laboratory records — which would make the circularity concrete rather than inferred.
+   laboratory records.~~ **PARTIALLY CLOSED — see §5.** Field definitions obtained and they
+   support our gate ordering; two documentation pages returned HTTP 403. The circularity
+   question remains OPEN and inferred.
+
+---
+
+## 5. Resolution of open items 3 and 5 (2026-12-28)
+
+### Item 3 — the 2026 *Frontiers in Microbiology* *E. coli* paper: READ
+
+`10.3389/fmicb.2026.1842717`, "Utilizing whole genome sequencing data for machine learning
+driven prediction of antibiotic resistance in *Escherichia coli*", Front. Microbiol. 28 April
+2026, **Original Research, section Antimicrobials, Resistance and Chemotherapy** — that is,
+the same journal *and the same section* this project targets for Paper 1. Full text read at
+the publisher; the verbatim capture covered the Abstract and Methods and was truncated at
+roughly 39,900 of 87,800 characters, so statements drawn from beyond that point are marked
+below and are not quoted.
+
+**What it does.** Phenotypes and assembly accessions taken **from BV-BRC**; reads from NCBI.
+Ten antibiotics. Three feature types — SNPs (Snippy v4.6.0 against GCF_000005845.2, Gubbins
+v3.4.3 recombination masking, MAF ≥ 1%, callable in ≥ 95% of samples), pan-genome gene
+presence/absence (Bakta v1.11.4 + Panaroo v1.5.2), and canonical 11-mers (Jellyfish v2.3.1).
+Top 1,000 features by |P_R − P_S|, selected **within the training set** "to avoid data
+leakage". H2O deep learning, GBM, GLM and random forest, plus a stacked ensemble.
+**Reported AUC 0.6691–0.9879**; gene-based 0.8936–0.9787, integrated 0.8888–0.9879.
+
+**Why this paper matters to us more than any other.** It is a current, accepted paper in our
+own target journal and section, reporting AUC up to 0.9879 — and **every one of the four
+construction axes this project varies is unreported in it**:
+
+| Axis | What the paper states |
+| --- | --- |
+| Labelling convention | Phenotypes "acquired from the BV-BRC database", taken as deposited. No re-derivation, no convention named. |
+| Breakpoint standard (CLSI / EUCAST) | **NOT STATED** anywhere in the retrievable text. |
+| Breakpoint version | **NOT STATED.** |
+| Intermediate category | **NOT STATED.** The Discussion (summary only) describes the task as binary R/S and says it "did not incorporate MIC data". |
+| Splitting | Random 60:40 via caret `createDataPartition`, plus 10-fold CV. No lineage-, phylogeny- or study-aware split. |
+
+This is not a criticism of the authors' competence — the paper is careful about feature-selection
+leakage specifically, which many are not. It is the point of our study: a 2026 paper in a Q1
+journal can report an AUC of 0.9879 on BV-BRC-derived *E. coli* labels **without stating which
+breakpoint standard or version produced those labels, or how Intermediate was handled**, and
+be accepted. That is the gap, demonstrated rather than asserted, and it is the paper Paper 1's
+Introduction should point at.
+
+It also happens to use a **GLM** among its four learners, which is the baseline this project
+has not attempted. That strengthens the case for reporting our GLM omission explicitly rather
+than quietly, since a reader of this journal has recently seen one used on this exact task.
+
+**Cohort-overlap question: UNRESOLVED, and recorded as such.** The Methods state "a benchmark
+dataset comprising 1952 *E. coli* genomes"; Figure 1's alt text states 3,979 samples; the paper
+does not reconcile the two. The 1,952 figure is close to the 1,936 strains of PLOS
+Computational Biology 2018 (`10.1371/journal.pcbi.1006258`), which is suggestive of a shared
+or derived cohort, but **neither paper's accession list was retrievable**, so the overlap
+cannot be established and we do not claim it. What can be said without speculation is that
+both draw *E. coli* from the same archive, which is the general cohort-overlap hazard this
+field is known for.
+
+### Item 5 — BV-BRC field population: PARTIALLY RESOLVED
+
+The public API schema for the susceptibility collection was retrieved and read
+(`https://www.bv-brc.org/api/doc/genome_amr`). Two further documentation pages — the AMR quick
+reference and the docs index — returned **HTTP 403** and could not be read, so this resolution
+is partial and the limitation is carried into both manuscripts.
+
+**What the schema says, and it supports our gate ordering:**
+
+- `measurement`: "Raw text representing MIC, **disk diameter**, PCR Ct, etc."
+- `measurement_unit`: "µg/ml, **mm**, Ct, depending on measurement."
+- `laboratory_typing_method`: "Disk diffusion, Broth microdilution, VITEK 2, etc.; **supports
+  method-specific breakpoints**."
+- `testing_standard`: "CLSI, EUCAST, CDC, WHO—defines breakpoint table."
+- `testing_standard_year`: "Four-digit year of the breakpoint table used."
+- `measurement_sign`: "<, >, = used with measurement_value for censored MICs."
+
+So zone diameters in millimetres are an *expected* inhabitant of these fields, and the schema
+itself nominates `laboratory_typing_method` as the field that determines which breakpoint
+table applies. The gate ordering we adopted (method before unit) is what the schema implies.
+What the schema does not anticipate is records where the two fields **disagree**, and we found
+no acknowledgement of that in the documentation we could retrieve.
+
+**A documentation/data mismatch, recorded because it bears on how far the documentation can be
+trusted.** The schema lists the permitted values of `evidence` as "Phenotype, Genotype,
+Literature, Comment". The values actually present are `Laboratory Method` (1,537,259) and
+`Computational Method` (16,408,483). Our evidence filter is written against the data, not the
+documentation.
+
+**The circularity question remains OPEN.** The schema defines a separate field,
+`computational_method` — "Pipeline label such as AMRFinderPlus, ResFinder, RGI; enables
+provenance tracking when phenotype is predicted, not measured" — which confirms that
+computational-evidence records are tool predictions. It does **not** state whether those tools
+were trained on the laboratory records in the same archive. The circularity therefore remains
+**inferred, not established**, and must be described that way. Our own filter removes those
+records regardless, so nothing in this study depends on resolving it.
