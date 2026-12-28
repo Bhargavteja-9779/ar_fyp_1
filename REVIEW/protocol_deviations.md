@@ -401,3 +401,59 @@ lineage or study number for the same cohort, and the two are not interchangeable
 85 cells produce metrics from under 10% of their cohort. No coverage threshold has been added:
 the pre-registration specifies none, and introducing one after seeing the results would be
 selection on outcome. The counts are reported so a reader can judge them.
+
+---
+
+## D-012 — D-009's blanket "method beats unit" rule is too blunt; it also discards genuine MICs
+
+**Found:** 28 Dec 2026, while quantifying the consequence of D-009 for Paper 2. The test was
+meant to confirm that reading the disputed records as MICs inverts the label. It did not. On
+the disputed records that carry a depositor phenotype, 3.62% of susceptible isolates were
+called resistant — **lower** than the 7.79% seen in the genuine-MIC control scored against the
+same breakpoints. A result in the wrong direction is a reason to look harder, not to drop the
+test, and looking harder found that the premise was wrong.
+
+**What is actually true.** The disputed block is **not one phenomenon**. Adjudicated per
+species–antibiotic pair on the measured values (`scripts/method_field_adjudication.py`,
+`results/method_field_adjudication.json`):
+
+| Verdict | Records | Share |
+| --- | --- | --- |
+| Zone diameters in mm — the **unit** field is wrong | 21,577 | 74.5% |
+| Genuine MICs in mg/L — the **method** field is wrong | 6,502 | 22.5% |
+| Ambiguous, consistent with a mixture | 482 | 1.7% |
+
+The decisive discriminator is physical, not statistical: **a disc-diffusion zone is measured
+from the edge of a 6 mm disc, so a zone diameter cannot be below 6.** Across the zone-verdict
+pairs 0.0–0.1% of values fall below 6 and 100.0% are whole numbers; across the MIC-verdict
+pairs 72.1–99.5% fall below 6 and only 3.4–60.2% are whole numbers. *S. pneumoniae* penicillin
+is the clearest case: its disputed values have a median of 0.060 against 0.060 for that pair's
+genuine MICs, and sit on the Etest scale (0.016, 0.023, 0.032, 0.047). Those are MICs. Their
+method field says "Disk diffusion" and is simply wrong.
+
+**A test that was rejected, and why.** The first version of the adjudicator used a two-sample
+Kolmogorov–Smirnov p-value to decide whether disputed values matched genuine MICs. It
+classified **nothing**: with thousands of records per pair the test rejects "same distribution"
+for every pair, including one whose medians agree to three decimal places (p = 5×10⁻¹⁵⁸ at a
+median ratio of 1.0). That is sample size, not effect size. The decision now rests on effect
+sizes and the physical floor, which do not inflate with n. The KS statistic is still reported;
+the p-value is retained in the output only so a reader can see the problem.
+
+**Consequence for D-009, stated plainly.** D-009's remedy — trust the method field, drop every
+non-MIC method — removes all 21,577 zone-diameter records, which is correct and necessary. But
+it also removes **6,502 genuine MIC records**, which is a real loss of sound data. D-009 is
+therefore **conservative rather than correct**: its errors are all in the direction of
+discarding usable data, never of admitting an inverted label. For a clinical-prediction task
+that is the right direction to err, which is why the rule stands.
+
+**What has NOT been done, and why.** The adjudicated genuine-MIC records have **not** been
+re-admitted to the cohorts, so no result in either manuscript uses them. Re-admitting them
+would require re-running the full grid. The expected effect is small — the five affected pairs
+already carry 3,235–17,018 genuine-MIC records each, so the additions are at most ~16% more
+data for those pairs and none at all for the other 18 — but "expected to be small" is not a
+measurement, and this is recorded as an open limitation rather than as a settled question. It
+is carried into the Phase L risk report.
+
+**Neither field in this archive is authoritative.** That is the finding, and it is stronger
+than the one D-009 recorded. A pipeline cannot resolve the disagreement by preferring a field;
+it has to look at the values.

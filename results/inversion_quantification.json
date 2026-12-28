@@ -1,0 +1,54 @@
+{
+ "_description": "Agreement between the depositor's recorded phenotype and the label obtained by reading the measurement value as an MIC in mg/L, for records whose unit field says mg/L. 'disputed' are records whose testing method cannot produce an MIC; 'control_true_mic' are records from genuine MIC methods, scored identically.",
+ "source": "data/interim/ast_records.csv",
+ "n_rows_scanned": 367346,
+ "groups": {
+  "disputed": {
+   "n_records": 2817,
+   "agree": 1625,
+   "disagree": 1192,
+   "disagreement_rate": 0.423145,
+   "confusion_deposited_to_derived": {
+    "R->R": 142,
+    "I->I": 1,
+    "S->S": 1482,
+    "S->R": 75,
+    "R->I": 512,
+    "S->I": 514,
+    "R->S": 46,
+    "I->R": 45
+   },
+   "n_deposited_S": 2071,
+   "deposited_S_called_R": 75,
+   "rate_S_called_R": 0.036214
+  },
+  "control_true_mic": {
+   "n_records": 18979,
+   "agree": 13341,
+   "disagree": 5638,
+   "disagreement_rate": 0.297065,
+   "confusion_deposited_to_derived": {
+    "S->R": 849,
+    "I->R": 1345,
+    "R->R": 3552,
+    "S->S": 8381,
+    "I->S": 90,
+    "R->S": 129,
+    "S->I": 1666,
+    "R->I": 1559,
+    "I->I": 1408
+   },
+   "n_deposited_S": 10896,
+   "deposited_S_called_R": 849,
+   "rate_S_called_R": 0.077919
+  }
+ },
+ "per_drug_disputed": {
+  "penicillin": {
+   "n_records": 2773,
+   "n_deposited_S": 2040,
+   "deposited_S_called_R": 72,
+   "rate_S_called_R": 0.035294
+  }
+ }
+}

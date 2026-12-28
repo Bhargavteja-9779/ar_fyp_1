@@ -220,3 +220,53 @@ def test_catalogue_cannot_attribute_generic_beta_lactamases_to_carbapenems():
     assert "blaTEM" not in rule["meropenem"]
     # Carbapenemases must still be present for meropenem.
     assert {"blaKPC", "blaNDM"} <= set(rule["meropenem"])
+
+
+# --- D-012: method/unit adjudication -------------------------------------
+
+def test_adjudication_verdicts_obey_the_physical_disc_floor():
+    """A zone diameter cannot be below 6 mm, because the disc itself is 6 mm.
+
+    Guards the discriminator that D-012 rests on. If a pair is called a zone
+    diameter it must have essentially nothing below 6; if it is called a
+    genuine MIC it must have a great deal below 6, which no zone could.
+    """
+    path = "results/method_field_adjudication.json"
+    if not os.path.exists(path):
+        pytest.skip("run scripts/method_field_adjudication.py first")
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    seen = set()
+    for p in d["pairs"]:
+        sub6 = p["disputed_fraction_below_6"]
+        seen.add(p["verdict"])
+        if p["verdict"] == "zone_diameter":
+            assert sub6 < 0.05, (p["species"], p["antibiotic"], sub6)
+            assert p["disputed_integer_fraction"] >= 0.90
+        elif p["verdict"] == "genuine_mic":
+            assert sub6 >= 0.70, (p["species"], p["antibiotic"], sub6)
+            assert p["disputed_integer_fraction"] < 0.70
+    assert "zone_diameter" in seen and "genuine_mic" in seen, (
+        "adjudication must separate the block into both kinds, not collapse it")
+
+
+def test_adjudication_does_not_decide_on_a_p_value():
+    """The KS p-value must not be a decision rule.
+
+    At these sample sizes KS rejects every pair, including pairs whose medians
+    agree to three decimals. Decisions must come from effect sizes and the
+    physical floor. A pair called genuine_mic while its KS p-value is tiny is
+    exactly the case that proves the p-value is not driving the verdict.
+    """
+    path = "results/method_field_adjudication.json"
+    if not os.path.exists(path):
+        pytest.skip("run scripts/method_field_adjudication.py first")
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    assert "ks_p_indistinguishable" not in d["criteria"], (
+        "a KS p-value threshold is back in the decision criteria")
+    mic = [p for p in d["pairs"] if p["verdict"] == "genuine_mic"
+           and "ks_p_value" in p]
+    assert mic, "no genuine_mic pair carries a KS p-value to check"
+    assert any(p["ks_p_value"] < 0.01 for p in mic), (
+        "expected at least one genuine_mic pair that KS would have rejected")
