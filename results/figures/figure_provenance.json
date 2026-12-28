@@ -1,0 +1,93 @@
+{
+ "_meta": {
+  "note": "A skipped figure has no data yet; it is NOT a null result. Nothing is drawn to fill a panel.",
+  "skipped": {},
+  "written": [
+   "figure_1_decomposition",
+   "figure_2_metric_trap",
+   "figure_3_intermediate",
+   "figure_4_leakage"
+  ]
+ },
+ "figure_1_decomposition": {
+  "mean_spread": {
+   "Cohort admission rule": {
+    "metric": "very_major_error",
+    "value": 0.1112
+   },
+   "Labelling convention": {
+    "metric": "very_major_error",
+    "value": 0.0663
+   },
+   "Split regime": {
+    "metric": "very_major_error",
+    "value": 0.6778
+   }
+  },
+  "paired_cells_per_panel": {
+   "Cohort admission rule": 24,
+   "Labelling convention": 24,
+   "Split regime": 3
+  },
+  "panels": [
+   "Labelling convention",
+   "Cohort admission rule",
+   "Split regime"
+  ],
+  "source_tables": [
+   "e2_label_effect.csv",
+   "e3_cohort_effect.csv"
+  ]
+ },
+ "figure_2_metric_trap": {
+  "conventions": [
+   "deposited",
+   "record_own_standard",
+   "uniform_clsi",
+   "uniform_eucast"
+  ],
+  "n_classes_present": [
+   2,
+   3
+  ],
+  "paired_cells": 24,
+  "regimes": [
+   "random",
+   "lineage",
+   "study",
+   "temporal"
+  ],
+  "source_tables": [
+   "e2_label_effect.csv"
+  ]
+ },
+ "figure_3_intermediate": {
+  "paired_cells": 96,
+  "rules": [
+   "three_class",
+   "exclude",
+   "merge_to_s",
+   "merge_to_r"
+  ],
+  "source_tables": [
+   "e4_intermediate.csv"
+  ]
+ },
+ "figure_4_leakage": {
+  "convention_held_fixed": "deposited",
+  "pairs": [
+   "Salmonella enterica / ciprofloxacin",
+   "Streptococcus pneumoniae / tetracycline",
+   "Streptococcus pneumoniae / trimethoprim/sulfamethoxazole"
+  ],
+  "regimes": [
+   "random",
+   "lineage",
+   "study",
+   "temporal"
+  ],
+  "source_tables": [
+   "e2_label_effect.csv"
+  ]
+ }
+}

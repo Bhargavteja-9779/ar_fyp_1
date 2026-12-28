@@ -1,0 +1,492 @@
+#!/usr/bin/env python3
+"""Phase G -- publication figures for ResistNet.
+
+| Field | Value |
+| --- | --- |
+| Semester | WINSEM2026-27 |
+| Class number | VL2026270505365 |
+| Course code | BCSE498J |
+| Course title | Project - II / Internship |
+| Project title | ResistNet: Decoding Antibiotic Resistance Directly from Bacterial DNA |
+| Type | PJT |
+| Student | 20118 - RAGAVAN K |
+| Credits | 5 |
+
+Reads only the machine-generated tables under results/tables/ and writes vector
+PDFs for submission plus PNGs for the dashboard, alongside a provenance record
+naming the rows behind every panel.
+
+Two rules this script enforces rather than trusts:
+
+1. **It refuses to draw a figure it has no data for.** An empty axes with a
+   title reads as a real result that happens to be flat. Every figure function
+   returns None when its slice is empty, and the caller records it as SKIPPED
+   with the reason. Nothing is invented to fill a panel.
+
+2. **It never compares balanced accuracy across different label spaces.**
+   bACC averages recall over the classes present, so its chance level is 1/k.
+   Where k differs between the series on an axis, the panel is drawn on VME and
+   ME instead -- which are defined on S and R only -- and the mismatch is
+   annotated on the figure itself, not left to the caption.
+
+Colours come from the validated categorical palette in the data-visualisation
+reference (slots in fixed order, never cycled). Four of the light-mode slots sit
+below 3:1 contrast on white, so every series also carries a direct text label:
+identity is never colour alone.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+from collections import defaultdict
+from statistics import mean
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+
+TABLES = "results/tables"
+OUT = "results/figures"
+
+#: Validated categorical palette, light mode, in fixed order. Never cycled: a
+#: ninth series would fold into "other" or become a facet rather than take a
+#: generated hue.
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600",
+          "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+TEXT = "#191919"
+MUTED = "#666666"
+GRID = "#e4e4e4"
+
+#: Shown instead of the raw column values. Order is the reading order of the
+#: argument, not alphabetical, so the baseline convention comes first.
+CONV_LABEL = {
+    "deposited": "Deposited",
+    "record_own_standard": "Record's own standard",
+    "uniform_clsi": "Uniform CLSI 2026",
+    "uniform_eucast": "Uniform EUCAST 2026",
+}
+CONV_ORDER = ["deposited", "record_own_standard", "uniform_clsi",
+              "uniform_eucast"]
+REGIME_ORDER = ["random", "lineage", "study", "temporal"]
+REGIME_LABEL = {
+    "random": "Random\n(leakage permitted)",
+    "lineage": "Lineage-aware\n(MLST held out)",
+    "study": "Study-aware\n(BioProject held out)",
+    "temporal": "Temporal\n(forward-chaining)",
+}
+ADMIT_ORDER = ["all_lab", "has_mic", "qc_pass", "names_standard",
+               "single_standard"]
+ADMIT_LABEL = {
+    "all_lab": "All laboratory\nrecords",
+    "has_mic": "Has a numeric\nMIC",
+    "qc_pass": "Assembly QC\npassed",
+    "names_standard": "Names a testing\nstandard",
+    "single_standard": "Single standard\nonly",
+}
+INTERMEDIATE_ORDER = ["three_class", "exclude", "merge_to_s", "merge_to_r"]
+INTERMEDIATE_LABEL = {
+    "three_class": "Keep I\n(three classes)",
+    "exclude": "Drop I\n(most common\nin the field)",
+    "merge_to_s": "I treated as S",
+    "merge_to_r": "I treated as R",
+}
+
+plt.rcParams.update({
+    "font.size": 9,
+    "axes.titlesize": 10,
+    "axes.labelsize": 9,
+    "axes.edgecolor": MUTED,
+    "axes.labelcolor": TEXT,
+    "text.color": TEXT,
+    "xtick.color": MUTED,
+    "ytick.color": MUTED,
+    "figure.dpi": 150,
+    "savefig.bbox": "tight",
+    "pdf.fonttype": 42,  # embed as TrueType, not Type 3: required by most journals
+})
+
+
+def load(name: str) -> list[dict]:
+    path = os.path.join(TABLES, f"{name}.csv")
+    if not os.path.exists(path):
+        return []
+    with open(path) as fh:
+        return list(csv.DictReader(fh))
+
+
+def fnum(row: dict, key: str):
+    v = row.get(key, "")
+    return float(v) if v not in ("", None) else None
+
+
+def _style_axes(ax, ylabel: str, ylim=None):
+    ax.set_ylabel(ylabel)
+    ax.grid(axis="y", color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    if ylim:
+        ax.set_ylim(*ylim)
+
+
+def _paired(rows: list[dict], axis: str, values: list[str]) -> dict:
+    """Cells having EVERY value on `axis`, keyed by (species, drug, regime, model).
+
+    Averaging a metric over whatever rows exist compares different
+    species-antibiotic pairs with each other. On a partial run that alone
+    produced an apparent 0.33 bACC gap between two conventions, entirely because
+    one came from a different drug than the other. Every comparison here is
+    therefore restricted to complete cases, and the count of them is reported on
+    the figure.
+    """
+    # The comparison axis must NOT appear in the grouping key: if it does, each
+    # key already fixes one value of it and no key can ever hold them all. That
+    # silently dropped the split-regime panel entirely.
+    keyfields = [f for f in ("species", "drug", "split_regime", "model")
+                 if f != axis]
+    by: dict[tuple, dict[str, dict]] = defaultdict(dict)
+    for r in rows:
+        if r["model"] == "majority":
+            continue
+        by[tuple(r[f] for f in keyfields)][r[axis]] = r
+    return {k: v for k, v in by.items() if all(x in v for x in values)}
+
+
+def _k_mismatch(complete: dict, values: list[str]) -> bool:
+    """True if the number of label classes differs between series anywhere."""
+    for v in complete.values():
+        ks = {int(r["n_classes"]) for r in v.values() if r.get("n_classes")}
+        if len(ks) > 1:
+            return True
+    return False
+
+
+def fig_decomposition(prov: dict):
+    """Figure 1 -- what actually moves the score.
+
+    The project's question is how much reported performance comes from
+    construction choices rather than genotype signal, so the headline figure
+    puts the three construction axes on one scale: labelling convention, cohort
+    admission rule, and split regime. Each is drawn as the spread it induces
+    across complete paired cells, so the panels are directly comparable.
+    """
+    panels = []
+    for name, axis, order, labels in (
+            ("Labelling convention", "label_convention", CONV_ORDER, CONV_LABEL),
+            ("Cohort admission rule", "admission", ADMIT_ORDER, ADMIT_LABEL),
+            ("Split regime", "split_regime", REGIME_ORDER, REGIME_LABEL)):
+        table = {"label_convention": "e2_label_effect",
+                 "admission": "e3_cohort_effect",
+                 "split_regime": "e2_label_effect"}[axis]
+        rows = load(table)
+        if not rows:
+            continue
+        present = [v for v in order if any(r.get(axis) == v for r in rows)]
+        if len(present) < 2:
+            continue
+        if axis == "split_regime":
+            # Hold the convention fixed so this panel isolates the regime.
+            rows = [r for r in rows if r.get("label_convention") == "deposited"]
+        comp = _paired(rows, axis, present)
+        if not comp:
+            continue
+        # ONE metric across all three panels. The figure exists to compare the
+        # magnitude of three construction effects against each other, so panels
+        # on different metrics would defeat it: a 0.07 spread in very major
+        # error and a 0.07 spread in balanced accuracy are not the same claim.
+        # Very major error is the common currency here because it is defined on
+        # S and R only and so survives the label spaces differing in k, which
+        # they do between conventions. It is also the clinically decisive
+        # direction: a resistant isolate reported susceptible.
+        metric = "very_major_error"
+        spreads = []
+        for v in comp.values():
+            vals = [fnum(r, metric) for r in v.values()]
+            vals = [x for x in vals if x is not None]
+            if len(vals) >= 2:
+                spreads.append(max(vals) - min(vals))
+        if not spreads:
+            continue
+        panels.append((name, axis, present, labels, comp, spreads, metric))
+
+    if not panels:
+        return None
+
+    # SHARED y axis. These are small multiples whose whole purpose is to compare
+    # the magnitude of three effects, so per-panel autoscaling would defeat the
+    # figure: a 0.93 bar and a 0.50 bar would be drawn at similar heights.
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.9 * len(panels), 4.3),
+                             sharey=True)
+    if len(panels) == 1:
+        axes = [axes]
+
+    for ax, (name, axis, present, labels, comp, spreads, metric) in zip(
+            axes, panels):
+        mlabel = "Very major error\n(resistant called susceptible)"
+        xs, ys, errs = [], [], []
+        for i, v in enumerate(present):
+            vals = [fnum(c[v], metric) for c in comp.values()
+                    if fnum(c[v], metric) is not None]
+            if not vals:
+                continue
+            xs.append(i)
+            ys.append(mean(vals))
+            errs.append(vals)
+        if not xs:
+            continue
+        bars = ax.bar(xs, ys, width=0.62,
+                      color=[SERIES[i % len(SERIES)] for i in xs],
+                      edgecolor="white", linewidth=1.4, zorder=3)
+        # Direct value labels: four light-mode slots fall below 3:1 on white, so
+        # identity and magnitude must both be readable without the colour.
+        for b, y in zip(bars, ys):
+            ax.text(b.get_x() + b.get_width() / 2, y + 0.012, f"{y:.3f}",
+                    ha="center", va="bottom", fontsize=8, color=TEXT)
+        ax.set_xticks(list(range(len(present))))
+        ax.set_xticklabels([labels.get(v, v) for v in present], fontsize=7.2,
+                           rotation=30, ha="right")
+        # One metric and one shared scale, so only the leftmost panel is
+        # labelled; repeating it on a shared axis is noise.
+        _style_axes(ax, mlabel if ax is axes[0] else "", None)
+        ax.set_title(f"{name}\nspread {mean(spreads):.3f} VME "
+                     f"({len(comp)} paired cells)", fontsize=9)
+        ax.tick_params(axis="x", length=0)
+        if _k_mismatch(comp, present):
+            ax.text(0.5, 0.99, "label spaces differ in k here:\n"
+                               "a class-averaged metric would not be comparable",
+                    transform=ax.transAxes, ha="center", va="top", fontsize=6.4,
+                    color=MUTED, style="italic")
+        if len(comp) < 6:
+            ax.text(0.5, 0.88, f"only {len(comp)} complete paired cells:\n"
+                               "treat this panel as provisional",
+                    transform=ax.transAxes, ha="center", va="top", fontsize=6.4,
+                    color="#b45309", style="italic")
+
+    for ax in axes:
+        ax.set_ylim(0, 1.0)
+    fig.suptitle("What moves the reported score: three construction choices, "
+                 "one metric, one scale", fontsize=11, y=1.03)
+    prov["figure_1_decomposition"] = {
+        "panels": [p[0] for p in panels],
+        "paired_cells_per_panel": {p[0]: len(p[4]) for p in panels},
+        "mean_spread": {p[0]: {"metric": p[6], "value": round(mean(p[5]), 4)}
+                        for p in panels},
+        "source_tables": ["e2_label_effect.csv", "e3_cohort_effect.csv"],
+    }
+    return fig
+
+
+def fig_metric_trap(prov: dict):
+    """Figure 2 -- why balanced accuracy misleads across standards.
+
+    This is a result, not a caveat. Whether an Intermediate category exists at
+    all for a given organism-drug pair differs between standards, so a
+    class-averaged metric silently conflates better labels with fewer classes.
+    The figure shows the same cells scored three ways.
+    """
+    rows = load("e2_label_effect")
+    if not rows:
+        return None
+    present = [v for v in CONV_ORDER if any(r["label_convention"] == v
+                                            for r in rows)]
+    if len(present) < 2:
+        return None
+    comp = _paired(rows, "label_convention", present)
+    if not comp:
+        return None
+
+    metrics = [("balanced_accuracy", "Balanced accuracy\n(chance = 1/k)"),
+               ("very_major_error", "Very major error\nresistant called susceptible"),
+               ("major_error", "Major error\nsusceptible called resistant")]
+    fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.9))
+    regimes = [r for r in REGIME_ORDER
+               if any(k[2] == r for k in comp)]
+
+    for ax, (metric, mlabel) in zip(axes, metrics):
+        width = 0.8 / max(len(present), 1)
+        for i, conv in enumerate(present):
+            ys = []
+            for rg in regimes:
+                vals = [fnum(c[conv], metric) for k, c in comp.items()
+                        if k[2] == rg and fnum(c[conv], metric) is not None]
+                ys.append(mean(vals) if vals else 0.0)
+            ax.bar([x + i * width for x in range(len(regimes))], ys,
+                   width=width * 0.9, color=SERIES[i], edgecolor="white",
+                   linewidth=1.2, zorder=3,
+                   label=CONV_LABEL.get(conv, conv))
+        ax.set_xticks([x + width * (len(present) - 1) / 2
+                       for x in range(len(regimes))])
+        ax.set_xticklabels([r.capitalize() for r in regimes], fontsize=8)
+        _style_axes(ax, mlabel)
+
+    ks = sorted({int(r["n_classes"]) for r in rows if r.get("n_classes")})
+    # Headroom so the note cannot sit on top of the tallest bar.
+    axes[0].set_ylim(0, axes[0].get_ylim()[1] * 1.22)
+    axes[0].text(0.02, 0.99,
+                 f"k present in these cells: {ks}\n"
+                 "a k=2 cohort and a k=3 cohort are not on one scale",
+                 transform=axes[0].transAxes, va="top", fontsize=6.8,
+                 color=MUTED, style="italic")
+    handles = [Patch(facecolor=SERIES[i], edgecolor="white",
+                     label=CONV_LABEL.get(c, c)) for i, c in enumerate(present)]
+    fig.legend(handles=handles, loc="lower center", ncol=len(present),
+               frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.07))
+    fig.suptitle("The same cells scored three ways: a class-averaged metric "
+                 "rewards collapsing the label space", fontsize=11, y=1.02)
+    prov["figure_2_metric_trap"] = {
+        "paired_cells": len(comp),
+        "conventions": present,
+        "regimes": regimes,
+        "n_classes_present": ks,
+        "source_tables": ["e2_label_effect.csv"],
+    }
+    return fig
+
+
+def fig_intermediate(prov: dict):
+    """Figure 3 -- the Intermediate category's own effect (E4)."""
+    rows = load("e4_intermediate")
+    if not rows:
+        return None
+    present = [v for v in INTERMEDIATE_ORDER
+               if any(r["intermediate"] == v for r in rows)]
+    if len(present) < 2:
+        return None
+    comp = _paired(rows, "intermediate", present)
+    if not comp:
+        return None
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.9))
+    for ax, (metric, mlabel) in zip(
+            axes, [("very_major_error", "Very major error"),
+                   ("major_error", "Major error")]):
+        ys, los, his = [], [], []
+        for v in present:
+            vals = [fnum(c[v], metric) for c in comp.values()
+                    if fnum(c[v], metric) is not None]
+            ys.append(mean(vals) if vals else 0.0)
+            lo = [fnum(c[v], f"{metric}_ci_lo") for c in comp.values()
+                  if fnum(c[v], f"{metric}_ci_lo") is not None]
+            hi = [fnum(c[v], f"{metric}_ci_hi") for c in comp.values()
+                  if fnum(c[v], f"{metric}_ci_hi") is not None]
+            los.append(mean(lo) if lo else ys[-1])
+            his.append(mean(hi) if hi else ys[-1])
+        bars = ax.bar(range(len(present)), ys, width=0.6,
+                      color=[SERIES[i] for i in range(len(present))],
+                      edgecolor="white", linewidth=1.4, zorder=3)
+        ax.errorbar(range(len(present)), ys,
+                    yerr=[[max(0, y - l) for y, l in zip(ys, los)],
+                          [max(0, h - y) for y, h in zip(ys, his)]],
+                    fmt="none", ecolor=MUTED, elinewidth=1, capsize=3, zorder=4)
+        for b, y in zip(bars, ys):
+            ax.text(b.get_x() + b.get_width() / 2, y, f"  {y:.3f}",
+                    ha="center", va="bottom", fontsize=8, color=TEXT)
+        ax.set_xticks(range(len(present)))
+        ax.set_xticklabels([INTERMEDIATE_LABEL.get(v, v) for v in present],
+                           fontsize=7.5)
+        _style_axes(ax, mlabel)
+    fig.suptitle("How the Intermediate category is handled changes the error "
+                 "profile\n(bars are means over paired cells; whiskers are "
+                 "mean bootstrap CI)", fontsize=10.5, y=1.05)
+    prov["figure_3_intermediate"] = {
+        "paired_cells": len(comp),
+        "rules": present,
+        "source_tables": ["e4_intermediate.csv"],
+    }
+    return fig
+
+
+def fig_leakage(prov: dict):
+    """Figure 4 -- the leakage effect, per species-antibiotic pair.
+
+    Drawn as paired lines across regimes rather than pooled bars, because
+    pooling hides that the drop is not uniform across pairs.
+    """
+    rows = [r for r in load("e2_label_effect")
+            if r["label_convention"] == "deposited" and r["model"] != "majority"]
+    if not rows:
+        return None
+    byp: dict[tuple, dict[str, list[float]]] = defaultdict(
+        lambda: defaultdict(list))
+    for r in rows:
+        v = fnum(r, "balanced_accuracy")
+        if v is not None:
+            byp[(r["species"], r["drug"])][r["split_regime"]].append(v)
+    pairs = {k: v for k, v in byp.items() if len(v) >= 2}
+    if not pairs:
+        return None
+    regimes = [r for r in REGIME_ORDER if any(r in v for v in pairs.values())]
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    for i, (pair, v) in enumerate(sorted(pairs.items())):
+        xs = [j for j, rg in enumerate(regimes) if rg in v]
+        ys = [mean(v[regimes[j]]) for j in xs]
+        c = SERIES[i % len(SERIES)]
+        ax.plot(xs, ys, marker="o", markersize=5, linewidth=2, color=c,
+                zorder=3, label=f"{pair[0].split()[0][0]}. "
+                                f"{pair[0].split()[-1][:4]}. {pair[1][:14]}")
+        ax.annotate(f" {pair[0].split()[0][0]}. {pair[0].split()[-1][:4]}. "
+                    f"{pair[1][:12]}",
+                    (xs[-1], ys[-1]), fontsize=6.6, color=TEXT,
+                    va="center")
+    ax.set_xticks(range(len(regimes)))
+    ax.set_xticklabels([REGIME_LABEL.get(r, r) for r in regimes], fontsize=7.5)
+    ax.set_xlim(-0.25, len(regimes) - 0.25 + 1.1)
+    _style_axes(ax, "Balanced accuracy (deposited labels)")
+    ax.set_title("Leakage control costs more than any labelling choice\n"
+                 f"{len(pairs)} species-antibiotic pairs, each line one pair",
+                 fontsize=10)
+    prov["figure_4_leakage"] = {
+        "pairs": [f"{a} / {b}" for a, b in sorted(pairs)],
+        "regimes": regimes,
+        "convention_held_fixed": "deposited",
+        "source_tables": ["e2_label_effect.csv"],
+    }
+    return fig
+
+
+FIGURES = [
+    ("figure_1_decomposition", fig_decomposition),
+    ("figure_2_metric_trap", fig_metric_trap),
+    ("figure_3_intermediate", fig_intermediate),
+    ("figure_4_leakage", fig_leakage),
+]
+
+
+def main() -> int:
+    os.makedirs(OUT, exist_ok=True)
+    prov: dict = {}
+    written, skipped = [], []
+    for name, fn in FIGURES:
+        try:
+            fig = fn(prov)
+        except Exception as exc:  # a broken panel must not fake a result
+            skipped.append((name, f"ERROR: {type(exc).__name__}: {exc}"))
+            continue
+        if fig is None:
+            skipped.append((name, "no complete paired cells for this figure yet"))
+            continue
+        for ext in ("pdf", "png"):
+            fig.savefig(os.path.join(OUT, f"{name}.{ext}"),
+                        dpi=300 if ext == "png" else None)
+        plt.close(fig)
+        written.append(name)
+
+    prov["_meta"] = {
+        "written": written,
+        "skipped": {k: v for k, v in skipped},
+        "note": ("A skipped figure has no data yet; it is NOT a null result. "
+                 "Nothing is drawn to fill a panel."),
+    }
+    with open(os.path.join(OUT, "figure_provenance.json"), "w") as fh:
+        json.dump(prov, fh, indent=1, sort_keys=True)
+
+    for n in written:
+        print(f"  wrote {n}.pdf / .png")
+    for n, why in skipped:
+        print(f"  SKIPPED {n}: {why}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
