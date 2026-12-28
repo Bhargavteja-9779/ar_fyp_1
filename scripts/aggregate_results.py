@@ -233,16 +233,36 @@ def main() -> int:
     print(json.dumps(counts, indent=1))
 
     if not a.quiet and e2:
-        print("\nE2 label effect, averaged over pairs/models within regime:")
-        agg: dict[tuple, list[float]] = defaultdict(list)
+        # COMPLETE CASES ONLY. Averaging a metric over whatever cells happen to
+        # exist compares different drug-bug pairs with each other: on a partial
+        # run this produced an apparent 0.33 bACC gap between 'deposited' and
+        # 'uniform_eucast' that was entirely an artefact of 'deposited' coming
+        # from one drug and 'uniform_eucast' from another. The pre-registered
+        # test is PAIRED for this reason, and so is this summary.
+        convs = sorted({r["label_convention"] for r in e2})
+        by_key: dict[tuple, dict[str, float]] = defaultdict(dict)
         for r in e2:
             if r["model"] == "majority" or r["balanced_accuracy"] == "":
                 continue
-            agg[(r["split_regime"], r["label_convention"])].append(
-                float(r["balanced_accuracy"]))
-        for (regime, conv), vals in sorted(agg.items()):
-            print(f"  {regime:10s} {conv:22s} bACC={mean(vals):.4f}  "
-                  f"(n={len(vals)})")
+            by_key[(r["species"], r["drug"], r["split_regime"],
+                    r["model"])][r["label_convention"]] = float(
+                        r["balanced_accuracy"])
+        complete = {k: v for k, v in by_key.items()
+                    if all(c in v for c in convs)}
+        print(f"\nE2 label effect, COMPLETE CASES only "
+              f"({len(complete)} of {len(by_key)} cells have all "
+              f"{len(convs)} conventions):")
+        if not complete:
+            print("  no cell yet has every convention; nothing comparable to "
+                  "report. This is not a null result -- the run is incomplete.")
+        else:
+            per_regime: dict[tuple, list[float]] = defaultdict(list)
+            for (sp, drug, regime, model), v in complete.items():
+                for c, val in v.items():
+                    per_regime[(regime, c)].append(val)
+            for (regime, c), vals in sorted(per_regime.items()):
+                print(f"  {regime:10s} {c:22s} bACC={mean(vals):.4f}  "
+                      f"(n={len(vals)} paired cells)")
     return 0
 
 
