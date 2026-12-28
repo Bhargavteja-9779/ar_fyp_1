@@ -197,3 +197,50 @@ same ordering, so every completed cell remains valid and is reused rather than r
 
 **No result from the 12-pair runs is reported as if it covered the full cohort.** Figures and
 the dashboard state their own paired-cell counts, which move with the data.
+
+---
+
+## D-009 — Disk-diffusion records excluded regardless of their stated unit
+
+**Pre-registered:** records were admitted to MIC-based analyses on the basis of
+`measurement_unit == "mg/L"`.
+
+**Changed to:** the testing METHOD is checked first, and records from methods that cannot
+produce an MIC are rejected whatever the unit field says.
+
+**Why — this was silently inverting labels, and it is the most serious defect found so far.**
+
+The unit field in this archive cannot be trusted. **28,728 records carry
+`laboratory_typing_method = "Disk diffusion"` together with `measurement_unit = "mg/L"`, while
+holding a zone diameter in millimetres.** A further 232 carry the method string
+`measurement_unit_mm`, which states the real unit outright, and also claim mg/L.
+
+The evidence is unambiguous. For ciprofloxacin, values from disk-diffusion records that claim
+mg/L have **median 31 and maximum 45**; values from genuine MIC methods for the same
+antibiotic have **median 2**. Ciprofloxacin CLSI 2026 breakpoints are S ≤ 0.25, R ≥ 1 mg/L.
+
+Read as an MIC, a value of 31 is extreme resistance. Read correctly, a 31 mm zone is plainly
+**susceptible**. These are not merely noisy records: admitting them assigns the **opposite**
+label to the isolates they describe, and the affected records concentrate in the largest pairs
+in the study — *E. coli* ceftazidime (2,901), cefotaxime (2,900), piperacillin-tazobactam
+(2,797), ampicillin (2,797), *S. pneumoniae* penicillin (2,772), *E. coli* ciprofloxacin
+(2,733).
+
+**How it was found.** Not by a test, and not by inspecting the pipeline. The student asked
+whether any data was being left out for want of compute. Auditing that question surfaced
+81,348 disk-diffusion records classed as unusable, and checking whether they *could* be used
+revealed that a third of them were already in the analysis under a false unit.
+
+**Effect.** `NON_MIC_METHODS` now rejects disk diffusion before the unit is consulted.
+Gradient diffusion (Etest) is deliberately not on that list: it is a diffusion method that
+reads a genuine MIC in mg/L. Cohorts shrink accordingly — *E. coli* ceftazidime 9,588 → 6,411
+under uniform CLSI, ciprofloxacin 9,588 → 6,855 — and **23 pairs across 8 species still
+qualify**, so the design is unchanged.
+
+**All 4,818 cells computed before the fix were deleted, not reused.** No figure, table or
+dashboard number from the contaminated run is retained anywhere. A regression test now asserts
+that a zone diameter claiming mg/L is rejected and that genuine MIC methods still pass.
+
+**This is reportable in its own right.** A pipeline that trusts the unit field of a public AMR
+archive will silently invert labels on tens of thousands of records, and nothing in the data
+announces it. That belongs in the paper's own argument about construction choices.

@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 from typing import Iterable, Literal
 
 from preprocessing.labels import (
+    is_mic_method,
     derive_category, map_deposited, normalise_standard, parse_mic,
 )
 
@@ -140,6 +141,11 @@ def _admit(rec: dict, rule: AdmissionRule, qc: dict | None) -> tuple[bool, str]:
     if rule == "all_lab":
         return True, ""
     if rule in ("has_mic", "qc_pass"):
+        # Method is checked before unit: the unit field is the untrustworthy
+        # one. Disk diffusion records in this archive claim mg/L while holding
+        # a zone diameter in mm, which inverts the label if admitted.
+        if not is_mic_method(rec.get("laboratory_typing_method", "")):
+            return False, "not_an_mic_method"
         if rec["measurement_unit"] != "mg/L" or not rec["measurement_value"].strip():
             return False, "no_mgL_mic"
     body, _site, _n = normalise_standard(rec["testing_standard"])
@@ -180,7 +186,8 @@ def _label_record(rec: dict, spec: CohortSpec, bps: dict) -> tuple[str | None, s
         return cat, "ok"
 
     mic, reason = parse_mic(rec["measurement_value"], rec["measurement_sign"],
-                            rec["measurement_unit"])
+                            rec["measurement_unit"],
+                            rec.get("laboratory_typing_method", ""))
     if mic is None:
         return None, reason
 

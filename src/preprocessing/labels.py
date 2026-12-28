@@ -83,8 +83,39 @@ class MIC:
         raise ValueError(f"unknown sign {self.sign!r}")
 
 
-def parse_mic(value: str, sign: str, unit: str) -> tuple[MIC | None, str]:
-    """Parse a deposited measurement. Returns (MIC or None, reason)."""
+#: Testing methods that do NOT produce a minimum inhibitory concentration,
+#: whatever the record's measurement_unit field claims.
+#:
+#: This denylist exists because the unit field cannot be trusted. 28,728 disk
+#: diffusion records in this archive carry measurement_unit = "mg/L" while
+#: holding a ZONE DIAMETER IN MILLIMETRES. Their values have median 26 and
+#: maximum 45; true MIC records for the same antibiotic have median 2. Read as
+#: an MIC, a ciprofloxacin value of 31 is extreme resistance; as a zone it is
+#: plainly susceptible. Admitting them INVERTS the label on exactly the isolates
+#: they describe.
+#:
+#: "measurement_unit_mm" appears in the METHOD field of 232 records and states
+#: the unit outright; its values have median 24.5.
+#:
+#: Gradient diffusion (Etest) is deliberately NOT here: it is a diffusion method
+#: but it reads a genuine MIC in mg/L.
+NON_MIC_METHODS = {"disk diffusion", "measurement_unit_mm", "disc diffusion"}
+
+
+def is_mic_method(method: str) -> bool:
+    """False if this testing method cannot have produced an MIC in mg/L."""
+    return (method or "").strip().lower() not in NON_MIC_METHODS
+
+
+def parse_mic(value: str, sign: str, unit: str,
+              method: str = "") -> tuple[MIC | None, str]:
+    """Parse a deposited measurement. Returns (MIC or None, reason).
+
+    `method` is checked BEFORE `unit`, because the unit field is the one that
+    is wrong in the archive: see NON_MIC_METHODS.
+    """
+    if not is_mic_method(method):
+        return None, f"not_an_mic_method:{method.strip().lower()}"
     if unit != "mg/L":
         return None, f"unit_not_mgL:{unit or 'empty'}"
     v = (value or "").strip()

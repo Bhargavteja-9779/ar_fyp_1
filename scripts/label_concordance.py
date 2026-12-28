@@ -104,7 +104,8 @@ def main() -> int:
                 reasons[dep_reason.split(":")[0]] += 1
                 continue
             mic, mreason = parse_mic(r["measurement_value"], r["measurement_sign"],
-                                     r["measurement_unit"])
+                                     r["measurement_unit"],
+                                     r.get("laboratory_typing_method", ""))
             if mic is None:
                 reasons[mreason.split(":")[0]] += 1
                 continue

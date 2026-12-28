@@ -146,3 +146,32 @@ def test_sequencing_platform_in_standard_field_is_not_a_standard():
 def test_empty_standard():
     assert normalise_standard("")[0] is None
     assert normalise_standard("")[2] == "empty"
+
+
+def test_disk_diffusion_is_rejected_even_when_unit_claims_mgL():
+    """A zone diameter must never be parsed as an MIC.
+
+    28,728 records in the archive carry laboratory_typing_method
+    'Disk diffusion' AND measurement_unit 'mg/L', holding a zone diameter in
+    millimetres. Read as an MIC a ciprofloxacin value of 31 is extreme
+    resistance; as a zone it is plainly susceptible, so admitting these inverts
+    the label. The method must be checked before the unit.
+    """
+    from preprocessing.labels import parse_mic, is_mic_method
+
+    mic, reason = parse_mic("31", "", "mg/L", "Disk diffusion")
+    assert mic is None
+    assert reason.startswith("not_an_mic_method")
+
+    mic, reason = parse_mic("24.5", "", "mg/L", "measurement_unit_mm")
+    assert mic is None
+
+    # Genuine MIC methods must still pass, including gradient diffusion, which
+    # is a diffusion method that nonetheless reads a true MIC.
+    for method in ("Broth dilution", "MIC", "Agar dilution", "Etest", ""):
+        mic, reason = parse_mic("0.25", "", "mg/L", method)
+        assert mic is not None, f"{method} should yield an MIC, got {reason}"
+
+    assert is_mic_method("Broth dilution")
+    assert not is_mic_method("disk diffusion")
+    assert not is_mic_method("DISK DIFFUSION")
