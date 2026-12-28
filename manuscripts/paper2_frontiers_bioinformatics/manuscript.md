@@ -1,4 +1,4 @@
-# A measurement-unit field that contradicts its own testing method inverts antimicrobial susceptibility labels in a major public genome archive
+# Neither field is authoritative: a testing-method and measurement-unit contradiction in a major public genome archive resolves in both directions
 
 <!--
 | Field | Value |
@@ -47,7 +47,7 @@ scripts/coverage_audit.py, which cannot run until the compute currently
 executing the companion study's grid is free.
 -->
 
-**Running title:** A unit field that inverts AST labels
+**Running title:** Neither AST metadata field is authoritative
 
 **Author:** Ragavan K
 
@@ -57,9 +57,38 @@ executing the companion study's grid is free.
 
 ## Abstract
 
-<!-- WRITTEN LAST. Section 3.4 is still pending its measurement. -->
+**Motivation.** Machine-learning studies of antimicrobial resistance increasingly draw their
+training labels from public genome archives, where a susceptibility measurement arrives with
+metadata describing how it was produced. Those labels are only as sound as the metadata that
+license them. We report a contradiction between two such fields in a major public archive, and
+show that it cannot be resolved by preferring either one.
 
-*To be written once Section 3 is complete.*
+**Results.** In 367,346 laboratory-evidence susceptibility records covering 66,589 genomes
+across 8 species, 207,394 declare a measurement unit of mg/L. Of these, 28,960 (13.96%)
+simultaneously declare a testing method that cannot produce a minimum inhibitory concentration,
+28,728 of them naming disc diffusion. The values in this block are 81.69% integers drawn from
+only 88 distinct values, with a modal value of exactly 6 — the diameter of an antibiotic disc,
+and the reading taken when an isolate grows up to it. For ciprofloxacin the block has a median
+of 31.0 against 2.0 for genuine MIC records of the same drug. Read as concentrations, such
+values invert the phenotype, because a large zone means susceptible and a large MIC means
+resistant.
+
+That account is incomplete, and testing it showed why. Scored against breakpoints, the disputed
+records call 3.62% of depositor-susceptible isolates resistant, *fewer* than the 7.79% seen in
+genuine-MIC controls. Adjudicating each species–antibiotic pair on its values rather than on
+either field partitions the block in both directions: 21,577 records (74.5%) are zone diameters
+whose unit field is wrong, 6,502 (22.5%) are genuine MICs whose method field is wrong, and 482
+(1.7%) are an inseparable mixture. The discriminator is physical rather than statistical — a
+zone cannot be below 6 mm, and zone-verdict pairs have 0.0–0.1% of values below 6 against
+72.1–99.5% for MIC-verdict pairs. A Kolmogorov–Smirnov test classified nothing, rejecting the
+null for every pair including one whose medians agree to three decimal places.
+
+**Conclusion.** Neither `measurement_unit` nor `laboratory_typing_method` is authoritative in
+this archive: each is wrong for a large block of records, in opposite directions, in the same
+column pair. A method-before-unit gate removes every zone diameter but discards 6,502 sound
+MICs with them, and is conservative rather than correct. Studies drawing AST labels from public
+archives should adjudicate on the measured values, and should state which fields they trusted
+and what that cost them.
 
 **Keywords:** antimicrobial susceptibility testing, data quality, public archives, minimum
 inhibitory concentration, disc diffusion, label noise, machine learning, reproducibility
@@ -90,7 +119,9 @@ suppressed far from the disc, so it is susceptible.
 Any pipeline deriving MIC-based labels must therefore exclude records that are not MICs. The
 natural way to do that is to require that the measurement unit be mg/L, since that is the field
 which names the unit. We report that in a major public archive this filter is insufficient, and
-that the reason is a disagreement between two of the archive's own fields:
+that the reason is a disagreement between two of the archive's own fields. We also report that
+the obvious repair — prefer the method field instead — is insufficient in turn, because that
+field is wrong for a large block of records too, in the opposite direction:
 
 > Of 207,394 laboratory-evidence susceptibility records declaring `measurement_unit = "mg/L"`,
 > **28,960 (13.96%) declare a `laboratory_typing_method` that cannot produce an MIC.** The
@@ -218,6 +249,30 @@ named `piperacillin/tazobactam`, **matches nothing and returns no error**. A fir
 of ours reported zero mg/L records across the entire archive for this reason. Values containing
 a solidus must be URL-encoded.
 
+### 2.6 Adjudicating the disagreement on the values
+
+Because neither field can be assumed correct (Section 3.4), each species–antibiotic pair with
+at least 100 disputed records and at least 100 records from an unambiguous MIC method is
+classified on its measured values, against that same pair's genuine MICs as the reference.
+Three quantities are computed:
+
+1. **Fraction of disputed values below 6.** A disc-diffusion zone is read from the edge of a
+   6 mm disc, so a zone diameter cannot be below 6; an MIC frequently is. This bound is
+   physical and is the decisive criterion.
+2. **Fraction of disputed values that are whole numbers.** Zone diameters are read in whole
+   millimetres; MICs on a doubling or gradient scale mostly are not.
+3. **Ratio of the disputed median to that pair's genuine-MIC median**, as a scale check.
+
+A pair is called a **zone diameter** when under 5% of its values fall below 6 and at least 90%
+are whole numbers; a **genuine MIC** when at least 70% fall below 6 and under 70% are whole
+numbers; and **ambiguous** otherwise. Ambiguous is a substantive verdict, not a failure to
+decide: a pair whose values straddle the 6 mm floor is consistent with two kinds of measurement
+recorded under one pair, which no per-record rule can separate. Ambiguous records stay
+excluded, because admitting a record that may be a zone diameter risks the inverted label.
+
+A two-sample Kolmogorov–Smirnov statistic against the pair's genuine MICs is computed and
+reported, but is **not** used to decide. Section 3.4 explains why.
+
 ---
 
 ## 3 Results
@@ -321,26 +376,105 @@ thirty. Read correctly, a 31 mm zone of inhibition is a susceptible isolate. Eve
 this block admitted on the strength of its unit field enters a dataset with the opposite of its
 true label.
 
-Two caveats are owed to the reader. The disputed block has a minimum of 0.002, which is not a
-plausible zone diameter; a small number of records in it are presumably genuine MICs whose
-method field is wrong instead. The direction of the error is therefore not uniform, and our
-correction discards those records too. Separately, the genuine-MIC maximum of 1,000,000 mg/L is
-not a plausible concentration either, and indicates that implausible values exist on both sides
-of this partition. Neither observation affects the central finding, and both are reported rather
-than omitted because each weakens a stronger version of the claim than we are making.
+The disputed block nonetheless has a minimum of 0.002, which is not a plausible zone diameter.
+That single number is the thread that unravels the simple version of this finding, and Section
+3.4 pulls it. Separately, the genuine-MIC maximum of 1,000,000 mg/L is not a plausible
+concentration either: implausible values exist on both sides of this partition, and neither
+field protects against them.
 
-### 3.4 Consequences for derivability
+### 3.4 The disagreement resolves in both directions
 
-<!--
-DELIBERATELY EMPTY, pending measurement by scripts/coverage_audit.py, which
-cannot run until the compute currently executing the companion study's grid is
-free. Planned content: how many organism-antibiotic cohorts remain constructible
-after the corrected gate, the size of each before and after, and the exclusion
-census by reason. The expected direction is stated nowhere in advance of the
-measurement, deliberately.
--->
+The account above is the one we expected to report, and it is incomplete. We tested it the way
+it ought to be tested — by asking whether reading the disputed records as MICs actually produces
+the inverted labels the argument predicts — and it did not.
 
-*To be written once `scripts/coverage_audit.py` has been run.*
+For the disputed records that carry a depositor-assigned phenotype, reading the value as an MIC
+in mg/L and scoring it against the breakpoint table calls **3.62%** of susceptible isolates
+resistant. The identical computation on genuine-MIC records, scored against the same
+breakpoints, calls **7.79%** of susceptible isolates resistant. The disputed block inverts
+*fewer* labels than the control. A prediction that fails in the wrong direction is a reason to
+examine the premise, and the premise was wrong.
+
+**The block is not one phenomenon.** Adjudicating each species–antibiotic pair on the measured
+values rather than on either metadata field (Section 2.6) partitions it cleanly:
+
+| Verdict | Records | Share | Which field is wrong |
+| --- | --- | --- | --- |
+| Zone diameters in millimetres | 21,577 | 74.5% | `measurement_unit` |
+| Genuine MICs in mg/L | 6,502 | 22.5% | `laboratory_typing_method` |
+| Ambiguous — consistent with a mixture | 482 | 1.7% | indeterminable per record |
+
+The decisive discriminator is physical rather than statistical. **A disc-diffusion zone is
+measured from the edge of a 6 mm disc, so a zone diameter cannot be smaller than 6.** An MIC
+very often is. Across the pairs adjudicated as zone diameters, 0.0–0.1% of values fall below 6
+and 100.0% are whole numbers. Across the pairs adjudicated as genuine MICs, 72.1–99.5% fall
+below 6 and only 3.4–60.2% are whole numbers.
+
+| Species / antibiotic | n | % below 6 | % whole | median ÷ that pair's MIC median | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| *E. coli* / meropenem | 2,638 | 0.0 | 100.0 | 132.0 | zone diameter |
+| *E. coli* / ciprofloxacin | 2,733 | 0.0 | 100.0 | 66.0 | zone diameter |
+| *E. coli* / ceftazidime | 2,901 | 0.0 | 100.0 | 27.0 | zone diameter |
+| *E. coli* / ampicillin | 2,797 | 0.0 | 100.0 | 2.1 | zone diameter |
+| *S. aureus* / ciprofloxacin | 179 | 0.0 | 100.0 | 44.0 | zone diameter |
+| *S. pneumoniae* / penicillin | 2,772 | 99.5 | 15.4 | **1.0** | genuine MIC |
+| *N. gonorrhoeae* / azithromycin | 1,453 | 99.2 | 3.4 | 0.8 | genuine MIC |
+| *N. gonorrhoeae* / penicillin | 417 | 79.9 | 45.3 | 2.0 | genuine MIC |
+| *N. gonorrhoeae* / tetracycline | 417 | 73.9 | 60.2 | 0.8 | genuine MIC |
+| *N. gonorrhoeae* / ciprofloxacin | 1,443 | 72.1 | 34.7 | 0.3 | genuine MIC |
+| *S. pneumoniae* / erythromycin | 482 | 45.6 | 57.7 | 32.0 | ambiguous |
+
+*S. pneumoniae* penicillin is the clearest case against the simple account. Its disputed values
+have a median of 0.060 against 0.060 for that pair's genuine MICs, and they sit on the
+gradient-diffusion scale — 0.016, 0.023, 0.032, 0.047. Those are MICs. Their method field says
+`Disk diffusion`, and it is simply wrong.
+
+**A statistical test we rejected, and why we report rejecting it.** Our first adjudicator used a
+two-sample Kolmogorov–Smirnov *p*-value to ask whether disputed values could have come from the
+same distribution as known MICs. It classified nothing. With thousands of records per pair the
+test rejects the null for every pair, including *S. pneumoniae* penicillin, whose medians agree
+to three decimal places (*p* = 5×10⁻¹⁵⁸ at a median ratio of 1.00). That is sample size, not
+effect size. The criteria above are effect sizes and a physical bound, neither of which inflates
+with *n*. We report the failure because the temptation to accept a test that returns small
+*p*-values is exactly the failure mode this paper is about.
+
+**What follows for a practitioner.** The ordered gate of Section 2.4 — method before unit —
+removes all 21,577 zone-diameter records, which is necessary. It also removes 6,502 sound MIC
+records, which is a real cost. The gate is therefore **conservative rather than correct**: every
+error it makes discards usable data, and none admits an inverted label. For a task where a very
+major error carries clinical weight that is the right direction in which to be wrong, but it
+should be adopted knowingly and not mistaken for a resolution of the contradiction.
+
+**Neither field can be preferred.** That is the finding. `measurement_unit` is wrong for 74.5%
+of the disputed records and `laboratory_typing_method` is wrong for 22.5% of them, in the same
+archive, in the same column pair. No rule that resolves the disagreement by trusting one field
+can be right about both groups. The values have to adjudicate.
+
+### 3.5 Consequences for derivability
+
+Applying the ordered gate to the retrieved subset leaves **15 organism–antibiotic pairs**
+constructible at a threshold of 150 genomes with at least 20 in the minority class, spanning
+**7 species and 8 antibiotics**, and **21,954 genomes** in total. Cohort sizes range from 506 to
+2,778, with a median of 1,454. All 15 pairs retain enough records to define a label under each
+isolate's own declared standard, so the stricter conventions remain available.
+
+The exclusion census, summed across cohorts, is dominated by two reasons:
+
+| Reason a record was not admitted | Exclusions |
+| --- | --- |
+| No MIC in mg/L | 429,328 |
+| Testing method cannot produce an MIC | 326,320 |
+| Phenotype field empty | 117,678 |
+| No breakpoint for the convention | 101,009 |
+| Record names no standard | 50,062 |
+| Record names no collection year | 31,216 |
+| Value unparseable | 18,285 |
+| Censored value spans the breakpoint | 8,626 |
+
+These counts are summed over cohorts and a record may be counted under more than one, so they
+rank the reasons rather than partition the records. The ranking is the point: the method gate is
+the second-largest exclusion in the pipeline, which is why getting it right matters and why
+getting it bluntly right, as Section 3.4 shows we did, has a measurable cost.
 
 ---
 
@@ -352,17 +486,35 @@ The filter a careful researcher writes is `measurement_unit == "mg/L"`. It fails
 it is careless but because it uses the field that names the quantity of interest, which is the
 natural choice and is wrong whenever that field is the unreliable one.
 
-The general lesson is a change in the diagnostic question. The instinct is to ask *which field
-tells me what I need*. The question that would have caught this is *which field would be wrong,
-if one of them were* — and then to consult the other one first. Where two fields of a record
-encode overlapping information, their disagreement rate is worth measuring before either is
-trusted, and that measurement costs one cross-tabulation.
+The obvious repair is to prefer the other field — to trust the declared method over the
+declared unit. We adopted exactly that repair, and Section 3.4 shows it is not a resolution.
+The method field is wrong for 6,502 records in the same archive, and a rule that prefers it
+discards them. Both fields are unreliable, in opposite directions, in the same column pair.
+
+So the general lesson is not *consult the other field first*. It is that **a disagreement
+between two metadata fields is not evidence about which one is wrong.** It localises the
+problem and says nothing about its direction. Resolving it requires an external criterion, and
+the criterion that worked here came from the measurement rather than the metadata: a zone
+diameter cannot be smaller than the 6 mm disc it is measured from. That bound is a fact about
+the assay, available to anyone, and it separated the block almost perfectly where a
+distributional significance test separated nothing.
+
+Where two fields of a record encode overlapping information, their disagreement rate is worth
+measuring before either is trusted, and that measurement costs one cross-tabulation. But the
+cross-tabulation only tells you that you have a problem. Deciding what the values *are* needs a
+physical or domain constraint that neither field can supply.
 
 A second generalisation concerns the failure mode rather than the fix. This defect produces no
 error, no warning and no missing value. It produces a number of the right type in the right
 field, and a model trained on it reports an accuracy figure without complaint. Defects of this
 shape are not found by code review or by type checking; they are found by asking what a value's
 distribution should look like and then looking.
+
+A third concerns statistical practice. Our first attempt to decide which records were MICs used
+a two-sample Kolmogorov–Smirnov test, and it returned overwhelming significance for every pair,
+including pairs that were plainly the same distribution. At these sample sizes a significance
+test answers a question nobody asked: whether two distributions differ at all, rather than
+whether they differ enough to matter. Effect sizes and bounds answered it; *p*-values did not.
 
 ### 4.2 What this means for published work
 
