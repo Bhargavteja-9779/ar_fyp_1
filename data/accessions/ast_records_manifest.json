@@ -1,0 +1,175 @@
+{
+ "generated_utc": "2026-12-28T09:17:21.955233+00:00",
+ "source": "BV-BRC Data API, genome_amr collection (public, read-only)",
+ "evidence_filter": "evidence = \"Laboratory Method\"",
+ "note": "Raw deposited records. No label derivation, no de-duplication, no QC filtering applied here -- all of that is downstream, so each decision can be varied and audited independently.",
+ "tb_exclusion": "M. tuberculosis excluded: critical concentrations rather than S/I/R breakpoints; scoping found 0 intermediate records and often 0 testing standards.",
+ "n_records": 367346,
+ "n_unique_genomes": 66589,
+ "per_pair": {
+  "Escherichia coli|ciprofloxacin": {
+   "n_records": 16741,
+   "n_genomes": 11780
+  },
+  "Escherichia coli|ceftazidime": {
+   "n_records": 16217,
+   "n_genomes": 11249
+  },
+  "Escherichia coli|piperacillin/tazobactam": {
+   "n_records": 14375,
+   "n_genomes": 9734
+  },
+  "Escherichia coli|gentamicin": {
+   "n_records": 14220,
+   "n_genomes": 11990
+  },
+  "Escherichia coli|cefepime": {
+   "n_records": 7153,
+   "n_genomes": 6615
+  },
+  "Escherichia coli|meropenem": {
+   "n_records": 13995,
+   "n_genomes": 10250
+  },
+  "Escherichia coli|cefotaxime": {
+   "n_records": 14883,
+   "n_genomes": 10752
+  },
+  "Escherichia coli|ampicillin": {
+   "n_records": 12671,
+   "n_genomes": 8070
+  },
+  "Escherichia coli|trimethoprim/sulfamethoxazole": {
+   "n_records": 11613,
+   "n_genomes": 7975
+  },
+  "Klebsiella pneumoniae|meropenem": {
+   "n_records": 9618,
+   "n_genomes": 8595
+  },
+  "Klebsiella pneumoniae|ciprofloxacin": {
+   "n_records": 8701,
+   "n_genomes": 7405
+  },
+  "Klebsiella pneumoniae|gentamicin": {
+   "n_records": 8801,
+   "n_genomes": 7497
+  },
+  "Klebsiella pneumoniae|ceftazidime": {
+   "n_records": 7558,
+   "n_genomes": 6333
+  },
+  "Klebsiella pneumoniae|amikacin": {
+   "n_records": 7171,
+   "n_genomes": 6257
+  },
+  "Klebsiella pneumoniae|cefepime": {
+   "n_records": 5834,
+   "n_genomes": 5022
+  },
+  "Klebsiella pneumoniae|cefoxitin": {
+   "n_records": 5668,
+   "n_genomes": 4864
+  },
+  "Streptococcus pneumoniae|penicillin": {
+   "n_records": 28989,
+   "n_genomes": 17774
+  },
+  "Streptococcus pneumoniae|tetracycline": {
+   "n_records": 18993,
+   "n_genomes": 12758
+  },
+  "Streptococcus pneumoniae|trimethoprim/sulfamethoxazole": {
+   "n_records": 22009,
+   "n_genomes": 15523
+  },
+  "Streptococcus pneumoniae|erythromycin": {
+   "n_records": 21087,
+   "n_genomes": 14013
+  },
+  "Streptococcus pneumoniae|ceftriaxone": {
+   "n_records": 9739,
+   "n_genomes": 6665
+  },
+  "Neisseria gonorrhoeae|penicillin": {
+   "n_records": 7614,
+   "n_genomes": 7020
+  },
+  "Neisseria gonorrhoeae|tetracycline": {
+   "n_records": 5926,
+   "n_genomes": 5540
+  },
+  "Neisseria gonorrhoeae|azithromycin": {
+   "n_records": 17039,
+   "n_genomes": 10367
+  },
+  "Neisseria gonorrhoeae|ciprofloxacin": {
+   "n_records": 13157,
+   "n_genomes": 10061
+  },
+  "Acinetobacter baumannii|meropenem": {
+   "n_records": 1150,
+   "n_genomes": 1115
+  },
+  "Acinetobacter baumannii|ciprofloxacin": {
+   "n_records": 2698,
+   "n_genomes": 2200
+  },
+  "Acinetobacter baumannii|gentamicin": {
+   "n_records": 1929,
+   "n_genomes": 1392
+  },
+  "Acinetobacter baumannii|amikacin": {
+   "n_records": 1967,
+   "n_genomes": 1657
+  },
+  "Staphylococcus aureus|erythromycin": {
+   "n_records": 4388,
+   "n_genomes": 4191
+  },
+  "Staphylococcus aureus|ciprofloxacin": {
+   "n_records": 4385,
+   "n_genomes": 4053
+  },
+  "Staphylococcus aureus|gentamicin": {
+   "n_records": 4397,
+   "n_genomes": 4200
+  },
+  "Staphylococcus aureus|tetracycline": {
+   "n_records": 4025,
+   "n_genomes": 3828
+  },
+  "Pseudomonas aeruginosa|meropenem": {
+   "n_records": 1872,
+   "n_genomes": 1463
+  },
+  "Pseudomonas aeruginosa|ciprofloxacin": {
+   "n_records": 1550,
+   "n_genomes": 1133
+  },
+  "Pseudomonas aeruginosa|gentamicin": {
+   "n_records": 663,
+   "n_genomes": 650
+  },
+  "Pseudomonas aeruginosa|ceftazidime": {
+   "n_records": 1691,
+   "n_genomes": 1277
+  },
+  "Salmonella enterica|ciprofloxacin": {
+   "n_records": 4849,
+   "n_genomes": 4711
+  },
+  "Salmonella enterica|ampicillin": {
+   "n_records": 4893,
+   "n_genomes": 4785
+  },
+  "Salmonella enterica|tetracycline": {
+   "n_records": 4666,
+   "n_genomes": 4558
+  },
+  "Salmonella enterica|trimethoprim/sulfamethoxazole": {
+   "n_records": 2451,
+   "n_genomes": 2343
+  }
+ }
+}
