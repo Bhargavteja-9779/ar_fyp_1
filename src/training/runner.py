@@ -31,7 +31,11 @@ import numpy as np
 
 from evaluation.metrics import bootstrap_ci, evaluate
 
-RESULTS_DIR = "results/experiment_logs"
+#: Overridable so that a determinism check can run the same cells into a
+#: separate directory and compare, without touching the real archive. Reading it
+#: from the environment rather than threading a parameter through keeps the cell
+#: addressing identical in both runs, which is the point of the comparison.
+RESULTS_DIR = os.environ.get("RESISTNET_RESULTS_DIR", "results/experiment_logs")
 
 #: Fixed a priori. Identical across every convention.
 MODEL_CONFIGS = {

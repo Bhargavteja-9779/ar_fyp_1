@@ -51,7 +51,7 @@ the other. Concretely, this means:
 | **Target journal** | Frontiers in Microbiology, section *Antimicrobials, Resistance and Chemotherapy* | Frontiers in Bioinformatics |
 | **Article type** | Original Research (A-type, CHF 3,250, ≤12,000 words) | Technology and Code (A-type, ≤12,000 words) |
 | **Verified median submission→acceptance** | 61 d (n = 374, IQR 42–85) | 70 d (n = 379, IQR 47–98) |
-| **Quartile / JIF** | Q1 (PARTIAL confidence) / 5.8 | Q1 (PARTIAL confidence) / 3.6 |
+| **Quartile / JIF** | Q1 (PARTIAL confidence) / 5.8 | **Q1 UNVERIFIED** / 3.6 (see §6) |
 | **Unit of contribution** | A scientific claim and the evidence for it | A usable artefact: pipeline, evaluation harness, interface |
 | **Fallback** | Frontiers in Cellular and Infection Microbiology | Frontiers in Microbiology |
 | **Status** | **Blocked on Phase B** — no contribution has survived the novelty stress test yet | **Conditional** on Paper 1 having a contribution at all |
@@ -138,3 +138,68 @@ Recorded in advance so the decision is not made retrospectively to justify outpu
   leaving both papers thin.
 
 As of 2026-12-28 the first of these is live: see `REVIEW/novelty_stress_test.md`.
+
+
+---
+
+## 6. Correction, written after direct verification of Paper 2's venue (2026-12-28)
+
+The table above originally recorded Frontiers in Bioinformatics as "Q1 (PARTIAL confidence)",
+by analogy with Paper 1's venue. Direct verification does not support that, and the entry is
+corrected to **UNVERIFIED**.
+
+**What was tried.** Frontiers' own journal page for Frontiers in Bioinformatics was fetched
+and read. It displays `3.6 Impact Factor`, `6.6 CiteScore` and `8,243 Citations`. It states
+**no quartile and no JCR release year.** A Web of Science journal listing for the title
+records it under **ESCI** (Emerging Sources Citation Index), not SCIE. Clarivate's JCR itself
+remains unreachable from this environment, as recorded in `journal_verification.md` for Phase
+A, so the quartile cannot be checked at source.
+
+**Why this matters and is not a technicality.** A Q1 claim is a claim about rank within a
+named JCR subject category. The publisher does not make that claim on its own page, and the
+only sources that do are third-party aggregators that do not show their working. Paper 1's
+venue is recorded as PARTIAL because the publisher itself states `JIF rank quartile Q1`;
+Frontiers in Bioinformatics is recorded as UNVERIFIED because nobody authoritative states it.
+These are different evidentiary situations and are not recorded with the same label.
+
+**The project constraint requires Q1 "in the latest verifiable Clarivate JCR, or the
+strongest verifiable alternative with the gap disclosed."** This is the disclosed gap. The
+venue is retained, and the reason is measured rather than assumed:
+
+- Every Q1-verifiable bioinformatics venue in the preferred-publisher list is far outside the
+  72-day ceiling. Measured submission-to-acceptance medians, from publisher-deposited PubMed
+  history dates: Bioinformatics 161 d (1.0% ≤72 d), NAR Genomics and Bioinformatics 152 d
+  (7.0%), BMC Bioinformatics 138 d (11.4%), Bioinformatics Advances 128 d (12.9%), Briefings
+  in Bioinformatics 125 d (10.8%), Bioinformatics and Biology Insights 133 d (2.4%).
+- Frontiers in Bioinformatics measures 70 d (n = 379, IQR 47–98, 53.3% ≤72 d).
+
+So the choice is not "Q1 venue versus non-Q1 venue". It is "a venue whose quartile cannot be
+verified and which meets the deadline" versus "a venue whose quartile can be verified and
+which misses the deadline in 87–99% of its accepted papers". The constraint names the ceiling
+as hard and the quartile as subject to a disclosed-gap escape, so the ceiling governs.
+
+**This is also honest about the margin.** A median of 70 days against a 72-day ceiling is not
+comfortable; roughly 47% of this journal's accepted papers took longer than the ceiling
+allows. Paper 2 is the slower of the two and is the one at risk on timing. This is carried
+into the Phase L risk report rather than being presented as a solved problem.
+
+## 7. Overlap control between the two papers — the concrete rule
+
+§2 states the principle. Execution has made one boundary sharp enough to need naming, because
+it is the place where the two papers could genuinely duplicate each other.
+
+During execution we found that the archive's `laboratory_typing_method` and
+`measurement_unit` fields disagree, and that admitting records on the unit field alone
+inverts the labels of 28,960 records (`results/method_unit_audit.json`, protocol deviation
+D-009). This is load-bearing for **Paper 1**: without it, Paper 1 cannot claim its labels are
+correct, and a reviewer would be right to ask. It therefore stays in Paper 1, in Methods §2.1,
+with its full numbers.
+
+**Paper 2 does not reprint that census.** Paper 2's validator chapter describes the gate
+*functionally* — what it checks, in what order, and why method must be checked before unit —
+and reports, as its own measurement, the gate's effect on constructible coverage. It does not
+reproduce the signature table, the per-method counts, or the ciprofloxacin worked example.
+
+Paper 2's results are software measurements that appear nowhere in Paper 1: constructible
+coverage across species, antibiotics and guideline versions; throughput and parallel scaling;
+determinism and the test suite; and interface behaviour. Paper 1 reports none of these.
