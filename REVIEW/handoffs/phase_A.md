@@ -91,3 +91,18 @@ already own it. If none survives, discard the direction and re-choose, per proto
 | Read the full Frontiers author-guidelines data/code-availability policy pages | Phase H/K | Blocking manuscript packaging |
 | IEEE JBHI timeline could not be measured at all (no deposited dates) | — | Closed: venue rejected |
 | ASM transfer-date hypothesis unconfirmed | — | Closed: does not affect the decision |
+
+---
+
+## Addendum (2026-12-28, during Phase B): student instructions received
+
+1. Submit both papers **simultaneously**, not sequentially.
+2. **No cross-citation** between them; each must be a complete, independent paper.
+3. **No DOI dependency** between them.
+4. Data availability: **public accessions** wording confirmed by the student after I declined
+   to write "available from the authors on request" for third-party public archive records.
+5. The origin of `github.com/sumaiyaamin/maskedabstain-amr` is **unknown to the student**, so
+   it is treated as third-party public disclosure and the distance-versus-confidence
+   abstention framing is **avoided entirely**.
+
+`journal_selection/paper_portfolio.md` was revised accordingly.
