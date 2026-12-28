@@ -1,0 +1,10 @@
+species,drug,CLSI 2026 n,CLSI 2026 pct_agree,EUCAST 2026 n,EUCAST 2026 pct_agree
+Neisseria gonorrhoeae,ciprofloxacin,543,78.08,543,76.98
+Neisseria gonorrhoeae,penicillin,543,98.71,543,98.71
+Neisseria gonorrhoeae,tetracycline,543,97.61,543,64.09
+Pseudomonas aeruginosa,ceftazidime,393,94.66,0,
+Pseudomonas aeruginosa,ciprofloxacin,192,85.94,0,
+Pseudomonas aeruginosa,meropenem,600,99.83,0,
+Streptococcus pneumoniae,erythromycin,1787,100.0,1787,99.5
+Streptococcus pneumoniae,tetracycline,1786,99.94,1786,98.66
+Streptococcus pneumoniae,trimethoprim/sulfamethoxazole,1471,100.0,1471,90.82
