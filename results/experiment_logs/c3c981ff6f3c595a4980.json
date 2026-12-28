@@ -1,0 +1,231 @@
+{
+ "cell_id": "c3c981ff6f3c595a4980",
+ "cell": {
+  "species": "Salmonella enterica",
+  "drug": "ampicillin",
+  "label_convention": "uniform_eucast",
+  "admission": "has_mic",
+  "intermediate": "three_class",
+  "split_regime": "lineage",
+  "model": "random_forest",
+  "seed": 20121,
+  "fixed_genome_set": true
+ },
+ "n_genomes": 263,
+ "n_folds_run": 5,
+ "label_distribution": {
+  "R": 208,
+  "S": 55
+ },
+ "pooled": {
+  "n": 263,
+  "labels": [
+   "R",
+   "S"
+  ],
+  "balanced_accuracy": 0.5136800699300699,
+  "macro_f1": 0.5032623626373627,
+  "very_major_error": 0.08173076923076923,
+  "major_error": 0.8909090909090909,
+  "accuracy": 0.7490494296577946,
+  "per_class_recall": {
+   "R": 0.9182692307692307,
+   "S": 0.10909090909090909
+  },
+  "prevalence": {
+   "R": 0.7908745247148289,
+   "S": 0.20912547528517111
+  },
+  "n_errors_involving_I": 0,
+  "confusion": {
+   "R->R": 191,
+   "R->S": 17,
+   "S->R": 49,
+   "S->S": 6
+  }
+ },
+ "bootstrap_ci": {
+  "balanced_accuracy": {
+   "point": 0.5136800699300699,
+   "lo": 0.46844385676284633,
+   "hi": 0.5623241932681984,
+   "n_boot_valid": 2000
+  },
+  "macro_f1": {
+   "point": 0.5032623626373627,
+   "lo": 0.4439746300211416,
+   "hi": 0.566578773895847,
+   "n_boot_valid": 2000
+  },
+  "very_major_error": {
+   "point": 0.08173076923076923,
+   "lo": 0.04477057780404906,
+   "hi": 0.12206572769953052,
+   "n_boot_valid": 2000
+  },
+  "major_error": {
+   "point": 0.8909090909090909,
+   "lo": 0.8,
+   "hi": 0.9655318527177089,
+   "n_boot_valid": 2000
+  }
+ },
+ "per_fold": [
+  {
+   "n": 113,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.4722222222222222,
+   "macro_f1": 0.42929292929292934,
+   "very_major_error": 0.05555555555555555,
+   "major_error": 1.0,
+   "accuracy": 0.7522123893805309,
+   "per_class_recall": {
+    "R": 0.9444444444444444,
+    "S": 0.0
+   },
+   "prevalence": {
+    "R": 0.7964601769911505,
+    "S": 0.20353982300884957
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 85,
+    "R->S": 5,
+    "S->R": 23,
+    "S->S": 0
+   },
+   "fold": 0,
+   "n_train": 150,
+   "n_features": 181
+  },
+  {
+   "n": 91,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.4935064935064935,
+   "macro_f1": 0.4550898203592814,
+   "very_major_error": 0.012987012987012988,
+   "major_error": 1.0,
+   "accuracy": 0.8351648351648352,
+   "per_class_recall": {
+    "R": 0.987012987012987,
+    "S": 0.0
+   },
+   "prevalence": {
+    "R": 0.8461538461538461,
+    "S": 0.15384615384615385
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 76,
+    "R->S": 1,
+    "S->R": 14,
+    "S->S": 0
+   },
+   "fold": 1,
+   "n_train": 172,
+   "n_features": 160
+  },
+  {
+   "n": 20,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.5625,
+   "macro_f1": 0.43734015345268534,
+   "very_major_error": 0.625,
+   "major_error": 0.25,
+   "accuracy": 0.45,
+   "per_class_recall": {
+    "R": 0.375,
+    "S": 0.75
+   },
+   "prevalence": {
+    "R": 0.8,
+    "S": 0.2
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 6,
+    "R->S": 10,
+    "S->R": 1,
+    "S->S": 3
+   },
+   "fold": 2,
+   "n_train": 243,
+   "n_features": 183
+  },
+  {
+   "n": 20,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.84375,
+   "macro_f1": 0.84375,
+   "very_major_error": 0.0625,
+   "major_error": 0.25,
+   "accuracy": 0.9,
+   "per_class_recall": {
+    "R": 0.9375,
+    "S": 0.75
+   },
+   "prevalence": {
+    "R": 0.8,
+    "S": 0.2
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 15,
+    "R->S": 1,
+    "S->R": 1,
+    "S->S": 3
+   },
+   "fold": 3,
+   "n_train": 243,
+   "n_features": 179
+  },
+  {
+   "n": 19,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.5,
+   "macro_f1": 0.32142857142857145,
+   "very_major_error": 0.0,
+   "major_error": 1.0,
+   "accuracy": 0.47368421052631576,
+   "per_class_recall": {
+    "R": 1.0,
+    "S": 0.0
+   },
+   "prevalence": {
+    "R": 0.47368421052631576,
+    "S": 0.5263157894736842
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 9,
+    "R->S": 0,
+    "S->R": 10,
+    "S->S": 0
+   },
+   "fold": 4,
+   "n_train": 244,
+   "n_features": 184
+  }
+ ],
+ "runtime_s": 2.79,
+ "extra": {
+  "n_fixed": 263,
+  "admission": "has_mic",
+  "intermediate": "three_class"
+ }
+}

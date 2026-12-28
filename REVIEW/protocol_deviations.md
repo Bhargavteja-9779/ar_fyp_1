@@ -126,3 +126,49 @@ byte-identical results. Removing the redundancy cut 336 cells from E2 alone and 
 unconverged model is an undertrained one, and the protocol forbids weakening a baseline. Raised to
 3000 with `tol=1e-3`; warnings are gone. Cells computed under the old setting were deleted rather
 than reused, since a cached result from different hyperparameters is not valid.
+
+---
+
+## D-007 — Primary cross-convention metric changed from bACC to VME/ME
+
+**Pre-registered:** balanced accuracy as the primary metric, with macro-F1, VME and ME alongside.
+
+**Changed to:** for comparisons **between label conventions**, VME and ME are primary and balanced
+accuracy is reported only within a matched label space. bACC remains primary for comparisons that
+hold the convention fixed (model families, split regimes).
+
+**Why — bACC is not comparable across label spaces.** Balanced accuracy averages recall over the
+classes **present**, so its chance level is 1/k. For several species-antibiotic pairs EUCAST's S
+and R breakpoints are adjacent and **no Intermediate range exists**, giving k = 2 where CLSI gives
+k = 3. This holds in **24 of 24** complete E2 cells: `deposited`, `record_own_standard` and
+`uniform_clsi` all have k = 3, `uniform_eucast` has k = 2.
+
+Compared directly, `uniform_eucast` appeared **0.13–0.22 bACC better than every other convention
+under all four split regimes** — a large, perfectly consistent effect that would have been an
+attractive headline. It is 1/2 against 1/3 and nothing else.
+
+**The corrected comparison reverses the conclusion.** On VME and ME, which are defined on S and R
+only and so survive the change in k:
+
+| Regime | VME deposited | VME uniform_clsi | VME uniform_eucast | ME deposited | ME uniform_clsi | ME uniform_eucast |
+| --- | --- | --- | --- | --- | --- | --- |
+| random | 0.388 | 0.386 | 0.394 | 0.015 | 0.014 | **0.145** |
+| lineage | 0.434 | 0.417 | 0.442 | 0.043 | 0.050 | **0.158** |
+| temporal | 0.566 | 0.570 | 0.439 | 0.008 | 0.008 | **0.367** |
+| study | 0.926 | 0.861 | 0.850 | 0.002 | 0.364 | **0.575** |
+
+Very major error — the clinically dangerous direction — is **essentially unchanged** across
+conventions, and `uniform_eucast` is marginally **worse** than CLSI under random and lineage. Its
+apparent advantage is bought with a roughly **ten-fold increase in major error**: collapsing to two
+classes pushes the model to call more isolates resistant, which flatters balanced accuracy while
+producing far more false-resistant calls.
+
+**Effect.** `build_table` now emits `n_classes` and `label_distribution` for every row, and the
+aggregator refuses to let a cross-convention bACC comparison stand: it counts cells whose
+conventions differ in k, prints an explicit warning naming the mismatch, and falls back to VME/ME.
+Without this the incomparable comparison could reappear at any later re-run.
+
+**This belongs in the manuscript as a result, not only as a caveat.** Whether an Intermediate
+category exists at all for a given organism-drug pair differs between standards, so comparing
+model performance across standards on any class-averaged metric silently conflates "better labels"
+with "fewer classes". That is directly on the project's thesis.

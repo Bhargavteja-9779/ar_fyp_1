@@ -1,0 +1,231 @@
+{
+ "cell_id": "289c8c42e02aaef50637",
+ "cell": {
+  "species": "Streptococcus pneumoniae",
+  "drug": "tetracycline",
+  "label_convention": "uniform_eucast",
+  "admission": "has_mic",
+  "intermediate": "three_class",
+  "split_regime": "lineage",
+  "model": "majority",
+  "seed": 20118,
+  "fixed_genome_set": true
+ },
+ "n_genomes": 1471,
+ "n_folds_run": 5,
+ "label_distribution": {
+  "R": 182,
+  "S": 1289
+ },
+ "pooled": {
+  "n": 1471,
+  "labels": [
+   "R",
+   "S"
+  ],
+  "balanced_accuracy": 0.5,
+  "macro_f1": 0.46702898550724636,
+  "very_major_error": 1.0,
+  "major_error": 0.0,
+  "accuracy": 0.876274643099932,
+  "per_class_recall": {
+   "R": 0.0,
+   "S": 1.0
+  },
+  "prevalence": {
+   "R": 0.12372535690006799,
+   "S": 0.876274643099932
+  },
+  "n_errors_involving_I": 0,
+  "confusion": {
+   "R->R": 0,
+   "R->S": 182,
+   "S->R": 0,
+   "S->S": 1289
+  }
+ },
+ "bootstrap_ci": {
+  "balanced_accuracy": {
+   "point": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_boot_valid": 2000
+  },
+  "macro_f1": {
+   "point": 0.46702898550724636,
+   "lo": 0.46215230311240807,
+   "hi": 0.47162830627437624,
+   "n_boot_valid": 2000
+  },
+  "very_major_error": {
+   "point": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_boot_valid": 2000
+  },
+  "major_error": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n_boot_valid": 2000
+  }
+ },
+ "per_fold": [
+  {
+   "n": 295,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.5,
+   "macro_f1": 0.46557971014492755,
+   "very_major_error": 1.0,
+   "major_error": 0.0,
+   "accuracy": 0.8711864406779661,
+   "per_class_recall": {
+    "R": 0.0,
+    "S": 1.0
+   },
+   "prevalence": {
+    "R": 0.1288135593220339,
+    "S": 0.8711864406779661
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 0,
+    "R->S": 38,
+    "S->R": 0,
+    "S->S": 257
+   },
+   "fold": 0,
+   "n_train": 1176,
+   "n_features": 40
+  },
+  {
+   "n": 294,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.5,
+   "macro_f1": 0.46835443037974683,
+   "very_major_error": 1.0,
+   "major_error": 0.0,
+   "accuracy": 0.8809523809523809,
+   "per_class_recall": {
+    "R": 0.0,
+    "S": 1.0
+   },
+   "prevalence": {
+    "R": 0.11904761904761904,
+    "S": 0.8809523809523809
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 0,
+    "R->S": 35,
+    "S->R": 0,
+    "S->S": 259
+   },
+   "fold": 1,
+   "n_train": 1177,
+   "n_features": 42
+  },
+  {
+   "n": 294,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.5,
+   "macro_f1": 0.45656192236598897,
+   "very_major_error": 1.0,
+   "major_error": 0.0,
+   "accuracy": 0.8401360544217688,
+   "per_class_recall": {
+    "R": 0.0,
+    "S": 1.0
+   },
+   "prevalence": {
+    "R": 0.1598639455782313,
+    "S": 0.8401360544217688
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 0,
+    "R->S": 47,
+    "S->R": 0,
+    "S->S": 247
+   },
+   "fold": 2,
+   "n_train": 1177,
+   "n_features": 42
+  },
+  {
+   "n": 294,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.5,
+   "macro_f1": 0.479646017699115,
+   "very_major_error": 1.0,
+   "major_error": 0.0,
+   "accuracy": 0.9217687074829932,
+   "per_class_recall": {
+    "R": 0.0,
+    "S": 1.0
+   },
+   "prevalence": {
+    "R": 0.0782312925170068,
+    "S": 0.9217687074829932
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 0,
+    "R->S": 23,
+    "S->R": 0,
+    "S->S": 271
+   },
+   "fold": 3,
+   "n_train": 1177,
+   "n_features": 42
+  },
+  {
+   "n": 294,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.5,
+   "macro_f1": 0.4644808743169399,
+   "very_major_error": 1.0,
+   "major_error": 0.0,
+   "accuracy": 0.8673469387755102,
+   "per_class_recall": {
+    "R": 0.0,
+    "S": 1.0
+   },
+   "prevalence": {
+    "R": 0.1326530612244898,
+    "S": 0.8673469387755102
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 0,
+    "R->S": 39,
+    "S->R": 0,
+    "S->S": 255
+   },
+   "fold": 4,
+   "n_train": 1177,
+   "n_features": 42
+  }
+ ],
+ "runtime_s": 1.64,
+ "extra": {
+  "n_fixed": 1471,
+  "admission": "has_mic",
+  "intermediate": "three_class"
+ }
+}

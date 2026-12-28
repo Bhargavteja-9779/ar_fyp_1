@@ -1,0 +1,280 @@
+{
+ "cell_id": "818ee3684e0804cac472",
+ "cell": {
+  "species": "Streptococcus pneumoniae",
+  "drug": "tetracycline",
+  "label_convention": "record_own_standard",
+  "admission": "has_mic",
+  "intermediate": "three_class",
+  "split_regime": "random",
+  "model": "lightgbm",
+  "seed": 20118,
+  "fixed_genome_set": true
+ },
+ "n_genomes": 1471,
+ "n_folds_run": 5,
+ "label_distribution": {
+  "I": 23,
+  "R": 159,
+  "S": 1289
+ },
+ "pooled": {
+  "n": 1471,
+  "labels": [
+   "I",
+   "R",
+   "S"
+  ],
+  "balanced_accuracy": 0.8404506584429973,
+  "macro_f1": 0.8182738982532585,
+  "very_major_error": 0.14465408805031446,
+  "major_error": 0.0069821567106283944,
+  "accuracy": 0.9632902787219578,
+  "per_class_recall": {
+   "I": 0.6956521739130435,
+   "R": 0.8427672955974843,
+   "S": 0.9829325058184639
+  },
+  "prevalence": {
+   "I": 0.01563562202583277,
+   "R": 0.10808973487423522,
+   "S": 0.876274643099932
+  },
+  "n_errors_involving_I": 22,
+  "confusion": {
+   "I->I": 16,
+   "I->R": 2,
+   "I->S": 5,
+   "R->I": 2,
+   "R->R": 134,
+   "R->S": 23,
+   "S->I": 13,
+   "S->R": 9,
+   "S->S": 1267
+  }
+ },
+ "bootstrap_ci": {
+  "balanced_accuracy": {
+   "point": 0.8404506584429973,
+   "lo": 0.7709838615765309,
+   "hi": 0.9019268095366346,
+   "n_boot_valid": 2000
+  },
+  "macro_f1": {
+   "point": 0.8182738982532585,
+   "lo": 0.7578853027358555,
+   "hi": 0.871633008378903,
+   "n_boot_valid": 2000
+  },
+  "very_major_error": {
+   "point": 0.14465408805031446,
+   "lo": 0.09270948972170119,
+   "hi": 0.20146823717496576,
+   "n_boot_valid": 2000
+  },
+  "major_error": {
+   "point": 0.0069821567106283944,
+   "lo": 0.00306261165192793,
+   "hi": 0.011691576392595843,
+   "n_boot_valid": 2000
+  }
+ },
+ "per_fold": [
+  {
+   "n": 295,
+   "labels": [
+    "I",
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.8369018369018368,
+   "macro_f1": 0.7390277039399846,
+   "very_major_error": 0.09090909090909091,
+   "major_error": 0.015444015444015444,
+   "accuracy": 0.9525423728813559,
+   "per_class_recall": {
+    "I": 0.6666666666666666,
+    "R": 0.8787878787878788,
+    "S": 0.9652509652509652
+   },
+   "prevalence": {
+    "I": 0.010169491525423728,
+    "R": 0.11186440677966102,
+    "S": 0.8779661016949153
+   },
+   "n_errors_involving_I": 7,
+   "confusion": {
+    "I->I": 2,
+    "I->R": 0,
+    "I->S": 1,
+    "R->I": 1,
+    "R->R": 29,
+    "R->S": 3,
+    "S->I": 5,
+    "S->R": 4,
+    "S->S": 250
+   },
+   "fold": 0,
+   "n_train": 1176,
+   "n_features": 42
+  },
+  {
+   "n": 294,
+   "labels": [
+    "I",
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.9016161616161616,
+   "macro_f1": 0.8779966649416364,
+   "very_major_error": 0.08,
+   "major_error": 0.007575757575757576,
+   "accuracy": 0.9761904761904762,
+   "per_class_recall": {
+    "I": 0.8,
+    "R": 0.92,
+    "S": 0.9848484848484849
+   },
+   "prevalence": {
+    "I": 0.017006802721088437,
+    "R": 0.08503401360544217,
+    "S": 0.8979591836734694
+   },
+   "n_errors_involving_I": 3,
+   "confusion": {
+    "I->I": 4,
+    "I->R": 0,
+    "I->S": 1,
+    "R->I": 0,
+    "R->R": 23,
+    "R->S": 2,
+    "S->I": 2,
+    "S->R": 2,
+    "S->S": 260
+   },
+   "fold": 1,
+   "n_train": 1177,
+   "n_features": 42
+  },
+  {
+   "n": 294,
+   "labels": [
+    "I",
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.8611366421568628,
+   "macro_f1": 0.8060769959207459,
+   "very_major_error": 0.14705882352941177,
+   "major_error": 0.00390625,
+   "accuracy": 0.9625850340136054,
+   "per_class_recall": {
+    "I": 0.75,
+    "R": 0.8529411764705882,
+    "S": 0.98046875
+   },
+   "prevalence": {
+    "I": 0.013605442176870748,
+    "R": 0.11564625850340136,
+    "S": 0.8707482993197279
+   },
+   "n_errors_involving_I": 5,
+   "confusion": {
+    "I->I": 3,
+    "I->R": 1,
+    "I->S": 0,
+    "R->I": 0,
+    "R->R": 29,
+    "R->S": 5,
+    "S->I": 4,
+    "S->R": 1,
+    "S->S": 251
+   },
+   "fold": 2,
+   "n_train": 1177,
+   "n_features": 42
+  },
+  {
+   "n": 294,
+   "labels": [
+    "I",
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.7599059662775617,
+   "macro_f1": 0.8091747852742115,
+   "very_major_error": 0.28125,
+   "major_error": 0.007782101167315175,
+   "accuracy": 0.9523809523809523,
+   "per_class_recall": {
+    "I": 0.6,
+    "R": 0.6875,
+    "S": 0.9922178988326849
+   },
+   "prevalence": {
+    "I": 0.017006802721088437,
+    "R": 0.10884353741496598,
+    "S": 0.8741496598639455
+   },
+   "n_errors_involving_I": 3,
+   "confusion": {
+    "I->I": 3,
+    "I->R": 0,
+    "I->S": 2,
+    "R->I": 1,
+    "R->R": 22,
+    "R->S": 9,
+    "S->I": 0,
+    "S->R": 2,
+    "S->S": 255
+   },
+   "fold": 3,
+   "n_train": 1177,
+   "n_features": 42
+  },
+  {
+   "n": 294,
+   "labels": [
+    "I",
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.8481586046803438,
+   "macro_f1": 0.8594291150664489,
+   "very_major_error": 0.11428571428571428,
+   "major_error": 0.0,
+   "accuracy": 0.9727891156462585,
+   "per_class_recall": {
+    "I": 0.6666666666666666,
+    "R": 0.8857142857142857,
+    "S": 0.9920948616600791
+   },
+   "prevalence": {
+    "I": 0.02040816326530612,
+    "R": 0.11904761904761904,
+    "S": 0.8605442176870748
+   },
+   "n_errors_involving_I": 4,
+   "confusion": {
+    "I->I": 4,
+    "I->R": 1,
+    "I->S": 1,
+    "R->I": 0,
+    "R->R": 31,
+    "R->S": 4,
+    "S->I": 2,
+    "S->R": 0,
+    "S->S": 251
+   },
+   "fold": 4,
+   "n_train": 1177,
+   "n_features": 42
+  }
+ ],
+ "runtime_s": 2.53,
+ "extra": {
+  "n_fixed": 1471,
+  "admission": "has_mic",
+  "intermediate": "three_class"
+ }
+}

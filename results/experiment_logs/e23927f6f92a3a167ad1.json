@@ -1,0 +1,103 @@
+{
+ "cell_id": "e23927f6f92a3a167ad1",
+ "cell": {
+  "species": "Salmonella enterica",
+  "drug": "ampicillin",
+  "label_convention": "uniform_eucast",
+  "admission": "has_mic",
+  "intermediate": "three_class",
+  "split_regime": "study",
+  "model": "random_forest",
+  "seed": 20119,
+  "fixed_genome_set": true
+ },
+ "n_genomes": 263,
+ "n_folds_run": 1,
+ "label_distribution": {
+  "R": 208,
+  "S": 55
+ },
+ "pooled": {
+  "n": 3,
+  "labels": [
+   "S"
+  ],
+  "balanced_accuracy": 1.0,
+  "macro_f1": 1.0,
+  "very_major_error": null,
+  "major_error": 0.0,
+  "accuracy": 1.0,
+  "per_class_recall": {
+   "S": 1.0
+  },
+  "prevalence": {
+   "S": 1.0
+  },
+  "n_errors_involving_I": 0,
+  "confusion": {
+   "S->S": 3
+  }
+ },
+ "bootstrap_ci": {
+  "balanced_accuracy": {
+   "point": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_boot_valid": 2000
+  },
+  "macro_f1": {
+   "point": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_boot_valid": 2000
+  },
+  "very_major_error": {
+   "point": null,
+   "lo": null,
+   "hi": null,
+   "n_boot_valid": 0
+  },
+  "major_error": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n_boot_valid": 2000
+  }
+ },
+ "per_fold": [
+  {
+   "fold": 0,
+   "skipped": "empty_vocabulary"
+  },
+  {
+   "n": 3,
+   "labels": [
+    "S"
+   ],
+   "balanced_accuracy": 1.0,
+   "macro_f1": 1.0,
+   "very_major_error": null,
+   "major_error": 0.0,
+   "accuracy": 1.0,
+   "per_class_recall": {
+    "S": 1.0
+   },
+   "prevalence": {
+    "S": 1.0
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "S->S": 3
+   },
+   "fold": 1,
+   "n_train": 260,
+   "n_features": 186
+  }
+ ],
+ "runtime_s": 0.35,
+ "extra": {
+  "n_fixed": 263,
+  "admission": "has_mic",
+  "intermediate": "three_class"
+ }
+}

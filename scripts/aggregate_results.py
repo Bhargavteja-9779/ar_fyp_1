@@ -72,7 +72,14 @@ def build_table(cells: list[dict], axis: str, fixed: dict) -> list[dict]:
                "split_regime": regime, "model": model,
                "n_seeds": len(ds),
                "n_genomes": ds[0].get("n_genomes"),
-               "n_folds": ds[0].get("n_folds_run")}
+               "n_folds": ds[0].get("n_folds_run"),
+               # Number of label classes actually present. Balanced accuracy
+               # averages recall over the classes present, so its chance level
+               # is 1/n_classes: a k=2 cohort and a k=3 cohort are NOT on the
+               # same scale and must never be compared on bACC alone.
+               "n_classes": len(ds[0].get("label_distribution") or {}),
+               "label_distribution": json.dumps(
+                   ds[0].get("label_distribution") or {}, sort_keys=True)}
         for m in METRICS:
             mu, sd = _agg([d["pooled"].get(m) for d in ds])
             row[m] = round(mu, 4) if mu is not None else ""
@@ -239,14 +246,28 @@ def main() -> int:
         # 'uniform_eucast' that was entirely an artefact of 'deposited' coming
         # from one drug and 'uniform_eucast' from another. The pre-registered
         # test is PAIRED for this reason, and so is this summary.
+        # LABEL SPACES MUST MATCH BEFORE bACC IS COMPARED.
+        # Balanced accuracy averages recall over the classes PRESENT, so its
+        # chance level is 1/k. For several pairs EUCAST's S and R breakpoints
+        # are adjacent and no Intermediate range exists, giving k=2 where CLSI
+        # gives k=3. Comparing those directly made uniform_eucast look 0.13-0.22
+        # bACC better than every other convention under all four split regimes,
+        # which is purely 1/2 against 1/3 and not a label effect at all.
+        # VME and ME are defined on S and R only, so they stay comparable.
         convs = sorted({r["label_convention"] for r in e2})
         by_key: dict[tuple, dict[str, float]] = defaultdict(dict)
+        nclass: dict[tuple, dict[str, int]] = defaultdict(dict)
+        e2_metric: dict[tuple, dict] = {}
         for r in e2:
             if r["model"] == "majority" or r["balanced_accuracy"] == "":
                 continue
-            by_key[(r["species"], r["drug"], r["split_regime"],
-                    r["model"])][r["label_convention"]] = float(
-                        r["balanced_accuracy"])
+            k = (r["species"], r["drug"], r["split_regime"], r["model"])
+            by_key[k][r["label_convention"]] = float(r["balanced_accuracy"])
+            if r.get("n_classes"):
+                nclass[k][r["label_convention"]] = int(r["n_classes"])
+            e2_metric[(*k, r["label_convention"])] = {
+                m: (float(r[m]) if r.get(m) not in (None, "") else None)
+                for m in ("very_major_error", "major_error")}
         complete = {k: v for k, v in by_key.items()
                     if all(c in v for c in convs)}
         print(f"\nE2 label effect, COMPLETE CASES only "
@@ -263,6 +284,36 @@ def main() -> int:
             for (regime, c), vals in sorted(per_regime.items()):
                 print(f"  {regime:10s} {c:22s} bACC={mean(vals):.4f}  "
                       f"(n={len(vals)} paired cells)")
+            # Refuse to let the above stand as a cross-convention claim unless
+            # every convention in a cell shares a label space.
+            bad = [k for k, v in nclass.items() if len(set(v.values())) > 1]
+            if bad:
+                print(f"\n  WARNING: {len(bad)} of {len(complete)} complete "
+                      f"cells compare DIFFERENT label spaces "
+                      f"(k differs between conventions).")
+                ex = nclass[bad[0]]
+                print("  e.g. " + ", ".join(f"{c}:k={k}"
+                                            for c, k in sorted(ex.items())))
+                print("  bACC above is NOT comparable across conventions for "
+                      "those cells; its chance level is 1/k.")
+                print("  Use VME/ME, which are defined on S and R only:")
+                for metric, label in (("very_major_error", "VME"),
+                                      ("major_error", "ME ")):
+                    for regime in sorted({k[2] for k in complete}):
+                        vals2: dict[str, list[float]] = defaultdict(list)
+                        for k, v in complete.items():
+                            if k[2] != regime:
+                                continue
+                            for c in convs:
+                                m = e2_metric.get((*k, c), {}).get(metric)
+                                if m is not None:
+                                    vals2[c].append(m)
+                        if len(vals2) != len(convs):
+                            continue
+                        line = "  ".join(
+                            f"{c.split('_')[-1][:7]}={mean(v):.3f}"
+                            for c, v in sorted(vals2.items()))
+                        print(f"    {label} {regime:9s} {line}")
     return 0
 
 

@@ -1,0 +1,229 @@
+{
+ "cell_id": "9b44298bc5c662e43ddd",
+ "cell": {
+  "species": "Klebsiella pneumoniae",
+  "drug": "meropenem",
+  "label_convention": "uniform_clsi",
+  "admission": "single_standard",
+  "intermediate": "exclude",
+  "split_regime": "lineage",
+  "model": "random_forest",
+  "seed": 20118,
+  "fixed_genome_set": false
+ },
+ "n_genomes": 2188,
+ "n_folds_run": 5,
+ "label_distribution": {
+  "R": 936,
+  "S": 1252
+ },
+ "pooled": {
+  "n": 2188,
+  "labels": [
+   "R",
+   "S"
+  ],
+  "balanced_accuracy": 0.7117142486551432,
+  "macro_f1": 0.7111161439234414,
+  "very_major_error": 0.5502136752136753,
+  "major_error": 0.026357827476038338,
+  "accuracy": 0.7495429616087751,
+  "per_class_recall": {
+   "R": 0.4497863247863248,
+   "S": 0.9736421725239617
+  },
+  "prevalence": {
+   "R": 0.42778793418647165,
+   "S": 0.5722120658135283
+  },
+  "n_errors_involving_I": 0,
+  "confusion": {
+   "R->R": 421,
+   "R->S": 515,
+   "S->R": 33,
+   "S->S": 1219
+  }
+ },
+ "bootstrap_ci": {
+  "balanced_accuracy": {
+   "point": 0.7117142486551432,
+   "lo": 0.6949268145538969,
+   "hi": 0.7299603919679646,
+   "n_boot_valid": 2000
+  },
+  "macro_f1": {
+   "point": 0.7111161439234414,
+   "lo": 0.6903610876443286,
+   "hi": 0.7324636695235806,
+   "n_boot_valid": 2000
+  },
+  "very_major_error": {
+   "point": 0.5502136752136753,
+   "lo": 0.5163674762407603,
+   "hi": 0.5818024760222501,
+   "n_boot_valid": 2000
+  },
+  "major_error": {
+   "point": 0.026357827476038338,
+   "lo": 0.017660628888857405,
+   "hi": 0.03511609718375246,
+   "n_boot_valid": 2000
+  }
+ },
+ "per_fold": [
+  {
+   "n": 560,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.5739732244157023,
+   "macro_f1": 0.5227939817215306,
+   "very_major_error": 0.8461538461538461,
+   "major_error": 0.0058997050147492625,
+   "accuracy": 0.6625,
+   "per_class_recall": {
+    "R": 0.15384615384615385,
+    "S": 0.9941002949852508
+   },
+   "prevalence": {
+    "R": 0.39464285714285713,
+    "S": 0.6053571428571428
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 34,
+    "R->S": 187,
+    "S->R": 2,
+    "S->S": 337
+   },
+   "fold": 0,
+   "n_train": 1628,
+   "n_features": 406
+  },
+  {
+   "n": 504,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.637506284565108,
+   "macro_f1": 0.5048174442190669,
+   "very_major_error": 0.6923076923076923,
+   "major_error": 0.032679738562091505,
+   "accuracy": 0.5079365079365079,
+   "per_class_recall": {
+    "R": 0.3076923076923077,
+    "S": 0.9673202614379085
+   },
+   "prevalence": {
+    "R": 0.6964285714285714,
+    "S": 0.30357142857142855
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 108,
+    "R->S": 243,
+    "S->R": 5,
+    "S->S": 148
+   },
+   "fold": 1,
+   "n_train": 1684,
+   "n_features": 392
+  },
+  {
+   "n": 375,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.8359649122807018,
+   "macro_f1": 0.8615929726138629,
+   "very_major_error": 0.3,
+   "major_error": 0.028070175438596492,
+   "accuracy": 0.9066666666666666,
+   "per_class_recall": {
+    "R": 0.7,
+    "S": 0.9719298245614035
+   },
+   "prevalence": {
+    "R": 0.24,
+    "S": 0.76
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 63,
+    "R->S": 27,
+    "S->R": 8,
+    "S->S": 277
+   },
+   "fold": 2,
+   "n_train": 1813,
+   "n_features": 366
+  },
+  {
+   "n": 375,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.8644515435222673,
+   "macro_f1": 0.8769038865546219,
+   "very_major_error": 0.2265625,
+   "major_error": 0.044534412955465584,
+   "accuracy": 0.8933333333333333,
+   "per_class_recall": {
+    "R": 0.7734375,
+    "S": 0.9554655870445344
+   },
+   "prevalence": {
+    "R": 0.3413333333333333,
+    "S": 0.6586666666666666
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 99,
+    "R->S": 29,
+    "S->R": 11,
+    "S->S": 236
+   },
+   "fold": 3,
+   "n_train": 1813,
+   "n_features": 362
+  },
+  {
+   "n": 374,
+   "labels": [
+    "R",
+    "S"
+   ],
+   "balanced_accuracy": 0.8853340543138668,
+   "macro_f1": 0.8956764295676429,
+   "very_major_error": 0.19863013698630136,
+   "major_error": 0.03070175438596491,
+   "accuracy": 0.9037433155080213,
+   "per_class_recall": {
+    "R": 0.8013698630136986,
+    "S": 0.9692982456140351
+   },
+   "prevalence": {
+    "R": 0.39037433155080214,
+    "S": 0.6096256684491979
+   },
+   "n_errors_involving_I": 0,
+   "confusion": {
+    "R->R": 117,
+    "R->S": 29,
+    "S->R": 7,
+    "S->S": 221
+   },
+   "fold": 4,
+   "n_train": 1814,
+   "n_features": 360
+  }
+ ],
+ "runtime_s": 5.88,
+ "extra": {
+  "n_cohort": 2188
+ }
+}
