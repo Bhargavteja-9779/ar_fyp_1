@@ -37,8 +37,11 @@ RESULTS_DIR = "results/experiment_logs"
 MODEL_CONFIGS = {
     "majority": {},
     "logreg_l2": {"alpha": 1.0, "max_iter": 1000},
+    # max_iter raised from 300 after saga failed to converge on real cohorts.
+    # An unconverged model is an undertrained one, and the protocol forbids
+    # weakening a baseline.
     "logreg_elasticnet": {"alpha": 0.01, "l1_ratio": 0.5, "solver": "saga",
-                          "max_iter": 300},
+                          "max_iter": 3000, "tol": 1e-3},
     "random_forest": {"n_estimators": 300, "n_jobs": 1, "random_state": 0},
     "lightgbm": {"n_estimators": 300, "n_jobs": 1, "verbose": -1,
                  "random_state": 0},
