@@ -1,0 +1,320 @@
+# Construction choices, not only genotype, determine reported accuracy in genome-based antimicrobial susceptibility prediction
+
+<!--
+| Field | Value |
+| --- | --- |
+| Semester | WINSEM2026-27 |
+| Class number | VL2026270505365 |
+| Course code | BCSE498J |
+| Course title | Project - II / Internship |
+| Project title | ResistNet: Decoding Antibiotic Resistance Directly from Bacterial DNA |
+| Type | PJT |
+| Student | 20118 - RAGAVAN K |
+| Credits | 5 |
+
+TARGET: Frontiers in Microbiology, section Antimicrobials, Resistance and Chemotherapy.
+Article type: Original Research. Limit 12,000 words.
+
+STATUS OF THIS FILE. Sections 1, 2 and 5 are complete and are not waiting on any
+experiment. Section 3 (Results) and the parts of Section 4 that depend on it are
+DELIBERATELY EMPTY: the experiment grid is still running, and writing a result
+before the run that produces it is the one thing this project may not do. Every
+number that enters Section 3 will be read from results/tables/ and will be
+traceable to results/all_cells.jsonl.
+-->
+
+**Running title:** Construction choices in genome-based AST prediction
+
+**Author:** Ragavan K
+
+**Affiliation:** School of Computer Science and Engineering, Vellore Institute of Technology
+
+---
+
+## Abstract
+
+<!-- WRITTEN LAST. An abstract is a summary of results; it cannot be drafted
+     before the results exist without inviting the writer to aim the experiments
+     at a sentence already on the page. -->
+
+*To be written once Section 3 is complete.*
+
+**Keywords:** antimicrobial resistance, antimicrobial susceptibility testing, machine
+learning, clinical breakpoints, EUCAST, CLSI, data leakage, reproducibility
+
+---
+
+## 1 Introduction
+
+Whole-genome sequencing is now routine in clinical and public-health microbiology, and the
+proposal that it might replace or triage phenotypic antimicrobial susceptibility testing
+(AST) is correspondingly old. The computational form of that proposal is a supervised
+learning problem: given an assembled genome, predict the laboratory susceptibility result
+that the isolate would receive. A large literature reports that this can be done well, and
+the reported figures are frequently high enough to invite clinical interpretation.
+
+Those figures are not produced by a model alone. Before any classifier is fitted, a chain of
+construction decisions converts an archive of heterogeneous laboratory records into a
+labelled dataset, and each link in that chain is a choice that a different research group
+could reasonably make differently:
+
+1. **Which records count as evidence.** Public resistance archives mix laboratory results
+   with records whose phenotype was itself produced by a predictive model. A dataset that
+   does not separate them is, in part, a model trained on another model's output.
+2. **Which breakpoint standard, and which version, assigns the label.** CLSI and EUCAST
+   disagree, revise annually, and are applied by depositors inconsistently. The same minimum
+   inhibitory concentration (MIC) can be Susceptible under one document and Resistant under
+   another.
+3. **How the Intermediate category is handled.** It is variously retained, discarded, merged
+   into Susceptible, or merged into Resistant. These are not equivalent, and for some
+   organism–antibiotic pairs one standard defines no Intermediate band at all while another
+   does.
+4. **Which isolates are admitted.** Requiring a numeric MIC, or an assembly that passes
+   quality control, or a named testing standard, each selects a different and non-random
+   subset.
+5. **How the data is split.** Bacterial genomes are phylogenetically structured and arrive
+   in archives as study-shaped clusters, so a random split routinely places near-identical
+   isolates on both sides of the partition.
+
+Each of these is known individually. Leakage in particular has been examined carefully, and
+the discrepancy between CLSI and EUCAST categorisation has been quantified directly. What has
+not been established is their **relative magnitude on a common scale**: whether a reader
+comparing two published accuracy figures should be more concerned that the studies used
+different breakpoint standards, different admission rules, or different splitting protocols.
+Without that comparison, a reported number cannot be interpreted, because the reader cannot
+tell which of the differences between two papers would account for the gap between them.
+
+This study measures the three effects against each other under a design that holds the
+genomes fixed. For each organism–antibiotic pair we construct the cohort under every
+labelling convention, intersect to the set of genomes admitted under all of them, and refit
+the identical model on the identical features. Any difference that survives is attributable
+to the labels alone, because nothing else has changed. The cohort and splitting effects are
+measured by the same paired construction on their own axes.
+
+Two commitments shape what follows. First, the primary outcome is **very major error** — a
+resistant isolate reported susceptible — rather than a class-averaged accuracy. This is the
+clinically decisive direction, and, as Section 2.6 sets out, it is also the only metric here
+that remains comparable when two standards disagree about how many categories exist.
+Second, the analysis was pre-registered before any model was fitted, and every departure from
+that pre-registration is recorded with its reason in the repository rather than silently
+absorbed.
+
+The contribution is therefore not a better predictor. It is a measurement of how much of a
+reported predictor's performance is attributable to decisions made before the model was
+fitted, and a demonstration that at least one widely used comparison is invalid in a way that
+flatters whichever convention collapses the label space.
+
+## 2 Materials and Methods
+
+### 2.1 Data source and evidence filtering
+
+Genome assemblies and paired AST records were obtained from the BV-BRC public archive. All
+records used here carry `evidence = "Laboratory Method"`. This filter is not cosmetic: a
+read-only audit of the archive performed before any modelling found that the large majority
+of susceptibility records are not laboratory results at all but predictions already generated
+by a model and deposited alongside the genome. Training on those records would mean fitting a
+model to another model's output while describing the result as genotype-to-phenotype
+prediction. The audit figures are reported in Section 3.1.
+
+For each record we retain the organism, the antibiotic, the deposited categorical phenotype,
+the raw MIC value and unit where present, the testing standard string and its year where
+present, and the genome identifier. Records whose measurement unit is not mg/L are excluded
+from any analysis that re-derives a label, because a breakpoint in mg/L cannot be applied to
+a disc-diffusion zone diameter.
+
+*Mycobacterium tuberculosis* is excluded by design. Its susceptibility testing uses critical
+concentrations rather than the breakpoint structure examined here, and the archived records
+for it carry no intermediate category and frequently no testing standard, so the conventions
+compared in this study are not defined for it.
+
+### 2.2 MIC parsing and censoring
+
+Archived MIC values are frequently censored (`<= 0.5`, `> 32`). A censored value constrains
+an interval rather than naming a point, and the correct categorisation sometimes cannot be
+determined from it. Each value is therefore parsed into an explicit interval with endpoints
+and inclusivity flags, and a record is categorised only where the interval falls wholly on
+one side of the relevant breakpoint. Where the interval spans a breakpoint the record is
+excluded with the reason recorded, rather than being resolved by a convention that would
+silently manufacture a label.
+
+The resistant-side comparison differs between standards and is implemented accordingly: CLSI
+defines Resistant as MIC ≥ the resistant breakpoint, EUCAST as MIC > the susceptible
+breakpoint. Treating these as interchangeable would misclassify every isolate sitting exactly
+on a breakpoint, which is precisely the population where the standards disagree.
+
+### 2.3 Breakpoint tables and taxonomic resolution
+
+Clinical breakpoints were obtained from the open-source AMR R package, which encodes CLSI and
+EUCAST tables across multiple annual versions. This is a third-party encoding, adopted
+because EUCAST returned HTTP 403 to every request from our environment and CLSI M100 is
+paywalled; any error in that encoding propagates into this study, and this is stated as a
+limitation rather than left implicit.
+
+Breakpoints are resolved through an explicit taxonomic chain, most specific first
+(species → genus → family → order). This is necessary rather than optional: both standards
+publish many breakpoints above species rank, so that Enterobacterales carries the values
+applied to *Escherichia coli* and *Klebsiella pneumoniae*, and *Salmonella enterica* has no
+species-level MIC breakpoint rows of its own at all. A species-only lookup returns nothing for
+those organisms and silently empties their cohorts.
+
+Two classes of breakpoint row are excluded. Rows encoding a sentinel "no susceptible category"
+value, which would classify nearly every isolate as non-susceptible, are removed. Epidemiological
+cut-off values (ECOFFs) are never pooled with clinical breakpoints: an ECOFF separates wild-type
+from non-wild-type populations and is not a clinical category, and mixing the two inflates
+apparent between-standard variation.
+
+Where a breakpoint exists only in site-qualified form — EUCAST publishes meropenem for
+Enterobacterales as Meningitis and Non-meningitis with no unqualified row — the lookup refuses
+to choose arbitrarily between disagreeing rows. Non-meningitis is adopted as the default, on
+the grounds that these are predominantly bloodstream and general clinical isolates and it is
+the broader indication, with meningitis retained as a sensitivity arm. This is an interpretive
+choice rather than a fact in the data, and it is reported here for that reason.
+
+### 2.4 Labelling conventions
+
+Four conventions are compared:
+
+| Convention | Definition |
+| --- | --- |
+| **Deposited** | The categorical phenotype as submitted, whatever standard produced it. |
+| **Record's own standard** | Re-derived from the MIC under the standard and year the record itself names. |
+| **Uniform CLSI 2026** | Re-derived from the MIC under CLSI M100 ED36 for every record. |
+| **Uniform EUCAST 2026** | Re-derived from the MIC under EUCAST v16.1 for every record. |
+
+### 2.5 The fixed-genome paired design
+
+The central design problem is that changing the labelling convention also changes which
+genomes are in the cohort, so a naive comparison confounds the two. For each pair we therefore
+build the cohort under every convention, intersect to the genomes present in all of them, and
+evaluate every convention on that identical genome set with identical features. The only thing
+that varies is the label.
+
+One subtlety determines whether this design measures anything at all. The intersection must be
+taken under a rule that **retains** the Intermediate category. If Intermediate is excluded
+first, a genome near a breakpoint becomes Intermediate under one convention, is dropped from
+that convention's cohort, and therefore falls out of the intersection — so the intersection can
+only contain genomes on which every convention already agrees, and the measured label effect is
+forced toward zero by construction. We encountered exactly this: under the exclude-first
+construction the conventions produced cohorts differing by a factor of five that intersected to
+a set with 0.00% label disagreement and balanced accuracy identical to four decimal places
+under every model and split regime. The effect of the Intermediate rule itself is measured
+separately on its own axis.
+
+### 2.6 Metrics
+
+Four metrics are computed: balanced accuracy, macro-F1, very major error (the proportion of
+truly resistant isolates predicted susceptible) and major error (the proportion of truly
+susceptible isolates predicted resistant).
+
+**Balanced accuracy is not used for comparisons across labelling conventions.** It averages
+recall over the classes present, so its chance level is 1/k. For several organism–antibiotic
+pairs EUCAST's susceptible and resistant breakpoints are adjacent and no Intermediate band
+exists, giving two classes where CLSI gives three; a two-class and a three-class cohort are not
+on a common scale, and comparing them rewards whichever convention collapses the label space.
+Very major error and major error are defined on the susceptible and resistant classes only and
+remain comparable, so they are the primary outcomes wherever the label space varies. Balanced
+accuracy is retained for comparisons that hold the convention fixed, such as between models or
+between split regimes.
+
+Where a class is absent from a fold, its recall is recorded as undefined rather than as zero:
+scoring an absent class as a total failure would penalise cohorts for a property of the cohort
+rather than of the model. Confidence intervals are bootstrap intervals over 2,000 resamples.
+
+### 2.7 Splitting protocols
+
+Four regimes are evaluated. **Random** permits leakage and is included as the optimistic
+reference, not as a recommendation. **Lineage-aware** holds out whole MLST sequence types.
+**Study-aware** holds out whole BioProjects, which breaks both submitter effects and outbreak
+clusters. **Temporal** uses forward-chaining on collection year, training only on the past.
+
+Group-based regimes partition whole groups; genomes with a missing group label become singleton
+groups rather than being pooled into one large pseudo-group, which would otherwise create a
+leakage channel of its own. Group assignment uses a stable SHA-256 hash rather than Python's
+built-in hash, which is salted per process and would silently change the folds between runs of
+the same code.
+
+### 2.8 Features and models
+
+Features are presence/absence of antimicrobial resistance genes as called against the CARD
+reference. **This feature set cannot represent point-mutation resistance**, which accounts for
+most fluoroquinolone resistance, and the catalogue returns some housekeeping genes whose
+presence is near-universal and therefore uninformative. Absolute performance reported here
+consequently understates what a mutation-aware feature set would achieve.
+
+This limitation does not threaten the comparisons that are the subject of this paper, because
+the features are identical across every labelling convention, admission rule and split regime
+and therefore cannot create a difference between them. It does mean that the absolute error
+rates should not be read as the achievable ceiling for genome-based prediction.
+
+The feature vocabulary is constructed from training genomes only, within each fold, so that no
+information about the test partition enters the representation.
+
+Four model families are fitted: a majority-class baseline, elastic-net logistic regression,
+random forest, and gradient boosting. Stochastic models are run across five fixed seeds
+derived from the student register number and fixed before any result was observed;
+deterministic models are run once, since repeating them produces identical output.
+
+### 2.9 Reproducibility and pre-registration
+
+The hypotheses, experiment grid, metrics, seeds and falsification conditions were registered
+before any model was fitted. Every subsequent departure is recorded in the repository with its
+reason, including the three described above that arose from defects found during execution.
+Each experimental cell writes a self-describing record containing its parameters, per-fold and
+pooled metrics, label distribution and bootstrap intervals; these are consolidated into a
+single archive to which every number in this paper can be traced.
+
+## 3 Results
+
+<!-- EMPTY BY DESIGN. The grid is still running. Numbers enter here only from
+     results/tables/, and each will be traceable to results/all_cells.jsonl. -->
+
+*Pending completion of the experiment grid.*
+
+### 3.1 What the archive contains
+### 3.2 Concordance between deposited and re-derived labels
+### 3.3 The label effect under the fixed-genome design
+### 3.4 The cohort-admission effect
+### 3.5 The Intermediate-rule effect
+### 3.6 The splitting effect
+### 3.7 Why balanced accuracy inverts the ranking
+
+## 4 Discussion
+
+*Pending Section 3.*
+
+### 4.1 Limitations
+
+These are stated here rather than deferred, because they are known now and do not depend on
+the results.
+
+**The feature set is gene presence and absence.** It cannot encode resistance-conferring point
+mutations. Absolute error rates are therefore pessimistic, and this paper's claims are
+restricted to the *relative* effect of construction choices, which the feature set cannot bias
+because it is held constant across them.
+
+**Breakpoints come from a third-party encoding** of CLSI and EUCAST rather than from the
+primary documents, which were not reachable from our environment. Errors in that encoding would
+propagate here.
+
+**The default clinical site is an interpretive choice.** Where a breakpoint exists only in
+site-qualified form we adopted the non-meningitis specification; a different reasonable choice
+would change those cohorts.
+
+**Only a minority of archived records are usable.** Requiring laboratory evidence, a numeric
+MIC in mg/L, and an applicable breakpoint excludes most of the archive. The analysed cohort is
+therefore not a random sample of archived isolates, and this limits generalisation to the
+archive as a whole.
+
+**Some comparisons rest on few paired cells**, because a complete paired cell requires every
+level of an axis to be present for the same pair and model. Those panels are reported as
+provisional rather than omitted.
+
+## 5 Data and code availability
+
+The analysis uses only public data. Accession lists sufficient to reconstruct the cohort, and
+all code required to reproduce every figure and table, are included with the submission.
+Derived data will be made available on request.
+
+## References
+
+*To be completed with the manuscript.*
