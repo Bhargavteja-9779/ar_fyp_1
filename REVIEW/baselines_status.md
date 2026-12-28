@@ -14,7 +14,7 @@ is unattempted. The error is corrected in `phase_D.md` and `phase_E.md`.
 | # | Baseline | Status | Escape clause in the pre-registration? |
 | --- | --- | --- | --- |
 | 1 | Majority-class / prevalence | **RUN** (`majority`) | — |
-| 2 | **Catalogue-based (the clinical incumbent)** | **NOT ATTEMPTED** | **No** |
+| 2 | **Catalogue-based (the clinical incumbent)** | **IMPLEMENTED** (`catalogue`), see D-010 | **No** |
 | 3 | Logistic regression / elastic net | **RUN** (`logreg_elasticnet`) | — |
 | 4 | Gradient boosting on gene presence | **RUN** (`lightgbm`) | — |
 | 5 | Interpretable rule-based (set-covering-machine style) | **NOT ATTEMPTED** | **No** |
@@ -32,7 +32,8 @@ the only GPU offered during the project was declined on the merits recorded in
 `compute_strategy.md`, since Phase B had already closed "another deep model on genomes" as an
 occupied direction. Neither could have been the contribution.
 
-**Baselines 2 and 5 have no such cover, and must not be presented as though they did.**
+**Baselines 2 and 5 had no such cover.** Baseline 2 has since been implemented (D-010);
+baseline 5 remains not attempted and is reported as such below.
 
 ## Why baseline 2 is the serious one
 
@@ -55,9 +56,15 @@ error rate by more than the gap between a catalogue lookup and a trained model, 
 more striking result than the decomposition alone* — and we cannot state it, because the gap is
 unmeasured.
 
-## What is being done about it
+## What was done about it
 
-Baseline 2 is being implemented rather than excused. It is feasible from data already held: the
+Baseline 2 is implemented rather than excused, and the work of getting it right is recorded in
+deviation **D-010** because two of its construction rules are interpretive choices that change
+results and were not pre-registered. Two earlier implementations would have been straw men: one
+called 99% of genomes ciprofloxacin-resistant by counting point-mutation targets and intrinsic
+efflux genes as determinants, and the next missed CTX-M entirely because the archive writes the
+same determinant under two naming conventions. The final version admits only acquired genes,
+from NCBI's AMRFinderPlus Reference Gene Catalog. It is feasible from data already held: the
 archive's specialty-gene collection attributes antibiotics to each called resistance gene, so a
 catalogue rule — predict Resistant where the genome carries at least one gene attributed to the
 target antibiotic — needs no new sequence data and no new model.

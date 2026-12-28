@@ -244,3 +244,65 @@ that a zone diameter claiming mg/L is rejected and that genuine MIC methods stil
 **This is reportable in its own right.** A pipeline that trusts the unit field of a public AMR
 archive will silently invert labels on tens of thousands of records, and nothing in the data
 announces it. That belongs in the paper's own argument about construction choices.
+
+---
+
+## D-010 — The catalogue baseline's gene set is restricted to acquired determinants
+
+**Pre-registered:** baseline 2 is "catalogue-based (the clinical incumbent) — executed, not
+cited", with no statement of how the catalogue would be constructed.
+
+**Changed to:** the gene set for each antibiotic admits **only acquired resistance genes**,
+taken from NCBI's AMRFinderPlus Reference Gene Catalog (`type = AMR`, `subtype = AMR`), with
+two further interpretive rules recorded below.
+
+**Why.** The pre-registration did not anticipate that constructing the catalogue is itself a
+decision with the same character as the construction choices this study exists to measure. A
+first implementation attributed every gene the archive associates with a drug and **called 99%
+of genomes ciprofloxacin-resistant**, because the archive's calls include point-mutation
+targets (gyrA, gyrB, parC, 16S, 23S) and intrinsic efflux components and regulators (acrA,
+acrR, marR, soxS, emrAB, tolC). Those are associated with resistance because a *mutation* in
+them, or their overexpression, confers it — not because they are present. Every wild-type
+isolate carries them. A baseline built that way is not the clinical incumbent; it is a straw
+man, and Rule 8 of the protocol forbids weakening a baseline.
+
+Within-genome prevalence does not separate acquired from intrinsic in this dataset: gyrA is
+called in only 60% of our *E. coli*, because annotation coverage is incomplete rather than
+because 40% of *E. coli* lack a DNA gyrase. A prevalence threshold would therefore cut on
+annotation coverage, not on biology.
+
+**Two interpretive rules, recorded because each changes results and neither was
+pre-registered:**
+
+1. **Generic beta-lactam attributions do not count for carbapenems.** Carbapenemase activity
+   is specifically annotated in the catalogue (subclass `CARBAPENEM`, 1,772 entries), so a gene
+   annotated only as generic `BETA-LACTAM` is a beta-lactamase the curators did *not* judge to
+   be a carbapenemase. blaTEM hydrolyses ampicillin and not meropenem. Without this rule almost
+   every *Enterobacterales* isolate would be called meropenem-resistant.
+2. **A carriage guard on ambiguous name matches.** The archive writes the same determinant two
+   ways — `blaCTX-M` and also `CTX-M-15` and `CTX-M family` — so matching the literal string
+   alone made the dominant ESBL invisible to the beta-lactam baseline. Reconciling the two
+   conventions requires dropping a leading `bla`, and that introduces collisions: the catalogue
+   contains a genuine carbapenemase named `blaCRP`, which the archive's intrinsic cAMP receptor
+   protein regulator `CRP` then matches. Names cannot separate them. A carriage ceiling of 20%
+   of annotated genomes is therefore applied **to prefix-stripped matches only**. The separation
+   is wide and uses no labels: acquired determinants sit at 0.0–6.3% of annotated genomes,
+   intrinsic regulators at 25–27%. It rejects exactly two symbols — `CRP` (25.4%) and `rho`
+   (44.9%) — both intrinsic, and both are listed in `data/reference/catalogue_rule.json` so a
+   reader can check them.
+
+**Effect, and the direction of its bias.** Resulting rates are consistent with known
+epidemiology: *S. aureus* penicillin 91% (blaZ carriage), *A. baumannii* meropenem 86%,
+*K. pneumoniae* meropenem 28%, *E. coli* ampicillin 59%. *E. coli* ciprofloxacin is only
+**10%**, which is correct rather than broken: fluoroquinolone resistance in *E. coli* is
+predominantly conferred by gyrA and parC point mutations, which an acquired-gene catalogue
+cannot detect at all.
+
+That is a faithful property of the incumbent and not a handicap imposed here, but it means the
+baseline **under-calls resistance**, inflating its very major error rate — and that is the
+direction which flatters the trained models. The comparison is therefore **not conservative in
+the baseline's favour**, and must not be presented as though it were.
+
+**Also not pre-registered:** the catalogue cannot produce an Intermediate call, so in
+three-class cells it is necessarily wrong about every Intermediate isolate. This too is a
+property of the incumbent and is reported with it rather than corrected for.
