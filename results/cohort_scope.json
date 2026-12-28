@@ -1,0 +1,4717 @@
+{
+ "generated_utc": "2026-12-28T08:00:40.183141+00:00",
+ "source": "BV-BRC Data API, genome_amr collection (public, read-only)",
+ "evidence_filter": "evidence = \"Laboratory Method\" (non-laboratory records excluded)",
+ "min_both_threshold": 200,
+ "threshold_note": "MIN_BOTH was fixed before any count was seen. It is the minimum number of records carrying BOTH a deposited category AND an mg/L MIC, which is what the fixed-genome paired decomposition (E2) requires.",
+ "caveats": [
+  "Counts are RECORDS, not genomes; one genome may contribute several records.",
+  "These are upper bounds on genome counts; genome-level de-duplication happens in the cohort builder.",
+  "BV-BRC is a live database; counts move over time. The timestamp is part of the result.",
+  "measurement_unit='mg/L' is used as the re-interpretability filter; records in other units or with no unit are not counted as re-interpretable."
+ ],
+ "usable_pairs": [
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "penicillin",
+   "n_both": 18165,
+   "n_lab": 28989,
+   "n_intermediate": 671,
+   "n_standards": 5
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "isoniazid",
+   "n_both": 13659,
+   "n_lab": 27844,
+   "n_intermediate": 0,
+   "n_standards": 3
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "rifampin",
+   "n_both": 13145,
+   "n_lab": 27325,
+   "n_intermediate": 0,
+   "n_standards": 3
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "rifabutin",
+   "n_both": 12058,
+   "n_lab": 12182,
+   "n_intermediate": 0,
+   "n_standards": 1
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "ethambutol",
+   "n_both": 11533,
+   "n_lab": 23614,
+   "n_intermediate": 11,
+   "n_standards": 3
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "kanamycin",
+   "n_both": 11501,
+   "n_lab": 15102,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "amikacin",
+   "n_both": 11220,
+   "n_lab": 15805,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "ethionamide",
+   "n_both": 11176,
+   "n_lab": 11638,
+   "n_intermediate": 12,
+   "n_standards": 2
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "bedaquiline",
+   "n_both": 10080,
+   "n_lab": 10217,
+   "n_intermediate": 0,
+   "n_standards": 0
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "azithromycin",
+   "n_both": 9844,
+   "n_lab": 17039,
+   "n_intermediate": 33,
+   "n_standards": 7
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "ciprofloxacin",
+   "n_both": 9836,
+   "n_lab": 16741,
+   "n_intermediate": 148,
+   "n_standards": 9
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "delamanid",
+   "n_both": 9600,
+   "n_lab": 9735,
+   "n_intermediate": 0,
+   "n_standards": 0
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "clofazimine",
+   "n_both": 9408,
+   "n_lab": 9533,
+   "n_intermediate": 0,
+   "n_standards": 0
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "levofloxacin",
+   "n_both": 9379,
+   "n_lab": 10920,
+   "n_intermediate": 0,
+   "n_standards": 0
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "linezolid",
+   "n_both": 9322,
+   "n_lab": 9462,
+   "n_intermediate": 0,
+   "n_standards": 1
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "ciprofloxacin",
+   "n_both": 9306,
+   "n_lab": 13157,
+   "n_intermediate": 6,
+   "n_standards": 7
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "ceftazidime",
+   "n_both": 9209,
+   "n_lab": 16217,
+   "n_intermediate": 323,
+   "n_standards": 8
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "moxifloxacin",
+   "n_both": 9056,
+   "n_lab": 12569,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "piperacillin/tazobactam",
+   "n_both": 8790,
+   "n_lab": 14375,
+   "n_intermediate": 196,
+   "n_standards": 8
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "trimethoprim/sulfamethoxazole",
+   "n_both": 8629,
+   "n_lab": 22009,
+   "n_intermediate": 1797,
+   "n_standards": 3
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "meropenem",
+   "n_both": 8609,
+   "n_lab": 13995,
+   "n_intermediate": 51,
+   "n_standards": 8
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "tetracycline",
+   "n_both": 8596,
+   "n_lab": 18993,
+   "n_intermediate": 1941,
+   "n_standards": 3
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "cefotaxime",
+   "n_both": 8583,
+   "n_lab": 14883,
+   "n_intermediate": 94,
+   "n_standards": 9
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "cefixime",
+   "n_both": 8006,
+   "n_lab": 11048,
+   "n_intermediate": 0,
+   "n_standards": 5
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "erythromycin",
+   "n_both": 7736,
+   "n_lab": 21087,
+   "n_intermediate": 66,
+   "n_standards": 3
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "gentamicin",
+   "n_both": 7245,
+   "n_lab": 14220,
+   "n_intermediate": 201,
+   "n_standards": 6
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "trimethoprim/sulfamethoxazole",
+   "n_both": 7014,
+   "n_lab": 11613,
+   "n_intermediate": 41,
+   "n_standards": 7
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "ceftriaxone",
+   "n_both": 6922,
+   "n_lab": 14619,
+   "n_intermediate": 6,
+   "n_standards": 8
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "cefuroxime",
+   "n_both": 6516,
+   "n_lab": 11588,
+   "n_intermediate": 11,
+   "n_standards": 7
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "chloramphenicol",
+   "n_both": 6382,
+   "n_lab": 16694,
+   "n_intermediate": 8,
+   "n_standards": 3
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "ceftriaxone",
+   "n_both": 6379,
+   "n_lab": 9739,
+   "n_intermediate": 110,
+   "n_standards": 3
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "ampicillin",
+   "n_both": 5802,
+   "n_lab": 12671,
+   "n_intermediate": 13,
+   "n_standards": 9
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "cefepime",
+   "n_both": 5361,
+   "n_lab": 7153,
+   "n_intermediate": 198,
+   "n_standards": 6
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "meropenem",
+   "n_both": 4800,
+   "n_lab": 9618,
+   "n_intermediate": 224,
+   "n_standards": 5
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "amikacin",
+   "n_both": 4640,
+   "n_lab": 6526,
+   "n_intermediate": 97,
+   "n_standards": 6
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "penicillin",
+   "n_both": 4567,
+   "n_lab": 7614,
+   "n_intermediate": 619,
+   "n_standards": 7
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "imipenem",
+   "n_both": 4520,
+   "n_lab": 6953,
+   "n_intermediate": 38,
+   "n_standards": 8
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "tigecycline",
+   "n_both": 4100,
+   "n_lab": 8738,
+   "n_intermediate": 17,
+   "n_standards": 6
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "ciprofloxacin",
+   "n_both": 3391,
+   "n_lab": 8701,
+   "n_intermediate": 161,
+   "n_standards": 8
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "gentamicin",
+   "n_both": 3335,
+   "n_lab": 8801,
+   "n_intermediate": 214,
+   "n_standards": 6
+  },
+  {
+   "species": "Escherichia coli",
+   "taxon_id": "562",
+   "antibiotic": "amoxicillin/clavulanic acid",
+   "n_both": 3292,
+   "n_lab": 6433,
+   "n_intermediate": 94,
+   "n_standards": 6
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "tetracycline",
+   "n_both": 3200,
+   "n_lab": 5926,
+   "n_intermediate": 251,
+   "n_standards": 7
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "ceftazidime",
+   "n_both": 3173,
+   "n_lab": 7558,
+   "n_intermediate": 125,
+   "n_standards": 5
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "amikacin",
+   "n_both": 3148,
+   "n_lab": 7171,
+   "n_intermediate": 597,
+   "n_standards": 5
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "cefoxitin",
+   "n_both": 2823,
+   "n_lab": 5668,
+   "n_intermediate": 286,
+   "n_standards": 3
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "cefepime",
+   "n_both": 2815,
+   "n_lab": 5834,
+   "n_intermediate": 262,
+   "n_standards": 3
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "clindamycin",
+   "n_both": 2809,
+   "n_lab": 3666,
+   "n_intermediate": 11,
+   "n_standards": 3
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "aztreonam",
+   "n_both": 2787,
+   "n_lab": 4619,
+   "n_intermediate": 69,
+   "n_standards": 3
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "imipenem",
+   "n_both": 2768,
+   "n_lab": 5916,
+   "n_intermediate": 157,
+   "n_standards": 5
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "piperacillin/tazobactam",
+   "n_both": 2726,
+   "n_lab": 5321,
+   "n_intermediate": 284,
+   "n_standards": 4
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "ampicillin",
+   "n_both": 2591,
+   "n_lab": 5278,
+   "n_intermediate": 108,
+   "n_standards": 7
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "trimethoprim/sulfamethoxazole",
+   "n_both": 2449,
+   "n_lab": 6340,
+   "n_intermediate": 46,
+   "n_standards": 7
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "ceftriaxone",
+   "n_both": 2409,
+   "n_lab": 5503,
+   "n_intermediate": 72,
+   "n_standards": 3
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "levofloxacin",
+   "n_both": 2403,
+   "n_lab": 3067,
+   "n_intermediate": 5,
+   "n_standards": 3
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "ciprofloxacin",
+   "n_both": 2203,
+   "n_lab": 2698,
+   "n_intermediate": 25,
+   "n_standards": 5
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "cefotaxime",
+   "n_both": 2112,
+   "n_lab": 6205,
+   "n_intermediate": 96,
+   "n_standards": 3
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "ciprofloxacin",
+   "n_both": 2061,
+   "n_lab": 4849,
+   "n_intermediate": 223,
+   "n_standards": 6
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "ampicillin",
+   "n_both": 2059,
+   "n_lab": 4893,
+   "n_intermediate": 2,
+   "n_standards": 7
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "trimethoprim/sulfamethoxazole",
+   "n_both": 2028,
+   "n_lab": 2451,
+   "n_intermediate": 0,
+   "n_standards": 5
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "nalidixic acid",
+   "n_both": 2017,
+   "n_lab": 2470,
+   "n_intermediate": 1,
+   "n_standards": 7
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "cefoxitin",
+   "n_both": 1979,
+   "n_lab": 2334,
+   "n_intermediate": 57,
+   "n_standards": 4
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "meropenem",
+   "n_both": 1925,
+   "n_lab": 2821,
+   "n_intermediate": 144,
+   "n_standards": 3
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "tetracycline",
+   "n_both": 1874,
+   "n_lab": 4666,
+   "n_intermediate": 16,
+   "n_standards": 7
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "gentamicin",
+   "n_both": 1849,
+   "n_lab": 4707,
+   "n_intermediate": 60,
+   "n_standards": 6
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "chloramphenicol",
+   "n_both": 1848,
+   "n_lab": 4665,
+   "n_intermediate": 19,
+   "n_standards": 7
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "azithromycin",
+   "n_both": 1817,
+   "n_lab": 4534,
+   "n_intermediate": 0,
+   "n_standards": 7
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "cefepime",
+   "n_both": 1746,
+   "n_lab": 5117,
+   "n_intermediate": 126,
+   "n_standards": 3
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "spectinomycin",
+   "n_both": 1726,
+   "n_lab": 5075,
+   "n_intermediate": 5,
+   "n_standards": 7
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "vancomycin",
+   "n_both": 1657,
+   "n_lab": 2466,
+   "n_intermediate": 0,
+   "n_standards": 3
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "linezolid",
+   "n_both": 1657,
+   "n_lab": 2088,
+   "n_intermediate": 1,
+   "n_standards": 3
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "ampicillin",
+   "n_both": 1638,
+   "n_lab": 4447,
+   "n_intermediate": 40,
+   "n_standards": 4
+  },
+  {
+   "species": "Streptococcus pneumoniae",
+   "taxon_id": "1313",
+   "antibiotic": "beta-lactam",
+   "n_both": 1490,
+   "n_lab": 3044,
+   "n_intermediate": 0,
+   "n_standards": 0
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "gentamicin",
+   "n_both": 1476,
+   "n_lab": 1929,
+   "n_intermediate": 107,
+   "n_standards": 4
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "streptomycin",
+   "n_both": 1474,
+   "n_lab": 4263,
+   "n_intermediate": 26,
+   "n_standards": 8
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "ceftazidime",
+   "n_both": 1445,
+   "n_lab": 2203,
+   "n_intermediate": 269,
+   "n_standards": 4
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "imipenem",
+   "n_both": 1431,
+   "n_lab": 1873,
+   "n_intermediate": 83,
+   "n_standards": 5
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "levofloxacin",
+   "n_both": 1405,
+   "n_lab": 1918,
+   "n_intermediate": 336,
+   "n_standards": 3
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "tobramycin",
+   "n_both": 1403,
+   "n_lab": 1590,
+   "n_intermediate": 120,
+   "n_standards": 3
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "ceftriaxone",
+   "n_both": 1386,
+   "n_lab": 1968,
+   "n_intermediate": 120,
+   "n_standards": 3
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "vancomycin",
+   "n_both": 1317,
+   "n_lab": 5142,
+   "n_intermediate": 1,
+   "n_standards": 6
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "vancomycin",
+   "n_both": 1305,
+   "n_lab": 4692,
+   "n_intermediate": 167,
+   "n_standards": 4
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "linezolid",
+   "n_both": 1288,
+   "n_lab": 2683,
+   "n_intermediate": 27,
+   "n_standards": 5
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "amikacin",
+   "n_both": 1235,
+   "n_lab": 1967,
+   "n_intermediate": 72,
+   "n_standards": 3
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "erythromycin",
+   "n_both": 1229,
+   "n_lab": 1610,
+   "n_intermediate": 146,
+   "n_standards": 3
+  },
+  {
+   "species": "Klebsiella pneumoniae",
+   "taxon_id": "573",
+   "antibiotic": "tigecycline",
+   "n_both": 1173,
+   "n_lab": 4291,
+   "n_intermediate": 313,
+   "n_standards": 4
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "tetracycline",
+   "n_both": 1173,
+   "n_lab": 1973,
+   "n_intermediate": 6,
+   "n_standards": 3
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "quinupristin/dalfopristin",
+   "n_both": 1132,
+   "n_lab": 1627,
+   "n_intermediate": 184,
+   "n_standards": 3
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "tigecycline",
+   "n_both": 1131,
+   "n_lab": 1626,
+   "n_intermediate": 0,
+   "n_standards": 3
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "ampicillin/sulbactam",
+   "n_both": 1118,
+   "n_lab": 1351,
+   "n_intermediate": 198,
+   "n_standards": 3
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "oxacillin",
+   "n_both": 1102,
+   "n_lab": 2965,
+   "n_intermediate": 3,
+   "n_standards": 3
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "trimethoprim/sulfamethoxazole",
+   "n_both": 1087,
+   "n_lab": 1408,
+   "n_intermediate": 32,
+   "n_standards": 5
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "meropenem",
+   "n_both": 1037,
+   "n_lab": 1872,
+   "n_intermediate": 99,
+   "n_standards": 4
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "teicoplanin",
+   "n_both": 1023,
+   "n_lab": 1515,
+   "n_intermediate": 43,
+   "n_standards": 3
+  },
+  {
+   "species": "Enterococcus faecium",
+   "taxon_id": "1352",
+   "antibiotic": "clindamycin",
+   "n_both": 1013,
+   "n_lab": 1013,
+   "n_intermediate": 0,
+   "n_standards": 1
+  },
+  {
+   "species": "Mycobacterium tuberculosis",
+   "taxon_id": "1773",
+   "antibiotic": "pyrazinamide",
+   "n_both": 1000,
+   "n_lab": 11724,
+   "n_intermediate": 2,
+   "n_standards": 3
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "ciprofloxacin",
+   "n_both": 965,
+   "n_lab": 4385,
+   "n_intermediate": 78,
+   "n_standards": 3
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "tetracycline",
+   "n_both": 962,
+   "n_lab": 1137,
+   "n_intermediate": 52,
+   "n_standards": 4
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "linezolid",
+   "n_both": 877,
+   "n_lab": 2721,
+   "n_intermediate": 0,
+   "n_standards": 3
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "tetracycline",
+   "n_both": 867,
+   "n_lab": 4025,
+   "n_intermediate": 64,
+   "n_standards": 5
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "erythromycin",
+   "n_both": 865,
+   "n_lab": 4388,
+   "n_intermediate": 9,
+   "n_standards": 5
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "rifampin",
+   "n_both": 861,
+   "n_lab": 3242,
+   "n_intermediate": 3,
+   "n_standards": 4
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "gentamicin",
+   "n_both": 859,
+   "n_lab": 1316,
+   "n_intermediate": 304,
+   "n_standards": 1
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "ceftazidime",
+   "n_both": 856,
+   "n_lab": 1691,
+   "n_intermediate": 95,
+   "n_standards": 4
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "gentamicin",
+   "n_both": 809,
+   "n_lab": 4397,
+   "n_intermediate": 76,
+   "n_standards": 5
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "clindamycin",
+   "n_both": 801,
+   "n_lab": 2971,
+   "n_intermediate": 8,
+   "n_standards": 4
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "ampicillin",
+   "n_both": 792,
+   "n_lab": 1211,
+   "n_intermediate": 0,
+   "n_standards": 3
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "trimethoprim/sulfamethoxazole",
+   "n_both": 787,
+   "n_lab": 2514,
+   "n_intermediate": 3,
+   "n_standards": 4
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "cefotaxime",
+   "n_both": 779,
+   "n_lab": 913,
+   "n_intermediate": 58,
+   "n_standards": 4
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "tetracycline",
+   "n_both": 718,
+   "n_lab": 736,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "erythromycin",
+   "n_both": 718,
+   "n_lab": 733,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "ciprofloxacin",
+   "n_both": 718,
+   "n_lab": 732,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "gentamicin",
+   "n_both": 718,
+   "n_lab": 731,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "nalidixic acid",
+   "n_both": 715,
+   "n_lab": 729,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "daptomycin",
+   "n_both": 701,
+   "n_lab": 2011,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "ciprofloxacin",
+   "n_both": 633,
+   "n_lab": 1550,
+   "n_intermediate": 67,
+   "n_standards": 5
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "tobramycin",
+   "n_both": 624,
+   "n_lab": 1430,
+   "n_intermediate": 10,
+   "n_standards": 3
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "amikacin",
+   "n_both": 613,
+   "n_lab": 1093,
+   "n_intermediate": 39,
+   "n_standards": 3
+  },
+  {
+   "species": "Acinetobacter baumannii",
+   "taxon_id": "470",
+   "antibiotic": "meropenem",
+   "n_both": 599,
+   "n_lab": 1150,
+   "n_intermediate": 58,
+   "n_standards": 4
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "levofloxacin",
+   "n_both": 585,
+   "n_lab": 1017,
+   "n_intermediate": 43,
+   "n_standards": 3
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "kanamycin",
+   "n_both": 541,
+   "n_lab": 3047,
+   "n_intermediate": 0,
+   "n_standards": 3
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "azithromycin",
+   "n_both": 479,
+   "n_lab": 494,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "clindamycin",
+   "n_both": 479,
+   "n_lab": 494,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "telithromycin",
+   "n_both": 476,
+   "n_lab": 491,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Campylobacter jejuni",
+   "taxon_id": "197",
+   "antibiotic": "florfenicol",
+   "n_both": 476,
+   "n_lab": 486,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "colistin",
+   "n_both": 472,
+   "n_lab": 896,
+   "n_intermediate": 1,
+   "n_standards": 2
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "cefpodoxime",
+   "n_both": 472,
+   "n_lab": 472,
+   "n_intermediate": 0,
+   "n_standards": 2
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "cefotaxime",
+   "n_both": 430,
+   "n_lab": 3017,
+   "n_intermediate": 5,
+   "n_standards": 5
+  },
+  {
+   "species": "Neisseria gonorrhoeae",
+   "taxon_id": "485",
+   "antibiotic": "ertapenem",
+   "n_both": 397,
+   "n_lab": 397,
+   "n_intermediate": 0,
+   "n_standards": 1
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "fusidic acid",
+   "n_both": 338,
+   "n_lab": 2667,
+   "n_intermediate": 0,
+   "n_standards": 3
+  },
+  {
+   "species": "Salmonella enterica",
+   "taxon_id": "28901",
+   "antibiotic": "meropenem",
+   "n_both": 313,
+   "n_lab": 2887,
+   "n_intermediate": 5,
+   "n_standards": 5
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "imipenem",
+   "n_both": 253,
+   "n_lab": 744,
+   "n_intermediate": 23,
+   "n_standards": 5
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "aztreonam",
+   "n_both": 245,
+   "n_lab": 679,
+   "n_intermediate": 29,
+   "n_standards": 3
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "piperacillin/tazobactam",
+   "n_both": 245,
+   "n_lab": 655,
+   "n_intermediate": 37,
+   "n_standards": 4
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "cefepime",
+   "n_both": 240,
+   "n_lab": 674,
+   "n_intermediate": 18,
+   "n_standards": 3
+  },
+  {
+   "species": "Pseudomonas aeruginosa",
+   "taxon_id": "287",
+   "antibiotic": "gentamicin",
+   "n_both": 229,
+   "n_lab": 663,
+   "n_intermediate": 15,
+   "n_standards": 4
+  },
+  {
+   "species": "Staphylococcus aureus",
+   "taxon_id": "1280",
+   "antibiotic": "penicillin",
+   "n_both": 201,
+   "n_lab": 2762,
+   "n_intermediate": 0,
+   "n_standards": 2
+  }
+ ],
+ "per_species": {
+  "Escherichia coli": {
+   "taxon_id": "562",
+   "n_antibiotics": 104,
+   "antibiotic_record_counts": {
+    "ciprofloxacin": 16741,
+    "ceftazidime": 16217,
+    "cefotaxime": 14883,
+    "piperacillin/tazobactam": 14375,
+    "gentamicin": 14220,
+    "meropenem": 13995,
+    "ampicillin": 12671,
+    "trimethoprim/sulfamethoxazole": 11613,
+    "cefuroxime": 11588,
+    "tigecycline": 8738,
+    "cefepime": 7153,
+    "imipenem": 6953,
+    "amikacin": 6526,
+    "amoxicillin/clavulanic acid": 6433,
+    "aztreonam": 5432,
+    "tobramycin": 5249,
+    "chloramphenicol": 4671,
+    "ceftriaxone": 4632,
+    "minocycline": 4254,
+    "colistin": 4213,
+    "cefoxitin": 3978,
+    "tetracycline": 3968,
+    "nalidixic acid": 3720,
+    "amoxicillin": 3703,
+    "levofloxacin": 3564,
+    "ampicillin/sulbactam": 3498,
+    "fosfomycin": 3134,
+    "cefpodoxime": 2961,
+    "ertapenem": 2778,
+    "cefotaxime/clavulanic acid": 2772,
+    "doripenem": 2708,
+    "cefotetan": 2555,
+    "ceftazidime/clavulanic acid": 2525,
+    "piperacillin": 2467,
+    "cefmetazole": 2464,
+    "tigecyklin": 2448,
+    "cefoperazone/sulbactam": 2429,
+    "cefozopran": 2429,
+    "amoxicillin_clavulanat": 1792,
+    "streptomycin": 1631,
+    "cefazolin": 1531,
+    "trimethoprim": 1508,
+    "azithromycin": 1328,
+    "cefpirom": 1144,
+    "doxycycline": 1111,
+    "sulfisoxazole": 1039,
+    "nitrofurantoin": 965,
+    "polymyxin B": 822,
+    "kanamycin": 771,
+    "ceftobiprole": 705,
+    "cephalothin": 676,
+    "ceftiofur": 528,
+    "norfloxacin": 524,
+    "amoxycillin_clavulanic_acid": 516,
+    "polymyxin_e": 516,
+    "tetracyklin": 514,
+    "sulfamethoxazole": 483,
+    "ceftazidime/avibactam": 449,
+    "cefalotin": 414,
+    "moxifloxacin": 292,
+    "temocillin": 237,
+    "sulfa": 232,
+    "ceftolozane/tazobactam": 226,
+    "erythromycin": 218,
+    "ticarcillin/clavulanic acid": 188,
+    "lincomycin": 184,
+    "oxytetracycline": 184,
+    "cefpodoxime_clavulanic_acid": 173,
+    "spectinomycin": 127,
+    "sulfamethoxazole/trimethoprim": 121,
+    "ceftaroline": 102,
+    "delafloxacin": 92,
+    "florfenicol": 88,
+    "rifampin": 80,
+    "penicillin": 71,
+    "carbenicillin": 70,
+    "apramycin": 43,
+    "neomycin": 36,
+    "ceftibuten": 35,
+    "cefepime_taniborbactam": 33,
+    "imipenem/relebactam": 33,
+    "naladixic_acid": 24,
+    "ofloxacin": 24,
+    "tigecyline": 24,
+    "beta-lactam": 13,
+    "cefotaxime/clavulanic acid\u00c2\u00a0": 11,
+    "cefquinome": 11,
+    "clarithromycin": 10,
+    "clindamycin": 10,
+    "publicatiion": 9,
+    "rifaximin": 9,
+    "spiramycin": 9,
+    "aztreonam/nacubactam": 3,
+    "ticarcillin": 2,
+    "aztreonam/avibactam": 1,
+    "cefalexin": 1,
+    "cephalexin": 1,
+    "daptomycin": 1,
+    "linezolid": 1,
+    "metronidazole": 1,
+    "netilmicin": 1,
+    "sulbactam": 1,
+    "teicoplanin": 1,
+    "vancomycin": 1
+   },
+   "profiled": {
+    "ciprofloxacin": {
+     "n_lab": 16741,
+     "n_with_mic": 10223,
+     "n_mic_mgL": 10112,
+     "n_with_category": 16465,
+     "n_both": 9836,
+     "standards": {
+      "EUCAST": 4649,
+      "CLSI": 4226,
+      "clsi": 135,
+      "CLSI M100-33rd": 61,
+      "EUCAST, CLSI": 43,
+      "CLSI, EUCAST": 35,
+      "eucast": 24,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8
+     },
+     "phenotypes": {
+      "Susceptible": 6654,
+      "Resistant": 2631,
+      "": 276,
+      "Intermediate": 148
+     }
+    },
+    "ceftazidime": {
+     "n_lab": 16217,
+     "n_with_mic": 9609,
+     "n_mic_mgL": 9509,
+     "n_with_category": 15917,
+     "n_both": 9209,
+     "standards": {
+      "EUCAST": 4950,
+      "CLSI": 3629,
+      "clsi": 87,
+      "CLSI M100-33rd": 61,
+      "eucast": 24,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8,
+      "SFM": 2
+     },
+     "phenotypes": {
+      "Susceptible": 6624,
+      "Resistant": 1223,
+      "Intermediate": 323,
+      "": 300
+     }
+    },
+    "cefotaxime": {
+     "n_lab": 14883,
+     "n_with_mic": 8863,
+     "n_mic_mgL": 8859,
+     "n_with_category": 14607,
+     "n_both": 8583,
+     "standards": {
+      "EUCAST": 4579,
+      "CLSI": 3091,
+      "clsi": 99,
+      "CLSI M100-33rd": 61,
+      "EUCAST, CLSI": 43,
+      "eucast": 24,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8,
+      "SFM": 2
+     },
+     "phenotypes": {
+      "Susceptible": 5518,
+      "Resistant": 1777,
+      "": 276,
+      "Intermediate": 94
+     }
+    },
+    "piperacillin/tazobactam": {
+     "n_lab": 14375,
+     "n_with_mic": 9163,
+     "n_mic_mgL": 9066,
+     "n_with_category": 14099,
+     "n_both": 8790,
+     "standards": {
+      "EUCAST": 3583,
+      "CLSI": 3168,
+      "clsi": 87,
+      "British Society of Antimicrobial Chemotherapy guidelines": 63,
+      "eucast": 24,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8,
+      "SFM": 2
+     },
+     "phenotypes": {
+      "Susceptible": 5902,
+      "Resistant": 505,
+      "": 276,
+      "Intermediate": 196
+     }
+    },
+    "gentamicin": {
+     "n_lab": 14220,
+     "n_with_mic": 7630,
+     "n_mic_mgL": 7521,
+     "n_with_category": 13944,
+     "n_both": 7245,
+     "standards": {
+      "EUCAST": 4979,
+      "CLSI": 4295,
+      "clsi": 135,
+      "eucast": 24,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8
+     },
+     "phenotypes": {
+      "Susceptible": 6924,
+      "Resistant": 1230,
+      "": 276,
+      "Intermediate": 201
+     }
+    },
+    "meropenem": {
+     "n_lab": 13995,
+     "n_with_mic": 8983,
+     "n_mic_mgL": 8885,
+     "n_with_category": 13719,
+     "n_both": 8609,
+     "standards": {
+      "EUCAST": 4323,
+      "CLSI": 4031,
+      "clsi": 123,
+      "CLSI M100-33rd": 61,
+      "EUCAST, CLSI": 43,
+      "eucast": 24,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8
+     },
+     "phenotypes": {
+      "Susceptible": 6603,
+      "": 276,
+      "Resistant": 100,
+      "Intermediate": 51
+     }
+    },
+    "ampicillin": {
+     "n_lab": 12671,
+     "n_with_mic": 5997,
+     "n_mic_mgL": 5889,
+     "n_with_category": 12584,
+     "n_both": 5802,
+     "standards": {
+      "EUCAST": 3864,
+      "CLSI": 1575,
+      "eucast": 952,
+      "clsi": 123,
+      "CLSI M100-33rd": 61,
+      "EUCAST, CLSI": 43,
+      "CLSI, EUCAST": 35,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8
+     },
+     "phenotypes": {
+      "Resistant": 4408,
+      "Susceptible": 2982,
+      "": 87,
+      "Intermediate": 13
+     }
+    },
+    "trimethoprim/sulfamethoxazole": {
+     "n_lab": 11613,
+     "n_with_mic": 7402,
+     "n_mic_mgL": 7290,
+     "n_with_category": 11337,
+     "n_both": 7014,
+     "standards": {
+      "CLSI": 4214,
+      "EUCAST": 2304,
+      "clsi": 123,
+      "EUCAST, CLSI": 43,
+      "CLSI, EUCAST": 35,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8
+     },
+     "phenotypes": {
+      "Susceptible": 2842,
+      "Resistant": 1903,
+      "": 276,
+      "Intermediate": 41
+     }
+    },
+    "cefuroxime": {
+     "n_lab": 11588,
+     "n_with_mic": 6520,
+     "n_mic_mgL": 6516,
+     "n_with_category": 11588,
+     "n_both": 6516,
+     "standards": {
+      "CLSI": 2431,
+      "EUCAST": 2198,
+      "EUCAST, CLSI": 43,
+      "eucast": 24,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8,
+      "SFM": 2
+     },
+     "phenotypes": {
+      "Susceptible": 4314,
+      "Resistant": 776,
+      "Intermediate": 11
+     }
+    },
+    "tigecycline": {
+     "n_lab": 8738,
+     "n_with_mic": 4469,
+     "n_mic_mgL": 4376,
+     "n_with_category": 8462,
+     "n_both": 4100,
+     "standards": {
+      "CLSI": 2819,
+      "EUCAST": 2572,
+      "CLSI M100-33rd": 61,
+      "eucast": 36,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8
+     },
+     "phenotypes": {
+      "Susceptible": 4473,
+      "": 276,
+      "Intermediate": 17,
+      "Resistant": 12
+     }
+    },
+    "cefepime": {
+     "n_lab": 7153,
+     "n_with_mic": 5557,
+     "n_mic_mgL": 5448,
+     "n_with_category": 7066,
+     "n_both": 5361,
+     "standards": {
+      "CLSI": 3795,
+      "EUCAST": 975,
+      "clsi": 99,
+      "eucast": 24,
+      "EUCAST and CLSI": 8,
+      "SFM": 2
+     },
+     "phenotypes": {
+      "Susceptible": 1431,
+      "Resistant": 496,
+      "Intermediate": 198,
+      "": 87,
+      "Susceptible-dose dependent": 1
+     }
+    },
+    "imipenem": {
+     "n_lab": 6953,
+     "n_with_mic": 4925,
+     "n_mic_mgL": 4796,
+     "n_with_category": 6677,
+     "n_both": 4520,
+     "standards": {
+      "CLSI": 3578,
+      "EUCAST": 541,
+      "clsi": 111,
+      "CLSI, EUCAST": 35,
+      "eucast": 24,
+      "EUCAST,CLSI": 12,
+      "EUCAST and CLSI": 8,
+      "SFM": 1
+     },
+     "phenotypes": {
+      "Susceptible": 2181,
+      "": 276,
+      "Resistant": 140,
+      "Intermediate": 38
+     }
+    },
+    "amikacin": {
+     "n_lab": 6526,
+     "n_with_mic": 5024,
+     "n_mic_mgL": 4916,
+     "n_with_category": 6250,
+     "n_both": 4640,
+     "standards": {
+      "CLSI": 3707,
+      "EUCAST": 1802,
+      "clsi": 123,
+      "CLSI M100-33rd": 61,
+      "eucast": 24,
+      "EUCAST and CLSI": 8
+     },
+     "phenotypes": {
+      "Susceptible": 3090,
+      "": 276,
+      "Intermediate": 97,
+      "Resistant": 96
+     }
+    },
+    "amoxicillin/clavulanic acid": {
+     "n_lab": 6433,
+     "n_with_mic": 3300,
+     "n_mic_mgL": 3292,
+     "n_with_category": 6433,
+     "n_both": 3292,
+     "standards": {
+      "EUCAST": 1631,
+      "CLSI": 1045,
+      "eucast": 952,
+      "EUCAST, CLSI": 43,
+      "clsi": 24,
+      "SFM": 2
+     },
+     "phenotypes": {
+      "Susceptible": 2940,
+      "Resistant": 1484,
+      "Intermediate": 94
+     }
+    }
+   }
+  },
+  "Klebsiella pneumoniae": {
+   "taxon_id": "573",
+   "n_antibiotics": 94,
+   "antibiotic_record_counts": {
+    "meropenem": 9618,
+    "gentamicin": 8801,
+    "ciprofloxacin": 8701,
+    "ceftazidime": 7558,
+    "amikacin": 7171,
+    "trimethoprim/sulfamethoxazole": 6340,
+    "imipenem": 5916,
+    "cefepime": 5834,
+    "cefoxitin": 5668,
+    "ceftriaxone": 5503,
+    "piperacillin/tazobactam": 5321,
+    "ampicillin": 5278,
+    "aztreonam": 4619,
+    "tigecycline": 4291,
+    "colistin": 4166,
+    "ertapenem": 4121,
+    "tobramycin": 3859,
+    "cefotaxime": 3749,
+    "cefazolin": 3561,
+    "levofloxacin": 3406,
+    "tetracycline": 3382,
+    "cefuroxime": 3294,
+    "ampicillin/sulbactam": 3036,
+    "amoxicillin/clavulanic acid": 2221,
+    "doripenem": 1974,
+    "nitrofurantoin": 1878,
+    "polymyxin B": 1637,
+    "fosfomycin": 911,
+    "chloramphenicol": 772,
+    "cefalotin": 715,
+    "tazobactam/piperacillin": 658,
+    "ceftazidime/avibactam": 647,
+    "minocycline": 582,
+    "extended spectrum beta lactamase": 451,
+    "piperacilin_tazobactam": 421,
+    "cefpodoxime": 417,
+    "cefotetan": 361,
+    "cefotaxime/clavulanic acid": 314,
+    "ceftazidime/clavulanic acid": 305,
+    "cefoperazone/sulbactam": 293,
+    "trimethoprim": 287,
+    "piperacillin": 270,
+    "amoxicillin": 248,
+    "trimethoprim/sulfobactam": 248,
+    "ticarcillin/clavulanic acid": 233,
+    "cefpodoxime_clavulanic_acid": 227,
+    "nalidixic acid": 224,
+    "norfloxacin": 213,
+    "cefmetazole": 166,
+    "cefozopran": 166,
+    "doxycycline": 157,
+    "nitrofuran": 147,
+    "aminogycosides": 145,
+    "beta-lactam": 145,
+    "fluoroquinolones": 145,
+    "trimotheprim": 145,
+    "temocillin": 139,
+    "sulfamethoxazole/trimethoprim": 137,
+    "cefpiroma": 118,
+    "streptomycin": 100,
+    "erythromycin": 99,
+    "rifampin": 99,
+    "carbenicillin": 97,
+    "kanamycin": 97,
+    "cefoperazone": 92,
+    "ceftolozane/tazobactam": 84,
+    "aztreonam/nacubactam": 81,
+    "penicillin": 75,
+    "ofloxacin": 74,
+    "ceftriaxone/cefpodoxime": 60,
+    "meropenem/vaborbactam": 56,
+    "spectinomycin": 55,
+    "neomycin": 53,
+    "cefiderocol": 48,
+    "amoxicilin/clavulanate_acid": 39,
+    "cefepime_taniborbactam": 32,
+    "imipenem/relebactam": 32,
+    "florfenicol": 30,
+    "aztreonam/avibactam": 27,
+    "trimethoprim_sulfonamide": 27,
+    "ceftaroline": 25,
+    "cephalothin": 23,
+    "moxifloxacin": 11,
+    "azithromycin": 5,
+    "cefalexin": 3,
+    "sulbactam": 3,
+    "sulfamethoxazole": 3,
+    "clarithromycin": 2,
+    "daptomycin": 2,
+    "linezolid": 2,
+    "metronidazole": 2,
+    "teicoplanin": 2,
+    "vancomycin": 2,
+    "clindamycin": 1
+   },
+   "profiled": {
+    "meropenem": {
+     "n_lab": 9618,
+     "n_with_mic": 6026,
+     "n_mic_mgL": 6020,
+     "n_with_category": 8398,
+     "n_both": 4800,
+     "standards": {
+      "CLSI": 5898,
+      "EUCAST": 1541,
+      "clsi": 471,
+      "EUCAST,CLSI": 4,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3349,
+      "Resistant": 2812,
+      "": 1220,
+      "Intermediate": 224
+     }
+    },
+    "gentamicin": {
+     "n_lab": 8801,
+     "n_with_mic": 4747,
+     "n_mic_mgL": 4741,
+     "n_with_category": 7395,
+     "n_both": 3335,
+     "standards": {
+      "CLSI": 4751,
+      "EUCAST": 1763,
+      "clsi": 471,
+      "eucast": 209,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 62,
+      "EUCAST,CLSI": 4
+     },
+     "phenotypes": {
+      "Susceptible": 3924,
+      "Resistant": 2667,
+      "": 1406,
+      "Intermediate": 214
+     }
+    },
+    "ciprofloxacin": {
+     "n_lab": 8701,
+     "n_with_mic": 4817,
+     "n_mic_mgL": 4785,
+     "n_with_category": 7307,
+     "n_both": 3391,
+     "standards": {
+      "CLSI": 4713,
+      "EUCAST": 1620,
+      "clsi": 471,
+      "eucast": 209,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 60,
+      "CLSI, EUCAST": 49,
+      "EUCAST,CLSI": 4,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Resistant": 4341,
+      "Susceptible": 1798,
+      "": 1394,
+      "Intermediate": 161
+     }
+    },
+    "ceftazidime": {
+     "n_lab": 7558,
+     "n_with_mic": 4533,
+     "n_mic_mgL": 4527,
+     "n_with_category": 6204,
+     "n_both": 3173,
+     "standards": {
+      "CLSI": 4379,
+      "EUCAST": 1363,
+      "clsi": 471,
+      "EUCAST,CLSI": 4,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Resistant": 3951,
+      "Susceptible": 1519,
+      "": 1354,
+      "Intermediate": 125
+     }
+    },
+    "amikacin": {
+     "n_lab": 7171,
+     "n_with_mic": 4167,
+     "n_mic_mgL": 4161,
+     "n_with_category": 6158,
+     "n_both": 3148,
+     "standards": {
+      "CLSI": 4263,
+      "EUCAST": 769,
+      "clsi": 471,
+      "eucast": 209,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3813,
+      "Resistant": 1348,
+      "": 1013,
+      "Intermediate": 597
+     }
+    },
+    "trimethoprim/sulfamethoxazole": {
+     "n_lab": 6340,
+     "n_with_mic": 3096,
+     "n_mic_mgL": 3073,
+     "n_with_category": 5716,
+     "n_both": 2449,
+     "standards": {
+      "CLSI": 3469,
+      "EUCAST": 1123,
+      "clsi": 471,
+      "eucast": 209,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 63,
+      "CLSI, EUCAST": 49,
+      "EUCAST,CLSI": 4
+     },
+     "phenotypes": {
+      "Resistant": 3849,
+      "Susceptible": 1537,
+      "": 624,
+      "Intermediate": 46
+     }
+    },
+    "imipenem": {
+     "n_lab": 5916,
+     "n_with_mic": 3746,
+     "n_mic_mgL": 3708,
+     "n_with_category": 4976,
+     "n_both": 2768,
+     "standards": {
+      "CLSI": 3749,
+      "EUCAST": 727,
+      "clsi": 471,
+      "CLSI, EUCAST": 49,
+      "EUCAST,CLSI": 4
+     },
+     "phenotypes": {
+      "Resistant": 2092,
+      "Susceptible": 2045,
+      "": 940,
+      "Intermediate": 157
+     }
+    },
+    "cefepime": {
+     "n_lab": 5834,
+     "n_with_mic": 3622,
+     "n_mic_mgL": 3617,
+     "n_with_category": 5032,
+     "n_both": 2815,
+     "standards": {
+      "CLSI": 4025,
+      "clsi": 471,
+      "EUCAST": 262
+     },
+     "phenotypes": {
+      "Resistant": 2500,
+      "Susceptible": 1565,
+      "": 802,
+      "Intermediate": 262
+     }
+    },
+    "cefoxitin": {
+     "n_lab": 5668,
+     "n_with_mic": 3620,
+     "n_mic_mgL": 3620,
+     "n_with_category": 4871,
+     "n_both": 2823,
+     "standards": {
+      "CLSI": 3640,
+      "EUCAST": 733,
+      "clsi": 469
+     },
+     "phenotypes": {
+      "Resistant": 2607,
+      "Susceptible": 1583,
+      "": 797,
+      "Intermediate": 286
+     }
+    },
+    "ceftriaxone": {
+     "n_lab": 5503,
+     "n_with_mic": 3233,
+     "n_mic_mgL": 3227,
+     "n_with_category": 4685,
+     "n_both": 2409,
+     "standards": {
+      "CLSI": 3823,
+      "clsi": 471,
+      "EUCAST": 194
+     },
+     "phenotypes": {
+      "Resistant": 3360,
+      "Susceptible": 964,
+      "": 818,
+      "Intermediate": 72
+     }
+    },
+    "piperacillin/tazobactam": {
+     "n_lab": 5321,
+     "n_with_mic": 3336,
+     "n_mic_mgL": 3336,
+     "n_with_category": 4711,
+     "n_both": 2726,
+     "standards": {
+      "CLSI": 3014,
+      "EUCAST": 700,
+      "clsi": 471,
+      "EUCAST,CLSI": 4
+     },
+     "phenotypes": {
+      "Resistant": 2602,
+      "Susceptible": 1277,
+      "": 610,
+      "Intermediate": 284
+     }
+    },
+    "ampicillin": {
+     "n_lab": 5278,
+     "n_with_mic": 3076,
+     "n_mic_mgL": 3069,
+     "n_with_category": 4800,
+     "n_both": 2591,
+     "standards": {
+      "CLSI": 2914,
+      "clsi": 471,
+      "EUCAST": 406,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 63,
+      "CLSI, EUCAST": 49,
+      "EUCAST,CLSI": 4,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Resistant": 4622,
+      "": 478,
+      "Intermediate": 108,
+      "Susceptible": 20
+     }
+    },
+    "aztreonam": {
+     "n_lab": 4619,
+     "n_with_mic": 3406,
+     "n_mic_mgL": 3400,
+     "n_with_category": 4006,
+     "n_both": 2787,
+     "standards": {
+      "CLSI": 2665,
+      "clsi": 471,
+      "EUCAST": 268
+     },
+     "phenotypes": {
+      "Resistant": 2929,
+      "Susceptible": 811,
+      "": 613,
+      "Intermediate": 69
+     }
+    },
+    "tigecycline": {
+     "n_lab": 4291,
+     "n_with_mic": 2342,
+     "n_mic_mgL": 2319,
+     "n_with_category": 3145,
+     "n_both": 1173,
+     "standards": {
+      "CLSI": 1472,
+      "EUCAST": 1034,
+      "EUCAST,CLSI": 4,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 1639,
+      "": 1146,
+      "Resistant": 491,
+      "Intermediate": 313
+     }
+    }
+   }
+  },
+  "Salmonella enterica": {
+   "taxon_id": "28901",
+   "n_antibiotics": 63,
+   "antibiotic_record_counts": {
+    "ampicillin": 4893,
+    "ciprofloxacin": 4849,
+    "gentamicin": 4707,
+    "tetracycline": 4666,
+    "chloramphenicol": 4665,
+    "azithromycin": 4534,
+    "streptomycin": 4263,
+    "kanamycin": 3047,
+    "cefotaxime": 3017,
+    "meropenem": 2887,
+    "nalidixic acid": 2470,
+    "trimethoprim/sulfamethoxazole": 2451,
+    "cefoxitin": 2334,
+    "trimethoprim": 2214,
+    "spectinomycin": 2160,
+    "sulfathiazole": 2135,
+    "sulfisoxazole": 1800,
+    "amoxicillin/clavulanic acid": 1795,
+    "ceftriaxone": 1729,
+    "ceftiofur": 1700,
+    "imipenem": 699,
+    "ceftazidime": 649,
+    "ampicillin/sulbactam": 407,
+    "cefazolin": 404,
+    "sulfonamides": 388,
+    "colistin": 362,
+    "levofloxacin": 174,
+    "cefepime": 173,
+    "amikacin": 169,
+    "aztreonam": 154,
+    "amoxycillin_clavulanic_acid": 143,
+    "doxycycline": 143,
+    "minocycline": 143,
+    "polymyxin B": 143,
+    "polymyxin_e": 143,
+    "florfenicol": 67,
+    "neomycin": 66,
+    "sulfamethoxazole": 51,
+    "fosfomycin": 47,
+    "chlortetracycline": 42,
+    "clindamycin": 42,
+    "enrofloxacin": 42,
+    "oxytetracycline": 42,
+    "penicillin": 42,
+    "tiamulin": 42,
+    "tilmicosin": 42,
+    "tylosin": 42,
+    "sulphadimethoxine": 41,
+    "ertapenem": 35,
+    "amoxicillin": 28,
+    "apramycin": 25,
+    "tigecycline": 24,
+    "cephalothin": 22,
+    "cefpodoxime": 20,
+    "tobramycin": 20,
+    "cefuroxime": 7,
+    "piperacillin/tazobactam": 4,
+    "sulfamethoxazole/trimethoprim": 4,
+    "cefoperazone/sulbactam": 3,
+    "ceftazidime/avibactam": 3,
+    "nitrofurantoin": 3,
+    "pefloxacin": 3,
+    "ticarcillin/clavulanic acid": 1
+   },
+   "profiled": {
+    "ampicillin": {
+     "n_lab": 4893,
+     "n_with_mic": 2059,
+     "n_mic_mgL": 2059,
+     "n_with_category": 4893,
+     "n_both": 2059,
+     "standards": {
+      "CLSI": 4004,
+      "EUCAST": 336,
+      "CLSI, EUCAST": 251,
+      "clsi": 218,
+      "CLSI, NARMS": 71,
+      "CLSI criteria and NARMS breakpoints (described in the NARMS 2012-2013 Integrated Report)": 10,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2702,
+      "Resistant": 1575,
+      "Intermediate": 2
+     }
+    },
+    "ciprofloxacin": {
+     "n_lab": 4849,
+     "n_with_mic": 2061,
+     "n_mic_mgL": 2061,
+     "n_with_category": 4849,
+     "n_both": 2061,
+     "standards": {
+      "CLSI": 3960,
+      "EUCAST": 392,
+      "CLSI, EUCAST": 251,
+      "clsi": 218,
+      "CLSI M100-33rd": 3,
+      "CLSI, NARMS": 2
+     },
+     "phenotypes": {
+      "Susceptible": 3517,
+      "Resistant": 464,
+      "Intermediate": 223
+     }
+    },
+    "gentamicin": {
+     "n_lab": 4707,
+     "n_with_mic": 1849,
+     "n_mic_mgL": 1849,
+     "n_with_category": 4707,
+     "n_both": 1849,
+     "standards": {
+      "CLSI": 3985,
+      "CLSI, EUCAST": 251,
+      "clsi": 218,
+      "EUCAST": 172,
+      "CLSI, NARMS": 71,
+      "CLSI criteria and NARMS breakpoints (described in the NARMS 2012-2013 Integrated Report)": 10
+     },
+     "phenotypes": {
+      "Susceptible": 3761,
+      "Resistant": 436,
+      "Intermediate": 60
+     }
+    },
+    "tetracycline": {
+     "n_lab": 4666,
+     "n_with_mic": 1874,
+     "n_mic_mgL": 1874,
+     "n_with_category": 4666,
+     "n_both": 1874,
+     "standards": {
+      "CLSI": 3941,
+      "CLSI, EUCAST": 251,
+      "clsi": 218,
+      "EUCAST": 172,
+      "CLSI, NARMS": 71,
+      "CLSI criteria and NARMS breakpoints (described in the NARMS 2012-2013 Integrated Report)": 10,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2620,
+      "Resistant": 1580,
+      "Intermediate": 16
+     }
+    },
+    "chloramphenicol": {
+     "n_lab": 4665,
+     "n_with_mic": 1849,
+     "n_mic_mgL": 1848,
+     "n_with_category": 4665,
+     "n_both": 1848,
+     "standards": {
+      "CLSI": 3942,
+      "CLSI, EUCAST": 251,
+      "clsi": 218,
+      "EUCAST": 170,
+      "CLSI, NARMS": 71,
+      "CLSI criteria and NARMS breakpoints (described in the NARMS 2012-2013 Integrated Report)": 10,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3582,
+      "Resistant": 615,
+      "Intermediate": 19
+     }
+    },
+    "azithromycin": {
+     "n_lab": 4534,
+     "n_with_mic": 1827,
+     "n_mic_mgL": 1827,
+     "n_with_category": 4524,
+     "n_both": 1817,
+     "standards": {
+      "CLSI": 2846,
+      "CLSI, EUCAST": 251,
+      "NARMS": 233,
+      "EUCAST": 140,
+      "European Food Safety Authority (EFSA)": 23,
+      "CLSI M100-33rd": 3,
+      "CLSI, NARMS": 2
+     },
+     "phenotypes": {
+      "Susceptible": 3845,
+      "Resistant": 258,
+      "": 10
+     }
+    },
+    "streptomycin": {
+     "n_lab": 4263,
+     "n_with_mic": 1474,
+     "n_mic_mgL": 1474,
+     "n_with_category": 4263,
+     "n_both": 1474,
+     "standards": {
+      "CLSI": 2545,
+      "CLSI, EUCAST": 251,
+      "NARMS": 233,
+      "clsi": 218,
+      "EUCAST": 137,
+      "CLSI, NARMS": 71,
+      "CLSI criteria and NARMS breakpoints (described in the NARMS 2012-2013 Integrated Report)": 10,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2880,
+      "Resistant": 1044,
+      "Intermediate": 26
+     }
+    },
+    "kanamycin": {
+     "n_lab": 3047,
+     "n_with_mic": 541,
+     "n_mic_mgL": 541,
+     "n_with_category": 3047,
+     "n_both": 541,
+     "standards": {
+      "CLSI": 2841,
+      "EUCAST": 137,
+      "CLSI, NARMS": 69
+     },
+     "phenotypes": {
+      "Susceptible": 2761,
+      "Resistant": 245
+     }
+    },
+    "cefotaxime": {
+     "n_lab": 3017,
+     "n_with_mic": 430,
+     "n_mic_mgL": 430,
+     "n_with_category": 3017,
+     "n_both": 430,
+     "standards": {
+      "CLSI": 2583,
+      "CLSI, EUCAST": 251,
+      "EUCAST": 170,
+      "CLSI criteria and NARMS breakpoints (described in the NARMS 2012-2013 Integrated Report)": 10,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2386,
+      "Resistant": 462,
+      "Intermediate": 5
+     }
+    },
+    "meropenem": {
+     "n_lab": 2887,
+     "n_with_mic": 313,
+     "n_mic_mgL": 313,
+     "n_with_category": 2887,
+     "n_both": 313,
+     "standards": {
+      "CLSI": 2323,
+      "CLSI, EUCAST": 251,
+      "EUCAST": 171,
+      "clsi": 116,
+      "CLSI M100-33rd": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2576,
+      "Intermediate": 5,
+      "Resistant": 2
+     }
+    },
+    "nalidixic acid": {
+     "n_lab": 2470,
+     "n_with_mic": 2019,
+     "n_mic_mgL": 2017,
+     "n_with_category": 2470,
+     "n_both": 2017,
+     "standards": {
+      "CLSI": 1651,
+      "EUCAST": 335,
+      "CLSI, EUCAST": 251,
+      "clsi": 218,
+      "CLSI criteria and NARMS breakpoints (described in the NARMS 2012-2013 Integrated Report)": 10,
+      "CLSI M100-33rd": 3,
+      "CLSI, NARMS": 2
+     },
+     "phenotypes": {
+      "Susceptible": 1364,
+      "Resistant": 492,
+      "Intermediate": 1
+     }
+    },
+    "trimethoprim/sulfamethoxazole": {
+     "n_lab": 2451,
+     "n_with_mic": 2028,
+     "n_mic_mgL": 2028,
+     "n_with_category": 2451,
+     "n_both": 2028,
+     "standards": {
+      "CLSI": 1822,
+      "EUCAST": 330,
+      "clsi": 218,
+      "CLSI, NARMS": 71,
+      "CLSI criteria and NARMS breakpoints (described in the NARMS 2012-2013 Integrated Report)": 10
+     },
+     "phenotypes": {
+      "Susceptible": 1552,
+      "Resistant": 285
+     }
+    },
+    "cefoxitin": {
+     "n_lab": 2334,
+     "n_with_mic": 1979,
+     "n_mic_mgL": 1979,
+     "n_with_category": 2334,
+     "n_both": 1979,
+     "standards": {
+      "CLSI": 1740,
+      "EUCAST": 305,
+      "clsi": 218,
+      "CLSI, NARMS": 71
+     },
+     "phenotypes": {
+      "Susceptible": 1509,
+      "Resistant": 182,
+      "Intermediate": 57
+     }
+    },
+    "trimethoprim": {
+     "n_lab": 2214,
+     "n_with_mic": 56,
+     "n_mic_mgL": 56,
+     "n_with_category": 2214,
+     "n_both": 56,
+     "standards": {
+      "CLSI": 2180,
+      "EUCAST": 34
+     },
+     "phenotypes": {
+      "Susceptible": 2036,
+      "Resistant": 150
+     }
+    }
+   }
+  },
+  "Staphylococcus aureus": {
+   "taxon_id": "1280",
+   "n_antibiotics": 78,
+   "antibiotic_record_counts": {
+    "vancomycin": 4692,
+    "gentamicin": 4397,
+    "erythromycin": 4388,
+    "ciprofloxacin": 4385,
+    "tetracycline": 4025,
+    "rifampin": 3242,
+    "clindamycin": 2971,
+    "oxacillin": 2965,
+    "penicillin": 2762,
+    "linezolid": 2721,
+    "fusidic acid": 2667,
+    "cefoxitin": 2524,
+    "trimethoprim/sulfamethoxazole": 2514,
+    "daptomycin": 2011,
+    "mupirocin": 1936,
+    "chloramphenicol": 1654,
+    "methicillin": 1440,
+    "levofloxacin": 958,
+    "tigecycline": 919,
+    "moxifloxacin": 896,
+    "benzylpenicillin": 656,
+    "nitrofurantoin": 654,
+    "azithromycin": 648,
+    "trimethoprim": 642,
+    "teicoplanin": 620,
+    "clarithromycin": 610,
+    "amoxicillin/clavulanic acid": 601,
+    "quinupristin/dalfopristin": 597,
+    "ampicillin/sulbactam": 594,
+    "imipenem": 593,
+    "meropenem": 593,
+    "cefotaxime": 592,
+    "cefaclor": 583,
+    "cefepime": 583,
+    "cefixime": 583,
+    "ceftazidime": 583,
+    "piperacillin": 583,
+    "piperacillin/tazobactam": 583,
+    "ofloxacin": 485,
+    "fosfomycin": 379,
+    "penicillin/clavulanic_acid": 293,
+    "phosphomycin": 248,
+    "kanamycin": 194,
+    "tobramycin": 183,
+    "minocycline": 122,
+    "neomycin": 111,
+    "ceftarolin": 87,
+    "ceftaroline": 84,
+    "cefovecin": 75,
+    "ceftiofur": 75,
+    "enrofloxacin": 75,
+    "marbofloxacin": 75,
+    "doxycyclin": 66,
+    "trimethoprim/sulfamethoxazol": 66,
+    "norfloxacin": 54,
+    "telavancin": 54,
+    "cefazolin": 53,
+    "doxycycline": 51,
+    "florfenicol": 40,
+    "streptomycin": 40,
+    "tiamulin": 40,
+    "ampicillin": 14,
+    "cefalothin": 9,
+    "cefoperazone": 9,
+    "cefpodoxime": 9,
+    "cefquinome": 9,
+    "ceftriaxone": 9,
+    "pirlimycin": 9,
+    "tilmicosin": 9,
+    "tulathromycin": 9,
+    "tylosin tartrate": 9,
+    "arbekacin": 3,
+    "biapenem": 3,
+    "doripenem": 3,
+    "nafcillin": 3,
+    "sulfamethoxazole/trimethoprim": 3,
+    "tedizolid": 3,
+    "dicloxacillin": 1
+   },
+   "profiled": {
+    "vancomycin": {
+     "n_lab": 4692,
+     "n_with_mic": 2525,
+     "n_mic_mgL": 2450,
+     "n_with_category": 3547,
+     "n_both": 1305,
+     "standards": {
+      "CLSI": 1766,
+      "EUCAST": 645,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 45,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3035,
+      "": 1145,
+      "Intermediate": 167,
+      "Resistant": 57
+     }
+    },
+    "gentamicin": {
+     "n_lab": 4397,
+     "n_with_mic": 985,
+     "n_mic_mgL": 910,
+     "n_with_category": 4296,
+     "n_both": 809,
+     "standards": {
+      "CLSI": 1667,
+      "EUCAST": 1296,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 45,
+      "eucast": 33,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3616,
+      "Resistant": 466,
+      "": 101,
+      "Intermediate": 76
+     }
+    },
+    "erythromycin": {
+     "n_lab": 4388,
+     "n_with_mic": 985,
+     "n_mic_mgL": 910,
+     "n_with_category": 4343,
+     "n_both": 865,
+     "standards": {
+      "CLSI": 1682,
+      "EUCAST": 1292,
+      "eucast": 33,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 25,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2485,
+      "Resistant": 1708,
+      "": 45,
+      "Intermediate": 9
+     }
+    },
+    "ciprofloxacin": {
+     "n_lab": 4385,
+     "n_with_mic": 974,
+     "n_mic_mgL": 974,
+     "n_with_category": 4376,
+     "n_both": 965,
+     "standards": {
+      "CLSI": 2134,
+      "EUCAST": 1211,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 45
+     },
+     "phenotypes": {
+      "Susceptible": 2346,
+      "Resistant": 1686,
+      "Intermediate": 78,
+      "": 9
+     }
+    },
+    "tetracycline": {
+     "n_lab": 4025,
+     "n_with_mic": 911,
+     "n_mic_mgL": 910,
+     "n_with_category": 3982,
+     "n_both": 867,
+     "standards": {
+      "CLSI": 1624,
+      "EUCAST": 1291,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 45,
+      "eucast": 33,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3180,
+      "Resistant": 600,
+      "Intermediate": 64,
+      "": 43
+     }
+    },
+    "rifampin": {
+     "n_lab": 3242,
+     "n_with_mic": 1006,
+     "n_mic_mgL": 876,
+     "n_with_category": 3227,
+     "n_both": 861,
+     "standards": {
+      "EUCAST": 1291,
+      "CLSI": 834,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 45,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3028,
+      "Resistant": 58,
+      "": 15,
+      "Intermediate": 3
+     }
+    },
+    "clindamycin": {
+     "n_lab": 2971,
+     "n_with_mic": 988,
+     "n_mic_mgL": 913,
+     "n_with_category": 2859,
+     "n_both": 801,
+     "standards": {
+      "CLSI": 1686,
+      "EUCAST": 578,
+      "eucast": 33,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 1764,
+      "Resistant": 937,
+      "": 112,
+      "Ri": 9,
+      "Intermediate": 8
+     }
+    },
+    "oxacillin": {
+     "n_lab": 2965,
+     "n_with_mic": 1323,
+     "n_mic_mgL": 1148,
+     "n_with_category": 2919,
+     "n_both": 1102,
+     "standards": {
+      "CLSI": 1660,
+      "EUCAST": 818,
+      "clsi": 63
+     },
+     "phenotypes": {
+      "Resistant": 1534,
+      "Susceptible": 1108,
+      "": 46,
+      "Intermediate": 3
+     }
+    },
+    "penicillin": {
+     "n_lab": 2762,
+     "n_with_mic": 547,
+     "n_mic_mgL": 494,
+     "n_with_category": 2469,
+     "n_both": 201,
+     "standards": {
+      "CLSI": 704,
+      "EUCAST": 476
+     },
+     "phenotypes": {
+      "Resistant": 2138,
+      "": 293,
+      "Susceptible": 267
+     }
+    },
+    "linezolid": {
+     "n_lab": 2721,
+     "n_with_mic": 939,
+     "n_mic_mgL": 886,
+     "n_with_category": 2712,
+     "n_both": 877,
+     "standards": {
+      "CLSI": 1388,
+      "EUCAST": 1265,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2556,
+      "": 9,
+      "Resistant": 9
+     }
+    },
+    "fusidic acid": {
+     "n_lab": 2667,
+     "n_with_mic": 338,
+     "n_mic_mgL": 338,
+     "n_with_category": 2667,
+     "n_both": 338,
+     "standards": {
+      "EUCAST": 1383,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 45,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2080,
+      "Resistant": 350
+     }
+    },
+    "cefoxitin": {
+     "n_lab": 2524,
+     "n_with_mic": 274,
+     "n_mic_mgL": 144,
+     "n_with_category": 2515,
+     "n_both": 135,
+     "standards": {
+      "EUCAST": 1117,
+      "CLSI": 983,
+      "clsi": 60,
+      "British Society for Antimicrobial Chemotherapy (BSAC)": 45
+     },
+     "phenotypes": {
+      "Resistant": 1536,
+      "Susceptible": 845,
+      "": 9
+     }
+    },
+    "trimethoprim/sulfamethoxazole": {
+     "n_lab": 2514,
+     "n_with_mic": 871,
+     "n_mic_mgL": 796,
+     "n_with_category": 2505,
+     "n_both": 787,
+     "standards": {
+      "CLSI": 1679,
+      "EUCAST": 479,
+      "clsi": 19,
+      "French Committee for Antimicrobial Susceptibility Testing": 3
+     },
+     "phenotypes": {
+      "Susceptible": 1962,
+      "Resistant": 383,
+      "": 9,
+      "Intermediate": 3
+     }
+    },
+    "daptomycin": {
+     "n_lab": 2011,
+     "n_with_mic": 701,
+     "n_mic_mgL": 701,
+     "n_with_category": 2011,
+     "n_both": 701,
+     "standards": {
+      "EUCAST": 1261,
+      "CLSI": 723
+     },
+     "phenotypes": {
+      "Susceptible": 1172,
+      "Resistant": 358,
+      "Nonsusceptible": 18
+     }
+    }
+   }
+  },
+  "Pseudomonas aeruginosa": {
+   "taxon_id": "287",
+   "n_antibiotics": 75,
+   "antibiotic_record_counts": {
+    "meropenem": 1872,
+    "ceftazidime": 1691,
+    "ciprofloxacin": 1550,
+    "tobramycin": 1430,
+    "amikacin": 1093,
+    "levofloxacin": 1017,
+    "colistin": 896,
+    "imipenem": 744,
+    "aztreonam": 679,
+    "cefepime": 674,
+    "gentamicin": 663,
+    "piperacillin/tazobactam": 655,
+    "doripenem": 474,
+    "piperacillin": 399,
+    "cefozopran": 374,
+    "flomoxef": 373,
+    "ceftazidime/avibactam": 318,
+    "ceftolozane/tazobactam": 265,
+    "cefiderocol": 222,
+    "ampicillin": 148,
+    "trimethoprim/sulfamethoxazole": 126,
+    "polymyxin B": 123,
+    "tetracycline": 119,
+    "chloramphenicol": 89,
+    "erythromycin": 82,
+    "nalidixic acid": 82,
+    "penicillin": 82,
+    "carbenicillin": 80,
+    "doxycycline": 79,
+    "kanamycin": 79,
+    "rifampin": 76,
+    "streptomycin": 75,
+    "neomycin": 67,
+    "ceftriaxone": 48,
+    "spectinomycin": 48,
+    "cefoxitin": 37,
+    "ertapenem": 36,
+    "tigecycline": 35,
+    "ampicillin/sulbactam": 34,
+    "cefazolin": 31,
+    "fosfomycin": 30,
+    "cefuroxime": 22,
+    "cefpodoxime": 21,
+    "cephalothin": 21,
+    "ticarcillin/clavulanic acid": 21,
+    "amoxicillin/clavulanic acid": 17,
+    "cefotaxime": 16,
+    "azithromycin": 7,
+    "sulfisoxazole": 6,
+    "moxifloxacin": 4,
+    "nitrofurantoin": 3,
+    "beta-lactam": 2,
+    "clindamycin": 2,
+    "ticarcillin-clavulanate": 2,
+    "amoxicillin": 1,
+    "cefoperazone/sulbactam": 1,
+    "ceftaroline": 1,
+    "ceftiofur": 1,
+    "chlortetracycline": 1,
+    "clarithromycin": 1,
+    "danofloxacin": 1,
+    "daptomycin": 1,
+    "enrofloxacin": 1,
+    "florfenicol": 1,
+    "linezolid": 1,
+    "metronidazole": 1,
+    "minocycline": 1,
+    "oxytetracycline": 1,
+    "sulfadimethoxine": 1,
+    "teicoplanin": 1,
+    "tiamulin": 1,
+    "tilmicosin": 1,
+    "tulathromycin": 1,
+    "tylosin": 1,
+    "vancomycin": 1
+   },
+   "profiled": {
+    "meropenem": {
+     "n_lab": 1872,
+     "n_with_mic": 1434,
+     "n_mic_mgL": 1411,
+     "n_with_category": 1498,
+     "n_both": 1037,
+     "standards": {
+      "CLSI": 1806,
+      "EUCAST": 22,
+      "clsi": 9,
+      "EUCAST,CLSI": 1
+     },
+     "phenotypes": {
+      "Resistant": 541,
+      "Susceptible": 421,
+      "": 374,
+      "Intermediate": 99
+     }
+    },
+    "ceftazidime": {
+     "n_lab": 1691,
+     "n_with_mic": 1253,
+     "n_mic_mgL": 1230,
+     "n_with_category": 1317,
+     "n_both": 856,
+     "standards": {
+      "CLSI": 1624,
+      "EUCAST": 22,
+      "clsi": 9,
+      "EUCAST,CLSI": 1
+     },
+     "phenotypes": {
+      "Resistant": 400,
+      "Susceptible": 388,
+      "": 374,
+      "Intermediate": 95
+     }
+    },
+    "ciprofloxacin": {
+     "n_lab": 1550,
+     "n_with_mic": 1035,
+     "n_mic_mgL": 1007,
+     "n_with_category": 1176,
+     "n_both": 633,
+     "standards": {
+      "CLSI": 1428,
+      "CLSI, EUCAST": 40,
+      "EUCAST": 22,
+      "clsi": 9,
+      "EUCAST,CLSI": 1
+     },
+     "phenotypes": {
+      "Resistant": 420,
+      "": 374,
+      "Susceptible": 249,
+      "Intermediate": 67
+     }
+    },
+    "tobramycin": {
+     "n_lab": 1430,
+     "n_with_mic": 1020,
+     "n_mic_mgL": 997,
+     "n_with_category": 1057,
+     "n_both": 624,
+     "standards": {
+      "CLSI": 1390,
+      "EUCAST": 22,
+      "clsi": 9
+     },
+     "phenotypes": {
+      "Susceptible": 394,
+      "": 373,
+      "Resistant": 221,
+      "Intermediate": 10
+     }
+    },
+    "amikacin": {
+     "n_lab": 1093,
+     "n_with_mic": 1056,
+     "n_mic_mgL": 1033,
+     "n_with_category": 673,
+     "n_both": 613,
+     "standards": {
+      "CLSI": 1052,
+      "EUCAST": 22,
+      "clsi": 9
+     },
+     "phenotypes": {
+      "Susceptible": 471,
+      "": 420,
+      "Resistant": 131,
+      "Intermediate": 39
+     }
+    },
+    "levofloxacin": {
+     "n_lab": 1017,
+     "n_with_mic": 982,
+     "n_mic_mgL": 959,
+     "n_with_category": 643,
+     "n_both": 585,
+     "standards": {
+      "CLSI": 1002,
+      "clsi": 7,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "": 374,
+      "Resistant": 315,
+      "Susceptible": 277,
+      "Intermediate": 43
+     }
+    },
+    "colistin": {
+     "n_lab": 896,
+     "n_with_mic": 868,
+     "n_mic_mgL": 846,
+     "n_with_category": 522,
+     "n_both": 472,
+     "standards": {
+      "CLSI": 874,
+      "EUCAST": 22
+     },
+     "phenotypes": {
+      "Susceptible": 487,
+      "": 374,
+      "Resistant": 5,
+      "Intermediate": 1
+     }
+    },
+    "imipenem": {
+     "n_lab": 744,
+     "n_with_mic": 653,
+     "n_mic_mgL": 627,
+     "n_with_category": 370,
+     "n_both": 253,
+     "standards": {
+      "CLSI": 619,
+      "CLSI, EUCAST": 40,
+      "clsi": 9,
+      "EUCAST": 1,
+      "EUCAST,CLSI": 1
+     },
+     "phenotypes": {
+      "": 374,
+      "Resistant": 228,
+      "Susceptible": 108,
+      "Intermediate": 23
+     }
+    },
+    "aztreonam": {
+     "n_lab": 679,
+     "n_with_mic": 642,
+     "n_mic_mgL": 619,
+     "n_with_category": 305,
+     "n_both": 245,
+     "standards": {
+      "CLSI": 614,
+      "EUCAST": 22,
+      "clsi": 9
+     },
+     "phenotypes": {
+      "": 374,
+      "Susceptible": 123,
+      "Resistant": 122,
+      "Intermediate": 29
+     }
+    },
+    "cefepime": {
+     "n_lab": 674,
+     "n_with_mic": 637,
+     "n_mic_mgL": 614,
+     "n_with_category": 300,
+     "n_both": 240,
+     "standards": {
+      "CLSI": 610,
+      "EUCAST": 21,
+      "clsi": 9
+     },
+     "phenotypes": {
+      "": 374,
+      "Resistant": 126,
+      "Susceptible": 125,
+      "Intermediate": 18
+     }
+    },
+    "gentamicin": {
+     "n_lab": 663,
+     "n_with_mic": 626,
+     "n_mic_mgL": 603,
+     "n_with_category": 289,
+     "n_both": 229,
+     "standards": {
+      "CLSI": 626,
+      "EUCAST": 22,
+      "clsi": 7,
+      "EUCAST,CLSI": 1
+     },
+     "phenotypes": {
+      "": 374,
+      "Susceptible": 135,
+      "Resistant": 102,
+      "Intermediate": 15
+     }
+    },
+    "piperacillin/tazobactam": {
+     "n_lab": 655,
+     "n_with_mic": 619,
+     "n_mic_mgL": 618,
+     "n_with_category": 282,
+     "n_both": 245,
+     "standards": {
+      "CLSI": 589,
+      "EUCAST": 22,
+      "clsi": 9,
+      "EUCAST,CLSI": 1
+     },
+     "phenotypes": {
+      "": 373,
+      "Susceptible": 125,
+      "Resistant": 88,
+      "Intermediate": 37
+     }
+    },
+    "doripenem": {
+     "n_lab": 474,
+     "n_with_mic": 465,
+     "n_mic_mgL": 465,
+     "n_with_category": 101,
+     "n_both": 92,
+     "standards": {
+      "CLSI": 456,
+      "clsi": 9
+     },
+     "phenotypes": {
+      "": 373,
+      "Resistant": 55,
+      "Susceptible": 22,
+      "Intermediate": 14
+     }
+    },
+    "piperacillin": {
+     "n_lab": 399,
+     "n_with_mic": 398,
+     "n_mic_mgL": 376,
+     "n_with_category": 25,
+     "n_both": 2,
+     "standards": {
+      "CLSI": 399
+     },
+     "phenotypes": {
+      "": 374,
+      "Resistant": 16,
+      "Susceptible": 6,
+      "Intermediate": 2
+     }
+    }
+   }
+  },
+  "Acinetobacter baumannii": {
+   "taxon_id": "470",
+   "n_antibiotics": 60,
+   "antibiotic_record_counts": {
+    "ciprofloxacin": 2698,
+    "ceftazidime": 2203,
+    "ceftriaxone": 1968,
+    "amikacin": 1967,
+    "gentamicin": 1929,
+    "levofloxacin": 1918,
+    "imipenem": 1873,
+    "tobramycin": 1590,
+    "trimethoprim/sulfamethoxazole": 1408,
+    "ampicillin/sulbactam": 1351,
+    "ampicillin": 1211,
+    "meropenem": 1150,
+    "tetracycline": 1137,
+    "cefotaxime": 913,
+    "piperacillin/tazobactam": 885,
+    "aztreonam": 859,
+    "cefepime": 832,
+    "cefazolin": 746,
+    "nitrofurantoin": 715,
+    "tigecycline": 699,
+    "minocycline": 622,
+    "cefoxitin": 533,
+    "colistin": 384,
+    "amoxicillin/clavulanic acid": 345,
+    "doripenem": 265,
+    "polymyxin B": 212,
+    "doxycycline": 200,
+    "ticarcillin/clavulanic acid": 176,
+    "cefotetan": 118,
+    "nalidixic acid": 100,
+    "moxifloxacin": 99,
+    "kanamycin": 90,
+    "chloramphenicol": 87,
+    "streptomycin": 84,
+    "ertapenem": 81,
+    "neomycin": 75,
+    "spectinomycin": 74,
+    "erythromycin": 73,
+    "rifampin": 73,
+    "carbenicillin": 71,
+    "cefoperazone/sulbactam": 69,
+    "azidothymidine": 50,
+    "ticarcillin": 50,
+    "piperacillin": 48,
+    "penicillin": 43,
+    "sulfonamides": 23,
+    "trimethoprim": 19,
+    "cefuroxime": 6,
+    "amoxicillin": 1,
+    "azithromycin": 1,
+    "beta-lactam": 1,
+    "ceftaroline": 1,
+    "clarithromycin": 1,
+    "daptomycin": 1,
+    "fosfomycin": 1,
+    "linezolid": 1,
+    "metronidazole": 1,
+    "netilmicin": 1,
+    "teicoplanin": 1,
+    "vancomycin": 1
+   },
+   "profiled": {
+    "ciprofloxacin": {
+     "n_lab": 2698,
+     "n_with_mic": 2207,
+     "n_mic_mgL": 2203,
+     "n_with_category": 2698,
+     "n_both": 2203,
+     "standards": {
+      "CLSI": 1588,
+      "CLSI, EUCAST": 36,
+      "clsi": 25,
+      "EUCAST,CLSI": 13,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 1735,
+      "Susceptible": 170,
+      "Intermediate": 25
+     }
+    },
+    "ceftazidime": {
+     "n_lab": 2203,
+     "n_with_mic": 1790,
+     "n_mic_mgL": 1790,
+     "n_with_category": 1858,
+     "n_both": 1445,
+     "standards": {
+      "CLSI": 1859,
+      "clsi": 25,
+      "EUCAST,CLSI": 13,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 1286,
+      "": 345,
+      "Intermediate": 269,
+      "Susceptible": 214
+     }
+    },
+    "ceftriaxone": {
+     "n_lab": 1968,
+     "n_with_mic": 1697,
+     "n_mic_mgL": 1697,
+     "n_with_category": 1657,
+     "n_both": 1386,
+     "standards": {
+      "CLSI": 1847,
+      "clsi": 25,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 1443,
+      "": 311,
+      "Intermediate": 120,
+      "Susceptible": 69
+     }
+    },
+    "amikacin": {
+     "n_lab": 1967,
+     "n_with_mic": 1574,
+     "n_mic_mgL": 1546,
+     "n_with_category": 1656,
+     "n_both": 1235,
+     "standards": {
+      "CLSI": 1633,
+      "clsi": 25,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 875,
+      "Susceptible": 634,
+      "": 311,
+      "Intermediate": 72
+     }
+    },
+    "gentamicin": {
+     "n_lab": 1929,
+     "n_with_mic": 1504,
+     "n_mic_mgL": 1476,
+     "n_with_category": 1929,
+     "n_both": 1476,
+     "standards": {
+      "CLSI": 1606,
+      "clsi": 25,
+      "EUCAST,CLSI": 13,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 1569,
+      "Susceptible": 200,
+      "Intermediate": 107
+     }
+    },
+    "levofloxacin": {
+     "n_lab": 1918,
+     "n_with_mic": 1716,
+     "n_mic_mgL": 1716,
+     "n_with_category": 1607,
+     "n_both": 1405,
+     "standards": {
+      "CLSI": 1681,
+      "clsi": 25,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 978,
+      "Intermediate": 336,
+      "": 311,
+      "Susceptible": 218
+     }
+    },
+    "imipenem": {
+     "n_lab": 1873,
+     "n_with_mic": 1447,
+     "n_mic_mgL": 1431,
+     "n_with_category": 1873,
+     "n_both": 1431,
+     "standards": {
+      "CLSI": 1474,
+      "CLSI, EUCAST": 36,
+      "clsi": 25,
+      "EUCAST,CLSI": 13,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 785,
+      "Susceptible": 763,
+      "Intermediate": 83
+     }
+    },
+    "tobramycin": {
+     "n_lab": 1590,
+     "n_with_mic": 1431,
+     "n_mic_mgL": 1403,
+     "n_with_category": 1590,
+     "n_both": 1403,
+     "standards": {
+      "CLSI": 1292,
+      "clsi": 25,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 931,
+      "Susceptible": 514,
+      "Intermediate": 120
+     }
+    },
+    "trimethoprim/sulfamethoxazole": {
+     "n_lab": 1408,
+     "n_with_mic": 1094,
+     "n_mic_mgL": 1087,
+     "n_with_category": 1408,
+     "n_both": 1087,
+     "standards": {
+      "CLSI": 1141,
+      "CLSI, EUCAST": 36,
+      "clsi": 25,
+      "EUCAST,CLSI": 13,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 1167,
+      "Susceptible": 171,
+      "Intermediate": 32
+     }
+    },
+    "ampicillin/sulbactam": {
+     "n_lab": 1351,
+     "n_with_mic": 1118,
+     "n_mic_mgL": 1118,
+     "n_with_category": 1351,
+     "n_both": 1118,
+     "standards": {
+      "CLSI": 1079,
+      "clsi": 25,
+      "EUCAST,CLSI": 13
+     },
+     "phenotypes": {
+      "Resistant": 599,
+      "Susceptible": 516,
+      "Intermediate": 198
+     }
+    },
+    "ampicillin": {
+     "n_lab": 1211,
+     "n_with_mic": 1104,
+     "n_mic_mgL": 1103,
+     "n_with_category": 900,
+     "n_both": 792,
+     "standards": {
+      "CLSI": 1080,
+      "CLSI, EUCAST": 36,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 882,
+      "": 311,
+      "Susceptible": 3
+     }
+    },
+    "meropenem": {
+     "n_lab": 1150,
+     "n_with_mic": 910,
+     "n_mic_mgL": 910,
+     "n_with_category": 839,
+     "n_both": 599,
+     "standards": {
+      "CLSI": 839,
+      "clsi": 25,
+      "EUCAST,CLSI": 13,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 461,
+      "": 311,
+      "Susceptible": 209,
+      "Intermediate": 58
+     }
+    },
+    "tetracycline": {
+     "n_lab": 1137,
+     "n_with_mic": 973,
+     "n_mic_mgL": 962,
+     "n_with_category": 1137,
+     "n_both": 962,
+     "standards": {
+      "CLSI": 916,
+      "CLSI, EUCAST": 25,
+      "EUCAST,CLSI": 13,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 824,
+      "Susceptible": 237,
+      "Intermediate": 52
+     }
+    },
+    "cefotaxime": {
+     "n_lab": 913,
+     "n_with_mic": 779,
+     "n_mic_mgL": 779,
+     "n_with_category": 913,
+     "n_both": 779,
+     "standards": {
+      "CLSI": 722,
+      "clsi": 25,
+      "EUCAST,CLSI": 13,
+      "EUCAST": 1
+     },
+     "phenotypes": {
+      "Resistant": 786,
+      "Intermediate": 58,
+      "Susceptible": 31
+     }
+    }
+   }
+  },
+  "Neisseria gonorrhoeae": {
+   "taxon_id": "485",
+   "n_antibiotics": 17,
+   "antibiotic_record_counts": {
+    "azithromycin": 17039,
+    "ceftriaxone": 14619,
+    "ciprofloxacin": 13157,
+    "cefixime": 11048,
+    "penicillin": 7614,
+    "tetracycline": 5926,
+    "spectinomycin": 5075,
+    "gentamicin": 1316,
+    "cefpodoxime": 472,
+    "zoliflodacin": 452,
+    "ertapenem": 397,
+    "levofloxacin": 194,
+    "erythromycin": 179,
+    "cefotaxime": 43,
+    "fosfomycin": 43,
+    "gemifloxacin": 43,
+    "doxycycline": 15
+   },
+   "profiled": {
+    "azithromycin": {
+     "n_lab": 17039,
+     "n_with_mic": 10481,
+     "n_mic_mgL": 10481,
+     "n_with_category": 16402,
+     "n_both": 9844,
+     "standards": {
+      "EUCAST": 4290,
+      "Australian Gonococcal Surveillance Programme (AGSP)": 2186,
+      "CLSI": 670,
+      "eucast": 360,
+      "CDC Gonococcal Isolate Surveillance Project (GISP) protocol": 237,
+      "CDC GISP Protocol": 236,
+      "Australian Gonococcal Surveillance Programme": 188
+     },
+     "phenotypes": {
+      "Susceptible": 6461,
+      "Resistant": 821,
+      "": 637,
+      "Intermediate": 33
+     }
+    },
+    "ceftriaxone": {
+     "n_lab": 14619,
+     "n_with_mic": 7705,
+     "n_mic_mgL": 7705,
+     "n_with_category": 13836,
+     "n_both": 6922,
+     "standards": {
+      "EUCAST": 3136,
+      "Australian Gonococcal Surveillance Programme (AGSP)": 2140,
+      "CLSI": 816,
+      "clsi": 354,
+      "CDC GISP Protocol": 236,
+      "CDC Gonococcal Isolate Surveillance Project (GISP) protocol": 236,
+      "Australian Gonococcal Surveillance Programme": 188,
+      "eucast": 6
+     },
+     "phenotypes": {
+      "Susceptible": 7543,
+      "": 783,
+      "Resistant": 43,
+      "Intermediate": 6
+     }
+    },
+    "ciprofloxacin": {
+     "n_lab": 13157,
+     "n_with_mic": 10070,
+     "n_mic_mgL": 10070,
+     "n_with_category": 12393,
+     "n_both": 9306,
+     "standards": {
+      "EUCAST": 4093,
+      "Australian Gonococcal Surveillance Programme (AGSP)": 2186,
+      "CLSI": 816,
+      "clsi": 374,
+      "CDC GISP Protocol": 236,
+      "CDC Gonococcal Isolate Surveillance Project (GISP) protocol": 236,
+      "Australian Gonococcal Surveillance Programme": 188
+     },
+     "phenotypes": {
+      "Susceptible": 2143,
+      "Resistant": 1481,
+      "": 764,
+      "Intermediate": 6
+     }
+    },
+    "cefixime": {
+     "n_lab": 11048,
+     "n_with_mic": 8643,
+     "n_mic_mgL": 8643,
+     "n_with_category": 10411,
+     "n_both": 8006,
+     "standards": {
+      "EUCAST": 4378,
+      "CLSI": 668,
+      "clsi": 354,
+      "CDC Gonococcal Isolate Surveillance Project (GISP) protocol": 237,
+      "CDC GISP Protocol": 236
+     },
+     "phenotypes": {
+      "Susceptible": 2923,
+      "": 637,
+      "Reduced Susceptibility": 116,
+      "Resistant": 105
+     }
+    },
+    "penicillin": {
+     "n_lab": 7614,
+     "n_with_mic": 5054,
+     "n_mic_mgL": 5054,
+     "n_with_category": 7127,
+     "n_both": 4567,
+     "standards": {
+      "EUCAST": 3314,
+      "Australian Gonococcal Surveillance Programme (AGSP)": 2186,
+      "CLSI": 670,
+      "clsi": 360,
+      "CDC GISP Protocol": 236,
+      "CDC Gonococcal Isolate Surveillance Project (GISP) protocol": 236,
+      "Australian Gonococcal Surveillance Programme": 188
+     },
+     "phenotypes": {
+      "Susceptible": 1596,
+      "Resistant": 888,
+      "Intermediate": 619,
+      "": 487
+     }
+    },
+    "tetracycline": {
+     "n_lab": 5926,
+     "n_with_mic": 3652,
+     "n_mic_mgL": 3652,
+     "n_with_category": 5474,
+     "n_both": 3200,
+     "standards": {
+      "Australian Gonococcal Surveillance Programme (AGSP)": 2034,
+      "EUCAST": 1905,
+      "CLSI": 635,
+      "clsi": 360,
+      "CDC GISP Protocol": 236,
+      "CDC Gonococcal Isolate Surveillance Project (GISP) protocol": 236,
+      "Australian Gonococcal Surveillance Programme": 94
+     },
+     "phenotypes": {
+      "Susceptible": 2207,
+      "": 452,
+      "Resistant": 359,
+      "Intermediate": 251
+     }
+    },
+    "spectinomycin": {
+     "n_lab": 5075,
+     "n_with_mic": 2213,
+     "n_mic_mgL": 2213,
+     "n_with_category": 4588,
+     "n_both": 1726,
+     "standards": {
+      "Australian Gonococcal Surveillance Programme (AGSP)": 2186,
+      "EUCAST": 1199,
+      "CLSI": 670,
+      "clsi": 360,
+      "CDC GISP Protocol": 236,
+      "CDC Gonococcal Isolate Surveillance Project (GISP) protocol": 236,
+      "Australian Gonococcal Surveillance Programme": 188
+     },
+     "phenotypes": {
+      "Susceptible": 3396,
+      "": 487,
+      "Intermediate": 5
+     }
+    },
+    "gentamicin": {
+     "n_lab": 1316,
+     "n_with_mic": 859,
+     "n_mic_mgL": 859,
+     "n_with_category": 1316,
+     "n_both": 859,
+     "standards": {
+      "EUCAST": 957
+     },
+     "phenotypes": {
+      "Intermediate": 304,
+      "Susceptible": 153
+     }
+    },
+    "cefpodoxime": {
+     "n_lab": 472,
+     "n_with_mic": 472,
+     "n_mic_mgL": 472,
+     "n_with_category": 472,
+     "n_both": 472,
+     "standards": {
+      "CDC GISP Protocol": 236,
+      "CDC Gonococcal Isolate Surveillance Project (GISP) protocol": 236
+     },
+     "phenotypes": {}
+    },
+    "zoliflodacin": {
+     "n_lab": 452,
+     "n_with_mic": 452,
+     "n_mic_mgL": 452,
+     "n_with_category": 0,
+     "n_both": 0,
+     "standards": {
+      "CLSI": 452
+     },
+     "phenotypes": {
+      "": 452
+     }
+    },
+    "ertapenem": {
+     "n_lab": 397,
+     "n_with_mic": 397,
+     "n_mic_mgL": 397,
+     "n_with_category": 397,
+     "n_both": 397,
+     "standards": {
+      "EUCAST": 43
+     },
+     "phenotypes": {}
+    },
+    "levofloxacin": {
+     "n_lab": 194,
+     "n_with_mic": 0,
+     "n_mic_mgL": 0,
+     "n_with_category": 194,
+     "n_both": 0,
+     "standards": {
+      "EUCAST": 194
+     },
+     "phenotypes": {
+      "Resistant": 192,
+      "Susceptible": 2
+     }
+    },
+    "erythromycin": {
+     "n_lab": 179,
+     "n_with_mic": 179,
+     "n_mic_mgL": 179,
+     "n_with_category": 179,
+     "n_both": 179,
+     "standards": {
+      "CLSI": 179
+     },
+     "phenotypes": {
+      "Resistant": 98,
+      "Susceptible": 81
+     }
+    },
+    "cefotaxime": {
+     "n_lab": 43,
+     "n_with_mic": 43,
+     "n_mic_mgL": 43,
+     "n_with_category": 43,
+     "n_both": 43,
+     "standards": {
+      "EUCAST": 43
+     },
+     "phenotypes": {}
+    }
+   }
+  },
+  "Mycobacterium tuberculosis": {
+   "taxon_id": "1773",
+   "n_antibiotics": 30,
+   "antibiotic_record_counts": {
+    "isoniazid": 27844,
+    "rifampin": 27325,
+    "ethambutol": 23614,
+    "amikacin": 15805,
+    "kanamycin": 15102,
+    "moxifloxacin": 12569,
+    "rifabutin": 12182,
+    "pyrazinamide": 11724,
+    "ethionamide": 11638,
+    "levofloxacin": 10920,
+    "bedaquiline": 10217,
+    "delamanid": 9735,
+    "clofazimine": 9533,
+    "linezolid": 9462,
+    "streptomycin": 8591,
+    "capreomycin": 4867,
+    "para-aminosalicylic acid": 2678,
+    "ofloxacin": 2306,
+    "prothionamide": 1326,
+    "amoxicillin": 766,
+    "cycloserine": 682,
+    "pretomanid": 470,
+    "ciprofloxacin": 351,
+    "tebipenem_clavulanic_acid": 165,
+    "meropenem": 98,
+    "meropenem/vaborbactam": 98,
+    "tebipenem": 98,
+    "meropenem_clavulanic_acid": 72,
+    "para_aminosalicylic_acid": 40,
+    "clarithromycin": 1
+   },
+   "profiled": {
+    "isoniazid": {
+     "n_lab": 27844,
+     "n_with_mic": 14675,
+     "n_mic_mgL": 14582,
+     "n_with_category": 26921,
+     "n_both": 13659,
+     "standards": {
+      "WHO: Guidelines for Surveillance of Drug Resistance in Tuberculosis": 2428,
+      "CLSI": 1576,
+      "WHO": 557
+     },
+     "phenotypes": {
+      "Susceptible": 10923,
+      "Resistant": 5992,
+      "": 923
+     }
+    },
+    "rifampin": {
+     "n_lab": 27325,
+     "n_with_mic": 14160,
+     "n_mic_mgL": 14067,
+     "n_with_category": 26403,
+     "n_both": 13145,
+     "standards": {
+      "WHO: Guidelines for Surveillance of Drug Resistance in Tuberculosis": 2429,
+      "CLSI": 1372,
+      "WHO": 557
+     },
+     "phenotypes": {
+      "Susceptible": 12232,
+      "Resistant": 4763,
+      "": 922
+     }
+    },
+    "ethambutol": {
+     "n_lab": 23614,
+     "n_with_mic": 11906,
+     "n_mic_mgL": 11815,
+     "n_with_category": 23332,
+     "n_both": 11533,
+     "standards": {
+      "CLSI": 1372,
+      "WHO: Guidelines for Surveillance of Drug Resistance in Tuberculosis": 1172,
+      "WHO": 556
+     },
+     "phenotypes": {
+      "Susceptible": 11939,
+      "Resistant": 3299,
+      "": 282,
+      "Intermediate": 11
+     }
+    },
+    "amikacin": {
+     "n_lab": 15805,
+     "n_with_mic": 12167,
+     "n_mic_mgL": 12139,
+     "n_with_category": 14886,
+     "n_both": 11220,
+     "standards": {
+      "WHO": 552,
+      "WHO: Guidelines for Surveillance of Drug Resistance in Tuberculosis": 489
+     },
+     "phenotypes": {
+      "Susceptible": 4953,
+      "": 919,
+      "Resistant": 791
+     }
+    },
+    "kanamycin": {
+     "n_lab": 15102,
+     "n_with_mic": 12420,
+     "n_mic_mgL": 12420,
+     "n_with_category": 14183,
+     "n_both": 11501,
+     "standards": {
+      "WHO": 557,
+      "WHO: Guidelines for Surveillance of Drug Resistance in Tuberculosis": 386
+     },
+     "phenotypes": {
+      "Susceptible": 3932,
+      "": 919,
+      "Resistant": 828
+     }
+    },
+    "moxifloxacin": {
+     "n_lab": 12569,
+     "n_with_mic": 9977,
+     "n_mic_mgL": 9977,
+     "n_with_category": 11648,
+     "n_both": 9056,
+     "standards": {
+      "WHO": 557,
+      "WHO: Guidelines for Surveillance of Drug Resistance in Tuberculosis": 152
+     },
+     "phenotypes": {
+      "Susceptible": 3239,
+      "Resistant": 1431,
+      "": 921
+     }
+    },
+    "rifabutin": {
+     "n_lab": 12182,
+     "n_with_mic": 12120,
+     "n_mic_mgL": 12120,
+     "n_with_category": 12120,
+     "n_both": 12058,
+     "standards": {
+      "WHO": 551
+     },
+     "phenotypes": {
+      "Susceptible": 1092,
+      "Resistant": 1048,
+      "": 62
+     }
+    },
+    "pyrazinamide": {
+     "n_lab": 11724,
+     "n_with_mic": 1335,
+     "n_mic_mgL": 1256,
+     "n_with_category": 11468,
+     "n_both": 1000,
+     "standards": {
+      "WHO: Guidelines for Surveillance of Drug Resistance in Tuberculosis": 750,
+      "WHO": 554,
+      "CLSI": 175
+     },
+     "phenotypes": {
+      "Susceptible": 9047,
+      "Resistant": 1594,
+      "": 256,
+      "Intermediate": 2
+     }
+    },
+    "ethionamide": {
+     "n_lab": 11638,
+     "n_with_mic": 11176,
+     "n_mic_mgL": 11176,
+     "n_with_category": 11638,
+     "n_both": 11176,
+     "standards": {
+      "WHO": 556,
+      "WHO: Guidelines for Surveillance of Drug Resistance in Tuberculosis": 428
+     },
+     "phenotypes": {
+      "Susceptible": 1388,
+      "Resistant": 1140,
+      "Intermediate": 12
+     }
+    },
+    "levofloxacin": {
+     "n_lab": 10920,
+     "n_with_mic": 10147,
+     "n_mic_mgL": 10147,
+     "n_with_category": 10152,
+     "n_both": 9379,
+     "standards": {},
+     "phenotypes": {
+      "Resistant": 1665,
+      "Susceptible": 1186,
+      "": 768
+     }
+    },
+    "bedaquiline": {
+     "n_lab": 10217,
+     "n_with_mic": 10142,
+     "n_mic_mgL": 10142,
+     "n_with_category": 10155,
+     "n_both": 10080,
+     "standards": {},
+     "phenotypes": {
+      "Susceptible": 2087,
+      "": 62,
+      "Resistant": 26
+     }
+    },
+    "delamanid": {
+     "n_lab": 9735,
+     "n_with_mic": 9662,
+     "n_mic_mgL": 9662,
+     "n_with_category": 9673,
+     "n_both": 9600,
+     "standards": {},
+     "phenotypes": {
+      "Susceptible": 1539,
+      "Resistant": 572,
+      "": 62
+     }
+    },
+    "clofazimine": {
+     "n_lab": 9533,
+     "n_with_mic": 9470,
+     "n_mic_mgL": 9470,
+     "n_with_category": 9471,
+     "n_both": 9408,
+     "standards": {},
+     "phenotypes": {
+      "Susceptible": 1939,
+      "Resistant": 202,
+      "": 62
+     }
+    },
+    "linezolid": {
+     "n_lab": 9462,
+     "n_with_mic": 9384,
+     "n_mic_mgL": 9384,
+     "n_with_category": 9400,
+     "n_both": 9322,
+     "standards": {
+      "WHO": 551
+     },
+     "phenotypes": {
+      "Susceptible": 1907,
+      "Resistant": 209,
+      "": 62
+     }
+    }
+   }
+  },
+  "Streptococcus pneumoniae": {
+   "taxon_id": "1313",
+   "n_antibiotics": 36,
+   "antibiotic_record_counts": {
+    "penicillin": 28989,
+    "trimethoprim/sulfamethoxazole": 22009,
+    "erythromycin": 21087,
+    "tetracycline": 18993,
+    "chloramphenicol": 16694,
+    "ceftriaxone": 9739,
+    "cefotaxime": 6205,
+    "cefepime": 5117,
+    "clindamycin": 3666,
+    "levofloxacin": 3067,
+    "beta-lactam": 3044,
+    "meropenem": 2821,
+    "vancomycin": 2466,
+    "linezolid": 2088,
+    "cefuroxime": 1847,
+    "moxifloxacin": 1832,
+    "ertapenem": 1668,
+    "tigecycline": 1667,
+    "azithromycin": 1496,
+    "amoxicillin/clavulanic acid": 1352,
+    "amoxicillin": 1166,
+    "daptomycin": 794,
+    "trimethoprim": 628,
+    "rifampin": 472,
+    "sulfamethoxazole": 274,
+    "ciprofloxacin": 223,
+    "synercid": 179,
+    "solithromycin": 79,
+    "telithromycin": 72,
+    "penicillin_po": 60,
+    "quinupristin/dalfopristin": 60,
+    "ofloxacin": 22,
+    "tobramycin": 22,
+    "doxycycline": 1,
+    "gentamicin": 1,
+    "oxacillin": 1
+   },
+   "profiled": {
+    "penicillin": {
+     "n_lab": 28989,
+     "n_with_mic": 20158,
+     "n_mic_mgL": 19790,
+     "n_with_category": 27364,
+     "n_both": 18165,
+     "standards": {
+      "CLSI": 11821,
+      "clsi_non-meningitis": 6770,
+      "clsi_meningitis": 5879,
+      "clsi": 603,
+      "EUCAST": 65
+     },
+     "phenotypes": {
+      "Susceptible": 14867,
+      "Resistant": 4718,
+      "": 1625,
+      "Intermediate": 671,
+      "Nonsusceptible": 219
+     }
+    },
+    "trimethoprim/sulfamethoxazole": {
+     "n_lab": 22009,
+     "n_with_mic": 8709,
+     "n_mic_mgL": 8687,
+     "n_with_category": 21951,
+     "n_both": 8629,
+     "standards": {
+      "clsi": 6501,
+      "CLSI": 2907,
+      "EUCAST": 65
+     },
+     "phenotypes": {
+      "Susceptible": 7101,
+      "Resistant": 6211,
+      "Intermediate": 1797,
+      "": 58
+     }
+    },
+    "erythromycin": {
+     "n_lab": 21087,
+     "n_with_mic": 9813,
+     "n_mic_mgL": 8328,
+     "n_with_category": 20495,
+     "n_both": 7736,
+     "standards": {
+      "clsi": 7158,
+      "CLSI": 3369,
+      "EUCAST": 65
+     },
+     "phenotypes": {
+      "Susceptible": 9376,
+      "Resistant": 3641,
+      "": 592,
+      "Intermediate": 66
+     }
+    },
+    "tetracycline": {
+     "n_lab": 18993,
+     "n_with_mic": 8800,
+     "n_mic_mgL": 8791,
+     "n_with_category": 18798,
+     "n_both": 8596,
+     "standards": {
+      "clsi": 6131,
+      "CLSI": 3181,
+      "EUCAST": 65
+     },
+     "phenotypes": {
+      "Susceptible": 6933,
+      "Resistant": 3115,
+      "Intermediate": 1941,
+      "": 195
+     }
+    },
+    "chloramphenicol": {
+     "n_lab": 16694,
+     "n_with_mic": 7809,
+     "n_mic_mgL": 6577,
+     "n_with_category": 16499,
+     "n_both": 6382,
+     "standards": {
+      "clsi": 5598,
+      "CLSI": 2776,
+      "EUCAST": 65
+     },
+     "phenotypes": {
+      "Susceptible": 9801,
+      "Resistant": 748,
+      "": 195,
+      "Intermediate": 8
+     }
+    },
+    "ceftriaxone": {
+     "n_lab": 9739,
+     "n_with_mic": 6401,
+     "n_mic_mgL": 6379,
+     "n_with_category": 9739,
+     "n_both": 6379,
+     "standards": {
+      "CLSI": 8670,
+      "clsi": 263,
+      "EUCAST": 7
+     },
+     "phenotypes": {
+      "Susceptible": 3410,
+      "Intermediate": 110,
+      "Resistant": 54
+     }
+    },
+    "cefotaxime": {
+     "n_lab": 6205,
+     "n_with_mic": 2561,
+     "n_mic_mgL": 2539,
+     "n_with_category": 5778,
+     "n_both": 2112,
+     "standards": {
+      "CLSI": 5136,
+      "clsi": 460,
+      "EUCAST": 65
+     },
+     "phenotypes": {
+      "Susceptible": 3712,
+      "": 427,
+      "Intermediate": 96,
+      "Resistant": 37
+     }
+    },
+    "cefepime": {
+     "n_lab": 5117,
+     "n_with_mic": 1746,
+     "n_mic_mgL": 1746,
+     "n_with_category": 5117,
+     "n_both": 1746,
+     "standards": {
+      "CLSI": 4786,
+      "clsi": 190,
+      "EUCAST": 7
+     },
+     "phenotypes": {
+      "Susceptible": 3192,
+      "Intermediate": 126,
+      "Resistant": 53
+     }
+    },
+    "clindamycin": {
+     "n_lab": 3666,
+     "n_with_mic": 3027,
+     "n_mic_mgL": 3004,
+     "n_with_category": 3471,
+     "n_both": 2809,
+     "standards": {
+      "CLSI": 3181,
+      "clsi": 262,
+      "EUCAST": 65
+     },
+     "phenotypes": {
+      "Susceptible": 2100,
+      "Resistant": 338,
+      "": 195,
+      "Intermediate": 11
+     }
+    },
+    "levofloxacin": {
+     "n_lab": 3067,
+     "n_with_mic": 2562,
+     "n_mic_mgL": 2540,
+     "n_with_category": 2930,
+     "n_both": 2403,
+     "standards": {
+      "CLSI": 2775,
+      "clsi": 262,
+      "EUCAST": 7
+     },
+     "phenotypes": {
+      "Susceptible": 2163,
+      "": 137,
+      "Resistant": 8,
+      "Intermediate": 5
+     }
+    },
+    "beta-lactam": {
+     "n_lab": 3044,
+     "n_with_mic": 1490,
+     "n_mic_mgL": 1490,
+     "n_with_category": 3044,
+     "n_both": 1490,
+     "standards": {},
+     "phenotypes": {
+      "Susceptible": 1554,
+      "Nonsusceptible": 1490
+     }
+    },
+    "meropenem": {
+     "n_lab": 2821,
+     "n_with_mic": 2255,
+     "n_mic_mgL": 2233,
+     "n_with_category": 2513,
+     "n_both": 1925,
+     "standards": {
+      "CLSI": 2468,
+      "clsi": 190,
+      "EUCAST": 7
+     },
+     "phenotypes": {
+      "Susceptible": 2007,
+      "": 308,
+      "Intermediate": 144,
+      "Resistant": 87
+     }
+    },
+    "vancomycin": {
+     "n_lab": 2466,
+     "n_with_mic": 1816,
+     "n_mic_mgL": 1794,
+     "n_with_category": 2329,
+     "n_both": 1657,
+     "standards": {
+      "CLSI": 2029,
+      "clsi": 184,
+      "EUCAST": 7
+     },
+     "phenotypes": {
+      "Susceptible": 2322,
+      "": 137
+     }
+    },
+    "linezolid": {
+     "n_lab": 2088,
+     "n_with_mic": 1732,
+     "n_mic_mgL": 1657,
+     "n_with_category": 2088,
+     "n_both": 1657,
+     "standards": {
+      "CLSI": 1755,
+      "clsi": 250,
+      "EUCAST": 7
+     },
+     "phenotypes": {
+      "Susceptible": 2080,
+      "Intermediate": 1
+     }
+    }
+   }
+  },
+  "Campylobacter jejuni": {
+   "taxon_id": "197",
+   "n_antibiotics": 15,
+   "antibiotic_record_counts": {
+    "tetracycline": 736,
+    "erythromycin": 733,
+    "ciprofloxacin": 732,
+    "gentamicin": 731,
+    "nalidixic acid": 729,
+    "azithromycin": 494,
+    "clindamycin": 494,
+    "telithromycin": 491,
+    "florfenicol": 486,
+    "streptomycin": 187,
+    "amoxicillin/clavulanic acid": 3,
+    "chloramphenicol": 3,
+    "fosfomycin": 3,
+    "meropenem": 3,
+    "rifampin": 3
+   },
+   "profiled": {
+    "tetracycline": {
+     "n_lab": 736,
+     "n_with_mic": 718,
+     "n_mic_mgL": 718,
+     "n_with_category": 736,
+     "n_both": 718,
+     "standards": {
+      "CLSI": 476,
+      "EUCAST": 260
+     },
+     "phenotypes": {
+      "Resistant": 344,
+      "Susceptible": 153
+     }
+    },
+    "erythromycin": {
+     "n_lab": 733,
+     "n_with_mic": 718,
+     "n_mic_mgL": 718,
+     "n_with_category": 733,
+     "n_both": 718,
+     "standards": {
+      "CLSI": 476,
+      "EUCAST": 257
+     },
+     "phenotypes": {
+      "Susceptible": 481,
+      "Resistant": 13
+     }
+    },
+    "ciprofloxacin": {
+     "n_lab": 732,
+     "n_with_mic": 718,
+     "n_mic_mgL": 718,
+     "n_with_category": 732,
+     "n_both": 718,
+     "standards": {
+      "CLSI": 476,
+      "EUCAST": 256
+     },
+     "phenotypes": {
+      "Susceptible": 393,
+      "Resistant": 100
+     }
+    },
+    "gentamicin": {
+     "n_lab": 731,
+     "n_with_mic": 718,
+     "n_mic_mgL": 718,
+     "n_with_category": 731,
+     "n_both": 718,
+     "standards": {
+      "NARMS": 476,
+      "EUCAST": 255
+     },
+     "phenotypes": {
+      "Susceptible": 485,
+      "Resistant": 7
+     }
+    },
+    "nalidixic acid": {
+     "n_lab": 729,
+     "n_with_mic": 715,
+     "n_mic_mgL": 715,
+     "n_with_category": 729,
+     "n_both": 715,
+     "standards": {
+      "NARMS": 476,
+      "EUCAST": 253
+     },
+     "phenotypes": {
+      "Susceptible": 394,
+      "Resistant": 96
+     }
+    },
+    "azithromycin": {
+     "n_lab": 494,
+     "n_with_mic": 479,
+     "n_mic_mgL": 479,
+     "n_with_category": 494,
+     "n_both": 479,
+     "standards": {
+      "NARMS": 476,
+      "EUCAST": 18
+     },
+     "phenotypes": {
+      "Susceptible": 481,
+      "Resistant": 13
+     }
+    },
+    "clindamycin": {
+     "n_lab": 494,
+     "n_with_mic": 479,
+     "n_mic_mgL": 479,
+     "n_with_category": 494,
+     "n_both": 479,
+     "standards": {
+      "NARMS": 476,
+      "EUCAST": 18
+     },
+     "phenotypes": {
+      "Susceptible": 475,
+      "Resistant": 19
+     }
+    },
+    "telithromycin": {
+     "n_lab": 491,
+     "n_with_mic": 476,
+     "n_mic_mgL": 476,
+     "n_with_category": 491,
+     "n_both": 476,
+     "standards": {
+      "NARMS": 476,
+      "EUCAST": 15
+     },
+     "phenotypes": {
+      "Susceptible": 481,
+      "Resistant": 10
+     }
+    },
+    "florfenicol": {
+     "n_lab": 486,
+     "n_with_mic": 476,
+     "n_mic_mgL": 476,
+     "n_with_category": 486,
+     "n_both": 476,
+     "standards": {
+      "NARMS": 476,
+      "EUCAST": 10
+     },
+     "phenotypes": {
+      "Susceptible": 486
+     }
+    },
+    "streptomycin": {
+     "n_lab": 187,
+     "n_with_mic": 187,
+     "n_mic_mgL": 187,
+     "n_with_category": 187,
+     "n_both": 187,
+     "standards": {
+      "EUCAST": 187
+     },
+     "phenotypes": {}
+    },
+    "amoxicillin/clavulanic acid": {
+     "n_lab": 3,
+     "n_with_mic": 3,
+     "n_mic_mgL": 3,
+     "n_with_category": 3,
+     "n_both": 3,
+     "standards": {
+      "EUCAST": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3
+     }
+    },
+    "chloramphenicol": {
+     "n_lab": 3,
+     "n_with_mic": 3,
+     "n_mic_mgL": 3,
+     "n_with_category": 3,
+     "n_both": 3,
+     "standards": {
+      "EUCAST": 3
+     },
+     "phenotypes": {
+      "Susceptible": 2,
+      "Resistant": 1
+     }
+    },
+    "fosfomycin": {
+     "n_lab": 3,
+     "n_with_mic": 3,
+     "n_mic_mgL": 3,
+     "n_with_category": 3,
+     "n_both": 3,
+     "standards": {
+      "EUCAST": 3
+     },
+     "phenotypes": {}
+    },
+    "meropenem": {
+     "n_lab": 3,
+     "n_with_mic": 3,
+     "n_mic_mgL": 3,
+     "n_with_category": 3,
+     "n_both": 3,
+     "standards": {
+      "EUCAST": 3
+     },
+     "phenotypes": {
+      "Susceptible": 3
+     }
+    }
+   }
+  },
+  "Enterococcus faecium": {
+   "taxon_id": "1352",
+   "n_antibiotics": 47,
+   "antibiotic_record_counts": {
+    "vancomycin": 5142,
+    "ampicillin": 4447,
+    "linezolid": 2683,
+    "gentamicin": 2103,
+    "tetracycline": 1973,
+    "quinupristin/dalfopristin": 1627,
+    "tigecycline": 1626,
+    "streptomycin": 1619,
+    "erythromycin": 1610,
+    "teicoplanin": 1515,
+    "kanamycin": 1147,
+    "doxycycline": 1131,
+    "clindamycin": 1013,
+    "ciprofloxacin": 923,
+    "levofloxacin": 761,
+    "daptomycin": 580,
+    "chloramphenicol": 266,
+    "penicillin": 182,
+    "nitrofurantoin": 156,
+    "tylosin": 142,
+    "tedizolid": 67,
+    "avilamycin": 57,
+    "bacitracin": 57,
+    "dalbavancin": 49,
+    "geamycin": 46,
+    "synercid": 46,
+    "lincomycin": 42,
+    "sulfamethazine": 42,
+    "tgecycline": 42,
+    "virginiamycin": 42,
+    "fosfomycin": 20,
+    "eravacycline": 18,
+    "amoxicillin/clavulanic acid": 12,
+    "ceftiofur": 12,
+    "cephalothin": 12,
+    "colistin": 12,
+    "enrofloxacin": 12,
+    "florfenicol": 12,
+    "spectinomycin": 12,
+    "tiamulin": 12,
+    "tilmicosin": 12,
+    "trimethoprim/sulfamethoxazol": 12,
+    "tulathromycin": 12,
+    "rifampin": 10,
+    "moxifloxacin": 9,
+    "oxacillin": 9,
+    "trimethoprim/sulfamethoxazole": 9
+   },
+   "profiled": {
+    "vancomycin": {
+     "n_lab": 5142,
+     "n_with_mic": 1776,
+     "n_mic_mgL": 1728,
+     "n_with_category": 4731,
+     "n_both": 1317,
+     "standards": {
+      "EUCAST": 2663,
+      "British Society for Antimicrobial Chemotherapy": 757,
+      "eucast": 375,
+      "clsi": 326,
+      "CLSI": 205,
+      "CLSI M100": 94
+     },
+     "phenotypes": {
+      "Resistant": 2323,
+      "Susceptible": 2114,
+      "": 411,
+      "Intermediate": 1
+     }
+    },
+    "ampicillin": {
+     "n_lab": 4447,
+     "n_with_mic": 2008,
+     "n_mic_mgL": 2007,
+     "n_with_category": 4078,
+     "n_both": 1638,
+     "standards": {
+      "EUCAST": 3252,
+      "eucast": 371,
+      "clsi": 326,
+      "CLSI": 77
+     },
+     "phenotypes": {
+      "Resistant": 3224,
+      "Susceptible": 691,
+      "": 369,
+      "Intermediate": 40
+     }
+    },
+    "linezolid": {
+     "n_lab": 2683,
+     "n_with_mic": 1645,
+     "n_mic_mgL": 1644,
+     "n_with_category": 2327,
+     "n_both": 1288,
+     "standards": {
+      "EUCAST": 1233,
+      "eucast": 366,
+      "clsi": 326,
+      "CLSI": 197,
+      "CLSI M100": 94
+     },
+     "phenotypes": {
+      "Susceptible": 1931,
+      "": 356,
+      "Resistant": 145,
+      "Intermediate": 27
+     }
+    },
+    "gentamicin": {
+     "n_lab": 2103,
+     "n_with_mic": 135,
+     "n_mic_mgL": 134,
+     "n_with_category": 2091,
+     "n_both": 122,
+     "standards": {
+      "EUCAST": 1196,
+      "eucast": 362,
+      "clsi": 326,
+      "CLSI": 119
+     },
+     "phenotypes": {
+      "Susceptible": 1462,
+      "Resistant": 507,
+      "": 12
+     }
+    },
+    "tetracycline": {
+     "n_lab": 1973,
+     "n_with_mic": 1547,
+     "n_mic_mgL": 1546,
+     "n_with_category": 1600,
+     "n_both": 1173,
+     "standards": {
+      "EUCAST": 1064,
+      "clsi": 373,
+      "CLSI": 55
+     },
+     "phenotypes": {
+      "Resistant": 1075,
+      "": 373,
+      "Susceptible": 360,
+      "Intermediate": 6
+     }
+    },
+    "quinupristin/dalfopristin": {
+     "n_lab": 1627,
+     "n_with_mic": 1132,
+     "n_mic_mgL": 1132,
+     "n_with_category": 1627,
+     "n_both": 1132,
+     "standards": {
+      "EUCAST": 1183,
+      "clsi": 326,
+      "CLSI": 18
+     },
+     "phenotypes": {
+      "Susceptible": 1198,
+      "Intermediate": 184,
+      "Resistant": 118
+     }
+    },
+    "tigecycline": {
+     "n_lab": 1626,
+     "n_with_mic": 1131,
+     "n_mic_mgL": 1131,
+     "n_with_category": 1626,
+     "n_both": 1131,
+     "standards": {
+      "EUCAST": 1182,
+      "eucast": 326,
+      "CLSI": 18
+     },
+     "phenotypes": {
+      "Susceptible": 1497,
+      "Resistant": 2
+     }
+    },
+    "streptomycin": {
+     "n_lab": 1619,
+     "n_with_mic": 101,
+     "n_mic_mgL": 100,
+     "n_with_category": 1619,
+     "n_both": 100,
+     "standards": {
+      "EUCAST": 1174,
+      "clsi": 326,
+      "CLSI": 19
+     },
+     "phenotypes": {
+      "Susceptible": 909,
+      "Resistant": 592,
+      "Intermediate": 18
+     }
+    },
+    "erythromycin": {
+     "n_lab": 1610,
+     "n_with_mic": 1242,
+     "n_mic_mgL": 1241,
+     "n_with_category": 1598,
+     "n_both": 1229,
+     "standards": {
+      "EUCAST": 1064,
+      "clsi": 326,
+      "CLSI": 55
+     },
+     "phenotypes": {
+      "Resistant": 1136,
+      "Intermediate": 146,
+      "Susceptible": 100,
+      "": 12
+     }
+    },
+    "teicoplanin": {
+     "n_lab": 1515,
+     "n_with_mic": 1023,
+     "n_mic_mgL": 1023,
+     "n_with_category": 1515,
+     "n_both": 1023,
+     "standards": {
+      "EUCAST": 1175,
+      "clsi": 321,
+      "CLSI": 18
+     },
+     "phenotypes": {
+      "Susceptible": 758,
+      "Resistant": 696,
+      "Intermediate": 43
+     }
+    },
+    "kanamycin": {
+     "n_lab": 1147,
+     "n_with_mic": 100,
+     "n_mic_mgL": 100,
+     "n_with_category": 1147,
+     "n_both": 100,
+     "standards": {
+      "EUCAST": 1005,
+      "CLSI": 42
+     },
+     "phenotypes": {
+      "Resistant": 654,
+      "Susceptible": 393
+     }
+    },
+    "doxycycline": {
+     "n_lab": 1131,
+     "n_with_mic": 389,
+     "n_mic_mgL": 389,
+     "n_with_category": 772,
+     "n_both": 30,
+     "standards": {
+      "clsi": 696,
+      "CLSI": 64
+     },
+     "phenotypes": {
+      "": 359,
+      "Resistant": 340,
+      "Susceptible": 316,
+      "Intermediate": 98
+     }
+    },
+    "clindamycin": {
+     "n_lab": 1013,
+     "n_with_mic": 1013,
+     "n_mic_mgL": 1013,
+     "n_with_category": 1013,
+     "n_both": 1013,
+     "standards": {
+      "EUCAST": 1013
+     },
+     "phenotypes": {
+      "Resistant": 685,
+      "Susceptible": 319
+     }
+    },
+    "ciprofloxacin": {
+     "n_lab": 923,
+     "n_with_mic": 520,
+     "n_mic_mgL": 520,
+     "n_with_category": 562,
+     "n_both": 159,
+     "standards": {
+      "eucast": 361,
+      "EUCAST": 59,
+      "CLSI": 42
+     },
+     "phenotypes": {
+      "": 361,
+      "Resistant": 318,
+      "Susceptible": 59,
+      "Intermediate": 26
+     }
+    }
+   }
+  }
+ }
+}
