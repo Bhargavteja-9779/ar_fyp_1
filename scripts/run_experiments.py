@@ -56,12 +56,22 @@ ADMISSION_RULES = ["all_lab", "has_mic", "names_standard", "single_standard",
                    "qc_pass"]
 INTERMEDIATE_RULES = ["exclude", "merge_to_r", "merge_to_s", "three_class"]
 SPLIT_REGIMES = ["random", "lineage", "study", "temporal"]
-MODELS = ["majority", "logreg_elasticnet", "random_forest", "lightgbm"]
+#: "catalogue" is pre-registered baseline 2, the clinical incumbent: predict
+#: Resistant where the genome carries a known determinant for the drug. It is
+#: untrained, so it takes one seed and costs almost nothing per cell, and it is
+#: run across every construction axis deliberately -- the incumbent's measured
+#: error rate is itself a function of the labelling convention it is scored
+#: against, which is the study's own thesis applied to the baseline.
+MODELS = ["majority", "catalogue", "logreg_elasticnet", "random_forest",
+          "lightgbm"]
 SEEDS = [20118, 20119, 20120, 20121, 20122]
 
 #: Models with no stochastic component. Repeating them across seeds produces
 #: identical results, so they are run once rather than five times.
-DETERMINISTIC_MODELS = {"majority"}
+#: Models with no stochastic component. Running them across five seeds produces
+#: five identical records and a misleading zero-variance interval, so they run
+#: once. The catalogue baseline does not look at the training labels at all.
+DETERMINISTIC_MODELS = {"majority", "catalogue"}
 
 
 def seeds_for(model: str) -> list[int]:

@@ -153,3 +153,70 @@ def test_majority_baseline_predicts_the_training_majority():
     finally:
         runner.RESULTS_DIR = orig
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+# --- catalogue baseline (pre-registered baseline 2, the clinical incumbent) ---
+
+def test_catalogue_predicts_from_genes_not_from_training_labels():
+    """The catalogue is untrained: it reads the genome, never the labels."""
+    import numpy as np
+
+    from training.runner import _fit_predict
+
+    genes = {"g_with": ["blaKPC", "somethingElse"],
+             "g_without": ["somethingElse"]}
+    ctx = {"drug": "meropenem", "test_ids": ["g_with", "g_without"],
+           "genes_by_genome": genes}
+    X_te = np.zeros((2, 1))
+
+    # Training labels are deliberately all "S"; a trained model would learn to
+    # predict "S" for everything. The catalogue must ignore them entirely.
+    pred = _fit_predict("catalogue", np.zeros((4, 1)),
+                        np.array(["S", "S", "S", "S"], dtype=object),
+                        X_te, seed=0, ctx=ctx)
+    assert list(pred) == ["R", "S"]
+
+    # Flipping every training label must change nothing.
+    pred2 = _fit_predict("catalogue", np.zeros((4, 1)),
+                         np.array(["R", "R", "R", "R"], dtype=object),
+                         X_te, seed=0, ctx=ctx)
+    assert list(pred2) == list(pred)
+
+
+def test_catalogue_excludes_point_mutation_targets():
+    """Presence of gyrA or parC is not evidence of quinolone resistance.
+
+    An earlier revision counted every gene the archive associates with a drug,
+    including point-mutation targets and intrinsic efflux components, and so
+    called 99% of genomes ciprofloxacin-resistant. These symbols must not be in
+    any gene set.
+    """
+    import json
+
+    with open("data/reference/catalogue_rule.json", encoding="utf-8") as fh:
+        rule = json.load(fh)["rule"]
+
+    intrinsic = {"gyrA", "gyrB", "parC", "parE", "16S", "23S", "acrA", "acrB",
+                 "acrR", "marR", "soxS", "soxR", "emrA", "emrB", "tolC",
+                 "H-NS", "CRP", "rho", "mfd", "murA", "folP"}
+    for drug, genes in rule.items():
+        clash = intrinsic & set(genes)
+        assert not clash, f"{drug} includes intrinsic/point-mutation genes: {clash}"
+
+
+def test_catalogue_cannot_attribute_generic_beta_lactamases_to_carbapenems():
+    """A plain beta-lactamase is not a carbapenemase.
+
+    blaTEM hydrolyses ampicillin and not meropenem. Attributing generic
+    beta-lactam genes to carbapenems would call almost every Enterobacterales
+    isolate meropenem-resistant.
+    """
+    import json
+
+    with open("data/reference/catalogue_rule.json", encoding="utf-8") as fh:
+        rule = json.load(fh)["rule"]
+
+    assert "blaTEM" in rule["ampicillin"]
+    assert "blaTEM" not in rule["meropenem"]
+    # Carbapenemases must still be present for meropenem.
+    assert {"blaKPC", "blaNDM"} <= set(rule["meropenem"])

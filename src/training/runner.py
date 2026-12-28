@@ -101,11 +101,52 @@ def build_matrix(genome_ids: Sequence[str], genes_by_genome: dict[str, list[str]
     return X, list(vocabulary)
 
 
-def _fit_predict(model: str, X_tr, y_tr, X_te, seed: int) -> np.ndarray:
-    """Train and predict. The majority baseline is handled without sklearn."""
+CATALOGUE_RULE = "data/reference/catalogue_rule.json"
+_CATALOGUE: dict[str, set[str]] | None = None
+
+
+def catalogue_genes(drug: str) -> set[str]:
+    """Genes the archive attributes to this drug, for the catalogue baseline."""
+    global _CATALOGUE
+    if _CATALOGUE is None:
+        with open(CATALOGUE_RULE, encoding="utf-8") as fh:
+            _CATALOGUE = {k: set(v)
+                          for k, v in json.load(fh)["rule"].items()}
+    return _CATALOGUE.get(drug, set())
+
+
+def _fit_predict(model: str, X_tr, y_tr, X_te, seed: int,
+                 ctx: dict | None = None) -> np.ndarray:
+    """Train and predict. The untrained baselines are handled without sklearn."""
     if model == "majority":
         vals, counts = np.unique(y_tr, return_counts=True)
         return np.full(len(X_te), vals[int(np.argmax(counts))], dtype=object)
+
+    if model == "catalogue":
+        # The clinical incumbent: call an isolate Resistant if it carries any
+        # known determinant for this drug, otherwise Susceptible.
+        #
+        # This reads the test genomes' gene calls DIRECTLY rather than the
+        # training-derived feature matrix. A real catalogue tool inspects the
+        # genome in front of it and is not limited to determinants that happened
+        # to occur in some training set; scoring it through the training
+        # vocabulary would drop any determinant absent from the training
+        # genomes and weaken the baseline, which the protocol forbids.
+        #
+        # It uses no training labels at all, which is the point of it.
+        ctx = ctx or {}
+        wanted = catalogue_genes(ctx.get("drug", ""))
+        by_genome = ctx.get("genes_by_genome") or {}
+        ids = ctx.get("test_ids") or []
+        if not wanted or not ids:
+            # No determinant is catalogued for this drug, so the catalogue
+            # detects nothing and calls everything susceptible. Reported as
+            # such rather than skipped: it is the incumbent's real behaviour
+            # where no catalogue entry exists.
+            return np.full(len(X_te), "S", dtype=object)
+        return np.asarray(
+            ["R" if wanted & set(by_genome.get(g, ())) else "S" for g in ids],
+            dtype=object)
 
     cfg = dict(MODEL_CONFIGS[model])
     if model.startswith("logreg"):
@@ -158,7 +199,9 @@ def run_cell(cell: Cell, genome_ids: Sequence[str], labels: Sequence[str],
             continue
         X_te, _ = build_matrix(te_ids, genes_by_genome, vocabulary=vocab)
         y_tr, y_te = y[tr], y[te]
-        pred = _fit_predict(cell.model, X_tr, y_tr, X_te, cell.seed)
+        pred = _fit_predict(cell.model, X_tr, y_tr, X_te, cell.seed,
+                            ctx={"drug": cell.drug, "test_ids": te_ids,
+                                 "genes_by_genome": genes_by_genome})
         m = evaluate(y_te.tolist(), pred.tolist())
         m["fold"] = fi
         m["n_train"] = int(len(tr))
