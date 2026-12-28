@@ -188,6 +188,23 @@ def write_csv(path: str, rows: list[dict]) -> None:
         w.writerows(rows)
 
 
+def archive_cells(cells: list[dict], path: str) -> None:
+    """Write every cell to one consolidated, version-controllable JSONL.
+
+    The per-cell files are gitignored: a run writes them continuously, so they
+    cannot be committed while one is in progress. This archive is the durable
+    record every manuscript number traces back to, so it is written in a stable
+    order (by cell id) to keep its diff meaningful between runs.
+    """
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        for d in sorted(cells, key=lambda d: d.get("cell_id") or ""):
+            fh.write(json.dumps(d, sort_keys=True) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quiet", action="store_true")
@@ -210,6 +227,7 @@ def main() -> int:
                      {"label_convention": "uniform_clsi",
                       "admission": "has_mic", "fixed_genome_set": True})
 
+    archive_cells(cells, "results/all_cells.jsonl")
     write_csv(os.path.join(OUT, "e2_label_effect.csv"), e2)
     write_csv(os.path.join(OUT, "e3_cohort_effect.csv"), e3)
     write_csv(os.path.join(OUT, "e4_intermediate.csv"), e4)

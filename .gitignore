@@ -17,3 +17,11 @@ models/checkpoints/
 *.pt
 *.joblib
 *.pkl
+
+# Per-cell raw experiment outputs. Machine-generated, regenerable by
+# scripts/run_experiments.py, and written continuously during a run (about 19 a
+# minute across four shards), so a clean tree is impossible while one is going.
+# Traceability is preserved in version control by results/all_cells.jsonl, a
+# consolidated archive of every cell written by scripts/aggregate_results.py --
+# that file, not these, is what manuscript numbers trace back to.
+results/experiment_logs/
