@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResistNet - how much of AMR prediction is the data pipeline?</title>
+<style>
+:root{
+  --surface-0:#f7f7f5; --surface-1:#ffffff; --surface-2:#f0efec;
+  --text-1:#191919; --text-2:#666666; --line:#e4e4e4;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  --warn:#b45309; --good:#008a17;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --surface-0:#121212; --surface-1:#191919; --surface-2:#232323;
+  --text-1:#efefef; --text-2:#9c9c9c; --line:#333333;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+  --warn:#f59e0b; --good:#0aac23;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-1);
+  font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-2);margin-bottom:14px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--s1)}
+.sub{font-size:17px;color:var(--text-2);max-width:62ch;margin:0}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 11px/1 var(--mono);padding:6px 10px;border:1px solid var(--line);
+  border-radius:999px;color:var(--text-2);background:var(--surface-1)}
+h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+.lede{color:var(--text-2);max-width:68ch;margin:0 0 22px}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;
+  padding:20px}
+.stat{font:700 clamp(28px,4vw,40px)/1 var(--sans);letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.stat.v{color:var(--s1)}
+.stat-l{font-size:13px;color:var(--text-2);margin-top:7px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+button{font:inherit;cursor:pointer;background:var(--surface-1);color:var(--text-1);
+  border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:13px;
+  transition:background .15s,border-color .15s,transform .08s}
+button:hover{border-color:var(--s1)}
+button:active{transform:translateY(1px)}
+button[aria-pressed="true"]{background:var(--s1);border-color:var(--s1);color:#fff}
+button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--text-2);margin:0 0 16px}
+.bars{display:grid;gap:13px;margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(118px,164px) 1fr auto;gap:12px;
+  align-items:center}
+.row .nm{font-size:12.5px;color:var(--text-2);text-align:right}
+.track{position:relative;height:22px;background:var(--surface-2);border-radius:5px;
+  overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;
+  transition:width .85s cubic-bezier(.22,1,.36,1)}
+.val{font:600 13px/1 var(--mono);font-variant-numeric:tabular-nums;min-width:56px;
+  text-align:right}
+.panels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(286px,1fr))}
+.panel h3{font-size:14px;margin:0 0 3px}
+.panel .psub{font-size:12px;color:var(--text-2);margin:0 0 14px}
+.flag{display:inline-block;font:500 11px/1.4 var(--mono);color:var(--warn);
+  border:1px solid currentColor;border-radius:5px;padding:4px 7px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{font:600 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--text-2)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.hidden{display:none}
+.empty{padding:26px;text-align:center;color:var(--text-2);font-size:13.5px;
+  border:1px dashed var(--line);border-radius:10px}
+.note{background:var(--surface-2);border-left:3px solid var(--s4);padding:14px 16px;
+  border-radius:0 8px 8px 0;font-size:13.5px;margin:16px 0}
+.note b{color:var(--text-1)}
+/* Content is visible BY DEFAULT. Only script adds .armed, which hides it ready
+   to animate in. If script never runs, or IntersectionObserver never fires
+   because the section is off-screen (printing, a full-page screenshot, a reader
+   that renders without scrolling), the page is still fully readable rather than
+   silently blank. */
+.reveal.armed{opacity:0;transform:translateY(14px)}
+.reveal.armed.in{opacity:1;transform:none;
+  transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+footer{padding:38px 0 60px;color:var(--text-2);font-size:12.5px}
+.tgl{position:fixed;top:14px;right:14px;z-index:9}
+code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
+  padding:1px 5px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){
+  .fill{transition:none}
+  .reveal.armed,.reveal.armed.in{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<button class="tgl" id="theme" aria-label="Switch between light and dark">Dark</button>
+
+<header><div class="wrap">
+  <div class="eyebrow">BCSE498J &middot; Project II &middot; 20118 Ragavan K</div>
+  <h1>How much of antimicrobial resistance prediction is<br><em>the data pipeline</em>, not the genome?</h1>
+  <p class="sub">Genome-based susceptibility prediction is usually reported as one number.
+  That number is produced only after a chain of construction choices &mdash; which
+  breakpoint standard labels the isolate, which records are admitted, how the
+  Intermediate category is handled, how the data is split. This dashboard measures
+  how far the reported score moves when only those choices change and the genomes
+  stay fixed.</p>
+  <div class="meta" id="meta"></div>
+</div></header>
+
+<section><div class="wrap reveal">
+  <h2>The short answer</h2>
+  <p class="lede">Each figure below is the mean spread induced by one construction
+  axis across complete paired cells, measured on very major error &mdash; the
+  clinically decisive direction, and the only metric here that stays comparable
+  when standards disagree about whether an Intermediate category exists at all.</p>
+  <div class="grid g3" id="headline"></div>
+  <div class="note" id="headline-note"></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>The metric trap</h2>
+  <p class="lede">Balanced accuracy averages recall over the classes present, so its
+  chance level is 1/k. For several organism&ndash;antibiotic pairs EUCAST's S and R
+  breakpoints are adjacent and <b>no Intermediate band exists</b>, giving two classes
+  where CLSI gives three. Switch the metric and watch the ranking change.</p>
+  <div class="toolbar" id="metric-tabs" role="group" aria-label="Choose a metric"></div>
+  <p class="hint" id="metric-note"></p>
+  <div class="panels" id="trap"></div>
+  <div class="toolbar" style="margin-top:18px">
+    <button id="tbl-btn" aria-pressed="false" aria-controls="trap-table">Table view</button>
+  </div>
+  <div id="trap-table" class="hidden"></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>Leakage control costs more than any labelling choice</h2>
+  <p class="lede">The same genomes, the same labels, the same models &mdash; only how
+  the data is divided changes. Hover a regime for what it holds out.</p>
+  <div id="regime"></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>What the source data actually contains</h2>
+  <p class="lede">Measured by a read-only audit of the public archive before any
+  modelling, and reported whether or not it flattered the project.</p>
+  <div class="grid g3" id="audit"></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>What this does not show</h2>
+  <div id="limits"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p id="prov"></p>
+  <p>Every number on this page is read at build time from machine-generated tables
+  under <code>results/</code>. No value is hand-entered, and a panel with no data
+  renders as &ldquo;not yet computed&rdquo; rather than as zero.</p>
+</div></footer>
+
+<script>
+const D = {"audit": {"n_testing_standards": 33, "pct_computational": 91.18, "pct_with_measurement": 62.38, "total_records": 17994987}, "built_utc": "2026-12-28 15:38 UTC", "cells": 4010, "cohort": {"data": {"balanced_accuracy": {"all_lab": {"lineage": 0.7438, "random": 0.814, "study": 0.7143, "temporal": 0.6957}, "has_mic": {"lineage": 0.7437, "random": 0.814, "study": 0.7143, "temporal": 0.6958}, "names_standard": {"lineage": 0.7039, "random": 0.814, "study": 0.7887, "temporal": 0.696}, "qc_pass": {"lineage": 0.7436, "random": 0.8165, "study": 0.719, "temporal": 0.7037}, "single_standard": {"lineage": 0.7039, "random": 0.8139, "study": 0.7887, "temporal": 0.6955}}, "major_error": {"all_lab": {"lineage": 0.0682, "random": 0.029, "study": 0.3101, "temporal": 0.1172}, "has_mic": {"lineage": 0.0682, "random": 0.029, "study": 0.3101, "temporal": 0.1172}, "names_standard": {"lineage": 0.1237, "random": 0.0446, "study": 0.0668, "temporal": 0.1853}, "qc_pass": {"lineage": 0.0717, "random": 0.0289, "study": 0.3036, "temporal": 0.1171}, "single_standard": {"lineage": 0.1237, "random": 0.0447, "study": 0.0667, "temporal": 0.1853}}, "very_major_error": {"all_lab": {"lineage": 0.4442, "random": 0.3431, "study": 0.2614, "temporal": 0.4914}, "has_mic": {"lineage": 0.4444, "random": 0.3431, "study": 0.2613, "temporal": 0.4911}, "names_standard": {"lineage": 0.4685, "random": 0.3274, "study": 0.3558, "temporal": 0.4226}, "qc_pass": {"lineage": 0.4411, "random": 0.3381, "study": 0.2584, "temporal": 0.4756}, "single_standard": {"lineage": 0.4686, "random": 0.3275, "study": 0.3558, "temporal": 0.4238}}}, "k_mismatch": false, "k_present": [2], "labels": ["All laboratory records", "Has a numeric MIC", "Assembly QC passed", "Names a testing standard", "Single standard only"], "mean_spread_vme": 0.1112, "n_paired": 24, "regimes": ["random", "lineage", "study", "temporal"], "values": ["all_lab", "has_mic", "qc_pass", "names_standard", "single_standard"]}, "commit": "5f400ea", "concordance": {"_note_removed_fields": "n_dual_labelled and excluded were written as 0 and {} by an earlier version and never populated; they contradicted by_convention, which holds the real per-standard counts, so they were removed rather than left to be read as measurements.", "by_convention": {"CLSI 2026": {"confusion_deposited_x_derived": {"I->I": 789, "I->R": 11, "I->S": 1, "R->I": 20, "R->R": 1666, "R->S": 115, "S->I": 28, "S->R": 14, "S->S": 5214}, "excluded_reasons": {"censored_spans_breakpoint": 31, "empty_phenotype": 145689, "no_breakpoint_for_convention": 52766, "unit_not_mgL": 158025, "unparseable_value": 2977}, "n_agree": 7669, "n_comparable": 7858, "pct_agree": 97.59}, "EUCAST 2026": {"confusion_deposited_x_derived": {"I->I": 374, "I->R": 171, "I->S": 188, "R->I": 8, "R->R": 1110, "R->S": 106, "S->I": 5, "S->R": 17, "S->S": 4694}, "excluded_reasons": {"censored_spans_breakpoint": 1, "empty_phenotype": 145689, "no_breakpoint_for_convention": 53981, "unit_not_mgL": 158025, "unparseable_value": 2977}, "n_agree": 6178, "n_comparable": 6673, "pct_agree": 92.58}}, "generated_utc": "2026-12-28T09:22:06.532636+00:00", "honest_reading": {"headline": "Overall categorical concordance between deposited labels and uniform re-derivation is HIGH: 97.59% under CLSI 2026 (7,669/7,858) and 92.58% under EUCAST 2026 (6,178/6,673). The naive form of the hypothesis -- that deposited labels are broadly inconsistent with their own MICs -- is NOT supported.", "major_limitation": "Only 7,858 of 63,632 dual-labelled records (12.4%) were comparable under CLSI 2026. The dominant exclusion is no_breakpoint_for_convention (52,766), because many species-drug pairs have no current MIC breakpoint for that body and year, or have only site-specific breakpoints that disagree and are therefore not chosen arbitrarily. The comparable subset is thus concentrated in pairs with current breakpoints and is not representative of the whole archive.", "what_this_does_not_show": "Concordance is not performance. Whether predictive performance changes under these conventions is experiment E2 and is unanswered here.", "where_the_effect_actually_is": ["The Intermediate category is unstable. Of 733 deposited-Intermediate records, uniform EUCAST keeps only 374 (51%) as Intermediate; 188 (26%) become Susceptible and 171 (23%) become Resistant.", "Resistant-to-Susceptible flips occur at 6.4% (115/1,801) under CLSI and 8.7% (106/1,224) under EUCAST. This is the very-major-error direction, and because VME is computed on the resistant class specifically, a flip rate of this size can move VME substantially even while overall concordance stays high."]}, "interpretation": "Computed on records carrying BOTH a deposited category and a re-interpretable mg/L MIC, so no genome enters or leaves between conventions. Disagreement here is therefore a labelling effect, not a cohort effect. It does NOT by itself show that model performance changes; that is experiment E2.", "n_records_total": 367346}, "figure_provenance": {"_meta": {"note": "A skipped figure has no data yet; it is NOT a null result. Nothing is drawn to fill a panel.", "skipped": {}, "written": ["figure_1_decomposition", "figure_2_metric_trap", "figure_3_intermediate", "figure_4_leakage"]}, "figure_1_decomposition": {"mean_spread": {"Cohort admission rule": {"metric": "very_major_error", "value": 0.1112}, "Labelling convention": {"metric": "very_major_error", "value": 0.0663}, "Split regime": {"metric": "very_major_error", "value": 0.6778}}, "paired_cells_per_panel": {"Cohort admission rule": 24, "Labelling convention": 24, "Split regime": 3}, "panels": ["Labelling convention", "Cohort admission rule", "Split regime"], "source_tables": ["e2_label_effect.csv", "e3_cohort_effect.csv"]}, "figure_2_metric_trap": {"conventions": ["deposited", "record_own_standard", "uniform_clsi", "uniform_eucast"], "n_classes_present": [2, 3], "paired_cells": 24, "regimes": ["random", "lineage", "study", "temporal"], "source_tables": ["e2_label_effect.csv"]}, "figure_3_intermediate": {"paired_cells": 96, "rules": ["three_class", "exclude", "merge_to_s", "merge_to_r"], "source_tables": ["e4_intermediate.csv"]}, "figure_4_leakage": {"convention_held_fixed": "deposited", "pairs": ["Salmonella enterica / ciprofloxacin", "Streptococcus pneumoniae / tetracycline", "Streptococcus pneumoniae / trimethoprim/sulfamethoxazole"], "regimes": ["random", "lineage", "study", "temporal"], "source_tables": ["e2_label_effect.csv"]}}, "intermediate": {"data": {"balanced_accuracy": {"exclude": {"lineage": 0.688, "random": 0.7185, "study": 0.6565, "temporal": 0.6064}, "merge_to_r": {"lineage": 0.689, "random": 0.7247, "study": 0.6285, "temporal": 0.5666}, "merge_to_s": {"lineage": 0.6659, "random": 0.7034, "study": 0.6522, "temporal": 0.6085}, "three_class": {"lineage": 0.458, "random": 0.5265, "study": 0.4387, "temporal": 0.4039}}, "major_error": {"exclude": {"lineage": 0.2883, "random": 0.2627, "study": 0.3325, "temporal": 0.3433}, "merge_to_r": {"lineage": 0.2994, "random": 0.2716, "study": 0.3565, "temporal": 0.43}, "merge_to_s": {"lineage": 0.2901, "random": 0.2713, "study": 0.3247, "temporal": 0.3158}, "three_class": {"lineage": 0.2738, "random": 0.2356, "study": 0.3691, "temporal": 0.3211}}, "very_major_error": {"exclude": {"lineage": 0.3357, "random": 0.3004, "study": 0.3545, "temporal": 0.444}, "merge_to_r": {"lineage": 0.3227, "random": 0.2791, "study": 0.3866, "temporal": 0.4367}, "merge_to_s": {"lineage": 0.3781, "random": 0.322, "study": 0.371, "temporal": 0.4672}, "three_class": {"lineage": 0.3091, "random": 0.2666, "study": 0.3434, "temporal": 0.3714}}}, "k_mismatch": true, "k_present": [2, 3], "labels": ["Keep I (three classes)", "Drop I", "I as S", "I as R"], "mean_spread_vme": 0.148, "n_paired": 96, "regimes": ["random", "lineage", "study", "temporal"], "values": ["three_class", "exclude", "merge_to_s", "merge_to_r"]}, "label": {"data": {"balanced_accuracy": {"deposited": {"lineage": 0.4817, "random": 0.5698, "study": 0.2014, "temporal": 0.4269}, "record_own_standard": {"lineage": 0.4739, "random": 0.5564, "study": 0.1912, "temporal": 0.3962}, "uniform_clsi": {"lineage": 0.4738, "random": 0.5564, "study": 0.1912, "temporal": 0.396}, "uniform_eucast": {"lineage": 0.7003, "random": 0.7305, "study": 0.2873, "temporal": 0.5968}}, "major_error": {"deposited": {"lineage": 0.0434, "random": 0.0145, "study": 0.0019, "temporal": 0.0078}, "record_own_standard": {"lineage": 0.0501, "random": 0.0145, "study": 0.3641, "temporal": 0.0078}, "uniform_clsi": {"lineage": 0.0501, "random": 0.0145, "study": 0.3641, "temporal": 0.0078}, "uniform_eucast": {"lineage": 0.1578, "random": 0.1454, "study": 0.575, "temporal": 0.3673}}, "very_major_error": {"deposited": {"lineage": 0.4335, "random": 0.388, "study": 0.9259, "temporal": 0.5657}, "record_own_standard": {"lineage": 0.4171, "random": 0.3855, "study": 0.8613, "temporal": 0.5695}, "uniform_clsi": {"lineage": 0.4171, "random": 0.3855, "study": 0.8613, "temporal": 0.5695}, "uniform_eucast": {"lineage": 0.4417, "random": 0.3937, "study": 0.8504, "temporal": 0.4391}}}, "k_mismatch": true, "k_present": [2, 3], "labels": ["Deposited", "Record's own standard", "Uniform CLSI 2026", "Uniform EUCAST 2026"], "mean_spread_vme": 0.0663, "n_paired": 24, "regimes": ["random", "lineage", "study", "temporal"], "values": ["deposited", "record_own_standard", "uniform_clsi", "uniform_eucast"]}, "metrics": [{"better": "lower", "key": "very_major_error", "name": "Very major error", "note": "A resistant isolate reported susceptible. The dangerous direction: it sends a patient away on a drug that will not work."}, {"better": "lower", "key": "major_error", "name": "Major error", "note": "A susceptible isolate reported resistant. Costly rather than dangerous: it withholds a drug that would have worked."}, {"better": "higher", "key": "balanced_accuracy", "name": "Balanced accuracy", "note": "Mean recall over the classes present. Its chance level is 1/k, so it is NOT comparable between cohorts whose label spaces differ in size."}], "models": ["lightgbm", "logreg_elasticnet", "random_forest"], "pairs": ["Escherichia coli / ceftazidime", "Escherichia coli / ciprofloxacin", "Escherichia coli / meropenem", "Klebsiella pneumoniae / cefepime", "Klebsiella pneumoniae / ceftazidime", "Klebsiella pneumoniae / ciprofloxacin", "Klebsiella pneumoniae / meropenem", "Salmonella enterica / ampicillin", "Salmonella enterica / ciprofloxacin", "Streptococcus pneumoniae / erythromycin", "Streptococcus pneumoniae / tetracycline", "Streptococcus pneumoniae / trimethoprim/sulfamethoxazole"], "regime": {"data": {"balanced_accuracy": {"lineage": {"all": 0.4716}, "random": {"all": 0.5046}, "study": {"all": 0.2014}, "temporal": {"all": 0.4269}}, "major_error": {"lineage": {"all": 0.0121}, "random": {"all": 0.0171}, "study": {"all": 0.0019}, "temporal": {"all": 0.0078}}, "very_major_error": {"lineage": {"all": 0.3611}, "random": {"all": 0.2722}, "study": {"all": 0.9259}, "temporal": {"all": 0.5657}}}, "k_mismatch": false, "k_present": [3], "labels": ["Random", "Lineage-aware", "Study-aware", "Temporal"], "mean_spread_vme": 0.6778, "n_paired": 3, "regimes": ["random", "lineage", "study", "temporal"], "values": ["random", "lineage", "study", "temporal"]}, "regime_note": {"lineage": "MLST sequence types held out. Breaks clonal leakage.", "random": "Leakage permitted. Near-identical genomes can sit on both sides of the split.", "study": "BioProject held out. Breaks submitter and outbreak leakage.", "temporal": "Forward-chaining in collection year. Train on the past only."}, "rows": {"e2": 248, "e3": 182, "e4": 704}, "species": ["Escherichia coli", "Klebsiella pneumoniae", "Salmonella enterica", "Streptococcus pneumoniae"]};
+const $ = (s,r)=> (r||document).querySelector(s);
+const el = (t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;
+  if(x!==undefined)n.textContent=x;return n;};
+const SER = ['--s1','--s2','--s3','--s4','--s5'];
+const fmt = v => v===null||v===undefined ? '--' : v.toFixed(3);
+
+/* ---------- header ---------- */
+const meta = $('#meta');
+[['cells', D.cells.toLocaleString()+' result cells'],
+ ['pairs', D.pairs.length+' organism-antibiotic pairs'],
+ ['species', D.species.length+' species'],
+ ['models', D.models.length+' model families'],
+ ['built', D.built_utc],
+ ['commit', D.commit]].forEach(([k,v])=>meta.appendChild(el('span','chip',v)));
+
+/* ---------- headline ---------- */
+const AX = [['label','Labelling convention'],['cohort','Cohort admission rule'],
+            ['intermediate','Intermediate rule'],['regime','Split regime']];
+const hl = $('#headline');
+let spreads = [];
+AX.forEach(([key,name])=>{
+  const s = D[key];
+  const c = el('div','card');
+  if(!s){ c.appendChild(el('div','stat','--'));
+    c.appendChild(el('div','stat-l',name+' - not yet computed'));
+    hl.appendChild(c); return; }
+  // Mean WITHIN-CELL spread, which is what scripts/make_figures.py reports.
+  // Taking the spread of the per-axis means instead would be a different
+  // statistic and a smaller number, and the dashboard would then disagree with
+  // the figures in the paper for the same quantity.
+  const spread = s.mean_spread_vme;
+  if(spread!==null) spreads.push([name,spread,s.n_paired]);
+  const st = el('div','stat v','0.000'); c.appendChild(st);
+  c.appendChild(el('div','stat-l',name));
+  c.appendChild(el('div','stat-l','spread in very major error, '+s.n_paired+' paired cells'));
+  if(s.n_paired<6) c.appendChild(el('div','flag','only '+s.n_paired+' paired cells - provisional'));
+  hl.appendChild(c);
+  if(spread!==null) countUp(st,spread);
+});
+spreads.sort((a,b)=>b[1]-a[1]);
+if(spreads.length>1){
+  $('#headline-note').innerHTML = '<b>Ordering.</b> '+spreads.map(
+    s=>s[0].toLowerCase()+' '+s[1].toFixed(3)).join(' &gt; ')+
+    '. The largest effect is '+(spreads[0][1]/spreads[spreads.length-1][1]).toFixed(1)+
+    '&times; the smallest, so these choices are not interchangeable and a paper that '+
+    'reports one number without stating them is under-specified.';
+} else { $('#headline-note').textContent =
+    'Not enough complete paired cells yet to order the effects.'; }
+
+function countUp(node,target){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+    node.textContent=target.toFixed(3); return; }
+  const t0=performance.now(), dur=950;
+  (function step(t){
+    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    node.textContent=(target*e).toFixed(3);
+    if(p<1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- metric trap ---------- */
+let metric = 'very_major_error';
+const tabs = $('#metric-tabs');
+D.metrics.forEach(m=>{
+  const b = el('button',null,m.name);
+  b.setAttribute('aria-pressed', String(m.key===metric));
+  b.onclick = ()=>{ metric=m.key;
+    [...tabs.children].forEach(x=>x.setAttribute('aria-pressed',
+      String(x.textContent===m.name)));
+    drawTrap(); };
+  tabs.appendChild(b);
+});
+
+function drawTrap(){
+  const m = D.metrics.find(x=>x.key===metric);
+  $('#metric-note').textContent = m.note+'  Lower is better.'
+    .replace('Lower', m.better==='lower'?'Lower':'Higher');
+  const host = $('#trap'); host.innerHTML='';
+  const s = D.label;
+  if(!s){ host.appendChild(el('div','empty',
+    'No complete paired cells for the labelling comparison yet.')); return; }
+  s.regimes.forEach(rg=>{
+    const p = el('div','card panel');
+    p.appendChild(el('h3',null,D.regime_note[rg]?rg.charAt(0).toUpperCase()+rg.slice(1):rg));
+    p.appendChild(el('p','psub',D.regime_note[rg]||''));
+    const bars = el('div','bars');
+    const vals = s.values.map(v=>s.data[metric][v][rg]);
+    const mx = Math.max(...vals.filter(x=>x!==null), 0.0001);
+    s.values.forEach((v,i)=>{
+      const row = el('div','row');
+      row.appendChild(el('div','nm',s.labels[i]));
+      const tr = el('div','track'), f = el('div','fill');
+      f.style.background='var('+SER[i%SER.length]+')';
+      tr.appendChild(f); row.appendChild(tr);
+      row.appendChild(el('div','val',fmt(vals[i])));
+      bars.appendChild(row);
+      requestAnimationFrame(()=>{ f.style.width =
+        (vals[i]===null?0:Math.max(1.5,(vals[i]/mx)*100))+'%'; });
+    });
+    p.appendChild(bars);
+    if(s.k_mismatch && metric==='balanced_accuracy')
+      p.appendChild(el('div','flag',
+        'label spaces differ (k='+s.k_present.join(' vs ')+
+        ') - this metric is not comparable across these bars'));
+    host.appendChild(p);
+  });
+  drawTable(s);
+}
+
+function drawTable(s){
+  const host = $('#trap-table'); host.innerHTML='';
+  const t = el('table');
+  const thead = el('thead'), hr = el('tr');
+  hr.appendChild(el('th',null,'Convention'));
+  hr.appendChild(el('th',null,'Classes (k)'));
+  s.regimes.forEach(r=>hr.appendChild(el('th',null,REGIMEL(r))));
+  thead.appendChild(hr); t.appendChild(thead);
+  const tb = el('tbody');
+  s.values.forEach((v,i)=>{
+    const tr = el('tr');
+    tr.appendChild(el('td',null,s.labels[i]));
+    tr.appendChild(el('td','n', s.k_present.length?String(s.k_present.join('/')):'--'));
+    s.regimes.forEach(rg=>tr.appendChild(el('td','n',fmt(s.data[metric][v][rg]))));
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); host.appendChild(t);
+  host.appendChild(el('p','hint','Values are means over '+s.n_paired+
+    ' complete paired cells: cells in which every convention is present, so the '+
+    'comparison is within a pair rather than across different pairs.'));
+}
+function REGIMEL(r){ return r.charAt(0).toUpperCase()+r.slice(1); }
+
+$('#tbl-btn').onclick = e=>{
+  const open = $('#trap-table').classList.toggle('hidden');
+  e.target.setAttribute('aria-pressed', String(!open));
+};
+drawTrap();
+
+/* ---------- regime section ---------- */
+(function(){
+  const host = $('#regime'); const s = D.regime;
+  if(!s){ host.appendChild(el('div','empty',
+    'No cell yet holds every split regime; nothing comparable to show.')); return; }
+  const card = el('div','card'); const bars = el('div','bars');
+  const vals = s.values.map(v=>s.data.very_major_error[v].all);
+  const mx = Math.max(...vals.filter(x=>x!==null),0.0001);
+  s.values.forEach((v,i)=>{
+    const row = el('div','row');
+    const nm = el('div','nm',s.labels[i]);
+    nm.title = D.regime_note[v]||''; row.appendChild(nm);
+    const tr = el('div','track'), f = el('div','fill');
+    f.style.background='var('+SER[i%SER.length]+')';
+    tr.appendChild(f); row.appendChild(tr);
+    row.appendChild(el('div','val',fmt(vals[i])));
+    bars.appendChild(row);
+    requestAnimationFrame(()=>{ f.style.width =
+      (vals[i]===null?0:Math.max(1.5,(vals[i]/mx)*100))+'%'; });
+  });
+  card.appendChild(el('p','psub',
+    'Very major error by split regime, labelling convention held fixed. '+
+    s.n_paired+' paired cells.'));
+  card.appendChild(bars);
+  if(s.n_paired<6) card.appendChild(el('div','flag',
+    'only '+s.n_paired+' paired cells - provisional'));
+  host.appendChild(card);
+})();
+
+/* ---------- audit ---------- */
+(function(){
+  const host = $('#audit'); const a = D.audit||{}; const c = D.concordance||{};
+  const items = [];
+  if(a.pct_computational!=null)
+    items.push([a.pct_computational.toFixed(2)+'%',
+      'of the '+(a.total_records||0).toLocaleString()+' archived susceptibility '+
+      'records are model predictions already in the table, not laboratory results']);
+  if(a.pct_with_measurement!=null)
+    items.push([a.pct_with_measurement.toFixed(2)+'%',
+      'of laboratory records carry a numeric MIC. Without one, a label cannot be '+
+      're-derived under any standard and must be taken as deposited']);
+  if(a.n_testing_standards)
+    items.push([String(a.n_testing_standards),
+      'distinct strings occupy the breakpoint-standard field, including CLSI and '+
+      'clsi counted separately and one sequencing platform']);
+  const bc = c.by_convention||{};
+  Object.keys(bc).forEach(k=>{
+    if(bc[k].pct_agree!=null) items.push([bc[k].pct_agree.toFixed(2)+'%',
+      'of deposited labels survive uniform '+k+' re-derivation unchanged '+
+      '('+bc[k].n_agree.toLocaleString()+' of '+bc[k].n_comparable.toLocaleString()+')']);
+  });
+  if(!items.length){ host.appendChild(el('div','empty','Audit not yet run.')); return; }
+  items.forEach(([v,l])=>{
+    const card = el('div','card');
+    card.appendChild(el('div','stat',v));
+    card.appendChild(el('div','stat-l',l));
+    host.appendChild(card);
+  });
+})();
+
+/* ---------- limitations ---------- */
+(function(){
+  const host = $('#limits');
+  [['Features are gene presence and absence.',
+    'They cannot represent point-mutation resistance, which is most fluoroquinolone '+
+    'resistance. Absolute performance here understates what a mutation-aware feature '+
+    'set would reach. It does not affect the comparisons on this page, because the '+
+    'features are identical across every convention and so cannot create a difference '+
+    'between them.'],
+   ['Very major error is high throughout.',
+    'The models are poor at catching resistance, which is the direction that matters '+
+    'clinically. This is reported rather than buried, and it is consistent with the '+
+    'feature limitation above.'],
+   ['Breakpoints come from a third-party encoding.',
+    'EUCAST returns HTTP 403 to this environment and CLSI M100 is paywalled, so the '+
+    'tables are read from an open-source R package that encodes them. Any error in '+
+    'that encoding propagates here.'],
+   ['Panels marked provisional rest on few paired cells.',
+    'They are shown because hiding a weak result is worse than labelling it, but they '+
+    'are not evidence of the same weight as the panels beside them.']
+  ].forEach(([h,b])=>{
+    const c = el('div','card'); c.style.marginBottom='12px';
+    c.appendChild(el('h3',null,h));
+    c.appendChild(el('p','psub',b));
+    host.appendChild(c);
+  });
+})();
+
+/* ---------- provenance + chrome ---------- */
+$('#prov').textContent = 'Built '+D.built_utc+' from commit '+D.commit+
+  ' - '+D.cells.toLocaleString()+' result cells, '+
+  D.rows.e2+' / '+D.rows.e3+' / '+D.rows.e4+' aggregated rows for the labelling, '+
+  'cohort and Intermediate experiments respectively.';
+
+const tgl = $('#theme');
+tgl.onclick = ()=>{
+  const dark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', dark?'light':'dark');
+  tgl.textContent = dark?'Dark':'Light';
+};
+if(matchMedia('(prefers-color-scheme:dark)').matches){ tgl.click(); }
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches &&
+   'IntersectionObserver' in window){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(n=>{
+    n.classList.add('armed'); io.observe(n);
+  });
+  // Safety net: nothing may stay invisible. If a section has not been revealed
+  // shortly after load -- because it is off-screen and never scrolled to -- show
+  // it unconditionally.
+  setTimeout(()=>document.querySelectorAll('.reveal.armed:not(.in)')
+    .forEach(n=>n.classList.add('in')), 2500);
+}
+</script>
+</body>
+</html>

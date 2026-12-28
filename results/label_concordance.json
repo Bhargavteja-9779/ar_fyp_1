@@ -1,12 +1,7 @@
 {
- "n_records_total": 367346,
- "n_dual_labelled": 0,
- "excluded": {},
+ "_note_removed_fields": "n_dual_labelled and excluded were written as 0 and {} by an earlier version and never populated; they contradicted by_convention, which holds the real per-standard counts, so they were removed rather than left to be read as measurements.",
  "by_convention": {
   "CLSI 2026": {
-   "n_comparable": 7858,
-   "n_agree": 7669,
-   "pct_agree": 97.59,
    "confusion_deposited_x_derived": {
     "I->I": 789,
     "I->R": 11,
@@ -19,17 +14,17 @@
     "S->S": 5214
    },
    "excluded_reasons": {
-    "unit_not_mgL": 158025,
+    "censored_spans_breakpoint": 31,
     "empty_phenotype": 145689,
     "no_breakpoint_for_convention": 52766,
-    "unparseable_value": 2977,
-    "censored_spans_breakpoint": 31
-   }
+    "unit_not_mgL": 158025,
+    "unparseable_value": 2977
+   },
+   "n_agree": 7669,
+   "n_comparable": 7858,
+   "pct_agree": 97.59
   },
   "EUCAST 2026": {
-   "n_comparable": 6673,
-   "n_agree": 6178,
-   "pct_agree": 92.58,
    "confusion_deposited_x_derived": {
     "I->I": 374,
     "I->R": 171,
@@ -42,23 +37,27 @@
     "S->S": 4694
    },
    "excluded_reasons": {
-    "unit_not_mgL": 158025,
+    "censored_spans_breakpoint": 1,
     "empty_phenotype": 145689,
     "no_breakpoint_for_convention": 53981,
-    "unparseable_value": 2977,
-    "censored_spans_breakpoint": 1
-   }
+    "unit_not_mgL": 158025,
+    "unparseable_value": 2977
+   },
+   "n_agree": 6178,
+   "n_comparable": 6673,
+   "pct_agree": 92.58
   }
  },
  "generated_utc": "2026-12-28T09:22:06.532636+00:00",
- "interpretation": "Computed on records carrying BOTH a deposited category and a re-interpretable mg/L MIC, so no genome enters or leaves between conventions. Disagreement here is therefore a labelling effect, not a cohort effect. It does NOT by itself show that model performance changes; that is experiment E2.",
  "honest_reading": {
   "headline": "Overall categorical concordance between deposited labels and uniform re-derivation is HIGH: 97.59% under CLSI 2026 (7,669/7,858) and 92.58% under EUCAST 2026 (6,178/6,673). The naive form of the hypothesis -- that deposited labels are broadly inconsistent with their own MICs -- is NOT supported.",
+  "major_limitation": "Only 7,858 of 63,632 dual-labelled records (12.4%) were comparable under CLSI 2026. The dominant exclusion is no_breakpoint_for_convention (52,766), because many species-drug pairs have no current MIC breakpoint for that body and year, or have only site-specific breakpoints that disagree and are therefore not chosen arbitrarily. The comparable subset is thus concentrated in pairs with current breakpoints and is not representative of the whole archive.",
+  "what_this_does_not_show": "Concordance is not performance. Whether predictive performance changes under these conventions is experiment E2 and is unanswered here.",
   "where_the_effect_actually_is": [
    "The Intermediate category is unstable. Of 733 deposited-Intermediate records, uniform EUCAST keeps only 374 (51%) as Intermediate; 188 (26%) become Susceptible and 171 (23%) become Resistant.",
    "Resistant-to-Susceptible flips occur at 6.4% (115/1,801) under CLSI and 8.7% (106/1,224) under EUCAST. This is the very-major-error direction, and because VME is computed on the resistant class specifically, a flip rate of this size can move VME substantially even while overall concordance stays high."
-  ],
-  "major_limitation": "Only 7,858 of 63,632 dual-labelled records (12.4%) were comparable under CLSI 2026. The dominant exclusion is no_breakpoint_for_convention (52,766), because many species-drug pairs have no current MIC breakpoint for that body and year, or have only site-specific breakpoints that disagree and are therefore not chosen arbitrarily. The comparable subset is thus concentrated in pairs with current breakpoints and is not representative of the whole archive.",
-  "what_this_does_not_show": "Concordance is not performance. Whether predictive performance changes under these conventions is experiment E2 and is unanswered here."
- }
+  ]
+ },
+ "interpretation": "Computed on records carrying BOTH a deposited category and a re-interpretable mg/L MIC, so no genome enters or leaves between conventions. Disagreement here is therefore a labelling effect, not a cohort effect. It does NOT by itself show that model performance changes; that is experiment E2.",
+ "n_records_total": 367346
 }
