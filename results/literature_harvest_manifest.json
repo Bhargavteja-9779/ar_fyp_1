@@ -1,0 +1,60 @@
+{
+ "generated_utc": "2026-12-28T06:52:25.896773+00:00",
+ "source": "Europe PMC REST search API",
+ "date_filter": "(FIRST_PDATE:[2018-01-01 TO 2026-12-31])",
+ "queries": {
+  "ml_amr_phenotype_from_genome": "(TITLE_ABS:\"antimicrobial resistance\" OR TITLE_ABS:\"antibiotic resistance\" OR TITLE_ABS:\"antimicrobial susceptibility\") AND (TITLE_ABS:\"machine learning\" OR TITLE_ABS:\"deep learning\" OR TITLE_ABS:\"neural network\" OR TITLE_ABS:\"random forest\" OR TITLE_ABS:\"gradient boosting\" OR TITLE_ABS:\"XGBoost\") AND (TITLE_ABS:\"whole genome\" OR TITLE_ABS:\"whole-genome\" OR TITLE_ABS:\"genome sequencing\" OR TITLE_ABS:\"genomic\" OR TITLE_ABS:\"k-mer\" OR TITLE_ABS:\"kmer\" OR TITLE_ABS:\"pangenome\")",
+  "mic_prediction": "(TITLE_ABS:\"minimum inhibitory concentration\" OR TITLE_ABS:\"MIC prediction\") AND (TITLE_ABS:\"machine learning\" OR TITLE_ABS:\"prediction\" OR TITLE_ABS:\"model\") AND (TITLE_ABS:\"genome\" OR TITLE_ABS:\"genomic\" OR TITLE_ABS:\"sequencing\")",
+  "catalogue_tools": "(TITLE_ABS:\"ResFinder\" OR TITLE_ABS:\"AMRFinderPlus\" OR TITLE_ABS:\"CARD\" OR TITLE_ABS:\"Resistance Gene Identifier\" OR TITLE_ABS:\"Mykrobe\" OR TITLE_ABS:\"TB-Profiler\" OR TITLE_ABS:\"MEGARes\" OR TITLE_ABS:\"PointFinder\")",
+  "genomic_language_models": "(TITLE_ABS:\"DNABERT\" OR TITLE_ABS:\"Nucleotide Transformer\" OR TITLE_ABS:\"HyenaDNA\" OR TITLE_ABS:\"genomic language model\" OR TITLE_ABS:\"DNA language model\" OR TITLE_ABS:\"Evo\" ) AND (TITLE_ABS:\"genome\" OR TITLE_ABS:\"DNA\" OR TITLE_ABS:\"bacterial\")",
+  "glm_for_amr": "(TITLE_ABS:\"language model\" OR TITLE_ABS:\"transformer\" OR TITLE_ABS:\"foundation model\" OR TITLE_ABS:\"protein language model\" OR TITLE_ABS:\"ESM\") AND (TITLE_ABS:\"antimicrobial resistance\" OR TITLE_ABS:\"antibiotic resistance\")",
+  "population_structure_leakage": "(TITLE_ABS:\"population structure\" OR TITLE_ABS:\"phylogenetic\" OR TITLE_ABS:\"lineage\" OR TITLE_ABS:\"clonal\" OR TITLE_ABS:\"data leakage\" OR TITLE_ABS:\"cross-validation\") AND (TITLE_ABS:\"antimicrobial resistance\" OR TITLE_ABS:\"antibiotic resistance\") AND (TITLE_ABS:\"machine learning\" OR TITLE_ABS:\"prediction\" OR TITLE_ABS:\"genome-wide\")",
+  "deep_arg_models": "(TITLE_ABS:\"DeepARG\" OR TITLE_ABS:\"HMD-ARG\" OR TITLE_ABS:\"PLM-ARG\" OR TITLE_ABS:\"resistance gene\" ) AND (TITLE_ABS:\"deep learning\" OR TITLE_ABS:\"neural network\" OR TITLE_ABS:\"classifier\")",
+  "cryptic_tb": "(TITLE_ABS:\"CRyPTIC\" OR (TITLE_ABS:\"tuberculosis\" AND TITLE_ABS:\"MIC\")) AND (TITLE_ABS:\"genome\" OR TITLE_ABS:\"catalogue\" OR TITLE_ABS:\"prediction\")",
+  "bvbrc_patric_datasets": "(TITLE_ABS:\"BV-BRC\" OR TITLE_ABS:\"PATRIC\" OR TITLE_ABS:\"Pathogen Detection\" OR TITLE_ABS:\"NDARO\") AND (TITLE_ABS:\"resistance\" OR TITLE_ABS:\"antimicrobial\")",
+  "kover_rule_models": "(TITLE_ABS:\"set covering machine\" OR TITLE_ABS:\"Kover\" OR TITLE_ABS:\"rule-based\" OR TITLE_ABS:\"interpretable\") AND (TITLE_ABS:\"antibiotic resistance\" OR TITLE_ABS:\"antimicrobial resistance\" OR TITLE_ABS:\"genomic prediction\")",
+  "explainability_genomics": "(TITLE_ABS:\"SHAP\" OR TITLE_ABS:\"integrated gradients\" OR TITLE_ABS:\"attention\" OR TITLE_ABS:\"explainable\" OR TITLE_ABS:\"interpretability\") AND (TITLE_ABS:\"antimicrobial resistance\" OR TITLE_ABS:\"antibiotic resistance\" OR TITLE_ABS:\"bacterial genome\")",
+  "calibration_clinical_ast": "(TITLE_ABS:\"very major error\" OR TITLE_ABS:\"major error rate\" OR TITLE_ABS:\"essential agreement\" OR TITLE_ABS:\"categorical agreement\") AND (TITLE_ABS:\"genom\" OR TITLE_ABS:\"prediction\" OR TITLE_ABS:\"sequencing\")"
+ },
+ "per_query_counts": {
+  "ml_amr_phenotype_from_genome": {
+   "n": 526
+  },
+  "mic_prediction": {
+   "n": 185
+  },
+  "catalogue_tools": {
+   "n": 600
+  },
+  "genomic_language_models": {
+   "n": 434
+  },
+  "glm_for_amr": {
+   "n": 166
+  },
+  "population_structure_leakage": {
+   "n": 590
+  },
+  "deep_arg_models": {
+   "n": 52
+  },
+  "cryptic_tb": {
+   "n": 600
+  },
+  "bvbrc_patric_datasets": {
+   "n": 600
+  },
+  "kover_rule_models": {
+   "n": 261
+  },
+  "explainability_genomics": {
+   "n": 600
+  },
+  "calibration_clinical_ast": {
+   "n": 117
+  }
+ },
+ "n_raw_hits": 4731,
+ "n_deduplicated": 4384,
+ "status": "CANDIDATE POOL ONLY -- every row must be opened and verified by hand before entering results/literature_matrix.csv or being cited."
+}

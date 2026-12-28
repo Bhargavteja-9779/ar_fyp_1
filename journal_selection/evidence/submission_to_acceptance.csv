@@ -1,0 +1,54 @@
+journal,publisher,source,n,median_days,mean_days,q1_days,q3_days,min_days,max_days,pct_le_45d,pct_le_72d,pct_le_120d
+Briefings in Bioinformatics,Oxford University Press,PubMed History dates,389,125,139.7,92.0,178.0,4,626,2.3,10.8,48.1
+Bioinformatics,Oxford University Press,PubMed History dates,384,161.0,177.8,129.75,207.5,59,652,0.0,1.0,20.1
+NAR Genomics and Bioinformatics,Oxford University Press,PubMed History dates,330,152.0,162.7,114.0,196.75,8,576,1.8,7.0,29.7
+Bioinformatics Advances,Oxford University Press,PubMed History dates,387,128,133.0,95.0,161.0,5,436,4.7,12.9,42.6
+Journal of Antimicrobial Chemotherapy,Oxford University Press,PubMed History dates,300,139.0,149.0,101.0,181.0,32,458,2.0,10.0,37.7
+JAC-Antimicrobial Resistance,Oxford University Press,PubMed History dates,262,99.5,107.9,72.25,132.0,9,337,9.2,25.2,67.9
+GigaScience,Oxford University Press,PubMed History dates,119,194,191.1,128.0,245.0,7,484,4.2,11.8,22.7
+Computers in Biology and Medicine,Elsevier,PubMed History dates,295,114,154.6,75.0,181.0,22,842,5.4,23.1,52.5
+Artificial Intelligence in Medicine,Elsevier,PubMed History dates,316,269.0,284.6,171.25,376.0,28,933,0.6,0.9,13.0
+Journal of Biomedical Informatics,Elsevier,PubMed History dates,295,148,154.7,114.5,187.0,37,405,1.0,3.1,30.8
+Computer Methods and Programs in Biomedicine,Elsevier,PubMed History dates,392,190.0,203.2,138.0,250.25,18,747,0.3,3.1,18.6
+Computational and Structural Biotechnology Journal,Elsevier,PubMed History dates,394,91.0,95.8,64.0,120.0,26,351,5.6,34.5,75.6
+International Journal of Antimicrobial Agents,Elsevier,PubMed History dates,294,133.0,147.3,98.0,183.5,34,570,1.4,9.2,42.5
+Journal of Global Antimicrobial Resistance,Elsevier,PubMed History dates,379,119,134.6,85.0,164.0,20,643,4.2,18.2,52.2
+Scientific Reports,Springer Nature,PubMed History dates,338,144.0,170.9,96.25,216.75,23,597,3.6,12.4,37.9
+Communications Biology,Springer Nature,PubMed History dates,380,242.5,270.5,178.0,332.0,39,1116,0.3,1.3,7.6
+npj Antimicrobials and Resistance,Springer Nature,PubMed History dates,152,123.0,140.1,97.75,161.75,46,543,0.0,9.2,47.4
+npj Digital Medicine,Springer Nature,PubMed History dates,349,197,207.3,141.0,267.0,1,734,0.9,2.9,14.9
+Genome Medicine,Springer Nature (BMC),PubMed History dates,303,230,245.1,174.5,294.0,21,670,0.7,2.0,4.3
+BMC Bioinformatics,Springer Nature (BMC),PubMed History dates,396,138.0,173.8,98.0,211.5,17,900,2.0,11.4,40.9
+Microbiology Spectrum,ASM,PubMed History dates,0,NO_DATA,,,,,,,,
+mSystems,ASM,PubMed History dates,0,NO_DATA,,,,,,,,
+Journal of Clinical Microbiology,ASM,PubMed History dates,0,NO_DATA,,,,,,,,
+Antimicrobial Agents and Chemotherapy,ASM,PubMed History dates,0,NO_DATA,,,,,,,,
+IEEE Journal of Biomedical and Health Informatics,IEEE,PubMed History dates,0,NO_DATA,,,,,,,,
+Frontiers in Microbiology,Frontiers,PubMed History dates,374,61.0,70.0,42.0,85.0,13,531,31.3,63.1,90.9
+Frontiers in Cellular and Infection Microbiology,Frontiers,PubMed History dates,377,72,79.2,47.0,99.0,6,309,22.5,50.9,87.0
+Microbial Genomics,Microbiology Society,PubMed History dates,0,NO_DATA,,,,,,,,
+"Patterns (New York, N.Y.)",Cell Press (Elsevier),PubMed History dates,129,167,176.7,129.0,210.0,14,406,1.6,2.3,17.8
+PLOS Computational Biology,PLOS,PubMed History dates,356,191.5,216.8,146.75,272.25,62,776,0.0,0.3,10.7
+Clinical Microbiology and Infection,Elsevier,PubMed History dates,278,95.5,106.9,63.25,137.0,2,354,12.9,31.3,66.9
+Nucleic Acids Research,Oxford University Press,PubMed History dates,382,75.0,129.4,41.0,194.5,15,647,30.9,49.0,61.8
+Frontiers in Bioinformatics,Frontiers,PubMed History dates,379,70,79.3,47.0,97.5,4,393,22.4,53.3,85.2
+Frontiers in Antibiotics,Frontiers,PubMed History dates,56,71.0,77.8,41.75,98.25,15,230,30.4,50.0,87.5
+mSphere,,PubMed History dates,0,NO_DATA,,,,,,,,
+Frontiers in Medicine,Frontiers,PubMed History dates,381,66,77.7,45.0,96.0,19,428,26.0,56.7,86.1
+Frontiers in Public Health,Frontiers,PubMed History dates,374,68.0,78.4,49.0,97.0,18,423,19.3,55.1,87.7
+BMC Genomics,Springer Nature (BMC),PubMed History dates,395,140,162.2,96.5,199.5,31,618,1.3,10.6,38.7
+BMC Medical Informatics and Decision Making,Springer Nature (BMC),PubMed History dates,397,168,251.5,106.0,324.0,32,1042,1.3,10.1,33.0
+Journal of Medical Internet Research,JMIR,PubMed History dates,338,154.5,163.5,105.25,211.75,1,515,5.3,10.9,32.2
+PeerJ,PeerJ,PubMed History dates,0,ERROR,,,,,,,,
+Journal of Biomedical Semantics,Springer Nature (BMC),PubMed History dates,36,193.0,216.4,125.25,240.0,29,958,2.8,5.6,25.0
+Bioinformatics and Biology Insights,SAGE,PubMed History dates,82,133.0,153.7,113.0,178.25,67,423,0.0,2.4,35.4
+Antibiotics (Basel),MDPI [EXCLUDED BY PROJECT RULE],PubMed History dates,390,37.5,39.1,27.0,46.0,7,156,73.3,96.4,99.2
+Microbiology Spectrum,ASM,PMC JATS history + PubMed pubtype join (PARTIAL),193,126,133.1,88.0,175.0,3,524,10.4,19.7,48.7
+mSystems,ASM,PMC JATS history + PubMed pubtype join (PARTIAL),180,70.0,80.6,38.0,107.5,2,417,33.3,50.6,80.6
+mSphere,ASM,PMC JATS history + PubMed pubtype join (PARTIAL),158,66.0,74.7,32.25,104.5,1,298,32.9,56.3,82.3
+mBio,ASM,PMC JATS history + PubMed pubtype join (PARTIAL),181,29,56.2,13.0,79.0,1,545,59.7,72.4,91.2
+Journal of Clinical Microbiology,ASM,PMC JATS history + PubMed pubtype join (PARTIAL),137,100,110.1,74.0,136.0,31,259,4.4,21.2,67.9
+Antimicrobial Agents and Chemotherapy,ASM,PMC JATS history + PubMed pubtype join (PARTIAL),172,87.5,97.4,61.75,126.0,2,306,11.0,36.0,72.7
+Microbial Genomics,Microbiology Society,PMC JATS history + PubMed pubtype join (PARTIAL),184,129.5,136.2,92.0,170.0,27,461,2.7,12.0,45.1
+Journal of Medical Microbiology,Microbiology Society,PMC JATS history + PubMed pubtype join (PARTIAL),155,162,189.7,109.0,252.5,1,527,4.5,9.7,31.6
+Scientific Data,Springer Nature,PMC JATS history + PubMed pubtype join (PARTIAL),5,172,193.4,159.0,178.0,139,319,0.0,0.0,0.0
