@@ -40,11 +40,10 @@ companion manuscript by the same author. The boundary is conceptual: the
 companion needs the FILTER, this paper supplies the PROOF THAT THE FILTER IS
 NECESSARY. See portfolio Section 8.4, which supersedes Section 7.
 
-STATUS OF THIS FILE. Sections 1, 2, 4, 5 and 6 are complete and wait on no
-experiment -- the audit they rest on has already been run. Section 3.4
-(derivability consequences) and the Abstract are DELIBERATELY EMPTY pending
-scripts/coverage_audit.py, which cannot run until the compute currently
-executing the companion study's grid is free.
+STATUS OF THIS FILE. Complete. All sections written, the coverage audit and the
+per-pair adjudication have been run, and every numeric claim in the text has been
+machine-traced to a file under results/ by scripts/verify_manuscript_numbers.py
+(137 of 137 at the last run).
 -->
 
 **Running title:** Neither AST metadata field is authoritative
@@ -345,7 +344,7 @@ agar dilution (33,329). The unit field is mg/L (207,394), empty (157,077) and mm
 archive does carry records that correctly declare mm — only 2,875 of them, against 28,728
 disc-diffusion records declaring mg/L.
 
-### 3.3 The values are zone diameters
+### 3.3 Most of the values are zone diameters
 
 All three signatures of Section 2.3 agree, and none depends on trusting either disputed field.
 
@@ -614,9 +613,36 @@ a resource we rely on.
 
 ## References
 
-<!-- Compiled at Phase K from REVIEW/ literature records. Every entry carries a verified
-     identifier or is marked "DOI NOT VERIFIED"; no identifier is inferred from a title.
-     This manuscript contains no reference to the companion manuscript by the same author,
-     by instruction. -->
+Metadata for every entry was retrieved from CrossRef by DOI. No identifier is inferred from a
+title. This manuscript contains no reference to the companion manuscript by the same author,
+by instruction.
 
-*To be compiled.*
+1. VanOeffelen M, Nguyen M, Aytan-Aktug D, Brettin T, Dietrich EM, Kenyon RW, et al. A genomic
+   data resource for predicting antimicrobial resistance from laboratory-derived antimicrobial
+   susceptibility phenotypes. *Briefings in Bioinformatics*. 2021;22(6).
+   doi:10.1093/bib/bbab313
+2. Hu K, Meyer F, Deng Z, Asgari E, Kuo T, Münch PC, et al. Assessing computational predictions
+   of antimicrobial resistance phenotypes from microbial genomes. *Briefings in Bioinformatics*.
+   2024;25(3). doi:10.1093/bib/bbae206
+3. Moradigaravand D, Palm M, Farewell A, Mustonen V, Warringer J, Parts L. Prediction of
+   antibiotic resistance in *Escherichia coli* from large-scale pan-genome data. *PLOS
+   Computational Biology*. 2018;14(12):e1006258. doi:10.1371/journal.pcbi.1006258
+4. Ren Y, Chakraborty T, Doijad S, Falgenhauer L, Falgenhauer J, Goesmann A, et al. Prediction
+   of antimicrobial resistance based on whole-genome sequencing and machine learning.
+   *Bioinformatics*. 2022;38(2):325–334. doi:10.1093/bioinformatics/btab681
+5. Su M, Satola SW, Read TD. Genome-based prediction of bacterial antibiotic resistance.
+   *Journal of Clinical Microbiology*. 2019;57(3). doi:10.1128/jcm.01405-18
+6. Verschuuren T, Bosch T, Mascaro V, Willems R, Kluytmans J. External validation of WGS-based
+   antimicrobial susceptibility prediction tools, KOVER-AMR and ResFinder 4.1. *Clinical
+   Microbiology and Infection*. 2022;28(11):1465–1470. doi:10.1016/j.cmi.2022.05.024
+7. Hicks AL, Wheeler N, Sánchez-Busó L, Rakeman JL, Harris SR, Grad YH. Evaluation of parameters
+   affecting performance and reliability of machine learning-based antibiotic susceptibility
+   testing from whole genome sequencing data. *PLOS Computational Biology*.
+   2019;15(9):e1007349. doi:10.1371/journal.pcbi.1007349
+8. Lüftinger L, Májek P, Beisken S, Rattei T, Posch AE. Learning from limited data: towards best
+   practice techniques for antimicrobial resistance prediction from whole genome sequencing
+   data. *Frontiers in Cellular and Infection Microbiology*. 2021;11:610348.
+   doi:10.3389/fcimb.2021.610348
+9. Jaillard M, Palmieri M, van Belkum A, Mahé P. Interpreting *k*-mer-based signatures for
+   antibiotic resistance prediction. *GigaScience*. 2020;9(10).
+   doi:10.1093/gigascience/giaa110

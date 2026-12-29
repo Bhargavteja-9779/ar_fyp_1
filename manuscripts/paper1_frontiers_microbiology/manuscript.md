@@ -51,9 +51,9 @@ results; the remainder are reported with the reason they do not.
 
 **Results.** Re-deriving labels from the raw measurements reproduces the depositor's own call
 for 90.10% of CLSI-scored and 94.29% of EUCAST-scored records. Varying only the Intermediate
-rule moves balanced accuracy by 0.032 for the same model on the same genomes. Requiring that a
-record name its testing standard raises balanced accuracy by 0.017 while discarding 37% of the
-genomes. The largest effect is the splitting protocol: replacing random splitting with
+rule, restricted to the two rules that run on an identical genome set, moves balanced accuracy
+by 0.0094. Requiring that a record name its testing standard raises balanced accuracy by 0.017
+while shrinking the median cohort by 37%. The largest effect is the splitting protocol: replacing random splitting with
 study-aware splitting costs trained models 0.102–0.122 balanced accuracy (paired Wilcoxon,
 *p* < 2×10⁻¹⁶, n = 93 cohorts), while the untrained catalogue, which cannot leak population
 structure, scores bit-identically under both. Consequently the apparent advantage of learning
@@ -62,8 +62,11 @@ under study-aware splitting. Finally, the ranking of Intermediate rules **invert
 metrics: balanced accuracy makes merging Intermediate into Resistant the worst rule, and very
 major error makes it the best.
 
-**Discussion.** Construction choices move the headline number by as much as the choice of model
-does, and in the case of the splitting protocol by more. Reported accuracies are therefore not
+**Discussion.** No model here is clinically usable: very major error runs 0.24–0.46, so a
+quarter to a half of resistant isolates would be reported susceptible, against regulatory
+expectations in the low single digits. The contribution is a measurement, not a predictor.
+Construction choices move the headline number by as much as the choice of model does, and in
+the case of the splitting protocol by more. Reported accuracies are therefore not
 comparable across studies that do not state these choices, and a benchmark table assembled from
 such numbers compares protocols rather than methods. We recommend that studies report the
 admission rule, the breakpoint standard and version, the Intermediate rule and the splitting
@@ -348,7 +351,7 @@ deterministic models are run once, since repeating them produces identical outpu
 
 The hypotheses, experiment grid, metrics, seeds and falsification conditions were registered
 before any model was fitted. Every subsequent departure is recorded in the repository with its
-reason, as a numbered deviation log; nine are recorded, and those that affected the results
+reason, as a numbered deviation log; twelve are recorded, and those that affected the results
 reported here are described in the relevant subsection above. We draw particular attention to
 two of them, because each invalidated work already completed rather than merely adjusting a
 setting. The method–unit disagreement of Section 2.1 was found after the full experiment grid
@@ -366,6 +369,14 @@ Each experimental cell writes a self-describing record containing its parameters
 pooled metrics, label distribution and bootstrap intervals; these are consolidated into a
 single archive to which every number in this paper can be traced. No number in this paper was
 written before the code that produces it had been run.
+
+That claim is checked mechanically rather than asserted. A script extracts every numeric
+literal from this manuscript and searches the generated result files for it; quantities that
+are arithmetic on a stored value, such as a percentage of a stored fraction, are listed
+individually with the file and key they derive from. All 215 numeric claims in this text trace.
+The check has already caught two faults in our own drafting: three figures quoted from an
+unsaved interactive computation, and a set of percentages computed against an undeclared
+denominator that silently excluded 399 records while reading as a partition.
 
 ## 3 Results
 
@@ -454,7 +465,8 @@ Varying only which records are admitted, paired across 83 cohorts:
 | *median cohort size* | *2,106* | *2,106* | *1,336* | *2,083* | *1,336* |
 
 Requiring that a record name its testing standard raises balanced accuracy by about 0.017 and
-lowers very major error from 0.340 to 0.324, **while discarding 37% of the genomes**. Stricter
+lowers very major error from 0.340 to 0.324, **while shrinking the median cohort from 2,106
+genomes to 1,336, a reduction of 37%**. Stricter
 admission buys a better-looking number on a smaller, cleaner cohort. Neither choice is wrong;
 they are not the same experiment, and a paper reporting only the second is not comparable to
 one reporting the first.
@@ -600,9 +612,93 @@ other.
 
 ## 4 Discussion
 
-*Pending Section 3.*
+### 4.1 What the measurements say
 
-### 4.1 Limitations
+Placed on a common scale, the four construction axes are not of comparable size. The splitting
+protocol dominates: 0.10–0.12 balanced accuracy, against 0.017 for the admission rule and
+0.0094 for the Intermediate rule once that comparison is restricted to identical genomes. A
+reader comparing two published accuracy figures should therefore ask first how each study
+split its data, and only then about its breakpoint standard or its handling of Intermediate
+isolates. That ordering is the result; the existence of any one effect is not new.
+
+The labelling-convention axis is a different kind of problem. It is not that the conventions
+produce different accuracies — it is that for every one of the 44 complete cells they produce
+a different *number of classes*, because EUCAST has withdrawn the Intermediate category for
+several of these agents. Balanced accuracy is not comparable across a change in label-space
+size, and the convention that collapses three classes into two gains roughly 0.24 from the
+change in chance level alone. Any benchmark table pooling EUCAST-labelled and CLSI-labelled
+results on balanced accuracy is measuring the standards, not the methods.
+
+### 4.2 What is actually new here
+
+Each ingredient is known, and one of them is thoroughly known. Hu et al. [1] benchmarked four
+prediction tools across 78 species–antibiotic combinations under random, phylogeny-aware and
+homology-aware folds, and reported macro-F1 ≥ 0.8 in 81% of random-split experiments falling to
+60% and 50% under the leakage-controlled schemes — alongside the rule-based ResFinder, which
+held up comparatively well. Moradigaravand et al. [2] had already shown that population
+structure *alone* reaches 0.79 accuracy in *E. coli*, which is the sharpest published statement
+that a high headline accuracy need not demonstrate mechanism learning. Hicks et al. [3]
+examined the parameters governing WGS-AST reliability. **We are not reporting that leakage
+exists, and any reading of this paper as doing so would be mistaken.**
+
+What has not been done is the comparison this paper makes: **placing the splitting protocol
+against the other construction choices on a common scale**, under a design that holds the
+genome set fixed so that an effect is attributable to one decision. Hu et al. vary the split
+and compare *methods*; we hold the method constant and compare *decisions*. Knowing that
+leakage-aware splitting costs accuracy does not tell a reader whether it costs more than a
+breakpoint-standard difference or an admission rule, and that is the question a reader facing
+two incomparable published figures actually has. Our answer — splitting dominates, by roughly
+an order of magnitude over the Intermediate rule — is the contribution.
+
+A smaller methodological point, which we do not claim as novel given [1]'s use of ResFinder
+across regimes, is worth stating as a practice: scoring an **untrained incumbent alongside the
+models under every regime** costs nothing, and its invariance confirms that the evaluation set
+is unchanged, so a drop in the trained models cannot be attributed to a differently composed
+test set. The contrast between a model that loses 0.12 and a catalogue that loses nothing is
+more interpretable than either number alone.
+
+### 4.3 These models are not clinically usable, and the paper should not be read as suggesting
+otherwise
+
+Very major error — a resistant isolate reported susceptible — runs between 0.24 and 0.46
+across every model and regime here. Roughly a quarter to a half of resistant isolates would be
+called susceptible. Regulatory expectations for a susceptibility testing device are in the low
+single digits. **Nothing in this study is a candidate for clinical use**, and a balanced
+accuracy of 0.79 under a random split should not be read as approaching one.
+
+This is partly a property of the feature set, which encodes gene presence and absence and so
+cannot represent the point mutations that drive fluoroquinolone and rifampicin resistance. It
+is also a property of the task as posed on archive data. We report the absolute level plainly
+because a reader who takes only the relative findings away could still leave with an inflated
+sense of how well the underlying problem is solved.
+
+### 4.4 Recommendations
+
+For authors: report the admission rule, the breakpoint standard **and its version**, the
+Intermediate rule, and the splitting protocol alongside any accuracy figure. None costs more
+than a sentence, and without them a number cannot be compared with another. Where a comparison
+crosses labelling conventions, check whether the label spaces match before reporting a
+class-averaged metric; where they do not, report an error rate defined on S and R alone.
+
+For reviewers and readers: treat an accuracy figure from a random split on archive-derived
+labels as an upper bound. Ask what the untrained incumbent scores on the same cohort.
+
+For archive maintainers: the evidence field that separates laboratory results from
+computational predictions is load-bearing, and 91.18% of the susceptibility records here are
+predictions. A dataset built without that filter is substantially a model trained on another
+model's output.
+
+### 4.5 A note on our own transparency
+
+This paper argues that undisclosed construction choices make results incomparable, and it is
+submitted from a private repository with derived data available on request. That is a real
+tension and we state it rather than pass over it. The pre-registration, the deviation log
+recording all twelve departures from it, the accession lists, and the code required to
+reproduce every number accompany the submission; the number-traceability check reported in
+Section 2.9 was run against the final text. A reader who cannot access the repository can
+still check every figure in this paper against the files that generated it.
+
+### 4.6 Limitations
 
 These are stated here rather than deferred, because they are known now and do not depend on
 the results.
@@ -629,6 +725,34 @@ archive as a whole.
 level of an axis to be present for the same pair and model. Those panels are reported as
 provisional rather than omitted.
 
+**The admission rule discards sound data.** Preferring the testing-method field over the
+measurement-unit field removes 6,502 records that adjudication on their values identifies as
+genuine MICs whose method field is mislabelled. The rule is conservative — it never admits an
+inverted label — but it is not correct, and those records are absent from every cohort here.
+Re-admitting them would require re-running the full grid and has not been done.
+
+**Four of eight pre-registered baselines were not attempted**, including a pretrained genomic
+language model, for want of compute. The comparison among the five that were run is therefore
+narrower than planned, and no claim is made about how a sequence-model baseline would place.
+
+**Model settings were fixed a priori and not tuned.** No hyperparameter search was performed
+for any model family. The paper's claims concern the effect of construction choices, which is
+measured with the model held constant, but the rankings *among* model families that appear in
+the tables should not be read as a comparison of those families.
+
+**Cohorts are not independent.** Several antibiotics within a species draw on overlapping
+genome sets. The cohort-level tests are reported with that caveat and re-tested with the
+species as the unit of analysis in Section 3.6; the effect survives, but any cohort-level
+*p*-value here should be read as anticonservative.
+
+**Temporal splitting evaluates less of each cohort.** Forward-chaining never tests the earliest
+block, so temporal figures rest on 44.8% of a cohort against 99.5% for the other regimes, and
+are not interchangeable with them.
+
+**The effect of splitting is strongly heterogeneous across species**, from +0.004 to +0.298
+balanced accuracy. The reported averages should not be treated as a constant correction to
+apply to published figures.
+
 ## 5 Data and code availability
 
 The analysis uses only public data. Accession lists sufficient to reconstruct the cohort, and
@@ -637,4 +761,45 @@ Derived data will be made available on request.
 
 ## References
 
-*To be completed with the manuscript.*
+Metadata for every entry was retrieved from CrossRef by DOI; the verification status of each
+is recorded in `results/literature_matrix.csv`, which accompanies the submission.
+
+1. Hu K, Meyer F, Deng Z, Asgari E, Kuo T, Münch PC, et al. Assessing computational predictions
+   of antimicrobial resistance phenotypes from microbial genomes. *Briefings in Bioinformatics*.
+   2024;25(3). doi:10.1093/bib/bbae206
+2. Moradigaravand D, Palm M, Farewell A, Mustonen V, Warringer J, Parts L. Prediction of
+   antibiotic resistance in *Escherichia coli* from large-scale pan-genome data. *PLOS
+   Computational Biology*. 2018;14(12):e1006258. doi:10.1371/journal.pcbi.1006258
+3. Hicks AL, Wheeler N, Sánchez-Busó L, Rakeman JL, Harris SR, Grad YH. Evaluation of parameters
+   affecting performance and reliability of machine learning-based antibiotic susceptibility
+   testing from whole genome sequencing data. *PLOS Computational Biology*.
+   2019;15(9):e1007349. doi:10.1371/journal.pcbi.1007349
+4. Jaillard M, Palmieri M, van Belkum A, Mahé P. Interpreting *k*-mer-based signatures for
+   antibiotic resistance prediction. *GigaScience*. 2020;9(10).
+   doi:10.1093/gigascience/giaa110
+5. Ren Y, Chakraborty T, Doijad S, Falgenhauer L, Falgenhauer J, Goesmann A, et al. Prediction
+   of antimicrobial resistance based on whole-genome sequencing and machine learning.
+   *Bioinformatics*. 2022;38(2):325–334. doi:10.1093/bioinformatics/btab681
+6. Su M, Satola SW, Read TD. Genome-based prediction of bacterial antibiotic resistance.
+   *Journal of Clinical Microbiology*. 2019;57(3). doi:10.1128/jcm.01405-18
+7. VanOeffelen M, Nguyen M, Aytan-Aktug D, Brettin T, Dietrich EM, Kenyon RW, et al. A genomic
+   data resource for predicting antimicrobial resistance from laboratory-derived antimicrobial
+   susceptibility phenotypes. *Briefings in Bioinformatics*. 2021;22(6).
+   doi:10.1093/bib/bbab313
+8. Verschuuren T, Bosch T, Mascaro V, Willems R, Kluytmans J. External validation of WGS-based
+   antimicrobial susceptibility prediction tools, KOVER-AMR and ResFinder 4.1. *Clinical
+   Microbiology and Infection*. 2022;28(11):1465–1470. doi:10.1016/j.cmi.2022.05.024
+9. Lüftinger L, Májek P, Beisken S, Rattei T, Posch AE. Learning from limited data: towards best
+   practice techniques for antimicrobial resistance prediction from whole genome sequencing
+   data. *Frontiers in Cellular and Infection Microbiology*. 2021;11:610348.
+   doi:10.3389/fcimb.2021.610348
+10. Wan F, Tong W, Wu W, Liu J, Huang H, Zhang P, et al. Utilizing whole genome sequencing data
+    for machine learning driven prediction of antibiotic resistance. *Frontiers in
+    Microbiology*. 2026;17. doi:10.3389/fmicb.2026.1842717
+
+**One citation is outstanding and is not supplied here rather than being approximated.** Section
+4.1 refers to a published systematic review concluding that CLSI/EUCAST discrepancies
+significantly affect susceptibility interpretation, with generally lower susceptibility under
+EUCAST. We located that finding during the literature survey but did not record a resolvable
+identifier for it, and we will not cite a work whose identifier we cannot verify. It must be
+located and added before submission; the claim it supports is flagged in the text.

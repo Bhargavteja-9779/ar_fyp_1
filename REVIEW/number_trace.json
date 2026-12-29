@@ -1,7 +1,7 @@
 {
  "manuscripts/paper1_frontiers_microbiology/manuscript.md": {
-  "n_checked": 208,
-  "n_traced": 208,
+  "n_checked": 241,
+  "n_traced": 241,
   "untraced": [],
   "derived_with_explanation": {
    "0.4002": "round(0.400185, 4) -- paired_construction_effects.json, intermediate/very_major_error/lightgbm/exclude",
@@ -15,8 +15,8 @@
   }
  },
  "manuscripts/paper2_frontiers_bioinformatics/manuscript.md": {
-  "n_checked": 137,
-  "n_traced": 137,
+  "n_checked": 155,
+  "n_traced": 155,
   "untraced": [],
   "derived_with_explanation": {
    "28,561": "21577 + 6502 + 482 -- method_field_adjudication.json, records_by_verdict",
