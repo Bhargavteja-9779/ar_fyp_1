@@ -621,6 +621,45 @@ not an argument against balanced accuracy. It is an argument that a single aggre
 cannot adjudicate a construction choice whose whole effect is to trade one error against the
 other.
 
+### 3.8 Is the splitting penalty constant, or does it depend on the other choices?
+
+Reporting four construction axes on a common scale presumes the axes are roughly separable.
+If the cost of random splitting itself depended on how records were admitted or how
+Intermediate isolates were handled, then a single figure for "the splitting effect" would be
+misleading and the advice *control your splits* would be incomplete. The question follows
+directly from the paper's own framing, and we are not aware of a prior study that asks it.
+
+We tested it by computing the random-minus-study gap **separately for each level of another
+axis, paired within one (species, drug, model)**, so a difference between levels cannot come
+from a different cohort or a different model.
+
+| Axis held against splitting | *n* per comparison | Largest paired difference in the gap | As a share of the gap | Interaction at *p* < 0.05 |
+| --- | --- | --- | --- | --- |
+| Cohort admission rule | 63–66 | 0.0116 | 9.5% | no |
+| Intermediate rule | 42–66 | 0.0173 | 13.9% | **yes**, two pairs |
+| Labelling convention | 6–9 | 0.0539 | 28.4% | no, but **underpowered** |
+
+**Against the admission rule the splitting penalty is effectively constant**, varying by under
+a tenth of its own size across five admission levels. Against the Intermediate rule a
+difference is detectable but small: the gap is 0.1327 under `merge_to_r` and 0.1215 under
+`merge_to_s`, a difference of 0.0142 on a main effect of about 0.12. In both cases the
+splitting penalty is close to additive, which is what licenses placing these axes on one
+scale.
+
+**For the labelling convention the question is open, and we report it as open.** Only 6 to 9
+cohorts carry every convention paired, so the absence of a detected interaction here is not
+evidence of absence.
+
+One methodological warning belongs with this table, because the obvious way to compute it is
+wrong. Read off the *marginal* means, the leakage gap appears to range from 0.1207 under
+`uniform_clsi` to 0.2449 under `uniform_eucast` — a spread of 0.1243, which is 65% of the main
+effect and would look like a dramatic interaction. It is not. Those marginals are computed
+over different cohort sets, from 6 cohorts to 42, so the spread mixes an interaction with a
+change of population. Paired properly within cohorts the largest difference is 0.0539. This is
+the same error the paper is about, encountered in our own analysis, and the released code
+records the marginal figure explicitly labelled as confounded so the two cannot be mistaken
+for one another.
+
 ## 4 Discussion
 
 ### 4.1 What the measurements say
@@ -660,6 +699,15 @@ leakage-aware splitting costs accuracy does not tell a reader whether it costs m
 breakpoint-standard difference or an admission rule, and that is the question a reader facing
 two incomparable published figures actually has. Our answer — splitting dominates, by roughly
 an order of magnitude over the Intermediate rule — is the contribution.
+
+Second, and following from the first, **we test whether the splitting penalty is constant
+across the other construction choices** (Section 3.8). A reader told that leakage costs 0.12
+cannot act on it without knowing whether that figure survives their own admission rule and
+their own handling of Intermediate isolates. It largely does: the penalty varies by under a
+tenth of its size across five admission levels and by about an eighth across Intermediate
+rules. That is what makes a common scale legitimate rather than merely convenient, and it
+converts a known phenomenon into transferable advice. We are not aware of a prior study that
+reports it.
 
 A smaller methodological point, which we do not claim as novel given [1]'s use of ResFinder
 across regimes, is worth stating as a practice: scoring an **untrained incumbent alongside the
@@ -741,6 +789,20 @@ measurement-unit field removes 6,502 records that adjudication on their values i
 genuine MICs whose method field is mislabelled. The rule is conservative — it never admits an
 inverted label — but it is not correct, and those records are absent from every cohort here.
 Re-admitting them would require re-running the full grid and has not been done.
+
+**Our absolute performance is below the published state of the art, and the comparison is
+stated rather than avoided.** Across 57 cohort–model cells with every regime defined, 54.4%
+reach macro-F1 ≥ 0.8 under random splitting, falling to 42.1% under lineage-aware and 15.8%
+under study-aware splitting. Hu et al. [1] report 81% under random splitting, 60% under
+homology-aware and 50% under phylogeny-aware folds. The *direction* agrees; the *level* does
+not, and ours is lower. Three reasons account for it: our features are gene presence and
+absence only, so point-mutation resistance cannot be represented at all; no hyperparameter
+search was run; and our cohorts were selected for breakpoint coverage rather than for
+predictability. These are different cohorts and different split definitions, so the figures
+are not directly comparable and no equivalence is claimed. The paper's results concern
+relative effects measured with the model held constant, which do not require matching
+published accuracy — but a reader should know that the models underlying those relative
+effects are not competitive predictors.
 
 **Four of eight pre-registered baselines were not attempted**, including a pretrained genomic
 language model, for want of compute. The comparison among the five that were run is therefore

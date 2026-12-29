@@ -57,6 +57,15 @@ DERIVED = {
     "7.79":   "0.077919 x 100 -- inversion_quantification.json, "
               "groups/control_true_mic/rate_S_called_R",
     "75.5":   "21577 / 28561 x 100 -- method_field_adjudication.json",
+    "54.4":   "0.54386 x 100 -- novelty_evidence.json, "
+              "calibration_vs_published_benchmark/share_at_or_above/random",
+    "42.1":   "0.421053 x 100 -- novelty_evidence.json, "
+              "calibration_vs_published_benchmark/share_at_or_above/lineage",
+    "15.8":   "0.157895 x 100 -- novelty_evidence.json, "
+              "calibration_vs_published_benchmark/share_at_or_above/study",
+    "28.4":   "0.284367 x 100 -- novelty_evidence.json, "
+              "interaction_with_label_convention/"
+              "paired_difference_as_fraction_of_gap",
     "0.1453": "round(0.145274, 4) -- paired_regime_analysis.json, "
               "species_clustered_sensitivity/by_model/random_forest",
     "30.9":   "0.309 x 100 -- paired_construction_effects.json, "

@@ -270,3 +270,38 @@ def test_adjudication_does_not_decide_on_a_p_value():
     assert mic, "no genuine_mic pair carries a KS p-value to check"
     assert any(p["ks_p_value"] < 0.01 for p in mic), (
         "expected at least one genuine_mic pair that KS would have rejected")
+
+
+def test_interaction_size_comes_from_paired_differences_not_marginals():
+    """The interaction magnitude must not be read off the marginal means.
+
+    Each level of a construction axis covers a different set of cohorts -- the
+    labelling conventions run from 6 cohorts to 42 -- so the spread of the
+    marginal means mixes an interaction with a change of population. That is
+    the exact error this project's own Paper 1 is about. The reported size must
+    come from differences paired within a cohort, and the marginal figure must
+    stay labelled as confounded.
+    """
+    import json
+    import os
+    path = "results/novelty_evidence.json"
+    if not os.path.exists(path):
+        return  # analysis not run in this checkout; nothing to guard
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    axes = [k for k in data if k.startswith("interaction_with")]
+    assert axes, "no interaction analyses present"
+    for key in axes:
+        r = data[key]
+        if "error" in r:
+            continue
+        assert "largest_paired_gap_difference" in r, (
+            f"{key} reports no paired effect size")
+        marg = r.get("marginal_spread_CONFOUNDED")
+        assert isinstance(marg, dict) and "_warning" in marg, (
+            f"{key} reports a marginal spread without the confounding warning")
+        # A null on a handful of pairs is not evidence of absence, and the
+        # record has to say which it is.
+        if not r.get("interaction_detected"):
+            assert "underpowered" in r, (
+                f"{key} reports a null without stating whether it is powered")

@@ -197,6 +197,7 @@ def collect() -> dict:
             return {}
 
     pra = jload("results/paired_regime_analysis.json")
+    nov = jload("results/novelty_evidence.json")
     adj = jload("results/method_field_adjudication.json")
     pce = jload("results/paired_construction_effects.json")
     cov = jload("results/coverage_audit.json")
@@ -264,6 +265,20 @@ def collect() -> dict:
             "n_scanned": adj.get("n_rows_scanned"),
         } if adj else {},
         "intermediate_audit": (pce.get("intermediate_genome_audit") or {}),
+        "additivity": {
+            k.replace("interaction_with_", ""): {
+                "mean_gap": v.get("mean_gap"),
+                "largest_paired_difference":
+                    v.get("largest_paired_gap_difference"),
+                "fraction_of_gap":
+                    v.get("paired_difference_as_fraction_of_gap"),
+                "interaction_detected": v.get("interaction_detected"),
+                "underpowered": v.get("underpowered"),
+                "n_range": v.get("n_paired_units_range"),
+            }
+            for k, v in nov.items()
+            if k.startswith("interaction_with") and "error" not in v
+        } if nov else {},
         "coverage_audit": {
             "n_pairs": (cov.get("coverage") or {}).get("n_qualifying_pairs"),
             "n_genomes": ((cov.get("coverage") or {})
@@ -530,6 +545,16 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   does not travel.</p>
   <div id="species"></div>
   <p class="hint" id="species-note"></p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>The splitting penalty barely moves when the other choices change</h2>
+  <p class="lede">If the cost of random splitting depended on how records were
+  admitted or how Intermediate isolates were handled, a single figure for it would
+  mislead. Measured within matched cohorts, it is close to constant &mdash; which is
+  what makes putting these axes on one scale legitimate.</p>
+  <div id="additivity"></div>
+  <p class="hint" id="add-note"></p>
 </div></section>
 
 <section><div class="wrap reveal">
@@ -962,6 +987,45 @@ drawSlope();
        + ', which is the floor attainable at this n, so the concordance of '
        + 'direction is the evidence rather than the p-value' : '')
     + '. The catalogue control moves in none of them.';
+})();
+
+/* ---------- additivity of the splitting penalty ------------------------- */
+(function(){
+  const host = $('#additivity'), A = D.additivity || {};
+  const LBL = {admission:'Cohort admission rule',
+               intermediate:'Intermediate rule',
+               label_convention:'Labelling convention'};
+  const keys = Object.keys(LBL).filter(k=>A[k]);
+  if(!keys.length){ host.innerHTML='<p class="hint">Not yet computed.</p>'; return; }
+  host.innerHTML = '<table class="tbl"><thead><tr>'
+    + '<th>Axis held against splitting</th><th>n</th>'
+    + '<th>Mean gap</th><th>Largest paired difference</th>'
+    + '<th>Share of the gap</th><th>Interaction</th></tr></thead><tbody>'
+    + keys.map(k=>{
+        const e = A[k];
+        const n = e.n_range ? e.n_range[0]+'\u2013'+e.n_range[1] : '?';
+        const fr = e.fraction_of_gap!=null
+          ? (e.fraction_of_gap*100).toFixed(1)+'%' : '?';
+        /* A null on a handful of pairs is not a null result, and the table
+           must not let it read as one. */
+        const verdict = e.interaction_detected ? 'detected'
+          : (e.underpowered ? 'underpowered \u2014 not evidence of absence'
+                            : 'none at p &lt; 0.05');
+        return '<tr><th>'+LBL[k]+'</th><td>'+n+'</td><td>'
+          + (e.mean_gap!=null? e.mean_gap.toFixed(4):'?')+'</td><td>'
+          + (e.largest_paired_difference!=null
+             ? e.largest_paired_difference.toFixed(4):'?')+'</td><td>'
+          + fr+'</td><td>'+verdict+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  $('#add-note').innerHTML =
+    'Each gap is random minus study-aware balanced accuracy, computed separately '
+    + 'for every level of the other axis and paired within one species, drug and '
+    + 'model, so a difference cannot come from a different cohort. Read off the '
+    + 'marginal means instead, the labelling-convention gap would appear to span '
+    + '0.124 &mdash; 65% of the main effect &mdash; but those marginals cover '
+    + 'different cohort sets, from 6 cohorts to 42, so that spread is a change of '
+    + 'population and not an interaction. It is the same error this project is '
+    + 'about, met in our own analysis.';
 })();
 
 /* ---------- adjudication: the two-directional finding ------------------- */

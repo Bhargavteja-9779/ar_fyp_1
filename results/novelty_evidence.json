@@ -1,0 +1,410 @@
+{
+ "_description": "Evidence addressing the objection that leakage-aware splitting is already known to cost accuracy. Calibration against a published benchmark, and a test of whether construction axes interact.",
+ "calibration_vs_published_benchmark": {
+  "admission_level": "all_lab",
+  "comparison_with_published": {
+   "_caveat": "Pattern comparison only. Different species-antibiotic set, features, models and split definitions; their homology-aware and phylogeny-aware schemes are not our lineage-aware and study-aware schemes. Absolute shares are not expected to match.",
+   "_why_ours_is_lower": "Our features are gene presence and absence only, with no SNPs and no k-mers, so point-mutation resistance cannot be represented; no hyperparameter search was run for any model; and our cohort set was chosen for breakpoint coverage rather than for predictability. The paper's claims concern RELATIVE effects measured with the model held constant, which do not require matching published absolute accuracy -- but the gap is a real limitation and is reported as one.",
+   "direction_reproduces": true,
+   "our_absolute_level_is_lower": true,
+   "ours": {
+    "lineage_aware": 0.421053,
+    "random": 0.54386,
+    "study_aware": 0.157895
+   },
+   "published": {
+    "_note": "Published shares of species-antibiotic experiments reaching macro-F1 >= 0.8. Quoted from the paper; NOT computed by us.",
+    "metric": "macro_f1",
+    "share_homology_aware": 0.6,
+    "share_phylogeny_aware": 0.5,
+    "share_random": 0.81,
+    "source": "Hu et al. 2024, doi:10.1093/bib/bbae206",
+    "threshold": 0.8
+   }
+  },
+  "mean": {
+   "lineage": 0.747753,
+   "random": 0.794265,
+   "study": 0.632172,
+   "temporal": 0.645665
+  },
+  "metric": "macro_f1",
+  "n_cohort_model_cells": 57,
+  "n_distinct_cohorts": 19,
+  "share_at_or_above": {
+   "lineage": 0.421053,
+   "random": 0.54386,
+   "study": 0.157895,
+   "temporal": 0.245614
+  },
+  "threshold": 0.8
+ },
+ "interaction_with_admission": {
+  "axis": "admission",
+  "interaction_detected": false,
+  "largest_paired_gap_difference": 0.011559,
+  "levels": [
+   "all_lab",
+   "has_mic",
+   "names_standard",
+   "qc_pass",
+   "single_standard"
+  ],
+  "levels_whose_gap_differs": [],
+  "marginal_spread_CONFOUNDED": {
+   "_warning": "Marginal means are computed over different cohort sets per level. Do NOT read this as an interaction size.",
+   "value": 0.005876
+  },
+  "mean_gap": 0.121132,
+  "mean_gap_by_level": {
+   "all_lab": {
+    "mean": 0.12378,
+    "median": 0.0863,
+    "n": 66
+   },
+   "has_mic": {
+    "mean": 0.123839,
+    "median": 0.087,
+    "n": 66
+   },
+   "names_standard": {
+    "mean": 0.11799,
+    "median": 0.0636,
+    "n": 63
+   },
+   "qc_pass": {
+    "mean": 0.122088,
+    "median": 0.08405,
+    "n": 66
+   },
+   "single_standard": {
+    "mean": 0.117963,
+    "median": 0.0636,
+    "n": 63
+   }
+  },
+  "n_paired_units_range": [
+   63,
+   66
+  ],
+  "n_units_total": 66,
+  "paired_difference_as_fraction_of_gap": 0.095425,
+  "pairwise": {
+   "all_lab_vs_has_mic": {
+    "mean_gap_difference": -5.9e-05,
+    "n_paired_units": 66,
+    "wilcoxon": {
+     "median_difference": -0.00044999999999995044,
+     "n_pairs": 14,
+     "p_value": 0.315055200682099,
+     "statistic": 36.5
+    }
+   },
+   "all_lab_vs_names_standard": {
+    "mean_gap_difference": 0.01147,
+    "n_paired_units": 63,
+    "wilcoxon": {
+     "median_difference": -0.0017999999999999128,
+     "n_pairs": 51,
+     "p_value": 0.9327692537533812,
+     "statistic": 654.0
+    }
+   },
+   "all_lab_vs_qc_pass": {
+    "mean_gap_difference": 0.001692,
+    "n_paired_units": 66,
+    "wilcoxon": {
+     "median_difference": -0.0004999999999999449,
+     "n_pairs": 63,
+     "p_value": 0.885677538934899,
+     "statistic": 987.0
+    }
+   },
+   "all_lab_vs_single_standard": {
+    "mean_gap_difference": 0.011497,
+    "n_paired_units": 63,
+    "wilcoxon": {
+     "median_difference": -0.0017999999999999128,
+     "n_pairs": 51,
+     "p_value": 0.9700909014277694,
+     "statistic": 659.0
+    }
+   },
+   "has_mic_vs_names_standard": {
+    "mean_gap_difference": 0.011532,
+    "n_paired_units": 63,
+    "wilcoxon": {
+     "median_difference": -0.0009999999999999454,
+     "n_pairs": 52,
+     "p_value": 0.9927338321971461,
+     "statistic": 688.0
+    }
+   },
+   "has_mic_vs_qc_pass": {
+    "mean_gap_difference": 0.001752,
+    "n_paired_units": 66,
+    "wilcoxon": {
+     "median_difference": -0.0004999999999999449,
+     "n_pairs": 63,
+     "p_value": 0.926359642320557,
+     "statistic": 994.5
+    }
+   },
+   "has_mic_vs_single_standard": {
+    "mean_gap_difference": 0.011559,
+    "n_paired_units": 63,
+    "wilcoxon": {
+     "median_difference": -0.0009999999999999454,
+     "n_pairs": 52,
+     "p_value": 0.9818357103599661,
+     "statistic": 686.5
+    }
+   },
+   "names_standard_vs_qc_pass": {
+    "mean_gap_difference": -0.009679,
+    "n_paired_units": 63,
+    "wilcoxon": {
+     "median_difference": 0.003299999999999914,
+     "n_pairs": 60,
+     "p_value": 0.6909782103870814,
+     "statistic": 861.0
+    }
+   },
+   "names_standard_vs_single_standard": {
+    "mean_gap_difference": 2.7e-05,
+    "n_paired_units": 63,
+    "wilcoxon": {
+     "median_difference": -0.00024999999999997247,
+     "n_pairs": 12,
+     "p_value": 0.720703125,
+     "statistic": 34.0
+    }
+   },
+   "qc_pass_vs_single_standard": {
+    "mean_gap_difference": 0.009706,
+    "n_paired_units": 63,
+    "wilcoxon": {
+     "median_difference": -0.003299999999999914,
+     "n_pairs": 60,
+     "p_value": 0.6801563624850688,
+     "statistic": 859.0
+    }
+   }
+  },
+  "underpowered": false
+ },
+ "interaction_with_intermediate": {
+  "axis": "intermediate",
+  "interaction_detected": true,
+  "largest_paired_gap_difference": 0.017329,
+  "levels": [
+   "exclude",
+   "merge_to_r",
+   "merge_to_s",
+   "three_class"
+  ],
+  "levels_whose_gap_differs": [
+   "exclude_vs_merge_to_s",
+   "merge_to_r_vs_merge_to_s"
+  ],
+  "marginal_spread_CONFOUNDED": {
+   "_warning": "Marginal means are computed over different cohort sets per level. Do NOT read this as an interaction size.",
+   "value": 0.012012
+  },
+  "mean_gap": 0.124727,
+  "mean_gap_by_level": {
+   "exclude": {
+    "mean": 0.124068,
+    "median": 0.087,
+    "n": 66
+   },
+   "merge_to_r": {
+    "mean": 0.132667,
+    "median": 0.09245,
+    "n": 66
+   },
+   "merge_to_s": {
+    "mean": 0.121517,
+    "median": 0.0919,
+    "n": 69
+   },
+   "three_class": {
+    "mean": 0.120655,
+    "median": 0.11055,
+    "n": 42
+   }
+  },
+  "n_paired_units_range": [
+   42,
+   66
+  ],
+  "n_units_total": 69,
+  "paired_difference_as_fraction_of_gap": 0.138936,
+  "pairwise": {
+   "exclude_vs_merge_to_r": {
+    "mean_gap_difference": -0.008598,
+    "n_paired_units": 66,
+    "wilcoxon": {
+     "median_difference": 0.0004999999999999449,
+     "n_pairs": 63,
+     "p_value": 0.8026757208262271,
+     "statistic": 971.5
+    }
+   },
+   "exclude_vs_merge_to_s": {
+    "mean_gap_difference": 0.00562,
+    "n_paired_units": 66,
+    "wilcoxon": {
+     "median_difference": 0.0022500000000000298,
+     "n_pairs": 64,
+     "p_value": 0.0011133206465704338,
+     "statistic": 552.5
+    }
+   },
+   "exclude_vs_three_class": {
+    "mean_gap_difference": -0.01266,
+    "n_paired_units": 42,
+    "wilcoxon": {
+     "median_difference": 0.008000000000000007,
+     "n_pairs": 40,
+     "p_value": 0.31989813632439024,
+     "statistic": 336.0
+    }
+   },
+   "merge_to_r_vs_merge_to_s": {
+    "mean_gap_difference": 0.014218,
+    "n_paired_units": 66,
+    "wilcoxon": {
+     "median_difference": 0.0020999999999999908,
+     "n_pairs": 63,
+     "p_value": 0.023446869154809143,
+     "statistic": 677.0
+    }
+   },
+   "merge_to_r_vs_three_class": {
+    "mean_gap_difference": 0.004983,
+    "n_paired_units": 42,
+    "wilcoxon": {
+     "median_difference": 0.014999999999999958,
+     "n_pairs": 39,
+     "p_value": 0.16676574353914475,
+     "statistic": 290.0
+    }
+   },
+   "merge_to_s_vs_three_class": {
+    "mean_gap_difference": -0.017329,
+    "n_paired_units": 42,
+    "wilcoxon": {
+     "median_difference": 0.007000000000000062,
+     "n_pairs": 40,
+     "p_value": 0.5408117471011309,
+     "statistic": 364.5
+    }
+   }
+  },
+  "underpowered": false
+ },
+ "interaction_with_label_convention": {
+  "axis": "label_convention",
+  "interaction_detected": false,
+  "largest_paired_gap_difference": 0.053917,
+  "levels": [
+   "deposited",
+   "record_own_standard",
+   "uniform_clsi",
+   "uniform_eucast"
+  ],
+  "levels_whose_gap_differs": [],
+  "marginal_spread_CONFOUNDED": {
+   "_warning": "Marginal means are computed over different cohort sets per level. Do NOT read this as an interaction size.",
+   "value": 0.124262
+  },
+  "mean_gap": 0.189604,
+  "mean_gap_by_level": {
+   "deposited": {
+    "mean": 0.218492,
+    "median": 0.1662,
+    "n": 12
+   },
+   "record_own_standard": {
+    "mean": 0.17435,
+    "median": 0.19205,
+    "n": 6
+   },
+   "uniform_clsi": {
+    "mean": 0.120655,
+    "median": 0.11055,
+    "n": 42
+   },
+   "uniform_eucast": {
+    "mean": 0.244917,
+    "median": 0.319,
+    "n": 12
+   }
+  },
+  "n_paired_units_range": [
+   6,
+   9
+  ],
+  "n_units_total": 51,
+  "paired_difference_as_fraction_of_gap": 0.284367,
+  "pairwise": {
+   "deposited_vs_record_own_standard": {
+    "mean_gap_difference": 0.01235,
+    "n_paired_units": 6,
+    "wilcoxon": {
+     "median_difference": 0.0002500000000000002,
+     "n_pairs": 6,
+     "p_value": 0.84375,
+     "statistic": 9.0
+    }
+   },
+   "deposited_vs_uniform_clsi": {
+    "mean_gap_difference": 0.012267,
+    "n_paired_units": 6,
+    "wilcoxon": {
+     "median_difference": 0.0002500000000000002,
+     "n_pairs": 6,
+     "p_value": 0.84375,
+     "statistic": 9.0
+    }
+   },
+   "deposited_vs_uniform_eucast": {
+    "mean_gap_difference": -0.017,
+    "n_paired_units": 9,
+    "wilcoxon": {
+     "median_difference": -0.00039999999999995595,
+     "n_pairs": 9,
+     "p_value": 0.91015625,
+     "statistic": 21.0
+    }
+   },
+   "record_own_standard_vs_uniform_clsi": {
+    "mean_gap_difference": -8.3e-05,
+    "n_paired_units": 6,
+    "wilcoxon": null
+   },
+   "record_own_standard_vs_uniform_eucast": {
+    "mean_gap_difference": -0.053917,
+    "n_paired_units": 6,
+    "wilcoxon": {
+     "median_difference": -0.08544999999999994,
+     "n_pairs": 6,
+     "p_value": 0.21875,
+     "statistic": 4.0
+    }
+   },
+   "uniform_clsi_vs_uniform_eucast": {
+    "mean_gap_difference": -0.053833,
+    "n_paired_units": 6,
+    "wilcoxon": {
+     "median_difference": -0.08544999999999994,
+     "n_pairs": 6,
+     "p_value": 0.21875,
+     "statistic": 4.0
+    }
+   }
+  },
+  "underpowered": true
+ }
+}
