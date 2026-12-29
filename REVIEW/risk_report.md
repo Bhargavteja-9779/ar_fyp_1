@@ -22,8 +22,8 @@ and the assembly of both submission packages.
 → *Frontiers in Microbiology*. READY TO SUBMIT. Expected first decision: major revision.**
 
 **Paper 2 — "Neither field is authoritative"
-→ *Frontiers in Bioinformatics*. READY TO SUBMIT, with one reference to locate first.
-Expected first decision: major revision, with a real chance of minor.**
+→ *Frontiers in Bioinformatics*. READY TO SUBMIT. Expected first decision: major revision,
+with a real chance of minor.**
 
 Neither is a candidate for acceptance without revision, and I would distrust any assessment
 that said otherwise. The target set in the brief was *major revision or better* at first
@@ -110,13 +110,24 @@ long-revision manuscripts are invisible, and submission-to-acceptance is **not**
 time. Frontiers publishes no decision-time figure on the pages fetched; a third-party "77 days"
 claim was seen and is **not used**.
 
-**3.3 One citation is missing and is not approximated.**
-Paper 1 Section 4.1 refers to a systematic review concluding that CLSI/EUCAST discrepancies
-significantly affect susceptibility interpretation. The finding was located during the
-literature survey but no resolvable identifier was recorded, and I will not write a citation I
-cannot verify. It is flagged in the manuscript text and in the reference list as outstanding.
-**This must be found before submission.** It is the one item standing between Paper 2's
-companion and a clean package.
+**3.3 The outstanding citation — FOUND AND CLOSED, and the claim corrected with it.**
+Paper 1's Introduction referred to a published source on CLSI/EUCAST discrepancies for which
+no resolvable identifier had been recorded. It has been located: Cusack TP, Ashley EA, Ling CL,
+Rattanavong S, Roberts T, Turner P, et al., *Clinical Microbiology and Infection*
+2019;25(7):910–911, doi:10.1016/j.cmi.2019.03.007, metadata verified from NCBI (PMID 30910717,
+PMC6587648).
+
+Finding it also corrected the claim. The draft described it as a **systematic review**; it is a
+letter reporting the authors' own literature search. The text now says what the source actually
+supports — that of 20 articles whose main aim was the comparison, 19 reported significant
+discrepancies in at least one pathogen–antimicrobial combination, with EUCAST generally
+yielding lower susceptibility — rather than inflating a letter into a systematic review.
+
+*Noted as a process point:* the edit that was supposed to add the leakage citations earlier in
+the same sentence had silently failed, because the replacement targeted "Each ingredient is
+known individually" while the manuscript reads "Each of these is known individually", and that
+one edit was applied without an assertion. It is fixed, and it is the reason every other
+manuscript edit in this project asserts its target matches exactly once before replacing.
 
 **3.4 Two papers in the literature matrix were never obtained.**
 `10.1016/j.cmi.2022.05.024` and `10.1093/bib/bbab313`, neither open access. Both exist and
@@ -161,7 +172,6 @@ evidence, which contains the risk but does not resolve the question.
 
 | If this happened | Verdict becomes |
 | --- | --- |
-| The outstanding citation cannot be located | Paper 1 blocked until the claim is reworded or dropped |
 | A reader with WoS access finds either journal is not Q1 | Switch to the documented fallback venue |
 | A reviewer requires the four missing baselines | Negotiate scope, or narrow the claims; do not fabricate |
 | A reviewer requires a mixed-effects reanalysis | Supply it; the data supports it and it would strengthen 2.2 |

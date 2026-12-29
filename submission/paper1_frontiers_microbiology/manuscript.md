@@ -126,8 +126,12 @@ peer-reviewed journal, without the reader being able to determine which breakpoi
 produced those labels. If that figure were compared against another study's, the comparison
 would be uninterpretable, and nothing in either paper would reveal it.
 
-Each of these is known individually. Leakage in particular has been examined carefully, and
-the discrepancy between CLSI and EUCAST categorisation has been quantified directly. What has
+Each of these is known individually. Leakage in particular has been examined carefully
+[1,2,3], and the discrepancy between CLSI and EUCAST categorisation has been examined
+directly: reviewing articles that applied both standards, Cusack et al. [11] found that 19 of
+20 studies whose main aim was the comparison reported significant discrepancies in at least
+one pathogen–antimicrobial combination, with EUCAST generally yielding lower susceptibility.
+What has
 not been established is their **relative magnitude on a common scale**: whether a reader
 comparing two published accuracy figures should be more concerned that the studies used
 different breakpoint standards, different admission rules, or different splitting protocols.
@@ -843,9 +847,7 @@ is recorded in `results/literature_matrix.csv`, which accompanies the submission
     for machine learning driven prediction of antibiotic resistance. *Frontiers in
     Microbiology*. 2026;17. doi:10.3389/fmicb.2026.1842717
 
-**One citation is outstanding and is not supplied here rather than being approximated.** Section
-4.1 refers to a published systematic review concluding that CLSI/EUCAST discrepancies
-significantly affect susceptibility interpretation, with generally lower susceptibility under
-EUCAST. We located that finding during the literature survey but did not record a resolvable
-identifier for it, and we will not cite a work whose identifier we cannot verify. It must be
-located and added before submission; the claim it supports is flagged in the text.
+11. Cusack TP, Ashley EA, Ling CL, Rattanavong S, Roberts T, Turner P, et al. Impact of CLSI
+    and EUCAST breakpoint discrepancies on reporting of antimicrobial susceptibility and AMR
+    surveillance. *Clinical Microbiology and Infection*. 2019;25(7):910–911.
+    doi:10.1016/j.cmi.2019.03.007
