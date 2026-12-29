@@ -10,6 +10,13 @@
   --text-1:#191919; --text-2:#666666; --line:#e4e4e4;
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
   --warn:#b45309; --good:#008a17;
+  /* Slope-chart inks. Three categorical hues plus a neutral for the control.
+     Green and orange are a red-green collapse under deuteranopia (delta-E 3.2),
+     so the third series is separated by LIGHTNESS, not hue, which is what
+     survives CVD. Validated with the dataviz validator under --pairs all:
+     light  #0b5fa5,#f47230,#45a8d8 -> all checks pass, worst pair 20.7 tritan.
+     The control is a context gray and is deliberately not a categorical slot. */
+  --m1:#0b5fa5; --m2:#f47230; --m3:#45a8d8; --mc:#3d3d3d;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -18,7 +25,63 @@ html[data-theme="dark"]{
   --text-1:#efefef; --text-2:#9c9c9c; --line:#333333;
   --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
   --warn:#f59e0b; --good:#0aac23;
+  /* dark: #1a68bb,#e2641f,#52a6d8 -> all checks pass, worst pair 16.3 tritan */
+  --m1:#1a68bb; --m2:#e2641f; --m3:#52a6d8; --mc:#c9c9c9;
 }
+/* --- slope chart ------------------------------------------------------- */
+.chartwrap{position:relative;margin:26px 0 8px}
+.chartwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{stroke:var(--line);stroke-width:1}
+.axtext{fill:var(--text-2);font:500 12px var(--sans)}
+.axtext.mono{font-family:var(--mono);font-size:11px}
+.gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4;opacity:.75}
+.ser{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ser.lead{stroke-width:3.2}
+.dot{stroke:var(--surface-1);stroke-width:2}
+.endlab{font:600 12px var(--sans);dominant-baseline:middle}
+.endlab.lead{font-weight:700}
+.hitcol{fill:transparent;cursor:crosshair}
+.cross{stroke:var(--text-2);stroke-width:1;stroke-dasharray:3 3;opacity:0;
+  transition:opacity .12s}
+.cross.on{opacity:.85}
+.tip{position:absolute;pointer-events:none;opacity:0;transform:translateY(4px);
+  transition:opacity .14s,transform .14s;background:var(--surface-1);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  box-shadow:0 8px 28px rgba(0,0,0,.13);min-width:232px;z-index:6}
+.tip.on{opacity:1;transform:none}
+.tip h4{margin:0 0 7px;font:600 12px var(--sans);letter-spacing:.01em}
+.tip table{border-collapse:collapse;width:100%}
+.tip td{padding:2px 0;font:500 12px var(--sans);color:var(--text-2)}
+.tip td.v{text-align:right;font-family:var(--mono);color:var(--text-1);
+  padding-left:18px;white-space:nowrap}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:2px;
+  margin-right:7px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 0}
+.legend span{font:500 12px var(--sans);color:var(--text-2);white-space:nowrap}
+/* --- species strip ----------------------------------------------------- */
+.sp{display:grid;grid-template-columns:132px 1fr 62px;gap:8px 12px;
+  align-items:center;margin:4px 0}
+.sp b{font:500 12px/1.3 var(--sans);font-style:italic}
+.sptrack{height:9px;border-radius:5px;background:var(--surface-2);
+  position:relative;overflow:hidden}
+.spfill{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;
+  background:var(--m1);transition:width .9s cubic-bezier(.22,1,.36,1)}
+.spval{font:600 12px var(--mono);text-align:right}
+/* --- adjudication split ------------------------------------------------- */
+.adjbar{display:flex;height:40px;border-radius:9px;overflow:hidden;
+  margin:18px 0 10px;background:var(--surface-2)}
+.adjseg{display:flex;align-items:center;justify-content:center;width:0;
+  transition:width 1s cubic-bezier(.22,1,.36,1);color:#fff;
+  font:600 12px var(--mono);white-space:nowrap;overflow:hidden;
+  border-right:2px solid var(--surface-1)}
+.adjseg:last-child{border-right:0}
+.adjkey{display:grid;gap:9px;margin-top:14px}
+.adjkey div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;
+  align-items:start;font:500 13px var(--sans)}
+.adjkey i{width:11px;height:11px;border-radius:3px;margin-top:5px}
+.adjkey em{font-style:normal;color:var(--text-2)}
+.adjkey+.hint{margin-top:16px}
+.adjkey b{font-family:var(--mono);font-weight:600}
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface-0);color:var(--text-1);
   font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -144,6 +207,40 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
 </div></section>
 
 <section><div class="wrap reveal">
+  <h2>The same models, four ways of dividing the data</h2>
+  <p class="lede">Balanced accuracy across <span id="np"></span> cohorts in which every
+  regime is defined. The untrained catalogue is the control: it never learns, so it
+  cannot carry population structure from a training fold into a test fold. Hover
+  anywhere on the plot.</p>
+  <div class="chartwrap" id="slope"></div>
+  <div class="legend" id="slope-legend"></div>
+  <p class="hint" id="slope-note"></p>
+  <div class="toolbar">
+    <button id="sl-btn" aria-pressed="false" aria-controls="slope-table">Table view</button>
+  </div>
+  <div id="slope-table" class="hidden"></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>The effect is real in every species, and the same size in none</h2>
+  <p class="lede">Collapsing each species to one value and re-testing with the
+  species as the unit of analysis. Every species moves the same way; the magnitude
+  does not travel.</p>
+  <div id="species"></div>
+  <p class="hint" id="species-note"></p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>Neither metadata field is authoritative</h2>
+  <p class="lede">Where the archive's testing-method and measurement-unit fields
+  contradict each other, adjudicating on the measured values resolves the
+  disagreement in <em>both</em> directions.</p>
+  <div class="adjbar" id="adjbar"></div>
+  <div class="adjkey" id="adjkey"></div>
+  <p class="hint" id="adj-note"></p>
+</div></section>
+
+<section><div class="wrap reveal">
   <h2>What the source data actually contains</h2>
   <p class="lede">Measured by a read-only audit of the public archive before any
   modelling, and reported whether or not it flattered the project.</p>
@@ -163,7 +260,7 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
 </div></footer>
 
 <script>
-const D = {"audit": {"n_testing_standards": 33, "pct_computational": 91.18, "pct_with_measurement": 62.38, "total_records": 17994987}, "built_utc": "2026-12-28 21:12 UTC", "cells": 13855, "cohort": {"data": {"balanced_accuracy": {"all_lab": {"lineage": 0.6986, "random": 0.7426, "study": 0.6485, "temporal": 0.6538}, "has_mic": {"lineage": 0.6986, "random": 0.7426, "study": 0.6484, "temporal": 0.6538}, "names_standard": {"lineage": 0.6925, "random": 0.7456, "study": 0.6652, "temporal": 0.6682}, "qc_pass": {"lineage": 0.6967, "random": 0.7438, "study": 0.651, "temporal": 0.6596}, "single_standard": {"lineage": 0.6924, "random": 0.7456, "study": 0.6652, "temporal": 0.6682}}, "major_error": {"all_lab": {"lineage": 0.2325, "random": 0.2081, "study": 0.3038, "temporal": 0.2736}, "has_mic": {"lineage": 0.2325, "random": 0.2081, "study": 0.304, "temporal": 0.2738}, "names_standard": {"lineage": 0.242, "random": 0.2164, "study": 0.2743, "temporal": 0.3024}, "qc_pass": {"lineage": 0.2322, "random": 0.2062, "study": 0.3021, "temporal": 0.2634}, "single_standard": {"lineage": 0.2421, "random": 0.2164, "study": 0.2743, "temporal": 0.3023}}, "very_major_error": {"all_lab": {"lineage": 0.3704, "random": 0.3066, "study": 0.3992, "temporal": 0.4188}, "has_mic": {"lineage": 0.3704, "random": 0.3066, "study": 0.3992, "temporal": 0.4186}, "names_standard": {"lineage": 0.3731, "random": 0.2925, "study": 0.3952, "temporal": 0.3823}, "qc_pass": {"lineage": 0.3744, "random": 0.3062, "study": 0.3958, "temporal": 0.4174}, "single_standard": {"lineage": 0.3731, "random": 0.2925, "study": 0.3952, "temporal": 0.3825}}}, "k_mismatch": false, "k_present": [2], "labels": ["All laboratory records", "Has a numeric MIC", "Assembly QC passed", "Names a testing standard", "Single standard only"], "mean_spread_vme": 0.0735, "n_paired": 340, "regimes": ["random", "lineage", "study", "temporal"], "values": ["all_lab", "has_mic", "qc_pass", "names_standard", "single_standard"]}, "commit": "6e7878f", "concordance": {"by_convention": {"CLSI 2026": {"confusion_deposited_x_derived": {"I->I": 1429, "I->R": 1083, "I->S": 318, "R->I": 1388, "R->R": 17996, "R->S": 561, "S->I": 1745, "S->R": 206, "S->S": 28793}, "excluded_reasons": {"censored_spans_breakpoint": 3316, "deposited_not_SIR:SDD": 1, "empty_phenotype": 145689, "no_breakpoint_for_convention": 943, "not_an_mic_method": 53845, "unit_not_mgL": 107056, "unparseable_value": 2977}, "n_agree": 48218, "n_comparable": 53519, "pct_agree": 90.1}, "EUCAST 2026": {"confusion_deposited_x_derived": {"I->I": 633, "I->R": 539, "I->S": 192, "R->I": 27, "R->R": 6748, "R->S": 110, "S->I": 165, "S->R": 68, "S->S": 10797}, "excluded_reasons": {"censored_spans_breakpoint": 112, "deposited_not_SIR:SDD": 1, "empty_phenotype": 145689, "no_breakpoint_for_convention": 38387, "not_an_mic_method": 53845, "unit_not_mgL": 107056, "unparseable_value": 2977}, "n_agree": 18178, "n_comparable": 19279, "pct_agree": 94.29}}, "excluded": {}, "generated_utc": "2026-12-28T21:08:18.938219+00:00", "interpretation": "Computed on records carrying BOTH a deposited category and a re-interpretable mg/L MIC, so no genome enters or leaves between conventions. Disagreement here is therefore a labelling effect, not a cohort effect. It does NOT by itself show that model performance changes; that is experiment E2.", "n_dual_labelled": 0, "n_records_total": 367346}, "figure_provenance": {"_meta": {"note": "A skipped figure has no data yet; it is NOT a null result. Nothing is drawn to fill a panel.", "skipped": {}, "written": ["figure_1_decomposition", "figure_2_metric_trap", "figure_3_intermediate", "figure_4_leakage"]}, "figure_1_decomposition": {"mean_spread": {"Cohort admission rule": {"metric": "very_major_error", "value": 0.0735}, "Labelling convention": {"metric": "very_major_error", "value": 0.1126}, "Split regime": {"metric": "very_major_error", "value": 0.2722}}, "paired_cells_per_panel": {"Cohort admission rule": 340, "Labelling convention": 48, "Split regime": 16}, "panels": ["Labelling convention", "Cohort admission rule", "Split regime"], "source_tables": ["e2_label_effect.csv", "e3_cohort_effect.csv"]}, "figure_2_metric_trap": {"conventions": ["deposited", "record_own_standard", "uniform_clsi", "uniform_eucast"], "n_classes_present": [2, 3], "paired_cells": 48, "regimes": ["random", "lineage", "study", "temporal"], "source_tables": ["e2_label_effect.csv"]}, "figure_3_intermediate": {"paired_cells": 224, "rules": ["three_class", "exclude", "merge_to_s", "merge_to_r"], "source_tables": ["e4_intermediate.csv"]}, "figure_4_leakage": {"models": ["logreg_elasticnet", "random_forest", "lightgbm", "catalogue"], "n_cohorts_paired": 93, "note": "Paired across cohorts where every regime is defined. The catalogue is the control: it does not train, so it cannot leak, and it is bit-identical under random, lineage and study splitting.", "regimes": ["random", "lineage", "study", "temporal"], "source": "results/paired_regime_analysis.json"}}, "intermediate": {"data": {"balanced_accuracy": {"exclude": {"lineage": 0.6873, "random": 0.7164, "study": 0.6354, "temporal": 0.651}, "merge_to_r": {"lineage": 0.6612, "random": 0.6908, "study": 0.5966, "temporal": 0.63}, "merge_to_s": {"lineage": 0.669, "random": 0.7039, "study": 0.6264, "temporal": 0.649}, "three_class": {"lineage": 0.4762, "random": 0.5284, "study": 0.4369, "temporal": 0.4834}}, "major_error": {"exclude": {"lineage": 0.2137, "random": 0.2012, "study": 0.2733, "temporal": 0.2574}, "merge_to_r": {"lineage": 0.2725, "random": 0.2536, "study": 0.345, "temporal": 0.301}, "merge_to_s": {"lineage": 0.2162, "random": 0.2064, "study": 0.2744, "temporal": 0.249}, "three_class": {"lineage": 0.207, "random": 0.1893, "study": 0.2899, "temporal": 0.244}}, "very_major_error": {"exclude": {"lineage": 0.4116, "random": 0.3659, "study": 0.4558, "temporal": 0.4406}, "merge_to_r": {"lineage": 0.4052, "random": 0.3648, "study": 0.4619, "temporal": 0.4391}, "merge_to_s": {"lineage": 0.4459, "random": 0.3858, "study": 0.4728, "temporal": 0.4531}, "three_class": {"lineage": 0.3853, "random": 0.3384, "study": 0.4317, "temporal": 0.4063}}}, "k_mismatch": true, "k_present": [2, 3], "labels": ["Keep I (three classes)", "Drop I", "I as S", "I as R"], "mean_spread_vme": 0.1174, "n_paired": 224, "regimes": ["random", "lineage", "study", "temporal"], "values": ["three_class", "exclude", "merge_to_s", "merge_to_r"]}, "label": {"data": {"balanced_accuracy": {"deposited": {"lineage": 0.4594, "random": 0.5284, "study": 0.3449, "temporal": 0.4065}, "record_own_standard": {"lineage": 0.4548, "random": 0.5202, "study": 0.3378, "temporal": 0.3826}, "uniform_clsi": {"lineage": 0.4548, "random": 0.5202, "study": 0.3378, "temporal": 0.3824}, "uniform_eucast": {"lineage": 0.6977, "random": 0.7145, "study": 0.5154, "temporal": 0.5776}}, "major_error": {"deposited": {"lineage": 0.0736, "random": 0.0574, "study": 0.0379, "temporal": 0.0254}, "record_own_standard": {"lineage": 0.0702, "random": 0.0503, "study": 0.1698, "temporal": 0.0282}, "uniform_clsi": {"lineage": 0.0702, "random": 0.0503, "study": 0.1698, "temporal": 0.0282}, "uniform_eucast": {"lineage": 0.1244, "random": 0.1176, "study": 0.2658, "temporal": 0.2978}}, "very_major_error": {"deposited": {"lineage": 0.4223, "random": 0.3884, "study": 0.6157, "temporal": 0.6457}, "record_own_standard": {"lineage": 0.4134, "random": 0.3877, "study": 0.5938, "temporal": 0.6486}, "uniform_clsi": {"lineage": 0.4134, "random": 0.3877, "study": 0.5938, "temporal": 0.6486}, "uniform_eucast": {"lineage": 0.4803, "random": 0.4534, "study": 0.7035, "temporal": 0.5469}}}, "k_mismatch": true, "k_present": [2, 3], "labels": ["Deposited", "Record's own standard", "Uniform CLSI 2026", "Uniform EUCAST 2026"], "mean_spread_vme": 0.1126, "n_paired": 48, "regimes": ["random", "lineage", "study", "temporal"], "values": ["deposited", "record_own_standard", "uniform_clsi", "uniform_eucast"]}, "metrics": [{"better": "lower", "key": "very_major_error", "name": "Very major error", "note": "A resistant isolate reported susceptible. The dangerous direction: it sends a patient away on a drug that will not work."}, {"better": "lower", "key": "major_error", "name": "Major error", "note": "A susceptible isolate reported resistant. Costly rather than dangerous: it withholds a drug that would have worked."}, {"better": "higher", "key": "balanced_accuracy", "name": "Balanced accuracy", "note": "Mean recall over the classes present. Its chance level is 1/k, so it is NOT comparable between cohorts whose label spaces differ in size."}], "models": ["catalogue", "lightgbm", "logreg_elasticnet", "random_forest"], "pairs": ["Acinetobacter baumannii / meropenem", "Escherichia coli / ampicillin", "Escherichia coli / cefepime", "Escherichia coli / cefotaxime", "Escherichia coli / ceftazidime", "Escherichia coli / ciprofloxacin", "Escherichia coli / meropenem", "Escherichia coli / piperacillin/tazobactam", "Klebsiella pneumoniae / cefepime", "Klebsiella pneumoniae / ceftazidime", "Klebsiella pneumoniae / ciprofloxacin", "Klebsiella pneumoniae / meropenem", "Neisseria gonorrhoeae / ciprofloxacin", "Neisseria gonorrhoeae / penicillin", "Neisseria gonorrhoeae / tetracycline", "Pseudomonas aeruginosa / meropenem", "Salmonella enterica / ampicillin", "Salmonella enterica / ciprofloxacin", "Staphylococcus aureus / erythromycin", "Staphylococcus aureus / tetracycline", "Streptococcus pneumoniae / erythromycin", "Streptococcus pneumoniae / tetracycline", "Streptococcus pneumoniae / trimethoprim/sulfamethoxazole"], "regime": {"data": {"balanced_accuracy": {"lineage": {"all": 0.4334}, "random": {"all": 0.5343}, "study": {"all": 0.3704}, "temporal": {"all": 0.4057}}, "major_error": {"lineage": {"all": 0.3001}, "random": {"all": 0.264}, "study": {"all": 0.1392}, "temporal": {"all": 0.1387}}, "very_major_error": {"lineage": {"all": 0.2868}, "random": {"all": 0.2278}, "study": {"all": 0.4201}, "temporal": {"all": 0.5792}}}, "k_mismatch": false, "k_present": [3], "labels": ["Random", "Lineage-aware", "Study-aware", "Temporal"], "mean_spread_vme": 0.2722, "n_paired": 16, "regimes": ["random", "lineage", "study", "temporal"], "values": ["random", "lineage", "study", "temporal"]}, "regime_note": {"lineage": "MLST sequence types held out. Breaks clonal leakage.", "random": "Leakage permitted. Near-identical genomes can sit on both sides of the split.", "study": "BioProject held out. Breaks submitter and outbreak leakage.", "temporal": "Forward-chaining in collection year. Train on the past only."}, "rows": {"e2": 565, "e3": 2170, "e4": 1620}, "species": ["Acinetobacter baumannii", "Escherichia coli", "Klebsiella pneumoniae", "Neisseria gonorrhoeae", "Pseudomonas aeruginosa", "Salmonella enterica", "Staphylococcus aureus", "Streptococcus pneumoniae"]};
+const D = {"adjudication": {"by_verdict": {"ambiguous": 482, "genuine_mic": 6502, "zone_diameter": 21577}, "n_pairs": 15, "n_scanned": 367346}, "audit": {"n_testing_standards": 33, "pct_computational": 91.18, "pct_with_measurement": 62.38, "total_records": 17994987}, "built_utc": "2026-12-29 12:27 UTC", "cells": 13855, "cohort": {"data": {"balanced_accuracy": {"all_lab": {"lineage": 0.6986, "random": 0.7426, "study": 0.6485, "temporal": 0.6538}, "has_mic": {"lineage": 0.6986, "random": 0.7426, "study": 0.6484, "temporal": 0.6538}, "names_standard": {"lineage": 0.6925, "random": 0.7456, "study": 0.6652, "temporal": 0.6682}, "qc_pass": {"lineage": 0.6967, "random": 0.7438, "study": 0.651, "temporal": 0.6596}, "single_standard": {"lineage": 0.6924, "random": 0.7456, "study": 0.6652, "temporal": 0.6682}}, "major_error": {"all_lab": {"lineage": 0.2325, "random": 0.2081, "study": 0.3038, "temporal": 0.2736}, "has_mic": {"lineage": 0.2325, "random": 0.2081, "study": 0.304, "temporal": 0.2738}, "names_standard": {"lineage": 0.242, "random": 0.2164, "study": 0.2743, "temporal": 0.3024}, "qc_pass": {"lineage": 0.2322, "random": 0.2062, "study": 0.3021, "temporal": 0.2634}, "single_standard": {"lineage": 0.2421, "random": 0.2164, "study": 0.2743, "temporal": 0.3023}}, "very_major_error": {"all_lab": {"lineage": 0.3704, "random": 0.3066, "study": 0.3992, "temporal": 0.4188}, "has_mic": {"lineage": 0.3704, "random": 0.3066, "study": 0.3992, "temporal": 0.4186}, "names_standard": {"lineage": 0.3731, "random": 0.2925, "study": 0.3952, "temporal": 0.3823}, "qc_pass": {"lineage": 0.3744, "random": 0.3062, "study": 0.3958, "temporal": 0.4174}, "single_standard": {"lineage": 0.3731, "random": 0.2925, "study": 0.3952, "temporal": 0.3825}}}, "k_mismatch": false, "k_present": [2], "labels": ["All laboratory records", "Has a numeric MIC", "Assembly QC passed", "Names a testing standard", "Single standard only"], "mean_spread_vme": 0.0735, "n_paired": 340, "regimes": ["random", "lineage", "study", "temporal"], "values": ["all_lab", "has_mic", "qc_pass", "names_standard", "single_standard"]}, "commit": "89c7a57", "concordance": {"by_convention": {"CLSI 2026": {"confusion_deposited_x_derived": {"I->I": 1429, "I->R": 1083, "I->S": 318, "R->I": 1388, "R->R": 17996, "R->S": 561, "S->I": 1745, "S->R": 206, "S->S": 28793}, "excluded_reasons": {"censored_spans_breakpoint": 3316, "deposited_not_SIR:SDD": 1, "empty_phenotype": 145689, "no_breakpoint_for_convention": 943, "not_an_mic_method": 53845, "unit_not_mgL": 107056, "unparseable_value": 2977}, "n_agree": 48218, "n_comparable": 53519, "pct_agree": 90.1}, "EUCAST 2026": {"confusion_deposited_x_derived": {"I->I": 633, "I->R": 539, "I->S": 192, "R->I": 27, "R->R": 6748, "R->S": 110, "S->I": 165, "S->R": 68, "S->S": 10797}, "excluded_reasons": {"censored_spans_breakpoint": 112, "deposited_not_SIR:SDD": 1, "empty_phenotype": 145689, "no_breakpoint_for_convention": 38387, "not_an_mic_method": 53845, "unit_not_mgL": 107056, "unparseable_value": 2977}, "n_agree": 18178, "n_comparable": 19279, "pct_agree": 94.29}}, "excluded": {}, "generated_utc": "2026-12-28T21:08:18.938219+00:00", "interpretation": "Computed on records carrying BOTH a deposited category and a re-interpretable mg/L MIC, so no genome enters or leaves between conventions. Disagreement here is therefore a labelling effect, not a cohort effect. It does NOT by itself show that model performance changes; that is experiment E2.", "n_dual_labelled": 0, "n_records_total": 367346}, "coverage_audit": {"cohort_median": 1454, "n_drugs": 8, "n_genomes": 21954, "n_pairs": 15, "n_species": 7}, "figure_provenance": {"_meta": {"note": "A skipped figure has no data yet; it is NOT a null result. Nothing is drawn to fill a panel.", "skipped": {}, "written": ["figure_1_decomposition", "figure_2_metric_trap", "figure_3_intermediate", "figure_4_leakage"]}, "figure_1_decomposition": {"mean_spread": {"Cohort admission rule": {"metric": "very_major_error", "value": 0.0735}, "Labelling convention": {"metric": "very_major_error", "value": 0.1126}, "Split regime": {"metric": "very_major_error", "value": 0.2722}}, "paired_cells_per_panel": {"Cohort admission rule": 340, "Labelling convention": 48, "Split regime": 16}, "panels": ["Labelling convention", "Cohort admission rule", "Split regime"], "source_tables": ["e2_label_effect.csv", "e3_cohort_effect.csv"]}, "figure_2_metric_trap": {"conventions": ["deposited", "record_own_standard", "uniform_clsi", "uniform_eucast"], "n_classes_present": [2, 3], "paired_cells": 48, "regimes": ["random", "lineage", "study", "temporal"], "source_tables": ["e2_label_effect.csv"]}, "figure_3_intermediate": {"paired_cells": 224, "rules": ["three_class", "exclude", "merge_to_s", "merge_to_r"], "source_tables": ["e4_intermediate.csv"]}, "figure_4_leakage": {"models": ["logreg_elasticnet", "random_forest", "lightgbm", "catalogue"], "n_cohorts_paired": 93, "note": "Paired across cohorts where every regime is defined. The catalogue is the control: it does not train, so it cannot leak, and it is bit-identical under random, lineage and study splitting.", "regimes": ["random", "lineage", "study", "temporal"], "source": "results/paired_regime_analysis.json"}}, "intermediate": {"data": {"balanced_accuracy": {"exclude": {"lineage": 0.6873, "random": 0.7164, "study": 0.6354, "temporal": 0.651}, "merge_to_r": {"lineage": 0.6612, "random": 0.6908, "study": 0.5966, "temporal": 0.63}, "merge_to_s": {"lineage": 0.669, "random": 0.7039, "study": 0.6264, "temporal": 0.649}, "three_class": {"lineage": 0.4762, "random": 0.5284, "study": 0.4369, "temporal": 0.4834}}, "major_error": {"exclude": {"lineage": 0.2137, "random": 0.2012, "study": 0.2733, "temporal": 0.2574}, "merge_to_r": {"lineage": 0.2725, "random": 0.2536, "study": 0.345, "temporal": 0.301}, "merge_to_s": {"lineage": 0.2162, "random": 0.2064, "study": 0.2744, "temporal": 0.249}, "three_class": {"lineage": 0.207, "random": 0.1893, "study": 0.2899, "temporal": 0.244}}, "very_major_error": {"exclude": {"lineage": 0.4116, "random": 0.3659, "study": 0.4558, "temporal": 0.4406}, "merge_to_r": {"lineage": 0.4052, "random": 0.3648, "study": 0.4619, "temporal": 0.4391}, "merge_to_s": {"lineage": 0.4459, "random": 0.3858, "study": 0.4728, "temporal": 0.4531}, "three_class": {"lineage": 0.3853, "random": 0.3384, "study": 0.4317, "temporal": 0.4063}}}, "k_mismatch": true, "k_present": [2, 3], "labels": ["Keep I (three classes)", "Drop I", "I as S", "I as R"], "mean_spread_vme": 0.1174, "n_paired": 224, "regimes": ["random", "lineage", "study", "temporal"], "values": ["three_class", "exclude", "merge_to_s", "merge_to_r"]}, "intermediate_audit": {"_note": "Only merge_to_r vs merge_to_s is a comparison on identical genomes. exclude removes the near-breakpoint isolates and is flattered by their absence.", "clean_comparison_identical_genomes": {"balanced_accuracy": {"difference": -0.009397, "merge_to_r": 0.67519, "merge_to_s": 0.684587, "n_cells": 1445, "wilcoxon": {"n_pairs": 1445, "p_value": 0.02068274184672181, "statistic": 357285.0}}, "very_major_error": {"difference": -0.031278, "merge_to_r": 0.359348, "merge_to_s": 0.390626, "n_cells": 1445, "wilcoxon": {"n_pairs": 1445, "p_value": 4.0798176012411275e-06, "statistic": 315695.0}}}, "exclude_drops": {"mean_fraction": 0.126028, "mean_genomes": 365.1156}, "n_paired_cells": 1445, "resistant_denominator": {"exclude": 715.0083, "merge_to_r": 935.9529, "merge_to_r_inflation_vs_exclude": 0.30901, "merge_to_s": 801.4235}, "same_genome_set": {"exclude_vs_merge_to_r": 59, "merge_to_r_vs_merge_to_s": 1445}}, "label": {"data": {"balanced_accuracy": {"deposited": {"lineage": 0.4594, "random": 0.5284, "study": 0.3449, "temporal": 0.4065}, "record_own_standard": {"lineage": 0.4548, "random": 0.5202, "study": 0.3378, "temporal": 0.3826}, "uniform_clsi": {"lineage": 0.4548, "random": 0.5202, "study": 0.3378, "temporal": 0.3824}, "uniform_eucast": {"lineage": 0.6977, "random": 0.7145, "study": 0.5154, "temporal": 0.5776}}, "major_error": {"deposited": {"lineage": 0.0736, "random": 0.0574, "study": 0.0379, "temporal": 0.0254}, "record_own_standard": {"lineage": 0.0702, "random": 0.0503, "study": 0.1698, "temporal": 0.0282}, "uniform_clsi": {"lineage": 0.0702, "random": 0.0503, "study": 0.1698, "temporal": 0.0282}, "uniform_eucast": {"lineage": 0.1244, "random": 0.1176, "study": 0.2658, "temporal": 0.2978}}, "very_major_error": {"deposited": {"lineage": 0.4223, "random": 0.3884, "study": 0.6157, "temporal": 0.6457}, "record_own_standard": {"lineage": 0.4134, "random": 0.3877, "study": 0.5938, "temporal": 0.6486}, "uniform_clsi": {"lineage": 0.4134, "random": 0.3877, "study": 0.5938, "temporal": 0.6486}, "uniform_eucast": {"lineage": 0.4803, "random": 0.4534, "study": 0.7035, "temporal": 0.5469}}}, "k_mismatch": true, "k_present": [2, 3], "labels": ["Deposited", "Record's own standard", "Uniform CLSI 2026", "Uniform EUCAST 2026"], "mean_spread_vme": 0.1126, "n_paired": 48, "regimes": ["random", "lineage", "study", "temporal"], "values": ["deposited", "record_own_standard", "uniform_clsi", "uniform_eucast"]}, "metrics": [{"better": "lower", "key": "very_major_error", "name": "Very major error", "note": "A resistant isolate reported susceptible. The dangerous direction: it sends a patient away on a drug that will not work."}, {"better": "lower", "key": "major_error", "name": "Major error", "note": "A susceptible isolate reported resistant. Costly rather than dangerous: it withholds a drug that would have worked."}, {"better": "higher", "key": "balanced_accuracy", "name": "Balanced accuracy", "note": "Mean recall over the classes present. Its chance level is 1/k, so it is NOT comparable between cohorts whose label spaces differ in size."}], "models": ["catalogue", "lightgbm", "logreg_elasticnet", "random_forest"], "pairs": ["Acinetobacter baumannii / meropenem", "Escherichia coli / ampicillin", "Escherichia coli / cefepime", "Escherichia coli / cefotaxime", "Escherichia coli / ceftazidime", "Escherichia coli / ciprofloxacin", "Escherichia coli / meropenem", "Escherichia coli / piperacillin/tazobactam", "Klebsiella pneumoniae / cefepime", "Klebsiella pneumoniae / ceftazidime", "Klebsiella pneumoniae / ciprofloxacin", "Klebsiella pneumoniae / meropenem", "Neisseria gonorrhoeae / ciprofloxacin", "Neisseria gonorrhoeae / penicillin", "Neisseria gonorrhoeae / tetracycline", "Pseudomonas aeruginosa / meropenem", "Salmonella enterica / ampicillin", "Salmonella enterica / ciprofloxacin", "Staphylococcus aureus / erythromycin", "Staphylococcus aureus / tetracycline", "Streptococcus pneumoniae / erythromycin", "Streptococcus pneumoniae / tetracycline", "Streptococcus pneumoniae / trimethoprim/sulfamethoxazole"], "regime": {"data": {"balanced_accuracy": {"lineage": {"all": 0.4334}, "random": {"all": 0.5343}, "study": {"all": 0.3704}, "temporal": {"all": 0.4057}}, "major_error": {"lineage": {"all": 0.3001}, "random": {"all": 0.264}, "study": {"all": 0.1392}, "temporal": {"all": 0.1387}}, "very_major_error": {"lineage": {"all": 0.2868}, "random": {"all": 0.2278}, "study": {"all": 0.4201}, "temporal": {"all": 0.5792}}}, "k_mismatch": false, "k_present": [3], "labels": ["Random", "Lineage-aware", "Study-aware", "Temporal"], "mean_spread_vme": 0.2722, "n_paired": 16, "regimes": ["random", "lineage", "study", "temporal"], "values": ["random", "lineage", "study", "temporal"]}, "regime_note": {"lineage": "MLST sequence types held out. Breaks clonal leakage.", "random": "Leakage permitted. Near-identical genomes can sit on both sides of the split.", "study": "BioProject held out. Breaks submitter and outbreak leakage.", "temporal": "Forward-chaining in collection year. Train on the past only."}, "regime_paired": {"catalogue_control": {"balanced_accuracy": {"identical_to_random": ["random", "lineage", "study"], "max_abs_change_vs_random": 0.008939, "mean": {"lineage": 0.618697, "random": 0.618697, "study": 0.618697, "temporal": 0.609758}, "n_cohorts": 93}, "major_error": {"identical_to_random": ["random", "lineage", "study"], "max_abs_change_vs_random": 0.021969, "mean": {"lineage": 0.345465, "random": 0.345465, "study": 0.345465, "temporal": 0.367433}, "n_cohorts": 93}, "very_major_error": {"identical_to_random": ["random", "lineage", "study"], "max_abs_change_vs_random": 0.002201, "mean": {"lineage": 0.424336, "random": 0.424336, "study": 0.424336, "temporal": 0.422135}, "n_cohorts": 91}}, "coverage": {"lineage": {"max": 1.0, "mean_fraction_of_cohort_tested": 0.995215, "min": 0.0, "n_cells": 3553}, "random": {"max": 1.0, "mean_fraction_of_cohort_tested": 0.995215, "min": 0.0, "n_cells": 3553}, "study": {"max": 1.0, "mean_fraction_of_cohort_tested": 0.995032, "min": 0.011407, "n_cells": 3383}, "temporal": {"max": 0.873926, "mean_fraction_of_cohort_tested": 0.448214, "min": 0.0, "n_cells": 3366}}, "n_cohorts": 93, "series": {"catalogue": {"lineage": 0.618697, "random": 0.618697, "study": 0.618697, "temporal": 0.609758}, "lightgbm": {"lineage": 0.742523, "random": 0.789718, "study": 0.668031, "temporal": 0.661641}, "logreg_elasticnet": {"lineage": 0.74971, "random": 0.79091, "study": 0.688671, "temporal": 0.690739}, "majority": {"lineage": 0.491669, "random": 0.498142, "study": 0.472392, "temporal": 0.488208}, "random_forest": {"lineage": 0.743403, "random": 0.789098, "study": 0.669574, "temporal": 0.678999}}, "wilcoxon": {"catalogue": null, "lightgbm": {"median_difference": 0.08210000000000006, "n_pairs": 93, "p_value": 6.525644319279245e-17, "q_value_bh": 2.031493453127712e-15, "statistic": 5.0}, "logreg_elasticnet": {"median_difference": 0.07299999999999995, "n_pairs": 93, "p_value": 1.2312081534107345e-16, "q_value_bh": 2.031493453127712e-15, "statistic": 1.0}, "majority": {"median_difference": 0.0, "n_pairs": 93, "p_value": 8.621447994652249e-05, "q_value_bh": 0.00010782147097947772, "statistic": 0.0}, "random_forest": {"median_difference": 0.06430000000000002, "n_pairs": 93, "p_value": 1.898245411237686e-16, "q_value_bh": 2.0880699523614544e-15, "statistic": 26.0}}}, "rows": {"e2": 565, "e3": 2170, "e4": 1620}, "species": ["Acinetobacter baumannii", "Escherichia coli", "Klebsiella pneumoniae", "Neisseria gonorrhoeae", "Pseudomonas aeruginosa", "Salmonella enterica", "Staphylococcus aureus", "Streptococcus pneumoniae"], "species_clustered": {"catalogue": {"all_same_direction": false, "mean": {"lineage": 0.623032, "random": 0.623032, "study": 0.623032, "temporal": 0.612404}, "mean_difference_random_minus_study": 0.0, "n_species": 7, "n_species_positive": 0, "per_species_difference": {"Acinetobacter baumannii": 0.0, "Escherichia coli": 0.0, "Klebsiella pneumoniae": 0.0, "Pseudomonas aeruginosa": 0.0, "Salmonella enterica": 0.0, "Staphylococcus aureus": 0.0, "Streptococcus pneumoniae": 0.0}, "species": ["Acinetobacter baumannii", "Escherichia coli", "Klebsiella pneumoniae", "Pseudomonas aeruginosa", "Salmonella enterica", "Staphylococcus aureus", "Streptococcus pneumoniae"], "wilcoxon": null}, "lightgbm": {"all_same_direction": true, "mean": {"lineage": 0.72289, "random": 0.78773, "study": 0.634131, "temporal": 0.668973}, "mean_difference_random_minus_study": 0.153599, "n_species": 7, "n_species_positive": 7, "per_species_difference": {"Acinetobacter baumannii": 0.3526, "Escherichia coli": 0.11528, "Klebsiella pneumoniae": 0.050825, "Pseudomonas aeruginosa": 0.099, "Salmonella enterica": 0.05105, "Staphylococcus aureus": 0.40339, "Streptococcus pneumoniae": 0.003046}, "species": ["Acinetobacter baumannii", "Escherichia coli", "Klebsiella pneumoniae", "Pseudomonas aeruginosa", "Salmonella enterica", "Staphylococcus aureus", "Streptococcus pneumoniae"], "wilcoxon": {"median_difference": 0.09899999999999998, "n_pairs": 7, "p_value": 0.015625, "statistic": 0.0}}, "logreg_elasticnet": {"all_same_direction": true, "mean": {"lineage": 0.730245, "random": 0.79107, "study": 0.66975, "temporal": 0.696443}, "mean_difference_random_minus_study": 0.12132, "n_species": 7, "n_species_positive": 7, "per_species_difference": {"Acinetobacter baumannii": 0.28108, "Escherichia coli": 0.123857, "Klebsiella pneumoniae": 0.03641, "Pseudomonas aeruginosa": 0.08614, "Salmonella enterica": 0.02013, "Staphylococcus aureus": 0.29806, "Streptococcus pneumoniae": 0.003562}, "species": ["Acinetobacter baumannii", "Escherichia coli", "Klebsiella pneumoniae", "Pseudomonas aeruginosa", "Salmonella enterica", "Staphylococcus aureus", "Streptococcus pneumoniae"], "wilcoxon": {"median_difference": 0.08614000000000005, "n_pairs": 7, "p_value": 0.015625, "statistic": 0.0}}, "random_forest": {"all_same_direction": true, "mean": {"lineage": 0.726335, "random": 0.792022, "study": 0.646748, "temporal": 0.694388}, "mean_difference_random_minus_study": 0.145274, "n_species": 7, "n_species_positive": 7, "per_species_difference": {"Acinetobacter baumannii": 0.31176, "Escherichia coli": 0.131877, "Klebsiella pneumoniae": 0.033695, "Pseudomonas aeruginosa": 0.09698, "Salmonella enterica": 0.04044, "Staphylococcus aureus": 0.39692, "Streptococcus pneumoniae": 0.005246}, "species": ["Acinetobacter baumannii", "Escherichia coli", "Klebsiella pneumoniae", "Pseudomonas aeruginosa", "Salmonella enterica", "Staphylococcus aureus", "Streptococcus pneumoniae"], "wilcoxon": {"median_difference": 0.09697999999999996, "n_pairs": 7, "p_value": 0.015625, "statistic": 0.0}}}};
 const $ = (s,r)=> (r||document).querySelector(s);
 const el = (t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;
   if(x!==undefined)n.textContent=x;return n;};
@@ -388,6 +485,213 @@ drawTrap();
     c.appendChild(el('p','psub',b));
     host.appendChild(c);
   });
+})();
+
+/* ---------- slope chart: regimes x models ------------------------------- */
+const RP = D.regime_paired || {};
+const MODELS = ['logreg_elasticnet','random_forest','lightgbm','catalogue'];
+const MLAB = {logreg_elasticnet:'Logistic regression', random_forest:'Random forest',
+              lightgbm:'LightGBM', catalogue:'Catalogue (untrained)'};
+/* Fixed hue order. Assigned per entity, never per rank, so filtering or
+   reordering never repaints a series. */
+const MCOL = {logreg_elasticnet:'var(--m1)', random_forest:'var(--m2)',
+              lightgbm:'var(--m3)', catalogue:'var(--mc)'};
+const GORDER = ['random','lineage','study','temporal'];
+const GLAB = {random:'Random', lineage:'Lineage-aware', study:'Study-aware',
+              temporal:'Temporal'};
+
+function drawSlope(){
+  const host = $('#slope');
+  const S = RP.series || {};
+  const rows = MODELS.filter(m => S[m] &&
+    GORDER.every(g => typeof S[m][g] === 'number'));
+  if(!rows.length){ host.innerHTML = '<p class="hint">Not yet computed.</p>'; return; }
+
+  $('#np').textContent = (RP.n_cohorts || '?').toLocaleString();
+
+  const W=820, H=400, L=58, R=182, T=18, B=52;
+  const iw = W-L-R, ih = H-T-B;
+  let lo=1, hi=0;
+  rows.forEach(m => GORDER.forEach(g => { lo=Math.min(lo,S[m][g]); hi=Math.max(hi,S[m][g]); }));
+  lo = Math.floor(lo*20)/20 - 0.025; hi = Math.ceil(hi*20)/20 + 0.025;
+  const X = i => L + (iw*i)/(GORDER.length-1);
+  const Y = v => T + ih - ih*((v-lo)/(hi-lo));
+
+  const ticks=[]; for(let v=Math.ceil(lo*20)/20; v<=hi+1e-9; v+=0.05) ticks.push(+v.toFixed(2));
+
+  let g = '';
+  ticks.forEach(v => {
+    g += '<line class="gl" x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+iw)+'" y2="'+Y(v)+'"/>'
+       + '<text class="axtext mono" x="'+(L-10)+'" y="'+(Y(v)+4)+'" text-anchor="end">'
+       + v.toFixed(2)+'</text>';
+  });
+  g += '<line class="ax" x1="'+L+'" y1="'+(T+ih)+'" x2="'+(L+iw)+'" y2="'+(T+ih)+'"/>';
+  GORDER.forEach((k,i) => {
+    g += '<text class="axtext" x="'+X(i)+'" y="'+(T+ih+24)+'" text-anchor="middle">'
+       + GLAB[k]+'</text>';
+  });
+  g += '<text class="axtext" transform="translate(16,'+(T+ih/2)+') rotate(-90)"'
+     + ' text-anchor="middle" style="font-size:12px">Balanced accuracy</text>';
+  g += '<text class="axtext" x="'+L+'" y="'+(T+ih+45)+'" text-anchor="start"'
+     + ' style="font-size:11px">&larr; more optimistic</text>';
+  g += '<text class="axtext" x="'+(L+iw)+'" y="'+(T+ih+45)+'" text-anchor="end"'
+     + ' style="font-size:11px">leakage-controlled &rarr;</text>';
+
+  rows.forEach(m => {
+    const lead = m==='catalogue' ? ' lead' : '';  /* control: heavier, neutral */
+    const pts = GORDER.map((k,i) => [X(i), Y(S[m][k])]);
+    g += '<path class="ser'+lead+'" data-m="'+m+'" stroke="'+MCOL[m]+'" d="M'
+       + pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'"/>';
+    pts.forEach(p => { g += '<circle class="dot" cx="'+p[0]+'" cy="'+p[1]
+       + '" r="4.6" fill="'+MCOL[m]+'"/>'; });
+    /* Direct label at the line end: identity is never carried by colour alone. */
+    g += '<text class="endlab'+lead+'" x="'+(L+iw+14)+'" y="'+pts[3][1]+'" fill="'
+       + MCOL[m]+'">'+MLAB[m]+'</text>';
+  });
+
+  g += '<line class="cross" id="xh" y1="'+T+'" y2="'+(T+ih)+'"/>';
+  GORDER.forEach((k,i) => {
+    const w = iw/(GORDER.length-1);
+    g += '<rect class="hitcol" data-i="'+i+'" x="'+(X(i)-w/2)+'" y="'+T
+       + '" width="'+w+'" height="'+ih+'"/>';
+  });
+
+  host.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Balanced '
+    + 'accuracy for three trained models and an untrained catalogue across four '
+    + 'splitting regimes">'+g+'</svg><div class="tip" id="sltip"></div>';
+
+  /* Animate each line drawing in, unless the reader asked for less motion. */
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    host.querySelectorAll('.ser').forEach((pth,i) => {
+      const len = pth.getTotalLength();
+      pth.style.strokeDasharray = len; pth.style.strokeDashoffset = len;
+      pth.getBoundingClientRect();
+      pth.style.transition = 'stroke-dashoffset 1.05s cubic-bezier(.22,1,.36,1) '
+        + (i*0.1)+'s';
+      requestAnimationFrame(()=>{ pth.style.strokeDashoffset = 0; });
+    });
+  }
+
+  const tip = $('#sltip'), xh = host.querySelector('#xh');
+  host.querySelectorAll('.hitcol').forEach(r => {
+    const show = () => {
+      const i = +r.dataset.i, k = GORDER[i];
+      xh.setAttribute('x1', X(i)); xh.setAttribute('x2', X(i));
+      xh.classList.add('on');
+      const ord = rows.slice().sort((a,b)=>S[b][k]-S[a][k]);
+      tip.innerHTML = '<h4>'+GLAB[k]+'</h4><table>'+ord.map(m =>
+        '<tr><td><span class="swatch" style="background:'+MCOL[m]+'"></span>'
+        + MLAB[m]+'</td><td class="v">'+S[m][k].toFixed(3)+'</td></tr>').join('')
+        + '</table>';
+      tip.classList.add('on');
+      const pct = X(i)/W;
+      tip.style.left = 'calc('+(pct*100).toFixed(2)+'% - '
+        + (pct>0.6?'205px':'-16px')+')';
+      tip.style.top = '8px';
+    };
+    r.addEventListener('mouseenter', show);
+    r.addEventListener('mousemove', show);
+    r.addEventListener('focus', show);
+  });
+  host.addEventListener('mouseleave', ()=>{
+    tip.classList.remove('on'); xh.classList.remove('on');
+  });
+
+  $('#slope-legend').innerHTML = rows.map(m =>
+    '<span><span class="swatch" style="background:'+MCOL[m]+'"></span>'
+    + MLAB[m]+'</span>').join('');
+
+  const w = (RP.wilcoxon||{}).logreg_elasticnet;
+  const cov = (RP.coverage||{}).temporal;
+  let note = 'Paired across '+(RP.n_cohorts||'?')+' cohorts.';
+  if(w && w.p_value!=null){
+    note += ' Random against study-aware, logistic regression: median difference '
+      + (w.median_difference!=null ? w.median_difference.toFixed(3) : '?')
+      + ', Wilcoxon p = '+w.p_value.toExponential(2)
+      + (w.q_value_bh!=null ? ', Benjamini-Hochberg q = '
+         + w.q_value_bh.toExponential(2) : '')+'.';
+  }
+  if(cov && cov.mean_fraction_of_cohort_tested!=null){
+    note += ' The temporal column rests on '
+      + (cov.mean_fraction_of_cohort_tested*100).toFixed(1)
+      + '% of each cohort, because forward-chaining never tests the earliest block;'
+      + ' it is not interchangeable with the other three.';
+  }
+  $('#slope-note').textContent = note;
+
+  /* Table view: the same numbers, for anyone the plot does not serve. */
+  let t = '<table class="tbl"><thead><tr><th>Model</th>'
+    + GORDER.map(k=>'<th>'+GLAB[k]+'</th>').join('')+'</tr></thead><tbody>'
+    + rows.map(m=>'<tr><th>'+MLAB[m]+'</th>'
+    + GORDER.map(k=>'<td>'+S[m][k].toFixed(4)+'</td>').join('')+'</tr>').join('')
+    + '</tbody></table>';
+  $('#slope-table').innerHTML = t;
+  const sb = $('#sl-btn');
+  sb.onclick = ()=>{
+    const open = $('#slope-table').classList.toggle('hidden');
+    sb.setAttribute('aria-pressed', String(!open));
+    sb.textContent = open ? 'Table view' : 'Hide table';
+  };
+}
+drawSlope();
+
+/* ---------- species-clustered heterogeneity ----------------------------- */
+(function(){
+  const host = $('#species'), SC = D.species_clustered || {};
+  const e = SC.logreg_elasticnet;
+  if(!e || !e.per_species_difference){
+    host.innerHTML = '<p class="hint">Not yet computed.</p>'; return;
+  }
+  const items = Object.entries(e.per_species_difference)
+    .sort((a,b)=>b[1]-a[1]);
+  const max = Math.max.apply(null, items.map(x=>Math.abs(x[1]))) || 1;
+  host.innerHTML = items.map(([sp,v]) =>
+    '<div class="sp"><b>'+sp+'</b><div class="sptrack"><div class="spfill" '
+    + 'data-w="'+(Math.abs(v)/max*100).toFixed(1)+'"></div></div>'
+    + '<span class="spval">'+(v>=0?'+':'')+v.toFixed(3)+'</span></div>').join('');
+  requestAnimationFrame(()=>host.querySelectorAll('.spfill')
+    .forEach(f=>{ f.style.width = f.dataset.w+'%'; }));
+  const w = e.wilcoxon || {};
+  $('#species-note').textContent =
+    'Balanced accuracy lost between a random split and a study-aware split, '
+    + 'logistic regression, species as the unit of analysis. '
+    + e.n_species_positive+' of '+e.n_species+' species move the same way'
+    + (w.p_value!=null ? '; Wilcoxon p = '+w.p_value.toFixed(4)
+       + ', which is the floor attainable at this n, so the concordance of '
+       + 'direction is the evidence rather than the p-value' : '')
+    + '. The catalogue control moves in none of them.';
+})();
+
+/* ---------- adjudication: the two-directional finding ------------------- */
+(function(){
+  const A = D.adjudication || {}, V = A.by_verdict || {};
+  const order = [['zone_diameter','Zone diameters',
+                  'the unit field is wrong', 'var(--s1)'],
+                 ['genuine_mic','Genuine MICs',
+                  'the method field is wrong', 'var(--s2)'],
+                 ['ambiguous','Inseparable mixture',
+                  'neither field can be trusted for these', 'var(--text-2)']];
+  const tot = order.reduce((a,[k])=>a+(V[k]||0),0);
+  if(!tot){ $('#adjkey').innerHTML = '<p class="hint">Not yet computed.</p>'; return; }
+  $('#adjbar').innerHTML = order.map(([k,,,c]) =>
+    '<div class="adjseg" style="background:'+c+'" data-w="'
+    + ((V[k]||0)/tot*100).toFixed(2)+'">'
+    + (((V[k]||0)/tot>0.08) ? ((V[k]||0)/tot*100).toFixed(1)+'%' : '')
+    + '</div>').join('');
+  requestAnimationFrame(()=>document.querySelectorAll('#adjbar .adjseg')
+    .forEach(sg=>{ sg.style.width = sg.dataset.w+'%'; }));
+  $('#adjkey').innerHTML = order.map(([k,name,why,c]) =>
+    '<div><i style="background:'+c+'"></i><span>'+name+' &mdash; <em>'+why
+    + '</em></span><b>'+(V[k]||0).toLocaleString()+'</b></div>').join('');
+  $('#adj-note').textContent =
+    'Adjudicated on the measured values across '+(A.n_pairs||'?')
+    + ' species-antibiotic pairs large enough to decide, from '
+    + (A.n_scanned||0).toLocaleString()+' scanned records. A zone diameter is read '
+    + 'from the edge of a 6 mm disc and so cannot be smaller than 6; an MIC '
+    + 'frequently is. That physical floor, not a significance test, is what '
+    + 'separates them. This project keeps the conservative rule and prefers the '
+    + 'method field, which discards the '+(V.genuine_mic||0).toLocaleString()
+    + ' sound records in the middle band rather than risk an inverted label.';
 })();
 
 /* ---------- provenance + chrome ---------- */

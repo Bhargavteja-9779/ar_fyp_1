@@ -187,6 +187,20 @@ def collect() -> dict:
     if os.path.exists(pp):
         prov = json.load(open(pp))
 
+    def jload(path):
+        """Read a result file if it exists. A missing file yields {} and the
+        panel renders as 'not yet computed'; it is never filled with zeros."""
+        try:
+            with open(path, encoding="utf-8") as fh:
+                return json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            return {}
+
+    pra = jload("results/paired_regime_analysis.json")
+    adj = jload("results/method_field_adjudication.json")
+    pce = jload("results/paired_construction_effects.json")
+    cov = jload("results/coverage_audit.json")
+
     concord = {}
     cp = "results/label_concordance.json"
     if os.path.exists(cp):
@@ -220,6 +234,45 @@ def collect() -> dict:
                               if r.get("label_convention") == "deposited"],
                              "split_regime", REGIME_ORDER, REGIME_LABEL),
         "figure_provenance": prov,
+        # The paired regime analysis is the headline evidence and is read
+        # straight from its own file rather than recomputed here.
+        "regime_paired": {
+            "n_cohorts": ((pra.get("q1_regime_effect") or {})
+                          .get("logreg_elasticnet", {})
+                          .get("balanced_accuracy", {})
+                          .get("n_cohorts")),
+            "series": {
+                m: {g: (((pra.get("q1_regime_effect") or {}).get(m) or {})
+                        .get("balanced_accuracy", {}).get("mean", {}) or {}).get(g)
+                    for g in REGIME_ORDER}
+                for m in ((pra.get("q1_regime_effect") or {}))
+            },
+            "wilcoxon": {
+                m: (((pra.get("q1_regime_effect") or {}).get(m) or {})
+                    .get("balanced_accuracy", {}).get("random_vs_study", {})
+                    or {}).get("wilcoxon")
+                for m in ((pra.get("q1_regime_effect") or {}))
+            },
+            "catalogue_control": (pra.get("catalogue_invariance") or {}),
+            "coverage": (pra.get("test_coverage") or {}),
+        } if pra else {},
+        "species_clustered": ((pra.get("species_clustered_sensitivity") or {})
+                              .get("by_model") or {}) if pra else {},
+        "adjudication": {
+            "by_verdict": (adj.get("records_by_verdict") or {}),
+            "n_pairs": len(adj.get("pairs") or []),
+            "n_scanned": adj.get("n_rows_scanned"),
+        } if adj else {},
+        "intermediate_audit": (pce.get("intermediate_genome_audit") or {}),
+        "coverage_audit": {
+            "n_pairs": (cov.get("coverage") or {}).get("n_qualifying_pairs"),
+            "n_genomes": ((cov.get("coverage") or {})
+                          .get("fixed_genome_set_size") or {}).get("total"),
+            "cohort_median": ((cov.get("coverage") or {})
+                              .get("fixed_genome_set_size") or {}).get("median"),
+            "n_species": (cov.get("coverage") or {}).get("n_species"),
+            "n_drugs": (cov.get("coverage") or {}).get("n_antibiotics"),
+        } if cov else {},
         "concordance": concord,
         # Read from the audit's ACTUAL structure. An earlier version of this
         # script guessed flat key names that do not exist in the file; every
@@ -259,6 +312,13 @@ TEMPLATE = r"""<!DOCTYPE html>
   --text-1:#191919; --text-2:#666666; --line:#e4e4e4;
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
   --warn:#b45309; --good:#008a17;
+  /* Slope-chart inks. Three categorical hues plus a neutral for the control.
+     Green and orange are a red-green collapse under deuteranopia (delta-E 3.2),
+     so the third series is separated by LIGHTNESS, not hue, which is what
+     survives CVD. Validated with the dataviz validator under --pairs all:
+     light  #0b5fa5,#f47230,#45a8d8 -> all checks pass, worst pair 20.7 tritan.
+     The control is a context gray and is deliberately not a categorical slot. */
+  --m1:#0b5fa5; --m2:#f47230; --m3:#45a8d8; --mc:#3d3d3d;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -267,7 +327,63 @@ html[data-theme="dark"]{
   --text-1:#efefef; --text-2:#9c9c9c; --line:#333333;
   --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
   --warn:#f59e0b; --good:#0aac23;
+  /* dark: #1a68bb,#e2641f,#52a6d8 -> all checks pass, worst pair 16.3 tritan */
+  --m1:#1a68bb; --m2:#e2641f; --m3:#52a6d8; --mc:#c9c9c9;
 }
+/* --- slope chart ------------------------------------------------------- */
+.chartwrap{position:relative;margin:26px 0 8px}
+.chartwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{stroke:var(--line);stroke-width:1}
+.axtext{fill:var(--text-2);font:500 12px var(--sans)}
+.axtext.mono{font-family:var(--mono);font-size:11px}
+.gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4;opacity:.75}
+.ser{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ser.lead{stroke-width:3.2}
+.dot{stroke:var(--surface-1);stroke-width:2}
+.endlab{font:600 12px var(--sans);dominant-baseline:middle}
+.endlab.lead{font-weight:700}
+.hitcol{fill:transparent;cursor:crosshair}
+.cross{stroke:var(--text-2);stroke-width:1;stroke-dasharray:3 3;opacity:0;
+  transition:opacity .12s}
+.cross.on{opacity:.85}
+.tip{position:absolute;pointer-events:none;opacity:0;transform:translateY(4px);
+  transition:opacity .14s,transform .14s;background:var(--surface-1);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  box-shadow:0 8px 28px rgba(0,0,0,.13);min-width:232px;z-index:6}
+.tip.on{opacity:1;transform:none}
+.tip h4{margin:0 0 7px;font:600 12px var(--sans);letter-spacing:.01em}
+.tip table{border-collapse:collapse;width:100%}
+.tip td{padding:2px 0;font:500 12px var(--sans);color:var(--text-2)}
+.tip td.v{text-align:right;font-family:var(--mono);color:var(--text-1);
+  padding-left:18px;white-space:nowrap}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:2px;
+  margin-right:7px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 0}
+.legend span{font:500 12px var(--sans);color:var(--text-2);white-space:nowrap}
+/* --- species strip ----------------------------------------------------- */
+.sp{display:grid;grid-template-columns:132px 1fr 62px;gap:8px 12px;
+  align-items:center;margin:4px 0}
+.sp b{font:500 12px/1.3 var(--sans);font-style:italic}
+.sptrack{height:9px;border-radius:5px;background:var(--surface-2);
+  position:relative;overflow:hidden}
+.spfill{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;
+  background:var(--m1);transition:width .9s cubic-bezier(.22,1,.36,1)}
+.spval{font:600 12px var(--mono);text-align:right}
+/* --- adjudication split ------------------------------------------------- */
+.adjbar{display:flex;height:40px;border-radius:9px;overflow:hidden;
+  margin:18px 0 10px;background:var(--surface-2)}
+.adjseg{display:flex;align-items:center;justify-content:center;width:0;
+  transition:width 1s cubic-bezier(.22,1,.36,1);color:#fff;
+  font:600 12px var(--mono);white-space:nowrap;overflow:hidden;
+  border-right:2px solid var(--surface-1)}
+.adjseg:last-child{border-right:0}
+.adjkey{display:grid;gap:9px;margin-top:14px}
+.adjkey div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;
+  align-items:start;font:500 13px var(--sans)}
+.adjkey i{width:11px;height:11px;border-radius:3px;margin-top:5px}
+.adjkey em{font-style:normal;color:var(--text-2)}
+.adjkey+.hint{margin-top:16px}
+.adjkey b{font-family:var(--mono);font-weight:600}
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface-0);color:var(--text-1);
   font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -390,6 +506,40 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   <p class="lede">The same genomes, the same labels, the same models &mdash; only how
   the data is divided changes. Hover a regime for what it holds out.</p>
   <div id="regime"></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>The same models, four ways of dividing the data</h2>
+  <p class="lede">Balanced accuracy across <span id="np"></span> cohorts in which every
+  regime is defined. The untrained catalogue is the control: it never learns, so it
+  cannot carry population structure from a training fold into a test fold. Hover
+  anywhere on the plot.</p>
+  <div class="chartwrap" id="slope"></div>
+  <div class="legend" id="slope-legend"></div>
+  <p class="hint" id="slope-note"></p>
+  <div class="toolbar">
+    <button id="sl-btn" aria-pressed="false" aria-controls="slope-table">Table view</button>
+  </div>
+  <div id="slope-table" class="hidden"></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>The effect is real in every species, and the same size in none</h2>
+  <p class="lede">Collapsing each species to one value and re-testing with the
+  species as the unit of analysis. Every species moves the same way; the magnitude
+  does not travel.</p>
+  <div id="species"></div>
+  <p class="hint" id="species-note"></p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>Neither metadata field is authoritative</h2>
+  <p class="lede">Where the archive's testing-method and measurement-unit fields
+  contradict each other, adjudicating on the measured values resolves the
+  disagreement in <em>both</em> directions.</p>
+  <div class="adjbar" id="adjbar"></div>
+  <div class="adjkey" id="adjkey"></div>
+  <p class="hint" id="adj-note"></p>
 </div></section>
 
 <section><div class="wrap reveal">
@@ -637,6 +787,213 @@ drawTrap();
     c.appendChild(el('p','psub',b));
     host.appendChild(c);
   });
+})();
+
+/* ---------- slope chart: regimes x models ------------------------------- */
+const RP = D.regime_paired || {};
+const MODELS = ['logreg_elasticnet','random_forest','lightgbm','catalogue'];
+const MLAB = {logreg_elasticnet:'Logistic regression', random_forest:'Random forest',
+              lightgbm:'LightGBM', catalogue:'Catalogue (untrained)'};
+/* Fixed hue order. Assigned per entity, never per rank, so filtering or
+   reordering never repaints a series. */
+const MCOL = {logreg_elasticnet:'var(--m1)', random_forest:'var(--m2)',
+              lightgbm:'var(--m3)', catalogue:'var(--mc)'};
+const GORDER = ['random','lineage','study','temporal'];
+const GLAB = {random:'Random', lineage:'Lineage-aware', study:'Study-aware',
+              temporal:'Temporal'};
+
+function drawSlope(){
+  const host = $('#slope');
+  const S = RP.series || {};
+  const rows = MODELS.filter(m => S[m] &&
+    GORDER.every(g => typeof S[m][g] === 'number'));
+  if(!rows.length){ host.innerHTML = '<p class="hint">Not yet computed.</p>'; return; }
+
+  $('#np').textContent = (RP.n_cohorts || '?').toLocaleString();
+
+  const W=820, H=400, L=58, R=182, T=18, B=52;
+  const iw = W-L-R, ih = H-T-B;
+  let lo=1, hi=0;
+  rows.forEach(m => GORDER.forEach(g => { lo=Math.min(lo,S[m][g]); hi=Math.max(hi,S[m][g]); }));
+  lo = Math.floor(lo*20)/20 - 0.025; hi = Math.ceil(hi*20)/20 + 0.025;
+  const X = i => L + (iw*i)/(GORDER.length-1);
+  const Y = v => T + ih - ih*((v-lo)/(hi-lo));
+
+  const ticks=[]; for(let v=Math.ceil(lo*20)/20; v<=hi+1e-9; v+=0.05) ticks.push(+v.toFixed(2));
+
+  let g = '';
+  ticks.forEach(v => {
+    g += '<line class="gl" x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+iw)+'" y2="'+Y(v)+'"/>'
+       + '<text class="axtext mono" x="'+(L-10)+'" y="'+(Y(v)+4)+'" text-anchor="end">'
+       + v.toFixed(2)+'</text>';
+  });
+  g += '<line class="ax" x1="'+L+'" y1="'+(T+ih)+'" x2="'+(L+iw)+'" y2="'+(T+ih)+'"/>';
+  GORDER.forEach((k,i) => {
+    g += '<text class="axtext" x="'+X(i)+'" y="'+(T+ih+24)+'" text-anchor="middle">'
+       + GLAB[k]+'</text>';
+  });
+  g += '<text class="axtext" transform="translate(16,'+(T+ih/2)+') rotate(-90)"'
+     + ' text-anchor="middle" style="font-size:12px">Balanced accuracy</text>';
+  g += '<text class="axtext" x="'+L+'" y="'+(T+ih+45)+'" text-anchor="start"'
+     + ' style="font-size:11px">&larr; more optimistic</text>';
+  g += '<text class="axtext" x="'+(L+iw)+'" y="'+(T+ih+45)+'" text-anchor="end"'
+     + ' style="font-size:11px">leakage-controlled &rarr;</text>';
+
+  rows.forEach(m => {
+    const lead = m==='catalogue' ? ' lead' : '';  /* control: heavier, neutral */
+    const pts = GORDER.map((k,i) => [X(i), Y(S[m][k])]);
+    g += '<path class="ser'+lead+'" data-m="'+m+'" stroke="'+MCOL[m]+'" d="M'
+       + pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'"/>';
+    pts.forEach(p => { g += '<circle class="dot" cx="'+p[0]+'" cy="'+p[1]
+       + '" r="4.6" fill="'+MCOL[m]+'"/>'; });
+    /* Direct label at the line end: identity is never carried by colour alone. */
+    g += '<text class="endlab'+lead+'" x="'+(L+iw+14)+'" y="'+pts[3][1]+'" fill="'
+       + MCOL[m]+'">'+MLAB[m]+'</text>';
+  });
+
+  g += '<line class="cross" id="xh" y1="'+T+'" y2="'+(T+ih)+'"/>';
+  GORDER.forEach((k,i) => {
+    const w = iw/(GORDER.length-1);
+    g += '<rect class="hitcol" data-i="'+i+'" x="'+(X(i)-w/2)+'" y="'+T
+       + '" width="'+w+'" height="'+ih+'"/>';
+  });
+
+  host.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Balanced '
+    + 'accuracy for three trained models and an untrained catalogue across four '
+    + 'splitting regimes">'+g+'</svg><div class="tip" id="sltip"></div>';
+
+  /* Animate each line drawing in, unless the reader asked for less motion. */
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    host.querySelectorAll('.ser').forEach((pth,i) => {
+      const len = pth.getTotalLength();
+      pth.style.strokeDasharray = len; pth.style.strokeDashoffset = len;
+      pth.getBoundingClientRect();
+      pth.style.transition = 'stroke-dashoffset 1.05s cubic-bezier(.22,1,.36,1) '
+        + (i*0.1)+'s';
+      requestAnimationFrame(()=>{ pth.style.strokeDashoffset = 0; });
+    });
+  }
+
+  const tip = $('#sltip'), xh = host.querySelector('#xh');
+  host.querySelectorAll('.hitcol').forEach(r => {
+    const show = () => {
+      const i = +r.dataset.i, k = GORDER[i];
+      xh.setAttribute('x1', X(i)); xh.setAttribute('x2', X(i));
+      xh.classList.add('on');
+      const ord = rows.slice().sort((a,b)=>S[b][k]-S[a][k]);
+      tip.innerHTML = '<h4>'+GLAB[k]+'</h4><table>'+ord.map(m =>
+        '<tr><td><span class="swatch" style="background:'+MCOL[m]+'"></span>'
+        + MLAB[m]+'</td><td class="v">'+S[m][k].toFixed(3)+'</td></tr>').join('')
+        + '</table>';
+      tip.classList.add('on');
+      const pct = X(i)/W;
+      tip.style.left = 'calc('+(pct*100).toFixed(2)+'% - '
+        + (pct>0.6?'205px':'-16px')+')';
+      tip.style.top = '8px';
+    };
+    r.addEventListener('mouseenter', show);
+    r.addEventListener('mousemove', show);
+    r.addEventListener('focus', show);
+  });
+  host.addEventListener('mouseleave', ()=>{
+    tip.classList.remove('on'); xh.classList.remove('on');
+  });
+
+  $('#slope-legend').innerHTML = rows.map(m =>
+    '<span><span class="swatch" style="background:'+MCOL[m]+'"></span>'
+    + MLAB[m]+'</span>').join('');
+
+  const w = (RP.wilcoxon||{}).logreg_elasticnet;
+  const cov = (RP.coverage||{}).temporal;
+  let note = 'Paired across '+(RP.n_cohorts||'?')+' cohorts.';
+  if(w && w.p_value!=null){
+    note += ' Random against study-aware, logistic regression: median difference '
+      + (w.median_difference!=null ? w.median_difference.toFixed(3) : '?')
+      + ', Wilcoxon p = '+w.p_value.toExponential(2)
+      + (w.q_value_bh!=null ? ', Benjamini-Hochberg q = '
+         + w.q_value_bh.toExponential(2) : '')+'.';
+  }
+  if(cov && cov.mean_fraction_of_cohort_tested!=null){
+    note += ' The temporal column rests on '
+      + (cov.mean_fraction_of_cohort_tested*100).toFixed(1)
+      + '% of each cohort, because forward-chaining never tests the earliest block;'
+      + ' it is not interchangeable with the other three.';
+  }
+  $('#slope-note').textContent = note;
+
+  /* Table view: the same numbers, for anyone the plot does not serve. */
+  let t = '<table class="tbl"><thead><tr><th>Model</th>'
+    + GORDER.map(k=>'<th>'+GLAB[k]+'</th>').join('')+'</tr></thead><tbody>'
+    + rows.map(m=>'<tr><th>'+MLAB[m]+'</th>'
+    + GORDER.map(k=>'<td>'+S[m][k].toFixed(4)+'</td>').join('')+'</tr>').join('')
+    + '</tbody></table>';
+  $('#slope-table').innerHTML = t;
+  const sb = $('#sl-btn');
+  sb.onclick = ()=>{
+    const open = $('#slope-table').classList.toggle('hidden');
+    sb.setAttribute('aria-pressed', String(!open));
+    sb.textContent = open ? 'Table view' : 'Hide table';
+  };
+}
+drawSlope();
+
+/* ---------- species-clustered heterogeneity ----------------------------- */
+(function(){
+  const host = $('#species'), SC = D.species_clustered || {};
+  const e = SC.logreg_elasticnet;
+  if(!e || !e.per_species_difference){
+    host.innerHTML = '<p class="hint">Not yet computed.</p>'; return;
+  }
+  const items = Object.entries(e.per_species_difference)
+    .sort((a,b)=>b[1]-a[1]);
+  const max = Math.max.apply(null, items.map(x=>Math.abs(x[1]))) || 1;
+  host.innerHTML = items.map(([sp,v]) =>
+    '<div class="sp"><b>'+sp+'</b><div class="sptrack"><div class="spfill" '
+    + 'data-w="'+(Math.abs(v)/max*100).toFixed(1)+'"></div></div>'
+    + '<span class="spval">'+(v>=0?'+':'')+v.toFixed(3)+'</span></div>').join('');
+  requestAnimationFrame(()=>host.querySelectorAll('.spfill')
+    .forEach(f=>{ f.style.width = f.dataset.w+'%'; }));
+  const w = e.wilcoxon || {};
+  $('#species-note').textContent =
+    'Balanced accuracy lost between a random split and a study-aware split, '
+    + 'logistic regression, species as the unit of analysis. '
+    + e.n_species_positive+' of '+e.n_species+' species move the same way'
+    + (w.p_value!=null ? '; Wilcoxon p = '+w.p_value.toFixed(4)
+       + ', which is the floor attainable at this n, so the concordance of '
+       + 'direction is the evidence rather than the p-value' : '')
+    + '. The catalogue control moves in none of them.';
+})();
+
+/* ---------- adjudication: the two-directional finding ------------------- */
+(function(){
+  const A = D.adjudication || {}, V = A.by_verdict || {};
+  const order = [['zone_diameter','Zone diameters',
+                  'the unit field is wrong', 'var(--s1)'],
+                 ['genuine_mic','Genuine MICs',
+                  'the method field is wrong', 'var(--s2)'],
+                 ['ambiguous','Inseparable mixture',
+                  'neither field can be trusted for these', 'var(--text-2)']];
+  const tot = order.reduce((a,[k])=>a+(V[k]||0),0);
+  if(!tot){ $('#adjkey').innerHTML = '<p class="hint">Not yet computed.</p>'; return; }
+  $('#adjbar').innerHTML = order.map(([k,,,c]) =>
+    '<div class="adjseg" style="background:'+c+'" data-w="'
+    + ((V[k]||0)/tot*100).toFixed(2)+'">'
+    + (((V[k]||0)/tot>0.08) ? ((V[k]||0)/tot*100).toFixed(1)+'%' : '')
+    + '</div>').join('');
+  requestAnimationFrame(()=>document.querySelectorAll('#adjbar .adjseg')
+    .forEach(sg=>{ sg.style.width = sg.dataset.w+'%'; }));
+  $('#adjkey').innerHTML = order.map(([k,name,why,c]) =>
+    '<div><i style="background:'+c+'"></i><span>'+name+' &mdash; <em>'+why
+    + '</em></span><b>'+(V[k]||0).toLocaleString()+'</b></div>').join('');
+  $('#adj-note').textContent =
+    'Adjudicated on the measured values across '+(A.n_pairs||'?')
+    + ' species-antibiotic pairs large enough to decide, from '
+    + (A.n_scanned||0).toLocaleString()+' scanned records. A zone diameter is read '
+    + 'from the edge of a 6 mm disc and so cannot be smaller than 6; an MIC '
+    + 'frequently is. That physical floor, not a significance test, is what '
+    + 'separates them. This project keeps the conservative rule and prefers the '
+    + 'method field, which discards the '+(V.genuine_mic||0).toLocaleString()
+    + ' sound records in the middle band rather than risk an inverted label.';
 })();
 
 /* ---------- provenance + chrome ---------- */
