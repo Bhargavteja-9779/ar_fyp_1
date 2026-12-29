@@ -180,10 +180,25 @@ does not add noise: it assigns the opposite label, because a large zone of inhib
 a susceptible isolate whereas a large MIC indicates a resistant one.
 
 We therefore admit a record only if its testing method is **not** on an explicit denylist of
-methods that cannot produce an MIC, and this check is applied *before* the unit check, because
-the unit field is the untrustworthy one. Gradient diffusion (Etest) is deliberately absent from
-the denylist: it is a diffusion method, but it reads a genuine MIC in mg/L, and excluding it
-would discard valid data. The archive's own API schema is consistent with this ordering rather
+methods that cannot produce an MIC, and this check is applied *before* the unit check.
+Gradient diffusion (Etest) is deliberately absent from the denylist: it is a diffusion method,
+but it reads a genuine MIC in mg/L, and excluding it would discard valid data.
+
+**This rule is conservative, not correct, and we state the difference because it matters.** It
+would be convenient to conclude that the unit field is simply the untrustworthy one. It is not.
+Adjudicating each species–antibiotic pair on its measured values — a zone diameter is read from
+the edge of a 6 mm disc and so cannot be smaller than 6, whereas an MIC frequently is — shows
+the disputed block resolving in both directions. Of 28,561 disputed records in pairs large
+enough to adjudicate, 21,577 (75.5%) are zone diameters whose *unit* field is wrong, but 6,502
+(22.8%) are genuine MICs whose *method* field is wrong: their values sit on the
+gradient-diffusion scale and their distribution is indistinguishable from that pair's known
+MICs. A further 482 are an inseparable mixture.
+
+Preferring the method field therefore discards 6,502 sound records. We accept that cost
+deliberately: every error this rule makes throws away usable data, and none admits an inverted
+label, which for a task where a very major error carries clinical weight is the right direction
+in which to be wrong. But neither field is authoritative in this archive, and a reader should
+not take the ordering adopted here as a finding that one of them is. The archive's own API schema is consistent with this ordering rather
 than against it — it defines `measurement` as "Raw text representing MIC, disk diameter, PCR Ct,
 etc.", `measurement_unit` as "µg/ml, mm, Ct, depending on measurement", and
 `laboratory_typing_method` as "Disk diffusion, Broth microdilution, VITEK 2, etc.; supports
@@ -457,10 +472,25 @@ Varying only the handling of Intermediate isolates, paired across 54 cohorts:
 | random_forest | 0.6956 | 0.6647 | 0.6822 | 0.5030 |
 | lightgbm | 0.6856 | 0.6607 | 0.6748 | 0.4957 |
 
-The three binary rules span **0.032 balanced accuracy** for the same model on the same genomes
-with the same features. The only difference is what was done with the isolates a laboratory
-could not call. `three_class` is lower again, but it is a three-class problem and is not
-comparable on this metric.
+**Only part of this table is a fair comparison, and the distinction is easy to miss.**
+`merge_to_r` and `merge_to_s` relabel the Intermediate isolates and keep them, so they run on
+an identical genome set: across 1,445 paired cells they agree on cohort size in **1,445 of
+1,445**. `exclude` removes those isolates altogether, dropping a mean of 365 genomes, **12.6%**
+of the cohort, and matching the others' genome set in only **59 of 1,445** cells.
+
+The isolates `exclude` removes are not a random 12.6%. They are precisely the isolates sitting
+closest to the breakpoint — the ones a laboratory could not call confidently, and the hardest
+for any classifier. **`exclude` therefore scores highest in part because it deleted the hard
+cases**, and its apparent 0.03 advantage cannot be read as an effect of the labelling rule
+alone. An earlier draft of this paper described all three rules as running "on the same
+genomes". That was wrong, and the error is recorded in the deviation log.
+
+Restricting to the comparison that *is* on identical genomes, `merge_to_r` against
+`merge_to_s`, the gap is **0.0094 balanced accuracy** (0.6752 against 0.6846, n = 1,445 paired
+cells). Smaller than the raw table suggests, and attributable to the labelling rule alone.
+
+`three_class` is lower again, but it is a three-class problem and is not comparable on this
+metric at all.
 
 ### 3.6 The splitting effect
 
@@ -475,14 +505,47 @@ regimes are defined:
 | catalogue | 0.6187 | 0.6187 | 0.6187 | 0.6098 | **+0.0000** | — |
 | majority | 0.4981 | 0.4917 | 0.4724 | 0.4882 | +0.0257 | 8.6×10⁻⁵ |
 
-*Paired Wilcoxon signed-rank, random against study.*
+*Paired Wilcoxon signed-rank, random against study. Benjamini–Hochberg q-values across the
+family of 24 reported comparisons leave every one of these below 10⁻¹⁵.*
 
-**The catalogue is the control that makes this interpretable.** It does not train, so it cannot
-carry population structure from a training set into a test set, and its score is *bit-identical*
-under random, lineage and study splitting. A deterministic per-genome rule scored on a full
-partition must give the same answer whatever the partition, and it does. The trained models lose
-0.10–0.12 over the same cohorts. The loss is therefore a property of learning from structured
-populations, not of the harder splits having drawn harder cohorts.
+**These cohorts are not independent, and the nominal *p*-values above assume they are.**
+Several antibiotics within one species draw on overlapping genome sets, so the effective number
+of independent units is nearer the count of species than the count of cohorts. Collapsing every
+cohort of a species to a single value and re-testing with the **species** as the unit:
+
+| Model | random | study | difference | species concordant | *p* |
+| --- | --- | --- | --- | --- | --- |
+| logreg_elasticnet | 0.7911 | 0.6698 | +0.1213 | **7 / 7** | 0.016 |
+| random_forest | 0.7920 | 0.6467 | +0.1453 | **7 / 7** | 0.016 |
+| lightgbm | 0.7877 | 0.6341 | +0.1536 | **7 / 7** | 0.016 |
+| catalogue | 0.6187 | 0.6187 | +0.0000 | 0 / 7 | — |
+
+The *p*-value of 0.016 is the floor attainable at n = 7, so the informative quantity is not the
+*p*-value but the **concordance: every species moves the same way, and the catalogue moves in
+none of them.** The species-weighted effect is larger than the cohort-level one, not smaller.
+
+The effect is nonetheless strongly heterogeneous, and averaging hides that. It ranges from
++0.004 in *S. pneumoniae* — essentially nothing — to +0.298 in *S. aureus* and +0.281 in
+*A. baumannii*. Species whose archived isolates arrive in a few large, clonal, study-shaped
+deposits have the most to lose from a random split; species represented by more diffuse
+sampling have less. A reader should take the claim as *random splitting can inflate accuracy by
+this much*, not as a constant to subtract from published figures.
+
+**The catalogue is the control that makes this interpretable, and it is worth being precise
+about what it does and does not establish.** Its score is *bit-identical* under random, lineage
+and study splitting. That is not a surprising empirical result — for a deterministic
+per-genome rule scored on a *complete* partition, the pooled metric is mathematically invariant
+to how the partition is drawn. Presenting the flat line as independent evidence of leakage
+would overstate it.
+
+What the invariance does establish is the step the argument actually needs. First, it is a
+correctness check that could have failed: it confirms every genome is tested exactly once, so
+the partitioning code is not quietly dropping or duplicating isolates. Second, and decisively,
+it confirms that **the pooled evaluation set is the same set of genomes under all three
+regimes**. The trained models are therefore scored on identical isolates in every column, and
+their 0.10–0.12 loss cannot be attributed to a harder or differently composed test set. The
+only thing that differs for them is what their training folds contained — which is what
+leakage means.
 
 The consequence for how such results are read:
 
@@ -512,10 +575,22 @@ isolates called susceptible, which is the error that matters clinically:
 | random_forest | 0.3778 | **0.3689** | 0.4046 |
 | lightgbm | 0.4002 | **0.3734** | 0.4206 |
 
-**The ranking inverts.** Balanced accuracy makes `merge_to_r` the *worst* of the three rules for
-every model; very major error makes it the *best* for every model. The explanation is not
-subtle: merging Intermediate into Resistant supplies more resistant training examples, so fewer
-resistant isolates are missed, while the extra false-resistant calls cost balanced accuracy.
+**The ranking inverts.** Balanced accuracy makes `merge_to_r` the *worst* of the binary rules
+for every model; very major error makes it the *best* for every model.
+
+The inversion is not an artefact of the genome-set problem in Section 3.5. Restricted to
+`merge_to_r` against `merge_to_s`, which run on identical genomes in all 1,445 paired cells,
+`merge_to_s` wins on balanced accuracy (0.6846 against 0.6752) and `merge_to_r` wins on very
+major error (0.3593 against 0.3906). Both orderings hold on exactly the same isolates.
+
+**One caveat must be attached to the very-major-error column.** VME is the fraction of
+*resistant* isolates called susceptible, so its denominator is the resistant set — and
+`merge_to_r` enlarges that set by **30.9%** relative to `exclude` by reclassifying every
+Intermediate isolate as Resistant. The isolates it adds sit near the breakpoint, where
+non-susceptibility is comparatively easy to call. Part of `merge_to_r`'s advantage on VME is
+therefore a change in what VME is measured over, not only an improvement in detection. The
+inversion survives this — the two metrics still order the rules oppositely on identical
+genomes — but the magnitude should not be read as a pure effect size.
 
 Which rule is better depends entirely on which error is being counted, and a study reporting
 only balanced accuracy would select the rule that misses the most resistant isolates. This is

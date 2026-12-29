@@ -57,6 +57,11 @@ DERIVED = {
     "7.79":   "0.077919 x 100 -- inversion_quantification.json, "
               "groups/control_true_mic/rate_S_called_R",
     "75.5":   "21577 / 28561 x 100 -- method_field_adjudication.json",
+    "0.1453": "round(0.145274, 4) -- paired_regime_analysis.json, "
+              "species_clustered_sensitivity/by_model/random_forest",
+    "30.9":   "0.309 x 100 -- paired_construction_effects.json, "
+              "intermediate_genome_audit/resistant_denominator/"
+              "merge_to_r_inflation_vs_exclude",
     "22.8":   "6502 / 28561 x 100 -- method_field_adjudication.json",
 }
 

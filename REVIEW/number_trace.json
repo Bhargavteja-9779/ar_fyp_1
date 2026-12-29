@@ -1,12 +1,17 @@
 {
  "manuscripts/paper1_frontiers_microbiology/manuscript.md": {
-  "n_checked": 175,
-  "n_traced": 175,
+  "n_checked": 208,
+  "n_traced": 208,
   "untraced": [],
   "derived_with_explanation": {
    "0.4002": "round(0.400185, 4) -- paired_construction_effects.json, intermediate/very_major_error/lightgbm/exclude",
    "44.8": "0.448 x 100 -- paired_regime_analysis.json, test_coverage/temporal/mean_fraction_of_cohort_tested",
-   "65.1": "(889 + 474) / 2095 x 100 -- coverage_audit.json, breakpoint_resolution_depth/by_depth"
+   "65.1": "(889 + 474) / 2095 x 100 -- coverage_audit.json, breakpoint_resolution_depth/by_depth",
+   "28,561": "21577 + 6502 + 482 -- method_field_adjudication.json, records_by_verdict",
+   "75.5": "21577 / 28561 x 100 -- method_field_adjudication.json",
+   "0.1453": "round(0.145274, 4) -- paired_regime_analysis.json, species_clustered_sensitivity/by_model/random_forest",
+   "30.9": "0.309 x 100 -- paired_construction_effects.json, intermediate_genome_audit/resistant_denominator/merge_to_r_inflation_vs_exclude",
+   "22.8": "6502 / 28561 x 100 -- method_field_adjudication.json"
   }
  },
  "manuscripts/paper2_frontiers_bioinformatics/manuscript.md": {

@@ -13,6 +13,48 @@
    "_note": "`usable` is the denominator for any claim about how many cells support a finding."
   }
  },
+ "intermediate_genome_audit": {
+  "n_paired_cells": 1445,
+  "same_genome_set": {
+   "merge_to_r_vs_merge_to_s": 1445,
+   "exclude_vs_merge_to_r": 59
+  },
+  "exclude_drops": {
+   "mean_genomes": 365.1156,
+   "mean_fraction": 0.126028
+  },
+  "resistant_denominator": {
+   "exclude": 715.0083,
+   "merge_to_r": 935.9529,
+   "merge_to_s": 801.4235,
+   "merge_to_r_inflation_vs_exclude": 0.30901
+  },
+  "clean_comparison_identical_genomes": {
+   "balanced_accuracy": {
+    "n_cells": 1445,
+    "merge_to_r": 0.67519,
+    "merge_to_s": 0.684587,
+    "difference": -0.009397,
+    "wilcoxon": {
+     "statistic": 357285.0,
+     "p_value": 0.02068274184672181,
+     "n_pairs": 1445
+    }
+   },
+   "very_major_error": {
+    "n_cells": 1445,
+    "merge_to_r": 0.359348,
+    "merge_to_s": 0.390626,
+    "difference": -0.031278,
+    "wilcoxon": {
+     "statistic": 315695.0,
+     "p_value": 4.0798176012411275e-06,
+     "n_pairs": 1445
+    }
+   }
+  },
+  "_note": "Only merge_to_r vs merge_to_s is a comparison on identical genomes. exclude removes the near-breakpoint isolates and is flattered by their absence."
+ },
  "axes": {
   "label_convention": {
    "levels": [

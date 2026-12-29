@@ -136,6 +136,92 @@ def census() -> dict:
     return c
 
 
+def intermediate_genome_audit() -> dict:
+    """Which Intermediate rules can honestly be compared, and on what denominator.
+
+    `merge_to_r` and `merge_to_s` relabel the Intermediate isolates and keep
+    them, so they run on an identical genome set. `exclude` deletes them, and
+    the isolates it deletes are exactly those sitting closest to the breakpoint
+    -- the hardest to call. Comparing `exclude` with the others therefore mixes
+    a labelling effect with a change of population, and `exclude` is flattered.
+
+    Separately, very major error has the RESISTANT set as its denominator, and
+    `merge_to_r` enlarges that set. Part of its advantage on VME is a change in
+    what VME is measured over.
+
+    Both facts are measured here rather than asserted.
+    """
+    by: dict[tuple, dict[str, dict]] = collections.defaultdict(dict)
+    for f in glob.glob(LOGS):
+        try:
+            with open(f, encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (json.JSONDecodeError, OSError):
+            continue
+        if d.get("unrunnable") or not d.get("pooled"):
+            continue
+        c = d["cell"]
+        ld = d.get("label_distribution") or {}
+        by[(c["species"], c["drug"], c["split_regime"], c["model"], c["seed"])][
+            c["intermediate"]] = {
+                "n": d["n_genomes"],
+                "n_resistant": ld.get("R", 0),
+                "balanced_accuracy": d["pooled"].get("balanced_accuracy"),
+                "very_major_error": d["pooled"].get("very_major_error"),
+            }
+    rules = ["exclude", "merge_to_r", "merge_to_s"]
+    cells = [v for v in by.values() if all(r in v for r in rules)]
+    if not cells:
+        return {"error": "no cells hold all three binary rules"}
+
+    def agree(a, b):
+        return sum(1 for x in cells if x[a]["n"] == x[b]["n"])
+
+    dropped = [x["merge_to_r"]["n"] - x["exclude"]["n"] for x in cells]
+    out = {
+        "n_paired_cells": len(cells),
+        "same_genome_set": {
+            "merge_to_r_vs_merge_to_s": agree("merge_to_r", "merge_to_s"),
+            "exclude_vs_merge_to_r": agree("exclude", "merge_to_r"),
+        },
+        "exclude_drops": {
+            "mean_genomes": round(st.mean(dropped), 4),
+            "mean_fraction": round(st.mean(
+                [d / x["merge_to_r"]["n"] for d, x in zip(dropped, cells)]), 6),
+        },
+        "resistant_denominator": {
+            r: round(st.mean([x[r]["n_resistant"] for x in cells]), 4)
+            for r in rules
+        },
+    }
+    base = out["resistant_denominator"]["exclude"]
+    out["resistant_denominator"]["merge_to_r_inflation_vs_exclude"] = round(
+        (out["resistant_denominator"]["merge_to_r"] - base) / base, 6)
+
+    clean = {}
+    for metric in ("balanced_accuracy", "very_major_error"):
+        a = [x["merge_to_r"][metric] for x in cells
+             if x["merge_to_r"][metric] is not None
+             and x["merge_to_s"][metric] is not None]
+        b = [x["merge_to_s"][metric] for x in cells
+             if x["merge_to_r"][metric] is not None
+             and x["merge_to_s"][metric] is not None]
+        if not a:
+            continue
+        clean[metric] = {
+            "n_cells": len(a),
+            "merge_to_r": round(st.mean(a), 6),
+            "merge_to_s": round(st.mean(b), 6),
+            "difference": round(st.mean(a) - st.mean(b), 6),
+            "wilcoxon": _wilcoxon(a, b),
+        }
+    out["clean_comparison_identical_genomes"] = clean
+    out["_note"] = ("Only merge_to_r vs merge_to_s is a comparison on identical "
+                    "genomes. exclude removes the near-breakpoint isolates and "
+                    "is flattered by their absence.")
+    return out
+
+
 def main() -> int:
     out = {
         "_description": (
@@ -143,12 +229,29 @@ def main() -> int:
             "admission and Intermediate handling, plus the subset and cell "
             "census. Every manuscript number on these axes comes from here."),
         "census": census(),
+        "intermediate_genome_audit": intermediate_genome_audit(),
         "axes": {name: axis_effect(table, col) for name, table, col in AXES},
     }
     os.makedirs("results", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1)
     print(f"wrote {OUT}\n")
+    ia = out["intermediate_genome_audit"]
+    if "error" not in ia:
+        sg = ia["same_genome_set"]
+        print(f"Intermediate genome-set audit over {ia['n_paired_cells']:,} paired cells:")
+        print(f"  merge_to_r vs merge_to_s share a genome set in "
+              f"{sg['merge_to_r_vs_merge_to_s']:,} cells")
+        print(f"  exclude     vs merge_to_r share a genome set in "
+              f"{sg['exclude_vs_merge_to_r']:,} cells "
+              f"(exclude drops {100 * ia['exclude_drops']['mean_fraction']:.1f}%)")
+        rd = ia["resistant_denominator"]
+        print(f"  merge_to_r enlarges the resistant denominator by "
+              f"{100 * rd['merge_to_r_inflation_vs_exclude']:+.1f}% vs exclude")
+        for m, e in ia["clean_comparison_identical_genomes"].items():
+            print(f"  clean {m:<20} merge_to_r={e['merge_to_r']:.4f} "
+                  f"merge_to_s={e['merge_to_s']:.4f} diff={e['difference']:+.4f}")
+        print()
     cc = out["census"]
     print(f"records {cc['retrieved_subset']['n_records']:,}  "
           f"genomes {cc['retrieved_subset']['n_unique_genomes']:,}")

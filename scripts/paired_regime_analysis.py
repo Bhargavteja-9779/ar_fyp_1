@@ -68,6 +68,22 @@ def _paired_vectors(by, model, metric, regimes):
     return keys, {g: [float(by[k][g][metric]) for k in keys] for g in regimes}
 
 
+def benjamini_hochberg(pvals):
+    """BH q-values for a family of p-values. None entries pass through."""
+    idx = [i for i, v in enumerate(pvals) if v is not None]
+    if not idx:
+        return list(pvals)
+    m = len(idx)
+    order = sorted(idx, key=lambda i: pvals[i])
+    out = list(pvals)
+    prev = 1.0
+    for rank, i in enumerate(reversed(order), start=1):
+        q = pvals[i] * m / (m - rank + 1)
+        prev = min(prev, q, 1.0)
+        out[i] = prev
+    return out
+
+
 def _wilcoxon(a, b):
     """Paired Wilcoxon signed-rank. Returns None where it is not defined."""
     diffs = [x - y for x, y in zip(a, b)]
@@ -157,6 +173,69 @@ def main() -> int:
                 }
             out["q2_advantage_over_catalogue"].setdefault(model, {})[metric] = entry
 
+    # ---- species-clustered sensitivity --------------------------------------
+    # A paired test over 93 cohorts treats them as 93 independent observations.
+    # They are not: several antibiotics within one species draw on overlapping
+    # genome sets, and E. coli alone supplies a large share of the rows. The
+    # honest number of independent units is nearer the count of SPECIES. This
+    # collapses every cohort of a species to one value per regime and re-tests.
+    # With so few units the p-value has a hard floor, so the informative
+    # quantity is whether every species moves the SAME WAY, not the p-value.
+    clustered = {}
+    for model in TRAINED + [BASELINE]:
+        per_sp = collections.defaultdict(lambda: collections.defaultdict(list))
+        for k, v in by.items():
+            if k[3] != model or not all(g in v for g in REGIMES):
+                continue
+            if any(v[g].get("balanced_accuracy", "") == "" for g in REGIMES):
+                continue
+            for g in REGIMES:
+                per_sp[k[0]][g].append(float(v[g]["balanced_accuracy"]))
+        species = sorted(per_sp)
+        if len(species) < 3:
+            continue
+        means = {g: [st.mean(per_sp[sp][g]) for sp in species] for g in REGIMES}
+        diffs = [a - b for a, b in zip(means["random"], means["study"])]
+        clustered[model] = {
+            "n_species": len(species),
+            "species": species,
+            "mean": {g: round(st.mean(means[g]), 6) for g in REGIMES},
+            "mean_difference_random_minus_study": round(st.mean(diffs), 6),
+            "per_species_difference": {sp: round(d, 6)
+                                       for sp, d in zip(species, diffs)},
+            "n_species_positive": sum(1 for d in diffs if d > 0),
+            "all_same_direction": all(d > 0 for d in diffs) or all(d < 0 for d in diffs),
+            "wilcoxon": _wilcoxon(means["random"], means["study"]),
+        }
+    out["species_clustered_sensitivity"] = {
+        "_why": ("Cohorts within a species are not independent. This re-tests "
+                 "with the species as the unit. The p-value has a floor at this "
+                 "n; concordance of direction across species is the evidence."),
+        "by_model": clustered,
+    }
+
+    # ---- Benjamini-Hochberg across the reported family ----------------------
+    fam = []
+    for model, metrics in out["q1_regime_effect"].items():
+        for metric, e in metrics.items():
+            for key, v in e.items():
+                if key.startswith("random_vs_") and v.get("wilcoxon"):
+                    fam.append((("q1", model, metric, key), v["wilcoxon"]))
+    for model, metrics in out["q2_advantage_over_catalogue"].items():
+        for metric, e in metrics.items():
+            for key, v in e.items():
+                if key.startswith("random_vs_") and v.get("wilcoxon"):
+                    fam.append((("q2", model, metric, key), v["wilcoxon"]))
+    qs = benjamini_hochberg([w["p_value"] for _, w in fam])
+    for (_, w), q in zip(fam, qs):
+        w["q_value_bh"] = float(q)
+    out["multiplicity"] = {
+        "method": "Benjamini-Hochberg",
+        "family_size": len(fam),
+        "_note": ("One family over every random-vs-regime comparison reported "
+                  "in q1 and q2. q-values are stored beside each p-value."),
+    }
+
     # ---- test coverage per regime -------------------------------------------
     # Forward-chaining never tests the earliest block, so a temporal split scores
     # only part of the cohort. This is inherent to the design, not a defect, but
@@ -227,6 +306,17 @@ def main() -> int:
               f"max |change| vs random = {c['max_abs_change_vs_random']:.6f}; "
               f"bit-identical to random under: {c['identical_to_random'] or 'none'}")
     print()
+    cl = out.get("species_clustered_sensitivity", {}).get("by_model", {})
+    if cl:
+        print("species-clustered sensitivity (unit = species, not cohort)")
+        for m, e in cl.items():
+            w = e["wilcoxon"]
+            pv = f"{w['p_value']:.4f}" if w else "n/a"
+            print(f"  {m:<20} n={e['n_species']}  "
+                  f"diff={e['mean_difference_random_minus_study']:+.4f}  "
+                  f"same direction in {e['n_species_positive']}/{e['n_species']}  "
+                  f"p={pv}")
+        print()
     print("test coverage (fraction of each cohort that is ever in a test fold)")
     for g, v in out["test_coverage"].items():
         print(f"  {g:<10} cells={v['n_cells']:>5}  "
