@@ -61,6 +61,76 @@ evaluated within the same archive, so it bounds what this data supports rather t
 predicting prospective performance. I judge it to raise Paper 1's expected decision slightly
 within the major-revision band rather than to move it to minor.
 
+### 1.1 What a benchmark against the venues actually showed
+
+The brief asks whether these papers have a chance of acceptance at the chosen
+journals, benchmarked against what those journals publish. That question
+splits into one I can answer with evidence and one I cannot, and the second is
+worth stating first.
+
+**I cannot estimate a probability of acceptance, and no number offered as one
+would be real.** CrossRef and Europe PMC list what was *published*. The
+denominator — what was submitted and rejected — is not public for either
+journal. There is no base rate to condition on. Any percentage here would be
+invented, and `scripts/journal_fit_report.py` is written to refuse to produce
+one; a test fails if the report ever acquires an acceptance figure.
+
+What can be measured is whether a manuscript looks like what the venue prints.
+165 recent articles matching this subject area were harvested from both
+journals (`results/benchmark/journal_corpus.json`). On that comparison the
+papers were, before this round, conspicuously atypical in one respect:
+
+| | Venue median refs | IQR | This manuscript, before | Percentile |
+| --- | --- | --- | --- | --- |
+| *Frontiers in Microbiology* | 51 | 38–77 | 11 | 2.9 |
+| *Frontiers in Bioinformatics* | 48 | 36–64 | 9 | 1.1 |
+
+Worse than the counts was what sat behind them: of Paper 1's 11 references, 4
+were cited in the text; of Paper 2's 9, **none** were. A reference list that
+the text never engages is a reviewer's first impression and an unfavourable
+one, independent of the quality of the work. This is the single most likely
+cause of a poor first impression that I found, and it was entirely
+self-inflicted.
+
+Both bibliographies were rebuilt against verified sources (D-015). Paper 1 now
+carries 43 references at the 36th percentile of its venue, Paper 2 carries 36
+at the 23rd — both inside the interquartile range — and every one is cited
+where the text makes a claim it supports. Length, figure and table counts were
+already typical.
+
+**Does this change my verdict? Modestly, and only for Paper 2.** The
+substantive content of both papers is what it was; a bibliography does not make
+an argument stronger. What it removes is a specific, avoidable reason for an
+editor or reviewer to form an unfavourable view before reaching the argument.
+Paper 2, whose text previously cited nothing at all, benefited most: a data
+quality paper that does not locate itself in the metadata quality literature
+invites the question of whether the author knows that literature exists. I now
+place Paper 2 at major revision with a genuine chance of minor, and leave
+Paper 1 at major revision.
+
+### 1.2 The weak-models objection is now answered, within a stated bound
+
+Section 2.5 of this report has carried, since the first draft, a residual
+objection I could not close: that construction effects measured on modest
+learners need not transfer to strong ones. A higher-capacity arm was added
+(D-014) and the objection does not survive in its strong form — the best model
+is best under both protocols and still loses 0.1130 balanced accuracy
+(*p* = 3.34×10⁻⁶).
+
+It is closed only within a bound the manuscript states. The experiment varies
+model capacity, not feature richness, and with a mean of 208 binary gene
+indicators per cohort the representation is plainly the binding constraint, not
+the learner. A reviewer may still ask what a mutation-aware or sequence-based
+feature set would do. That question is open, it is named as open in
+Section 3.10, and answering it would require calling point mutations across
+17,449 genomes — out of scope here, and the most defensible single next
+experiment for either paper.
+
+I also removed a claim this experiment appeared to support. See D-014: the
+first analysis reported the leakage penalty *growing* with model capacity. It
+does not, and the slope that suggested it was an artefact of the untrained
+baselines.
+
 ---
 
 ## 2 The five things most likely to cost a recommendation
@@ -248,6 +318,30 @@ evidence, which contains the risk but does not resolve the question.
   over, and mitigated by shipping the pre-registration, the twelve-entry deviation log, the
   number-trace report, the literature matrix with per-entry verification status, and the 66,589
   genome accessions as supplementary files, so a reviewer can rebuild the cohort without it.
+- **Word counts: resolved, and both papers are comfortably within the limit.**
+  This was previously logged here as unverified. Frontiers' author guidelines
+  state that manuscript length "includes only the main body of the text,
+  footnotes, and all citations within it" and "excludes the abstract, section
+  titles, figure and table captions, contents of tables and boxes, funding
+  statement, acknowledgments, and references in the bibliography", against a
+  12,000-word cap for Original Research confirmed on both journals'
+  article-types pages. Counted that way by `scripts/word_count.py`, Paper 1 is
+  **9,244** words
+  (2,756 of headroom) and Paper 2
+  is **6,181**
+  (5,819). The whole-file
+  figures of 12,770 and 8,649 are not the measure the publisher uses. One
+  residual: the guidelines do not specify how in-text citations are tokenised,
+  so the journal's own count may differ slightly from this one — immaterial at
+  this margin.
+- **The reference expansion cites 37 works resolved by machine from title to
+  DOI, not works read in full.** Each is cited for a claim its title and
+  abstract support — that a tool exists and does what it is named for, that a
+  problem has been studied — and none is cited for a specific numerical
+  finding. That is a defensible standard for background citation and it is the
+  standard applied, but it is weaker than having read each paper, and a
+  reviewer who checks a citation closely is entitled to expect the stronger
+  one.
 
 ---
 

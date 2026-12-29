@@ -109,6 +109,16 @@ def main() -> int:
             text = fh.read()
         # Skip the project-record table and fenced code.
         text = re.sub(r"```.*?```", "", text, flags=re.S)
+        #: The reference list is bibliographic metadata, not a claim about
+        #: this work's data: its years, volumes, pages and DOI fragments have
+        #: no business being traced to results/. Likewise the bracketed
+        #: citation markers in the body, which are pointers to that list.
+        #: Both were being read as untraced numeric claims once the
+        #: bibliography grew, which is a false positive, not a finding.
+        if "## References" in text:
+            text = text[:text.index("## References")]
+        text = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", "", text)
+        text = re.sub(r"\bdoi:\S+", "", text, flags=re.I)
         found, missing = [], []
         for tok in sorted(set(NUM.findall(text))):
             if tok in IGNORE_EXACT:

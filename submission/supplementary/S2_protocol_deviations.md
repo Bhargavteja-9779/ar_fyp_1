@@ -503,3 +503,70 @@ are selected against the first.
 **Scope.** 15 qualifying species-antibiotic pairs, the four split regimes, three
 trained models, five seeds, at admission `all_lab`, convention `uniform_clsi`,
 Intermediate `exclude` -- the same configuration as the paper's admission axis.
+
+---
+
+## D-014 — A higher-capacity model added after the main results were complete
+
+**What was added.** A fifth model arm (`lightgbm_large`: 800 trees, 63 leaves,
+learning rate 0.05, minimum 5 samples per leaf) run at admission `all_lab`
+across the four split regimes, 22 cohorts and five seeds.
+
+**Why, and when.** The pre-registration fixed four model families. This arm was
+added after the splitting result was in hand, in response to a standing
+reviewer objection recorded in the risk report: that effects measured on weak
+learners need not transfer to strong ones. It is therefore **post hoc and
+exploratory**, and Section 3.10 says so.
+
+**What it may not be used for.** It replaces no earlier result and no earlier
+number was recomputed or reinterpreted in its light. It is an additional arm,
+not a revision of the model set.
+
+**The claim that was removed before publication.** The first version of this
+analysis reported a slope of the leakage penalty against model skill of +0.39
+and read it as "the penalty grows with capacity". That reading was wrong. The
+slope was produced by the majority and catalogue baselines anchoring the bottom
+of the range; across the four trained models the sign reverses, and those four
+span 0.0064 of random-split balanced accuracy, which cannot support a trend in
+either direction. No slope is reported. A test (`test_capacity_ladder_does_
+not_claim_a_trend_it_cannot_support`) now fails if one reappears.
+
+**What bounds the answer.** The experiment varies model capacity, not feature
+richness. Cohorts carry a mean of 208 and at most 408 binary gene indicators,
+so a larger model has little additional signal available. The feature-richness
+objection is not answered, and Section 3.10 states this rather than letting the
+capacity result stand in for it.
+
+---
+
+## D-015 — Bibliographies rebuilt after a benchmark against the target journals
+
+**What prompted it.** Recently published articles in both target journals were
+harvested from CrossRef and their reference counts measured
+(`results/benchmark/journal_corpus.json`). The median is 51 references in
+*Frontiers in Microbiology* (IQR 38-77, n = 69) and 48 in *Frontiers in
+Bioinformatics* (IQR 36-64, n = 90). The two manuscripts carried 11 and 9: the
+2.9th and 1.1st percentile of their venues.
+
+**The worse finding.** Of the 11 references in the first manuscript, 4 were
+cited in the text. Of the 9 in the second, **none** were. The lists claimed an
+engagement with the literature that the text did not contain.
+
+**What was done.** 40 candidate works were resolved title-to-DOI against
+Europe PMC, 31 by exact-title match; 9 free-text hits returned the wrong paper
+and were discarded rather than cited. Six further entries were resolved against
+CrossRef. Each was then cited at a point in the text where the claim it
+supports is one its title and abstract can carry. The manuscripts are now
+authored as `manuscript.src.md` citing works by handle, and
+`scripts/resolve_citations.py` generates the numbered text and the reference
+list from those handles, so the list *is* the set of cited works and an uncited
+reference is not expressible. `scripts/check_citations.py` verifies this in the
+generated output and runs in the test suite.
+
+**What was not done.** No claim about a cited work's findings is made beyond
+what its title and abstract support; where a specific numerical result from a
+cited paper is quoted, it was already quoted in an earlier draft from a read
+source. An earlier CrossRef-based pass is retained in
+`results/benchmark/reference_candidates.json` and is **not** used: roughly half
+its top hits were peer-review reports, preprints or supplementary files rather
+than the articles sought.

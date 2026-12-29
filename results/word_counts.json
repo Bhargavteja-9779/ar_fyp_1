@@ -1,0 +1,21 @@
+{
+ "_description": "Manuscript length as Frontiers defines it: main body, footnotes and in-text citations only.",
+ "_rule": "Frontiers author guidelines: length 'includes only the main body of the text, footnotes, and all citations within it' and 'excludes the abstract, section titles, figure and table captions, contents of tables and boxes, funding statement, acknowledgments, and references in the bibliography'.",
+ "limit_original_research": 12000,
+ "manuscripts": {
+  "paper1_frontiers_microbiology": {
+   "counted_words": 9244,
+   "headroom": 2756,
+   "journal": "Frontiers in Microbiology",
+   "whole_file_words": 12768,
+   "within_limit": true
+  },
+  "paper2_frontiers_bioinformatics": {
+   "counted_words": 6181,
+   "headroom": 5819,
+   "journal": "Frontiers in Bioinformatics",
+   "whole_file_words": 8647,
+   "within_limit": true
+  }
+ }
+}

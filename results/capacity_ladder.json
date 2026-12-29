@@ -1,0 +1,76 @@
+{
+ "_bound": "This varies model capacity, not feature richness. Cohorts carry only tens to a few hundred binary gene indicators, so a higher-capacity learner has limited extra signal available. The feature-richness objection is not answered here.",
+ "_description": "Leakage penalty (random minus study-aware balanced accuracy) against how well each model does under random splitting. If the penalty fell as models got stronger, the paper's central effect would be an artefact of weak learners.",
+ "admission": "all_lab",
+ "convention": "uniform_clsi",
+ "intermediate": "exclude",
+ "ladder_sorted_by_random_split_skill": [
+  {
+   "mean_gap": 0.033227,
+   "mean_random": 0.499177,
+   "mean_study": 0.46595,
+   "model": "majority",
+   "n_cohorts": 22
+  },
+  {
+   "mean_gap": 0.0,
+   "mean_random": 0.615327,
+   "mean_study": 0.615327,
+   "model": "catalogue",
+   "n_cohorts": 22
+  },
+  {
+   "mean_gap": 0.115505,
+   "mean_random": 0.784682,
+   "mean_study": 0.669177,
+   "model": "logreg_elasticnet",
+   "n_cohorts": 22,
+   "wilcoxon_p": 9.5367431640625e-07
+  },
+  {
+   "mean_gap": 0.123336,
+   "mean_random": 0.784895,
+   "mean_study": 0.661559,
+   "model": "random_forest",
+   "n_cohorts": 22,
+   "wilcoxon_p": 9.5367431640625e-07
+  },
+  {
+   "mean_gap": 0.1325,
+   "mean_random": 0.785655,
+   "mean_study": 0.653155,
+   "model": "lightgbm",
+   "n_cohorts": 22,
+   "wilcoxon_p": 9.5367431640625e-07
+  },
+  {
+   "mean_gap": 0.113017,
+   "mean_random": 0.791059,
+   "mean_study": 0.678042,
+   "model": "lightgbm_large",
+   "n_cohorts": 22,
+   "wilcoxon_p": 3.337860107421875e-06
+  }
+ ],
+ "max_features_per_cohort": 407.8,
+ "mean_features_per_cohort": 208.4,
+ "new_model": "lightgbm_large",
+ "new_model_config": {
+  "learning_rate": 0.05,
+  "min_child_samples": 5,
+  "n_estimators": 800,
+  "num_leaves": 63
+ },
+ "trained_models": {
+  "_no_trend_estimable": "The four trained models differ by 0.0064 in random-split balanced accuracy. That range is far too narrow to estimate how the leakage penalty varies with model skill, and no slope is reported. The claim this experiment supports is only that the penalty does not disappear at the top of the ladder.",
+  "gap_max": 0.1325,
+  "gap_min": 0.113017,
+  "n_models": 4,
+  "random_skill_max": 0.791059,
+  "random_skill_min": 0.784682,
+  "random_skill_span": 0.006377,
+  "strongest_by_random_skill": "lightgbm_large",
+  "strongest_model_gap": 0.113017,
+  "strongest_model_wilcoxon_p": 3.337860107421875e-06
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "_description": "Citation/reference consistency check. Problems are defects, not warnings.",
+ "manuscripts": {
+  "manuscripts/paper1_frontiers_microbiology/manuscript.md": {
+   "n_cited": 43,
+   "n_listed": 43,
+   "problems": []
+  },
+  "manuscripts/paper2_frontiers_bioinformatics/manuscript.md": {
+   "n_cited": 36,
+   "n_listed": 36,
+   "problems": []
+  }
+ },
+ "verified_bibliography_entries": 46
+}

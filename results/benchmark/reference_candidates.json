@@ -1,0 +1,731 @@
+{
+ "_description": "CrossRef-resolved candidate references. Each entry records why it would be cited. A low title overlap flags a hit that may not be the work sought.",
+ "candidates": [
+  {
+   "_check": "ok",
+   "authors": [
+    "SUMUKWO CHESANG",
+    "Muasya Thomas K.",
+    "Ngeno Kiplangat."
+   ],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.21203/rs.2.13280/v2",
+   "query": "ResFinder 4.0 for predictions of phenotypes from genotypes",
+   "status": "resolved",
+   "title": "Predictions of Indigenous Chicken Phenotypes from Genotypes: Comparison Between Machine Learning and conventional Linear Models",
+   "title_overlap_with_query": 0.556,
+   "type": "posted-content",
+   "why": "rules-based incumbent for acquired resistance genes",
+   "year": 2019
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Edalatmand Arman",
+    "McArthur Andrew G"
+   ],
+   "cited_by": 14,
+   "container": "Database",
+   "doi": "10.1093/database/baad023",
+   "query": "CARD 2023 Comprehensive Antibiotic Resistance Database",
+   "status": "resolved",
+   "title": "CARD*Shark: automated prioritization of literature curation for the Comprehensive Antibiotic Resistance Database",
+   "title_overlap_with_query": 0.833,
+   "type": "journal-article",
+   "why": "resistance determinant reference database",
+   "year": 2023
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Feldgarden Michael",
+    "Brover Vyacheslav",
+    "Gonzalez-Escalona Narjol",
+    "Frye Jonathan G.",
+    "Haendiges Julie",
+    "Haft Daniel H.",
+    "Hoffmann Maria",
+    "Pettengill James B."
+   ],
+   "cited_by": 2055,
+   "container": "Scientific Reports",
+   "doi": "10.1038/s41598-021-91456-0",
+   "query": "AMRFinderPlus and the Reference Gene Catalog antimicrobial resistance",
+   "status": "resolved",
+   "title": "AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "determinant catalogue used as the untrained baseline source",
+   "year": 2021
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Zankari Ea",
+    "Alles\u00f8e Rosa",
+    "Joensen Katrine G",
+    "Cavaco Lina M",
+    "Lund Ole",
+    "Aarestrup Frank M"
+   ],
+   "cited_by": 799,
+   "container": "Journal of Antimicrobial Chemotherapy",
+   "doi": "10.1093/jac/dkx217",
+   "query": "PointFinder novel web tool for WGS-based detection of antimicrobial resistance associated with chromosomal point mutations",
+   "status": "resolved",
+   "title": "PointFinder: a novel web tool for WGS-based detection of antimicrobial resistance associated with chromosomal point mutations in bacterial pathogens",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "point mutations are outside this feature set",
+   "year": 2017
+  },
+  {
+   "_check": "ok",
+   "authors": [],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.21956/wellcomeopenres.17090.r37245",
+   "query": "Mykrobe predictor rapid antibiotic resistance prediction from genome sequences",
+   "status": "resolved",
+   "title": "Peer Review Report For: Antibiotic resistance prediction for Mycobacterium tuberculosis from genome sequence data with Mykrobe [version 1; peer review: 2 approved, 1 approved with reservations]",
+   "title_overlap_with_query": 0.667,
+   "type": "peer-review",
+   "why": "early genotype-to-phenotype predictor",
+   "year": 2020
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Lam Margaret M. C.",
+    "Wick Ryan R.",
+    "Watts Stephen C.",
+    "Cerdeira Louise T.",
+    "Wyres Kelly L.",
+    "Holt Kathryn E."
+   ],
+   "cited_by": 32,
+   "container": "",
+   "doi": "10.1101/2020.12.14.422303",
+   "query": "Kleborate genomic surveillance framework Klebsiella pneumoniae",
+   "status": "resolved",
+   "title": "Genomic surveillance framework and global population structure for\n                  <i>Klebsiella pneumoniae</i>",
+   "title_overlap_with_query": 0.833,
+   "type": "posted-content",
+   "why": "species-specific genotyping and resistance calling",
+   "year": 2020
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Olson Robert D",
+    "Assaf Rida",
+    "Brettin Thomas",
+    "Conrad Neal",
+    "Cucinell Clark",
+    "Davis James\u00a0J",
+    "Dempsey Donald\u00a0M",
+    "Dickerman Allan"
+   ],
+   "cited_by": 1414,
+   "container": "Nucleic Acids Research",
+   "doi": "10.1093/nar/gkac1003",
+   "query": "The BV-BRC Bacterial and Viral Bioinformatics Resource Center",
+   "status": "resolved",
+   "title": "Introducing the Bacterial and Viral Bioinformatics Resource Center (BV-BRC): a resource combining PATRIC, IRD\u00a0and ViPR",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "the archive both papers draw on",
+   "year": 2022
+  },
+  {
+   "_check": "LOW OVERLAP - verify before citing",
+   "authors": [],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.7717/peerj.16007/supp-6",
+   "query": "PATRIC the bacterial bioinformatics database and analysis resource",
+   "status": "resolved",
+   "title": "Supplemental Information 6: Sequence Metadata for PATRIC Database Sequences.",
+   "title_overlap_with_query": 0.25,
+   "type": "component",
+   "why": "predecessor of the archive",
+   "year": null
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Davis James J.",
+    "Boisvert S\u00e9bastien",
+    "Brettin Thomas",
+    "Kenyon Ronald W.",
+    "Mao Chunhong",
+    "Olson Robert",
+    "Overbeek Ross",
+    "Santerre John"
+   ],
+   "cited_by": 234,
+   "container": "Scientific Reports",
+   "doi": "10.1038/srep27930",
+   "query": "Antimicrobial resistance prediction in PATRIC and RAST",
+   "status": "resolved",
+   "title": "Antimicrobial Resistance Prediction in PATRIC and RAST",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "prior AMR prediction on this archive",
+   "year": 2016
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Nguyen Marcus",
+    "Brettin Thomas",
+    "Long S. Wesley",
+    "Musser James M.",
+    "Olsen Randall J.",
+    "Olson Robert",
+    "Shukla Maulik",
+    "Stevens Rick L."
+   ],
+   "cited_by": 177,
+   "container": "Scientific Reports",
+   "doi": "10.1038/s41598-017-18972-w",
+   "query": "Developing an in silico minimum inhibitory concentration panel test for Klebsiella pneumoniae",
+   "status": "resolved",
+   "title": "Developing an in silico minimum inhibitory concentration panel test for Klebsiella pneumoniae",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "MIC regression from genomes",
+   "year": 2018
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Nguyen Marcus",
+    "Long S. Wesley",
+    "McDermott Patrick F.",
+    "Olsen Randall J.",
+    "Olson Robert",
+    "Stevens Rick L.",
+    "Tyson Gregory H.",
+    "Zhao Shaohua"
+   ],
+   "cited_by": 301,
+   "container": "Journal of Clinical Microbiology",
+   "doi": "10.1128/jcm.01260-18",
+   "query": "Using machine learning to predict antimicrobial minimum inhibitory concentrations and associated genomic features for nontyphoidal Salmonella",
+   "status": "resolved",
+   "title": "Using Machine Learning To Predict Antimicrobial MICs and Associated Genomic Features for Nontyphoidal\n                    <i>Salmonella</i>",
+   "title_overlap_with_query": 0.812,
+   "type": "journal-article",
+   "why": "MIC prediction precedent",
+   "year": 2019
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Drouin Alexandre",
+    "Letarte Ga\u00ebl",
+    "Raymond Fr\u00e9d\u00e9ric",
+    "Marchand Mario",
+    "Corbeil Jacques",
+    "Laviolette Fran\u00e7ois"
+   ],
+   "cited_by": 103,
+   "container": "Scientific Reports",
+   "doi": "10.1038/s41598-019-40561-2",
+   "query": "Interpretable genotype-to-phenotype classifiers with performance guarantees",
+   "status": "resolved",
+   "title": "Interpretable genotype-to-phenotype classifiers with performance guarantees",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "interpretable AMR classifiers",
+   "year": 2019
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Roy Dripto"
+   ],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.21203/rs.3.rs-10478855/v2",
+   "query": "Machine learning for antimicrobial resistance prediction systematic review",
+   "status": "resolved",
+   "title": "Artificial Intelligence and Machine Learning Applications in Antimicrobial Resistance Research: A Systematic Review",
+   "title_overlap_with_query": 0.75,
+   "type": "posted-content",
+   "why": "review of the field",
+   "year": 2026
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Whalen Sean",
+    "Schreiber Jacob",
+    "Noble William S.",
+    "Pollard Katherine S."
+   ],
+   "cited_by": 342,
+   "container": "Nature Reviews Genetics",
+   "doi": "10.1038/s41576-021-00434-9",
+   "query": "Navigating the pitfalls of applying machine learning in genomics",
+   "status": "resolved",
+   "title": "Navigating the pitfalls of applying machine learning in genomics",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "the canonical statement of leakage and confounding in genomics",
+   "year": 2021
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Kaufman Shachar",
+    "Rosset Saharon",
+    "Perlich Claudia"
+   ],
+   "cited_by": 136,
+   "container": "Proceedings of the 17th ACM SIGKDD international conference on Knowledge discovery and data mining",
+   "doi": "10.1145/2020408.2020496",
+   "query": "Leakage in data mining formulation detection and avoidance",
+   "status": "resolved",
+   "title": "Leakage in data mining",
+   "title_overlap_with_query": 0.5,
+   "type": "proceedings-article",
+   "why": "the original formulation of leakage",
+   "year": 2011
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Lees John A",
+    "Galardini Marco",
+    "Bentley Stephen D",
+    "Weiser Jeffrey N",
+    "Corander Jukka"
+   ],
+   "cited_by": 399,
+   "container": "Bioinformatics",
+   "doi": "10.1093/bioinformatics/bty539",
+   "query": "pyseer a comprehensive tool for microbial pangenome-wide association studies",
+   "status": "resolved",
+   "title": "pyseer: a comprehensive tool for microbial pangenome-wide association studies",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "population-structure control in bacterial association",
+   "year": 2018
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Earle Sarah G.",
+    "Wu Chieh-Hsi",
+    "Charlesworth Jane",
+    "Stoesser Nicole",
+    "Gordon N. Claire",
+    "Walker Timothy M.",
+    "Spencer Chris C. A.",
+    "Iqbal Zamin"
+   ],
+   "cited_by": 317,
+   "container": "Nature Microbiology",
+   "doi": "10.1038/nmicrobiol.2016.41",
+   "query": "Identifying lineage effects when controlling for population structure improves power in bacterial association studies",
+   "status": "resolved",
+   "title": "Identifying lineage effects when controlling for population structure improves power in bacterial association studies",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "lineage effects and why study-aware splitting matters",
+   "year": 2016
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Malle Sidiki"
+   ],
+   "cited_by": 2,
+   "container": "Methods in Molecular Biology",
+   "doi": "10.1007/978-1-0716-2237-7_12",
+   "query": "Population structure confounds bacterial genome-wide association",
+   "status": "resolved",
+   "title": "Population Structure and Relatedness for Genome-Wide Association Studies",
+   "title_overlap_with_query": 0.714,
+   "type": "book-chapter",
+   "why": "confounding by population structure",
+   "year": 2022
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Bandoy DJ Darwin R.",
+    "Weimer Bart C."
+   ],
+   "cited_by": 4,
+   "container": "",
+   "doi": "10.1101/739540",
+   "query": "Machine learning in bacterial genomics pitfalls",
+   "status": "resolved",
+   "title": "Biological machine learning combined with bacterial population genomics reveals common and rare allelic variants of genes to cause disease",
+   "title_overlap_with_query": 0.667,
+   "type": "posted-content",
+   "why": "field-specific evaluation pitfalls",
+   "year": 2019
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Lucic Ana",
+    "Bleeker Maurits",
+    "Jullien Sami",
+    "Bhargav Samarth",
+    "De Rijke Maarten"
+   ],
+   "cited_by": 15,
+   "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "doi": "10.1609/aaai.v36i11.21558",
+   "query": "Transparency and reproducibility in artificial intelligence",
+   "status": "resolved",
+   "title": "Reproducibility as a Mechanism for Teaching Fairness, Accountability, Confidentiality, and Transparency in Artificial Intelligence",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "reproducibility of reported model performance",
+   "year": 2022
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Singh Shashwat"
+   ],
+   "cited_by": 5,
+   "container": "Cureus",
+   "doi": "10.7759/cureus.97176",
+   "query": "Reporting guidelines prediction model TRIPOD",
+   "status": "resolved",
+   "title": "Effect of TRIPOD+AI Guidelines on the Reporting Quality of Artificial Intelligence Prediction Models in Orthopaedic Surgery: An 18-Month Bibliometric Study",
+   "title_overlap_with_query": 0.8,
+   "type": "journal-article",
+   "why": "reporting standards for prediction models",
+   "year": 2025
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Christodoulou Evangelia",
+    "Ma Jie",
+    "Collins Gary S.",
+    "Steyerberg Ewout W.",
+    "Verbakel Jan Y.",
+    "Van Calster Ben"
+   ],
+   "cited_by": 2292,
+   "container": "Journal of Clinical Epidemiology",
+   "doi": "10.1016/j.jclinepi.2019.02.004",
+   "query": "A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models",
+   "status": "resolved",
+   "title": "A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "strong baselines matter",
+   "year": 2019
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Vaila Ruthvik"
+   ],
+   "cited_by": 5,
+   "container": "",
+   "doi": "10.18122/td.1782.boisestate",
+   "query": "Selective classification for deep neural networks",
+   "status": "resolved",
+   "title": "Deep Convolutional Spiking Neural Networks for Image Classification",
+   "title_overlap_with_query": 0.833,
+   "type": "dissertation",
+   "why": "the reject option as an evaluation mode",
+   "year": null
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Chow C."
+   ],
+   "cited_by": 904,
+   "container": "IEEE Transactions on Information Theory",
+   "doi": "10.1109/tit.1970.1054406",
+   "query": "On the optimum recognition error and reject tradeoff",
+   "status": "resolved",
+   "title": "On optimum recognition error and reject tradeoff",
+   "title_overlap_with_query": 0.875,
+   "type": "journal-article",
+   "why": "the classical reject-option result",
+   "year": 1970
+  },
+  {
+   "_check": "ok",
+   "authors": [],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.1177/25152459251380452/v2/review1",
+   "query": "A gentle introduction to conformal prediction and distribution-free uncertainty quantification",
+   "status": "resolved",
+   "title": "Review for \"A Tutorial on Distribution-Free Uncertainty Quantification Using Conformal Prediction\"",
+   "title_overlap_with_query": 0.636,
+   "type": "peer-review",
+   "why": "distribution-free guarantees for an abstaining rule",
+   "year": 2025
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Cusack T.P.",
+    "Ashley E.A.",
+    "Ling C.L.",
+    "Rattanavong S.",
+    "Roberts T.",
+    "Turner P.",
+    "Wangrangsimakul T.",
+    "Dance D.A.B."
+   ],
+   "cited_by": 84,
+   "container": "Clinical Microbiology and Infection",
+   "doi": "10.1016/j.cmi.2019.03.007",
+   "query": "Impact of CLSI and EUCAST breakpoint discrepancies on reporting of antimicrobial susceptibility and AMR surveillance",
+   "status": "resolved",
+   "title": "Impact of CLSI and EUCAST breakpoint discrepancies on reporting of antimicrobial susceptibility and AMR surveillance",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "standard choice changes the label",
+   "year": 2019
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "\u00c5hman Jenny"
+   ],
+   "cited_by": 10,
+   "container": "",
+   "doi": "10.26226/morressier.56d6be76d462b80296c977b3",
+   "query": "Comparison of broth microdilution disk diffusion antimicrobial susceptibility testing categorical agreement",
+   "status": "resolved",
+   "title": "Kingella kingae - antimicrobial susceptibility testing with disk diffusion and broth microdilution using EUCAST media",
+   "title_overlap_with_query": 0.636,
+   "type": "posted-content",
+   "why": "method comparison and categorical agreement",
+   "year": 2016
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Hanis Zahiyah Yusof Myzatul"
+   ],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.58837/chula.the.2024.1312",
+   "query": "Epidemiological cutoff values ECOFF antimicrobial susceptibility",
+   "status": "resolved",
+   "title": "Improving antimicrobial susceptibility testing of arcobacter butzleri: comparative methods and epidemiological cut-off value (ECOFF) determination",
+   "title_overlap_with_query": 0.667,
+   "type": "dissertation",
+   "why": "ECOFF versus clinical breakpoint",
+   "year": null
+  },
+  {
+   "_check": "ok",
+   "authors": [],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.3403/30103100",
+   "query": "Very major error rates antimicrobial susceptibility testing devices evaluation",
+   "status": "resolved",
+   "title": "Clinical laboratory testing and in vitro diagnostic test systems. Susceptibility testing of infectious agents and evaluation of performance of antimicrobial susceptibility test devices",
+   "title_overlap_with_query": 0.556,
+   "type": "standard",
+   "why": "the regulatory error definitions",
+   "year": null
+  },
+  {
+   "_check": "LOW OVERLAP - verify before citing",
+   "authors": [],
+   "cited_by": 0,
+   "container": "The Emerging Science of Machine Learning Benchmarks",
+   "doi": "10.1515/9780691284309-008",
+   "query": "Pervasive label errors in test sets destabilize machine learning benchmarks",
+   "status": "resolved",
+   "title": "5 Test set reuse",
+   "title_overlap_with_query": 0.1,
+   "type": "book-chapter",
+   "why": "label error in benchmark data",
+   "year": 2026
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Frenay Benoit",
+    "Verleysen Michel"
+   ],
+   "cited_by": 1529,
+   "container": "IEEE Transactions on Neural Networks and Learning Systems",
+   "doi": "10.1109/tnnls.2013.2292894",
+   "query": "Classification in the presence of label noise a survey",
+   "status": "resolved",
+   "title": "Classification in the Presence of Label Noise: A Survey",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "label noise theory",
+   "year": 2014
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Schulz Stefan"
+   ],
+   "cited_by": 3,
+   "container": "Faculty Opinions \u2013 Post-Publication Peer Review of the Biomedical Literature",
+   "doi": "10.3410/f.726216348.793543848",
+   "query": "The FAIR Guiding Principles for scientific data management and stewardship",
+   "status": "resolved",
+   "title": "Faculty Opinions recommendation of The FAIR Guiding Principles for scientific data management and stewardship.",
+   "title_overlap_with_query": 1.0,
+   "type": "dataset",
+   "why": "metadata quality expectations",
+   "year": 2018
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Habermann Ted"
+   ],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.59350/m6swb-7nx77",
+   "query": "Metadata quality in biomedical data repositories",
+   "status": "resolved",
+   "title": "Metadata Game Changers, Stanford University, and Dryad receive NSF Funding to improve metadata quality and connect repositories",
+   "title_overlap_with_query": 0.5,
+   "type": "posted-content",
+   "why": "archive metadata quality precedent",
+   "year": 2021
+  },
+  {
+   "_check": "ok",
+   "authors": [],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.1021/acs.jproteome.0c00376.s001",
+   "query": "Quality of metadata in public sequence repositories sample attributes",
+   "status": "resolved",
+   "title": "Toward a Sample Metadata Standard in Public Proteomics Repositories",
+   "title_overlap_with_query": 0.556,
+   "type": "component",
+   "why": "metadata completeness and correctness in archives",
+   "year": null
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Garc\u00eda-Vinuesa Juli\u00e1n",
+    "Fern\u00e1ndez-Villegas Diego",
+    "Soto-Garc\u00eda Michelle",
+    "Cadet Xavier",
+    "Davari Mehdi D.",
+    "Cadet Frederic",
+    "Asenjo Juan A.",
+    "Uribe-Paredes Roberto"
+   ],
+   "cited_by": 2,
+   "container": "Frontiers in Bioinformatics",
+   "doi": "10.3389/fbinf.2026.1925740",
+   "query": "Towards reproducible benchmarking protein machine learning good practices",
+   "status": "resolved",
+   "title": "Architectural good practices for reproducible benchmarking in protein machine learning",
+   "title_overlap_with_query": 0.875,
+   "type": "journal-article",
+   "why": "benchmarking practice, recent and in-venue",
+   "year": 2026
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Shaik Irfan Sharif",
+    "Sarmadi Morteza"
+   ],
+   "cited_by": 0,
+   "container": "Frontiers in Bioinformatics",
+   "doi": "10.3389/fbinf.2026.1885813",
+   "query": "A comparative analysis of graph neural networks and classical machine learning for carbapenem resistance prediction Acinetobacter baumannii",
+   "status": "resolved",
+   "title": "A comparative analysis of graph neural networks and classical machine learning for carbapenem-resistance prediction and genomic interpretation in Acinetobacter baumannii",
+   "title_overlap_with_query": 1.0,
+   "type": "journal-article",
+   "why": "recent in-venue AMR prediction paper",
+   "year": 2026
+  },
+  {
+   "_check": "LOW OVERLAP - verify before citing",
+   "authors": [],
+   "cited_by": 7,
+   "container": "Missing Data in Clinical Studies",
+   "doi": "10.1002/9780470510445.ch9",
+   "query": "Multiple imputation and missing data bias in observational studies",
+   "status": "resolved",
+   "title": "Multiple Imputation",
+   "title_overlap_with_query": 0.222,
+   "type": "other",
+   "why": "handling of missing metadata",
+   "year": 2007
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Koner Salil",
+    "Sarkar Navonil",
+    "Laha Nilanjana"
+   ],
+   "cited_by": 7,
+   "container": "",
+   "doi": "10.21203/rs.3.rs-3861673/v1",
+   "query": "Benjamini Hochberg controlling the false discovery rate",
+   "status": "resolved",
+   "title": "False discovery rate control: Moving beyond the Benjamini\u2013Hochberg method",
+   "title_overlap_with_query": 0.857,
+   "type": "posted-content",
+   "why": "multiplicity correction used here",
+   "year": 2024
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Wilcoxon Frank"
+   ],
+   "cited_by": 14814,
+   "container": "Biometrics Bulletin",
+   "doi": "10.2307/3001968",
+   "query": "Individual comparisons by ranking methods Wilcoxon",
+   "status": "resolved",
+   "title": "Individual Comparisons by Ranking Methods",
+   "title_overlap_with_query": 0.833,
+   "type": "journal-article",
+   "why": "the paired test used here",
+   "year": 1945
+  },
+  {
+   "_check": "ok",
+   "authors": [
+    "Yu Zhuqing"
+   ],
+   "cited_by": 0,
+   "container": "",
+   "doi": "10.5353/th_b4775299",
+   "query": "Bootstrap confidence intervals",
+   "status": "resolved",
+   "title": "Uniformly consistent bootstrap confidence intervals",
+   "title_overlap_with_query": 1.0,
+   "type": "dissertation",
+   "why": "interval estimation used here",
+   "year": null
+  }
+ ],
+ "n_low_overlap": 3,
+ "n_resolved": 40,
+ "n_targets": 40
+}

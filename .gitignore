@@ -30,3 +30,7 @@ results/experiment_logs/
 # regenerated in ~15 minutes by scripts/selective_prediction.py. The derived
 # results (selective_prediction.json, demo_cases.json) ARE committed.
 results/selective_cache/
+# 425 per-cell files, 1.7 MB, regenerated in under a minute by
+# scripts/capacity_ladder.py. The aggregate it feeds, results/capacity_ladder.json,
+# is committed.
+results/capacity_cache/

@@ -45,7 +45,8 @@ measured how much of the reported accuracy those choices determine.
 genomes, we built 15 organism–antibiotic cohorts and ran a factorial grid of 14,212 cells over
 four labelling conventions, five cohort-admission rules, four Intermediate rules, four
 splitting protocols and five models, including a majority-class baseline and an untrained
-catalogue of acquired resistance determinants. Every comparison is paired within cohort, so
+catalogue of acquired resistance determinants, plus a higher-capacity gradient-boosted arm
+added afterwards to test whether the effects depend on weak learners. Every comparison is paired within cohort, so
 that a construction choice is never confounded with the cohort it changes. 13,311 cells carry
 results; the remainder are reported with the reason they do not.
 
@@ -65,6 +66,9 @@ how much of a caseload a model could clear early while meeting an error budget �
 split indicates 24.95% of isolates releasable at a 3% error among released results where
 study-aware splitting supports 14.88% (difference 10.07 points, paired Wilcoxon
 *p* = 1.67×10⁻⁵, n = 42 cohort-models), with thresholds chosen on held-out calibration data.
+The effect is not a property of weak models: the highest-capacity model is the best under both
+protocols and still loses 0.1130 balanced accuracy
+(*p* = 3.34e-06, n = 22 cohorts).
 
 **Discussion.** No model here is clinically usable: very major error runs 0.24–0.46, so a
 quarter to a half of resistant isolates would be reported susceptible, against regulatory
@@ -94,6 +98,23 @@ learning problem: given an assembled genome, predict the laboratory susceptibili
 that the isolate would receive. A large literature reports that this can be done well, and
 the reported figures are frequently high enough to invite clinical interpretation.
 
+Two families of method populate that literature. The first is rules-based: a curated
+catalogue of resistance determinants is searched for in the assembly, and the isolate is
+called resistant if a determinant for the drug is found. ResFinder [1], the
+Comprehensive Antibiotic Resistance Database [2], AMRFinderPlus and its reference
+gene catalogue [3], and species-specific tools such as Kleborate for
+*Klebsiella pneumoniae* [4] work this way, as does PointFinder for the chromosomal
+point mutations that acquired-gene catalogues cannot represent [5]. The second is
+supervised learning on genomic features, which has been applied with gene presence/absence
+[6,7], *k*-mers [8,9], pan-genome and structural
+features [10], and rule-learning methods that return an interpretable classifier
+[11]; it has been extended from the categorical susceptible/resistant call to regression
+on the minimum inhibitory concentration itself [12,13], and packaged as
+deployable predictors [14,15]. Comparisons between the two families have
+generally found them competitive [16,17], which matters here because a rules
+catalogue is the natural control for a learned model: it is the incumbent that learning must
+beat to be worth its complexity.
+
 Those figures are not produced by a model alone. Before any classifier is fitted, a chain of
 construction decisions converts an archive of heterogeneous laboratory records into a
 labelled dataset, and each link in that chain is a choice that a different research group
@@ -118,9 +139,9 @@ could reasonably make differently:
    isolates on both sides of the partition.
 
 It would be easy to present this list as a hypothetical concern. It is not. A 2026 study in
-this journal predicted resistance in *Escherichia coli* from whole-genome data, drawing its
-phenotypes from the same public archive used here, and reported areas under the curve ranging
-to 0.9879 across ten antibiotics. That study is careful on one axis that many are not: its
+this journal [18] predicted resistance in *Escherichia coli* from whole-genome data, drawing
+its phenotypes from the same public archive used here, and reported areas under the curve
+ranging to 0.9879 across ten antibiotics. That study is careful on one axis that many are not: its
 feature selection is performed strictly within training folds, explicitly to avoid leakage.
 On the five axes above, however, its Methods state that phenotypes were acquired from the
 archive, and report a random 60:40 partition. They do not name the breakpoint standard, do not
@@ -133,9 +154,19 @@ peer-reviewed journal, without the reader being able to determine which breakpoi
 produced those labels. If that figure were compared against another study's, the comparison
 would be uninterpretable, and nothing in either paper would reveal it.
 
-Each of these is known individually. Leakage in particular has been examined carefully
-[1,2,3], and the discrepancy between CLSI and EUCAST categorisation has been examined
-directly: reviewing articles that applied both standards, Cusack et al. [11] found that 19 of
+Each of these is known individually, and in several cases well. Leakage and confounding in
+genomic machine learning have a general statement [19] resting on a formulation of
+leakage that predates the application [20]; the specifically bacterial version — that
+population structure, not mechanism, can carry a classifier — is the central concern of
+pangenome-wide association methods [21,22,23], and the tooling for
+recognising lineage structure in a collection is mature [24,25]. Within AMR
+prediction the problem has been examined carefully [26,7,27], and
+agreement between independently built prediction pipelines on the same isolates has itself
+been measured and found imperfect [28]. External validation of published predictors on
+new collections has likewise found performance below the originating report [29],
+and the effect of limited and imbalanced training data has been studied directly
+[30]. The discrepancy between CLSI and EUCAST categorisation has been examined
+directly: reviewing articles that applied both standards, Cusack et al. [31] found that 19 of
 20 studies whose main aim was the comparison reported significant discrepancies in at least
 one pathogen–antimicrobial combination, with EUCAST generally yielding lower susceptibility.
 What has
@@ -176,8 +207,10 @@ analysis was not pre-registered and is reported as exploratory.
 
 ### 2.1 Data source, evidence filtering, and method–unit disagreement
 
-Genome assemblies and paired AST records were obtained from the BV-BRC public archive. All
-records used here carry `evidence = "Laboratory Method"`. This filter is not cosmetic: a
+Genome assemblies and paired AST records were obtained from the BV-BRC public archive
+[32], whose curated susceptibility holdings have been described as a resource for exactly
+this prediction task [33]. All records used here carry
+`evidence = "Laboratory Method"`. This filter is not cosmetic: a
 read-only audit of the archive performed before any modelling found that the large majority
 of susceptibility records are not laboratory results at all but predictions already generated
 by a model and deposited alongside the genome. Training on those records would mean fitting a
@@ -328,6 +361,8 @@ between split regimes.
 Where a class is absent from a fold, its recall is recorded as undefined rather than as zero:
 scoring an absent class as a total failure would penalise cohorts for a property of the cohort
 rather than of the model. Confidence intervals are bootstrap intervals over 2,000 resamples.
+Paired comparisons use the Wilcoxon signed-rank test [34] over cohorts, with
+Benjamini-Hochberg correction across the families of tests reported in each section.
 
 ### 2.7 Splitting protocols
 
@@ -359,9 +394,19 @@ The feature vocabulary is constructed from training genomes only, within each fo
 information about the test partition enters the representation.
 
 Four model families are fitted: a majority-class baseline, elastic-net logistic regression,
-random forest, and gradient boosting. Stochastic models are run across five fixed seeds
+random forest, and gradient boosting. Penalised logistic regression is included as a
+first-class competitor rather than a foil: across clinical prediction tasks a systematic
+review found no performance benefit of machine learning over logistic regression
+[35], and the protocol here forbids weakening a baseline to flatter a comparison. Stochastic models are run across five fixed seeds
 derived from the student register number and fixed before any result was observed;
 deterministic models are run once, since repeating them produces identical output.
+
+A fifth, deliberately higher-capacity gradient-boosted model was added after the main results
+were complete, for one purpose: to test whether the splitting effect is an artefact of weak
+learners (Section 3.10). It uses 800 trees, 63 leaves, a learning rate of 0.05 and a minimum
+of 5 samples per leaf, against 300 trees at library defaults for the standard configuration.
+It was added as an additional arm and replaces nothing; no earlier result was recomputed or
+reinterpreted in light of it.
 
 ### 2.9 Reproducibility and pre-registration
 
@@ -397,8 +442,10 @@ denominator that silently excluded 399 records while reading as a partition.
 ### 2.10 Selective prediction: a rule-out operating point
 
 Sections 2.1–2.9 evaluate models that must call every isolate. Section 3.9 relaxes that
-requirement, because a diagnostic laboratory would not deploy a model that way. The rule
-evaluated is one-sided: report Susceptible from the genome when the model's estimated
+requirement, because a diagnostic laboratory would not deploy a model that way. Allowing a
+classifier to abstain and trading error against the share of cases it declines is an old idea
+with a classical optimum [36]; what is specific here is that the abstention is one-sided
+and the error budget is the one a laboratory would set. The rule evaluated is one-sided: report Susceptible from the genome when the model's estimated
 probability of resistance is at or below a threshold *t*, and send every other isolate for
 full phenotypic testing. The quantity of interest is **coverage** — the share of isolates
 released early — at an error the laboratory would accept among those released.
@@ -740,7 +787,10 @@ The corresponding very major error — the share of *resistant* isolates release
 still above device-regulatory expectations, which is why Section 4.3 does not retract its
 conclusion. Third, the in-sample optimism is real and substantial: choosing the threshold on
 the evaluation data would have added **4.95 percentage points** of apparent coverage under
-study-aware splitting, which is half the leakage effect itself.
+study-aware splitting, which is half the leakage effect itself. This is the same optimism that
+selecting any hyperparameter on the evaluation partition produces, documented for
+cross-validated model selection generally [37,38]; it is worth separating
+from the leakage effect because the two are additive here and a study could suffer both.
 
 The ordering across regimes is not monotone everywhere (Figure 5B). At a 3% and 5% error
 budget coverage falls steadily from random through lineage-aware and study-aware to temporal.
@@ -749,6 +799,50 @@ evaluated under all four regimes. We do not have a confident explanation; tempor
 tests only 44.8% of each cohort (Section 3.6), and a different and smaller test population is
 the obvious candidate. We report the exception rather than describing a trend the data do not
 carry.
+
+### 3.10 Is the splitting effect an artefact of weak models?
+
+A reader may reasonably object that the models used here are modest, and that a stronger
+learner would extract the resistance mechanism rather than the population structure and would
+therefore be less disturbed by study-aware splitting. If that were so, the central measurement
+of this paper would be a property of its models rather than of its data.
+
+We tested it directly by adding the higher-capacity gradient-boosted configuration of
+Section 2.8 and ordering all models by how well they do under the easiest protocol.
+
+| Model, ordered by random-split skill | *n* cohorts | Random | Study-aware | Penalty | Paired *p* |
+| --- | --- | --- | --- | --- | --- |
+| Majority class | 22 | 0.4992 | 0.4659 | 0.0332 | not applicable |
+| Catalogue (untrained) | 22 | 0.6153 | 0.6153 | 0.0000 | not applicable |
+| Elastic-net logistic regression | 22 | 0.7847 | 0.6692 | 0.1155 | 9.54e-07 |
+| Random forest | 22 | 0.7849 | 0.6616 | 0.1233 | 9.54e-07 |
+| Gradient boosting (300 trees) | 22 | 0.7857 | 0.6532 | 0.1325 | 9.54e-07 |
+| Gradient boosting (800 trees, 63 leaves) | 22 | 0.7911 | 0.6780 | 0.1130 | 3.34e-06 |
+
+The highest-capacity model is the best model under random splitting
+(0.7911) and also the best under study-aware splitting
+(0.6780) — and it still loses
+**0.1130 balanced accuracy** when the protocol changes
+(paired Wilcoxon p = 3.34e-06, n = 22
+cohorts). Across the four trained models the penalty ranges from 0.1130 to
+0.1325.
+
+**We do not claim the penalty grows with model capacity, and the experiment cannot support
+that claim.** The four trained models span only 0.0064 balanced accuracy
+under random splitting, so any line fitted through four points over that range is leverage
+rather than evidence; fitting one across all six rows returns a positive slope only because
+the majority and catalogue baselines anchor the bottom of the range. What the experiment
+establishes is narrower and sufficient: the penalty does not disappear at the top of the
+ladder.
+
+A second limit is worth stating plainly, because it bounds how far this answer reaches. The
+experiment varies model capacity, not feature richness. Cohorts here carry a mean of
+208 binary gene indicators and at most
+408, so a higher-capacity learner has limited additional signal
+available to it, and the near-identical random-split performance of all four trained models is
+itself evidence that the representation, not the learner, is the binding constraint. A
+mutation-aware or sequence-based feature set could behave differently, and this experiment
+says nothing about that case.
 
 ## 4 Discussion
 
@@ -771,15 +865,16 @@ results on balanced accuracy is measuring the standards, not the methods.
 
 ### 4.2 What is actually new here
 
-Each ingredient is known, and one of them is thoroughly known. Hu et al. [1] benchmarked four
+Each ingredient is known, and one of them is thoroughly known. Hu et al. [26] benchmarked four
 prediction tools across 78 species–antibiotic combinations under random, phylogeny-aware and
 homology-aware folds, and reported macro-F1 ≥ 0.8 in 81% of random-split experiments falling to
 60% and 50% under the leakage-controlled schemes — alongside the rule-based ResFinder, which
-held up comparatively well. Moradigaravand et al. [2] had already shown that population
+held up comparatively well. Moradigaravand et al. [7] had already shown that population
 structure *alone* reaches 0.79 accuracy in *E. coli*, which is the sharpest published statement
-that a high headline accuracy need not demonstrate mechanism learning. Hicks et al. [3]
-examined the parameters governing WGS-AST reliability. **We are not reporting that leakage
-exists, and any reading of this paper as doing so would be mistaken.**
+that a high headline accuracy need not demonstrate mechanism learning. Hicks et al. [27]
+examined the parameters governing WGS-AST reliability, and broader surveys of the task have
+mapped the methods and their reported performance [39,40]. **We are not reporting that
+leakage exists, and any reading of this paper as doing so would be mistaken.**
 
 What has not been done is the comparison this paper makes: **placing the splitting protocol
 against the other construction choices on a common scale**, under a design that holds the
@@ -810,7 +905,7 @@ construction effects in this field that reports a deployment-relevant operating 
 thresholds selected out of sample, rather than a metric difference. This analysis is
 exploratory and was added after pre-registration.
 
-A smaller methodological point, which we do not claim as novel given [1]'s use of ResFinder
+A smaller methodological point, which we do not claim as novel given [26]'s use of ResFinder
 across regimes, is worth stating as a practice: scoring an **untrained incumbent alongside the
 models under every regime** costs nothing, and its invariance confirms that the evaluation set
 is unchanged, so a drop in the trained models cannot be attributed to a differently composed
@@ -849,7 +944,11 @@ rule, and nothing here has been evaluated prospectively.
 
 For authors: report the admission rule, the breakpoint standard **and its version**, the
 Intermediate rule, and the splitting protocol alongside any accuracy figure. None costs more
-than a sentence, and without them a number cannot be compared with another. Where a comparison
+than a sentence, and without them a number cannot be compared with another. The precedent for
+this kind of checklist is established in clinical prediction modelling, where reporting
+guidance is now explicit about the development-and-validation decisions a reader needs
+[41]; the items above are the genotype-to-phenotype equivalents, and they are not
+currently covered. Where a comparison
 crosses labelling conventions, check whether the label spaces match before reporting a
 class-averaged metric; where they do not, report an error rate defined on S and R alone.
 
@@ -858,7 +957,10 @@ labels as an upper bound. Ask what the untrained incumbent scores on the same co
 
 For archive maintainers: the evidence field that separates laboratory results from
 computational predictions is load-bearing, and 91.18% of the susceptibility records here are
-predictions. A dataset built without that filter is substantially a model trained on another
+predictions. Metadata quality in biomedical repositories is known to be uneven
+[42] and the expectation that archived records carry machine-usable provenance
+is now standard [43]; the evidence field is a case where the archive already provides what
+is needed and a dataset builder has to choose to use it. A dataset built without that filter is substantially a model trained on another
 model's output.
 
 ### 4.5 A note on our own transparency
@@ -926,7 +1028,7 @@ Re-admitting them would require re-running the full grid and has not been done.
 **Our absolute performance is below the published state of the art, and the comparison is
 stated rather than avoided.** Across 57 cohort–model cells with every regime defined, 54.4%
 reach macro-F1 ≥ 0.8 under random splitting, falling to 42.1% under lineage-aware and 15.8%
-under study-aware splitting. Hu et al. [1] report 81% under random splitting, 60% under
+under study-aware splitting. Hu et al. [26] report 81% under random splitting, 60% under
 homology-aware and 50% under phylogeny-aware folds. The *direction* agrees; the *level* does
 not, and ours is lower. Three reasons account for it: our features are gene presence and
 absence only, so point-mutation resistance cannot be represented at all; no hyperparameter
@@ -1020,43 +1122,48 @@ every panel.
 
 ## References
 
-Metadata for every entry was retrieved from CrossRef by DOI; the verification status of each
-is recorded in `results/literature_matrix.csv`, which accompanies the submission.
+Every entry below was resolved from its title to a DOI by machine, against Europe PMC or CrossRef; the retrieval route for each is recorded in `data/reference/bibliography.json` and `results/benchmark/references_resolved.json`. No identifier is inferred from a title, and no entry appears here that is not cited in the text above: the reference list is generated from the citations rather than maintained alongside them.
 
-1. Hu K, Meyer F, Deng Z, Asgari E, Kuo T, Münch PC, et al. Assessing computational predictions
-   of antimicrobial resistance phenotypes from microbial genomes. *Briefings in Bioinformatics*.
-   2024;25(3). doi:10.1093/bib/bbae206
-2. Moradigaravand D, Palm M, Farewell A, Mustonen V, Warringer J, Parts L. Prediction of
-   antibiotic resistance in *Escherichia coli* from large-scale pan-genome data. *PLOS
-   Computational Biology*. 2018;14(12):e1006258. doi:10.1371/journal.pcbi.1006258
-3. Hicks AL, Wheeler N, Sánchez-Busó L, Rakeman JL, Harris SR, Grad YH. Evaluation of parameters
-   affecting performance and reliability of machine learning-based antibiotic susceptibility
-   testing from whole genome sequencing data. *PLOS Computational Biology*.
-   2019;15(9):e1007349. doi:10.1371/journal.pcbi.1007349
-4. Jaillard M, Palmieri M, van Belkum A, Mahé P. Interpreting *k*-mer-based signatures for
-   antibiotic resistance prediction. *GigaScience*. 2020;9(10).
-   doi:10.1093/gigascience/giaa110
-5. Ren Y, Chakraborty T, Doijad S, Falgenhauer L, Falgenhauer J, Goesmann A, et al. Prediction
-   of antimicrobial resistance based on whole-genome sequencing and machine learning.
-   *Bioinformatics*. 2022;38(2):325–334. doi:10.1093/bioinformatics/btab681
-6. Su M, Satola SW, Read TD. Genome-based prediction of bacterial antibiotic resistance.
-   *Journal of Clinical Microbiology*. 2019;57(3). doi:10.1128/jcm.01405-18
-7. VanOeffelen M, Nguyen M, Aytan-Aktug D, Brettin T, Dietrich EM, Kenyon RW, et al. A genomic
-   data resource for predicting antimicrobial resistance from laboratory-derived antimicrobial
-   susceptibility phenotypes. *Briefings in Bioinformatics*. 2021;22(6).
-   doi:10.1093/bib/bbab313
-8. Verschuuren T, Bosch T, Mascaro V, Willems R, Kluytmans J. External validation of WGS-based
-   antimicrobial susceptibility prediction tools, KOVER-AMR and ResFinder 4.1. *Clinical
-   Microbiology and Infection*. 2022;28(11):1465–1470. doi:10.1016/j.cmi.2022.05.024
-9. Lüftinger L, Májek P, Beisken S, Rattei T, Posch AE. Learning from limited data: towards best
-   practice techniques for antimicrobial resistance prediction from whole genome sequencing
-   data. *Frontiers in Cellular and Infection Microbiology*. 2021;11:610348.
-   doi:10.3389/fcimb.2021.610348
-10. Wan F, Tong W, Wu W, Liu J, Huang H, Zhang P, et al. Utilizing whole genome sequencing data
-    for machine learning driven prediction of antibiotic resistance. *Frontiers in
-    Microbiology*. 2026;17. doi:10.3389/fmicb.2026.1842717
-
-11. Cusack TP, Ashley EA, Ling CL, Rattanavong S, Roberts T, Turner P, et al. Impact of CLSI
-    and EUCAST breakpoint discrepancies on reporting of antimicrobial susceptibility and AMR
-    surveillance. *Clinical Microbiology and Infection*. 2019;25(7):910–911.
-    doi:10.1016/j.cmi.2019.03.007
+1. Bortolaia V, Kaas RS, Ruppe E, Roberts MC, Schwarz S, Cattoir V, et al. ResFinder 4.0 for predictions of phenotypes from genotypes. *The Journal of antimicrobial chemotherapy*. 2020;75:3491-3500. doi:10.1093/jac/dkaa345
+2. Alcock BP, Raphenya AR, Lau TTY, Tsang KK, Bouchard M, Edalatmand A, et al. CARD 2020: antibiotic resistome surveillance with the comprehensive antibiotic resistance database. *Nucleic acids research*. 2020;48:D517-D525. doi:10.1093/nar/gkz935
+3. Feldgarden M, Brover V, Gonzalez-Escalona N, Frye JG, Haendiges J, Haft DH, et al. AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence. *Scientific reports*. 2021;11:12728. doi:10.1038/s41598-021-91456-0
+4. Lam MMC, Wick RR, Watts SC, Cerdeira LT, Wyres KL, Holt KE. A genomic surveillance framework and genotyping tool for Klebsiella pneumoniae and its related species complex. *Nature communications*. 2021;12:4188. doi:10.1038/s41467-021-24448-3
+5. Zankari E, Allesøe R, Joensen KG, Cavaco LM, Lund O, Aarestrup FM. PointFinder: a novel web tool for WGS-based detection of antimicrobial resistance associated with chromosomal point mutations in bacterial pathogens. *The Journal of antimicrobial chemotherapy*. 2017;72:2764-2768. doi:10.1093/jac/dkx217
+6. Davis JJ, Boisvert S, Brettin T, Kenyon RW, Mao C, Olson R, et al. Antimicrobial Resistance Prediction in PATRIC and RAST. *Scientific reports*. 2016;6:27930. doi:10.1038/srep27930
+7. Moradigaravand D, Palm M, Farewell A, Mustonen V, Warringer J, Parts L. Prediction of antibiotic resistance in *Escherichia coli* from large-scale pan-genome data. *PLOS Computational Biology*. 2018;14(12):e1006258. doi:10.1371/journal.pcbi.1006258
+8. Mahé P, Tournoud M. Predicting bacterial resistance from whole-genome sequences using k-mers and stability selection. *BMC bioinformatics*. 2018;19:383. doi:10.1186/s12859-018-2403-z
+9. Jaillard M, Palmieri M, van Belkum A, Mahé P. Interpreting *k*-mer-based signatures for antibiotic resistance prediction. *GigaScience*. 2020;9(10). doi:10.1093/gigascience/giaa110
+10. Kavvas ES, Catoiu E, Mih N, Yurkovich JT, Seif Y, Dillon N, et al. Machine learning and structural analysis of Mycobacterium tuberculosis pan-genome identifies genetic signatures of antibiotic resistance. *Nature communications*. 2018;9:4306. doi:10.1038/s41467-018-06634-y
+11. Drouin A, Letarte G, Raymond F, Marchand M, Corbeil J, Laviolette F. Interpretable genotype-to-phenotype classifiers with performance guarantees. *Scientific reports*. 2019;9:4071. doi:10.1038/s41598-019-40561-2
+12. Nguyen M, Brettin T, Long SW, Musser JM, Olsen RJ, Olson R, et al. Developing an in silico minimum inhibitory concentration panel test for Klebsiella pneumoniae. *Scientific reports*. 2018;8:421. doi:10.1038/s41598-017-18972-w
+13. Nguyen M, Long SW, McDermott PF, Olsen RJ, Olson R, Stevens RL, et al. Using Machine Learning To Predict Antimicrobial MICs and Associated Genomic Features for Nontyphoidal <i>Salmonella</i>. *Journal of clinical microbiology*. 2019;57:e01260-18. doi:10.1128/jcm.01260-18
+14. Bradley P, Gordon NC, Walker TM, Dunn L, Heys S, Huang B, et al. Rapid antibiotic-resistance predictions from genome sequence data for Staphylococcus aureus and Mycobacterium tuberculosis. *Nature communications*. 2015;6:10063. doi:10.1038/ncomms10063
+15. Hunt M, Bradley P, Lapierre SG, Heys S, Thomsit M, Hall MB, et al. Antibiotic resistance prediction for *Mycobacterium tuberculosis* from genome sequence data with Mykrobe. *Wellcome open research*. 2019;4:191. doi:10.12688/wellcomeopenres.15603.1
+16. Pesesky MW, Hussain T, Wallace M, Patel S, Andleeb S, Burnham CD, et al. Evaluation of Machine Learning and Rules-Based Approaches for Predicting Antimicrobial Resistance Profiles in Gram-negative Bacilli from Whole Genome Sequence Data. *Frontiers in microbiology*. 2016;7:1887. doi:10.3389/fmicb.2016.01887
+17. Stoesser N, Batty EM, Eyre DW, Morgan M, Wyllie DH, Del Ojo Elias C, et al. Predicting antimicrobial susceptibilities for Escherichia coli and Klebsiella pneumoniae isolates using whole genomic sequence data. *The Journal of antimicrobial chemotherapy*. 2013;68:2234-2244. doi:10.1093/jac/dkt180
+18. Wan F, Tong W, Wu W, Liu J, Huang H, Zhang P, et al. Utilizing whole genome sequencing data for machine learning driven prediction of antibiotic resistance. *Frontiers in Microbiology*. 2026;17. doi:10.3389/fmicb.2026.1842717
+19. Whalen S, Schreiber J, Noble WS, Pollard KS. Navigating the pitfalls of applying machine learning in genomics. *Nature reviews. Genetics*. 2022;23:169-181. doi:10.1038/s41576-021-00434-9
+20. Kaufman S, Rosset S, Perlich C, Stitelman O. Leakage in data mining: formulation, detection, and avoidance. *ACM Transactions on Knowledge Discovery from Data*. 2012;6(4):1–21. doi:10.1145/2020408.2020496
+21. Lees JA, Galardini M, Bentley SD, Weiser JN, Corander J. pyseer: a comprehensive tool for microbial pangenome-wide association studies. *Bioinformatics (Oxford, England)*. 2018;34:4310-4312. doi:10.1093/bioinformatics/bty539
+22. Earle SG, Wu CH, Charlesworth J, Stoesser N, Gordon NC, Walker TM, et al. Identifying lineage effects when controlling for population structure improves power in bacterial association studies. *Nature microbiology*. 2016;1:16041. doi:10.1038/nmicrobiol.2016.41
+23. Collins C, Didelot X. Population structure and relatedness for genome-wide association studies. In: *Methods in Molecular Biology*. 2022;2493:189–197. doi:10.1007/978-1-0716-2237-7_12
+24. Croucher NJ, Page AJ, Connor TR, Delaney AJ, Keane JA, Bentley SD, et al. Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic acids research*. 2015;43:e15. doi:10.1093/nar/gku1196
+25. Jolley KA, Bray JE, Maiden MCJ. Open-access bacterial population genomics: BIGSdb software, the PubMLST.org website and their applications. *Wellcome open research*. 2018;3:124. doi:10.12688/wellcomeopenres.14826.1
+26. Hu K, Meyer F, Deng Z, Asgari E, Kuo T, Münch PC, et al. Assessing computational predictions of antimicrobial resistance phenotypes from microbial genomes. *Briefings in Bioinformatics*. 2024;25(3). doi:10.1093/bib/bbae206
+27. Hicks AL, Wheeler N, Sánchez-Busó L, Rakeman JL, Harris SR, Grad YH. Evaluation of parameters affecting performance and reliability of machine learning-based antibiotic susceptibility testing from whole genome sequencing data. *PLOS Computational Biology*. 2019;15(9):e1007349. doi:10.1371/journal.pcbi.1007349
+28. Doyle RM, O'Sullivan DM, Aller SD, Bruchmann S, Clark T, Coello Pelegrin A, et al. Discordant bioinformatic predictions of antimicrobial resistance from whole-genome sequencing data of bacterial isolates: an inter-laboratory study. *Microbial genomics*. 2020;6. doi:10.1099/mgen.0.000335
+29. Verschuuren T, Bosch T, Mascaro V, Willems R, Kluytmans J. External validation of WGS-based antimicrobial susceptibility prediction tools, KOVER-AMR and ResFinder 4.1. *Clinical Microbiology and Infection*. 2022;28(11):1465–1470. doi:10.1016/j.cmi.2022.05.024
+30. Lüftinger L, Májek P, Beisken S, Rattei T, Posch AE. Learning from limited data: towards best practice techniques for antimicrobial resistance prediction from whole genome sequencing data. *Frontiers in Cellular and Infection Microbiology*. 2021;11:610348. doi:10.3389/fcimb.2021.610348
+31. Cusack TP, Ashley EA, Ling CL, Rattanavong S, Roberts T, Turner P, et al. Impact of CLSI and EUCAST breakpoint discrepancies on reporting of antimicrobial susceptibility and AMR surveillance. *Clinical microbiology and infection : the official publication of the European Society of Clinical Microbiology and Infectious Diseases*. 2019;25:910-911. doi:10.1016/j.cmi.2019.03.007
+32. Olson RD, Assaf R, Brettin T, Conrad N, Cucinell C, Davis JJ, et al. Introducing the Bacterial and Viral Bioinformatics Resource Center (BV-BRC): a resource combining PATRIC, IRD and ViPR. *Nucleic acids research*. 2023;51:D678-D689. doi:10.1093/nar/gkac1003
+33. VanOeffelen M, Nguyen M, Aytan-Aktug D, Brettin T, Dietrich EM, Kenyon RW, et al. A genomic data resource for predicting antimicrobial resistance from laboratory-derived antimicrobial susceptibility phenotypes. *Briefings in bioinformatics*. 2021;22:bbab313. doi:10.1093/bib/bbab313
+34. Wilcoxon F. Individual comparisons by ranking methods. *Biometrics Bulletin*. 1945;1(6):80–83. doi:10.2307/3001968
+35. Christodoulou E, Ma J, Collins GS, Steyerberg EW, Verbakel JY, Van Calster B. A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models. *Journal of clinical epidemiology*. 2019;110:12-22. doi:10.1016/j.jclinepi.2019.02.004
+36. Chow CK. On optimum recognition error and reject tradeoff. *IEEE Transactions on Information Theory*. 1970;16(1):41–46. doi:10.1109/tit.1970.1054406
+37. Varma S, Simon R. Bias in error estimation when using cross-validation for model selection. *BMC bioinformatics*. 2006;7:91. doi:10.1186/1471-2105-7-91
+38. Krstajic D, Buturovic LJ, Leahy DE, Thomas S. Cross-validation pitfalls when selecting and assessing regression and classification models. *Journal of cheminformatics*. 2014;6:10. doi:10.1186/1758-2946-6-10
+39. Su M, Satola SW, Read TD. Genome-based prediction of bacterial antibiotic resistance. *Journal of Clinical Microbiology*. 2019;57(3). doi:10.1128/jcm.01405-18
+40. Ren Y, Chakraborty T, Doijad S, Falgenhauer L, Falgenhauer J, Goesmann A, et al. Prediction of antimicrobial resistance based on whole-genome sequencing and machine learning. *Bioinformatics*. 2022;38(2):325–334. doi:10.1093/bioinformatics/btab681
+41. Collins GS, Reitsma JB, Altman DG, Moons KG. Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement. *British journal of cancer*. 2015;112:251-259. doi:10.1038/bjc.2014.639
+42. Gonçalves RS, Musen MA. The variable quality of metadata about biological samples used in biomedical experiments. *Scientific data*. 2019;6:190021. doi:10.1038/sdata.2019.21
+43. Wilkinson MD, Dumontier M, Aalbersberg IJ, Appleton G, Axton M, Baak A, et al. The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data*. 2016;3:160018. doi:10.1038/sdata.2016.18

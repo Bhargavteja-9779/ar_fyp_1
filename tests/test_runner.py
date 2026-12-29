@@ -494,3 +494,118 @@ def test_phenotype_signature_matches_what_the_manuscript_claims():
         "phenotype")
     assert mic["fraction_with_phenotype"] > 0.2, (
         "the contrast the manuscript reports has gone")
+
+
+# --------------------------------------------------------------------------
+# Journal benchmark, capacity ladder and citation integrity
+# --------------------------------------------------------------------------
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+
+
+def _capacity():
+    p = os.path.join(ROOT, "results", "capacity_ladder.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def test_capacity_ladder_does_not_claim_a_trend_it_cannot_support():
+    """The first version of this experiment printed a slope of +0.39 and the
+    reading 'the penalty GROWS with model skill'. It does not: that slope came
+    from the two untrained baselines, and over the trained models the sign
+    flips. No slope may be published from four points spanning 0.0064."""
+    cap = _capacity()
+    if cap is None:
+        return
+    assert "slope_gap_vs_random_skill" not in cap, (
+        "a slope is being reported again; four trained models over a "
+        "0.0064 range cannot support one")
+    tm = cap["trained_models"]
+    assert tm["random_skill_span"] < 0.05, (
+        "the trained models now span a real range of skill; a trend may be "
+        "estimable and this guard should be revisited deliberately")
+
+
+def test_leakage_penalty_survives_the_strongest_model():
+    """The claim Section 3.10 makes, and the only one it makes."""
+    cap = _capacity()
+    if cap is None:
+        return
+    tm = cap["trained_models"]
+    assert tm["strongest_model_gap"] > 0.05, (
+        "the strongest model's leakage penalty has collapsed; Section 3.10 "
+        "says the effect does not disappear at the top of the ladder")
+    assert tm["strongest_model_wilcoxon_p"] < 0.01
+
+
+def test_capacity_experiment_records_what_bounds_it():
+    """It varies model capacity, not feature richness, and the manuscript is
+    required to say so."""
+    cap = _capacity()
+    if cap is None:
+        return
+    assert "feature" in cap["_bound"].lower()
+    assert cap["max_features_per_cohort"] < 2000, (
+        "the feature space has grown; the 'capacity is feature-bounded' "
+        "argument in Section 3.10 needs re-checking")
+
+
+def test_every_listed_reference_is_cited():
+    """Both manuscripts once listed references they never cited -- eleven
+    listed and four cited in one, nine listed and none cited in the other.
+    The lists are now generated from the citations, so this cannot recur
+    silently; the test is here so it cannot recur quietly either."""
+    p = os.path.join(ROOT, "REVIEW", "citation_check.json")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as fh:
+        rep = json.load(fh)["manuscripts"]
+    for name, r in rep.items():
+        assert not r.get("problems"), f"{name}: {r['problems']}"
+        assert r["n_listed"] == r["n_cited"], (
+            f"{name}: {r['n_listed']} listed, {r['n_cited']} cited")
+
+
+def test_bibliography_entries_all_carry_a_verified_doi():
+    p = os.path.join(ROOT, "data", "reference", "bibliography.json")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as fh:
+        entries = json.load(fh)["entries"]
+    assert entries
+    for handle, e in entries.items():
+        assert e.get("doi"), f"{handle} has no DOI"
+        assert e.get("verified_via"), f"{handle} records no verification route"
+        assert e["doi"].startswith("10."), f"{handle} DOI looks wrong"
+
+
+def test_journal_fit_report_refuses_to_estimate_acceptance():
+    """CrossRef lists what was published, not what was submitted. Any
+    acceptance probability derived from it would be invented, and the report
+    is required to say so rather than offer one."""
+    p = os.path.join(ROOT, "results", "benchmark", "journal_fit.json")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as fh:
+        rep = json.load(fh)
+    text = json.dumps(rep).lower()
+    assert "cannot" in rep["_what_this_cannot_do"].lower()
+    assert "acceptance_probability" not in text
+    assert "acceptance_rate" not in text
+
+
+def test_manuscripts_are_within_the_publisher_word_limit():
+    """Counted the way Frontiers says it counts: main body, footnotes and
+    in-text citations, excluding abstract, section titles, captions, table
+    contents and the bibliography."""
+    p = os.path.join(ROOT, "results", "word_counts.json")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as fh:
+        rep = json.load(fh)
+    limit = rep["limit_original_research"]
+    for name, m in rep["manuscripts"].items():
+        assert m["counted_words"] <= limit, (
+            f"{name}: {m['counted_words']} words against a {limit} limit")

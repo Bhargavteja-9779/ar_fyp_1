@@ -49,6 +49,14 @@ MODEL_CONFIGS = {
     "random_forest": {"n_estimators": 300, "n_jobs": 1, "random_state": 0},
     "lightgbm": {"n_estimators": 300, "n_jobs": 1, "verbose": -1,
                  "random_state": 0},
+    #: A deliberately higher-capacity model, added to answer a reviewer
+    #: objection rather than to win a benchmark: if the construction effects
+    #: this paper measures only appear on weak models, they are an artefact of
+    #: the models and not of the data. More trees, deeper leaves, a slower
+    #: learning rate and a smaller leaf floor than the standard configuration.
+    "lightgbm_large": {"n_estimators": 800, "num_leaves": 63,
+                       "learning_rate": 0.05, "min_child_samples": 5,
+                       "n_jobs": 1, "verbose": -1, "random_state": 0},
 }
 
 
@@ -156,7 +164,7 @@ def _fit_predict(model: str, X_tr, y_tr, X_te, seed: int,
         from sklearn.ensemble import RandomForestClassifier
         cfg["random_state"] = seed
         clf = RandomForestClassifier(**cfg)
-    elif model == "lightgbm":
+    elif model.startswith("lightgbm"):
         import lightgbm as lgb
         cfg["random_state"] = seed
         clf = lgb.LGBMClassifier(**cfg)

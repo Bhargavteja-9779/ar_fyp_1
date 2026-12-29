@@ -107,12 +107,31 @@ inhibitory concentration, disc diffusion, label noise, machine learning, reprodu
 Supervised prediction of antimicrobial susceptibility from bacterial genome sequence depends
 entirely on archived laboratory phenotypes. Few groups generate paired genome-and-phenotype
 data at the scale supervised learning requires, so almost every study in this field draws its
-labels from the same small set of public archives. Those archives are indispensable and are
-genuinely open; what follows is not an argument against using them.
+labels from the same small set of public archives — predominantly BV-BRC and its predecessor
+PATRIC [1], whose curated susceptibility holdings are explicitly offered as a resource
+for this task [2]. Studies built on them span gene presence/absence
+[3,4], *k*-mer representations [5,6], pan-genome and
+structural features [7], interpretable rule learning [8], regression onto the MIC
+itself [9,10], and, recently, graph neural networks
+[11]; broader surveys [12,13] and benchmarks across many species-antibiotic
+combinations [14] rest on the same foundation, as do the rules-based catalogues these methods
+are compared against [15,16,17]. Those archives are indispensable and
+are genuinely open; what follows is not an argument against using them.
 
 It is an argument about one specific thing that goes wrong when they are used, which we believe
 has not been reported, and which is not detectable by the filter a careful researcher would most
 naturally write.
+
+The general problem it belongs to is well established. Metadata describing biological samples
+in public repositories is of uneven quality, with fields left unpopulated, populated
+inconsistently, or populated with values the schema does not admit [18], and the
+expectation that archived records carry machine-actionable provenance is now a stated
+principle rather than an aspiration [19]. What is specific here is the consequence. Most
+metadata defects degrade a dataset by adding noise, and a learner tolerant of label noise can
+absorb a good deal of that [20]. The defect reported here does not add noise. It
+assigns the **opposite** label, systematically, to a block of records that is concentrated in
+exactly the cohorts a study would choose — and a systematic sign error in a concentrated
+subpopulation is not something a noise-tolerant learner recovers from.
 
 A susceptibility label is not read directly from an archive. It is derived: a minimum inhibitory
 concentration (MIC), expressed in mg/L, is compared against a published clinical breakpoint.
@@ -138,7 +157,13 @@ field is wrong for a large block of records too, in the opposite direction:
 The affected records are not a marginal tail. They are concentrated in the largest and most
 heavily studied organism–antibiotic combinations — the *Escherichia coli* beta-lactam and
 fluoroquinolone cohorts, and the *Streptococcus pneumoniae* penicillin cohort — which are
-precisely the cohorts a machine-learning study would select for having the most data.
+precisely the cohorts a machine-learning study would select for having the most data. These are
+the cohorts the field works on: *E. coli* and *Klebsiella pneumoniae* susceptibility prediction
+from genomes has an established literature [21,22], and a 2026 study predicting
+*E. coli* resistance drew its phenotypes from this same archive [23]. The fluoroquinolone
+cohorts carry an additional difficulty, since fluoroquinolone resistance is largely conferred
+by chromosomal point mutations that acquired-gene catalogues do not represent at all
+[24]; a label that is inverted as well is a second and independent problem.
 
 We make three contributions. First, we quantify the disagreement and establish, from three
 independent signatures computed over the whole disputed block rather than from inspection of
@@ -245,6 +270,10 @@ substring match.
 ### 2.5 Reproducibility without our software
 
 Every count in this paper is obtainable from the public API without running any code of ours.
+This is deliberate, and follows the practice that a benchmark or audit should be reconstructible
+from its inputs rather than from trust in its authors' implementation [25]: a
+finding about a public archive that can only be checked by running the reporter's code is a
+weaker finding than one a reader can re-derive from the archive itself.
 The record set is the susceptibility collection restricted to laboratory evidence; the
 cross-tabulation is of `laboratory_typing_method` against `measurement_unit`; and the value
 distributions are of `measurement_value` within each cell of that cross-tabulation. Faceted
@@ -566,6 +595,12 @@ The filter a careful researcher writes is `measurement_unit == "mg/L"`. It fails
 it is careless but because it uses the field that names the quantity of interest, which is the
 natural choice and is wrong whenever that field is the unreliable one.
 
+The literature on machine learning in genomics is attentive to what can go wrong between the
+data and the model, and leakage in particular is well covered [26,27]. The defect
+reported here sits earlier than any of that machinery reaches. It is not a leak between
+partitions, and no splitting protocol, however careful, detects it: the label is already wrong
+before the split, in a block of records the protocol has no reason to treat differently.
+
 The obvious repair is to prefer the other field — to trust the declared method over the
 declared unit. We adopted exactly that repair, and Section 3.4 shows it is not a resolution.
 The method field is wrong for 6,502 records in the same archive, and a rule that prefers it
@@ -602,16 +637,36 @@ We are cautious here, and deliberately so. We cannot determine which published s
 affected, because a study's exact record set is generally not recoverable from its text, and we
 decline to speculate about specific papers.
 
-What can be said is structural. A study that filtered on the unit field alone, drew MIC-derived
-labels from this archive, and worked on the organism–antibiotic combinations with the most
-records would have been exposed, because the affected records concentrate in exactly those
-combinations. A study that filtered on the method field, or that used only deposited categorical
-phenotypes rather than re-deriving labels from MICs, would not have been. Readers of this
+One observation from the wider literature is consistent with an upstream data problem without
+establishing this one as its cause. Independently built prediction pipelines run on the same
+isolates have been found to disagree with each other [28], and published predictors
+re-evaluated on fresh collections have performed below their originating reports
+[29,30,31]. Those findings have several sufficient explanations — differing
+determinant catalogues, differing training populations, genuine distribution shift — and we are
+not claiming the defect reported here accounts for them. We note only that a shared and
+undetected inversion in a commonly used label source is a candidate that the field has not had
+reason to consider, and that it is checkable: the cross-tabulation in Section 3.2 costs one
+query.
+
+What can be said about exposure is structural. A study that filtered on the unit field alone,
+drew MIC-derived labels from this archive, and worked on the organism–antibiotic combinations
+with the most records would have been exposed, because the affected records concentrate in
+exactly those combinations. A study that filtered on the method field, or that used only deposited categorical
+phenotypes rather than re-deriving labels from MICs, would not have been; nor would a purely
+rules-based tool that reads determinants from an assembly and never consults a measurement at
+all [32,33,34]. The exposure is specific to the re-derivation step,
+which is why it is worth naming as a step. Readers of this
 literature can check which description applies to a given paper only where its filtering is
 reported in enough detail — and in our reading of this literature, it frequently is not.
 
 The appropriate response is not alarm about existing results. It is that the filtering step
-deserves to be reported, and reported specifically enough to be checked.
+deserves to be reported, and reported specifically enough to be checked. Reporting guidance for
+prediction models already asks for the participant-selection decisions that make a cohort what
+it is [35]; for genotype-to-phenotype work, the archive query and the field-level filters
+are those decisions, and they are the part most often omitted. Where labels are re-derived from
+raw measurements, the breakpoint document and its version belong in the same sentence, since
+the two standards in use disagree often enough for the choice to change a reported
+susceptibility rate [36].
 
 ### 4.3 Limitations
 
@@ -725,36 +780,41 @@ anywhere in this figure. Drawn from `results/method_field_adjudication.json` by
 
 ## References
 
-Metadata for every entry was retrieved from CrossRef by DOI. No identifier is inferred from a
-title. This manuscript contains no reference to the companion manuscript by the same author,
-by instruction.
+Every entry below was resolved from its title to a DOI by machine, against Europe PMC or CrossRef; the retrieval route for each is recorded in `data/reference/bibliography.json` and `results/benchmark/references_resolved.json`. No identifier is inferred from a title, and no entry appears here that is not cited in the text above: the reference list is generated from the citations rather than maintained alongside them.
 
-1. VanOeffelen M, Nguyen M, Aytan-Aktug D, Brettin T, Dietrich EM, Kenyon RW, et al. A genomic
-   data resource for predicting antimicrobial resistance from laboratory-derived antimicrobial
-   susceptibility phenotypes. *Briefings in Bioinformatics*. 2021;22(6).
-   doi:10.1093/bib/bbab313
-2. Hu K, Meyer F, Deng Z, Asgari E, Kuo T, Münch PC, et al. Assessing computational predictions
-   of antimicrobial resistance phenotypes from microbial genomes. *Briefings in Bioinformatics*.
-   2024;25(3). doi:10.1093/bib/bbae206
-3. Moradigaravand D, Palm M, Farewell A, Mustonen V, Warringer J, Parts L. Prediction of
-   antibiotic resistance in *Escherichia coli* from large-scale pan-genome data. *PLOS
-   Computational Biology*. 2018;14(12):e1006258. doi:10.1371/journal.pcbi.1006258
-4. Ren Y, Chakraborty T, Doijad S, Falgenhauer L, Falgenhauer J, Goesmann A, et al. Prediction
-   of antimicrobial resistance based on whole-genome sequencing and machine learning.
-   *Bioinformatics*. 2022;38(2):325–334. doi:10.1093/bioinformatics/btab681
-5. Su M, Satola SW, Read TD. Genome-based prediction of bacterial antibiotic resistance.
-   *Journal of Clinical Microbiology*. 2019;57(3). doi:10.1128/jcm.01405-18
-6. Verschuuren T, Bosch T, Mascaro V, Willems R, Kluytmans J. External validation of WGS-based
-   antimicrobial susceptibility prediction tools, KOVER-AMR and ResFinder 4.1. *Clinical
-   Microbiology and Infection*. 2022;28(11):1465–1470. doi:10.1016/j.cmi.2022.05.024
-7. Hicks AL, Wheeler N, Sánchez-Busó L, Rakeman JL, Harris SR, Grad YH. Evaluation of parameters
-   affecting performance and reliability of machine learning-based antibiotic susceptibility
-   testing from whole genome sequencing data. *PLOS Computational Biology*.
-   2019;15(9):e1007349. doi:10.1371/journal.pcbi.1007349
-8. Lüftinger L, Májek P, Beisken S, Rattei T, Posch AE. Learning from limited data: towards best
-   practice techniques for antimicrobial resistance prediction from whole genome sequencing
-   data. *Frontiers in Cellular and Infection Microbiology*. 2021;11:610348.
-   doi:10.3389/fcimb.2021.610348
-9. Jaillard M, Palmieri M, van Belkum A, Mahé P. Interpreting *k*-mer-based signatures for
-   antibiotic resistance prediction. *GigaScience*. 2020;9(10).
-   doi:10.1093/gigascience/giaa110
+1. Olson RD, Assaf R, Brettin T, Conrad N, Cucinell C, Davis JJ, et al. Introducing the Bacterial and Viral Bioinformatics Resource Center (BV-BRC): a resource combining PATRIC, IRD and ViPR. *Nucleic acids research*. 2023;51:D678-D689. doi:10.1093/nar/gkac1003
+2. VanOeffelen M, Nguyen M, Aytan-Aktug D, Brettin T, Dietrich EM, Kenyon RW, et al. A genomic data resource for predicting antimicrobial resistance from laboratory-derived antimicrobial susceptibility phenotypes. *Briefings in bioinformatics*. 2021;22:bbab313. doi:10.1093/bib/bbab313
+3. Davis JJ, Boisvert S, Brettin T, Kenyon RW, Mao C, Olson R, et al. Antimicrobial Resistance Prediction in PATRIC and RAST. *Scientific reports*. 2016;6:27930. doi:10.1038/srep27930
+4. Moradigaravand D, Palm M, Farewell A, Mustonen V, Warringer J, Parts L. Prediction of antibiotic resistance in *Escherichia coli* from large-scale pan-genome data. *PLOS Computational Biology*. 2018;14(12):e1006258. doi:10.1371/journal.pcbi.1006258
+5. Mahé P, Tournoud M. Predicting bacterial resistance from whole-genome sequences using k-mers and stability selection. *BMC bioinformatics*. 2018;19:383. doi:10.1186/s12859-018-2403-z
+6. Jaillard M, Palmieri M, van Belkum A, Mahé P. Interpreting *k*-mer-based signatures for antibiotic resistance prediction. *GigaScience*. 2020;9(10). doi:10.1093/gigascience/giaa110
+7. Kavvas ES, Catoiu E, Mih N, Yurkovich JT, Seif Y, Dillon N, et al. Machine learning and structural analysis of Mycobacterium tuberculosis pan-genome identifies genetic signatures of antibiotic resistance. *Nature communications*. 2018;9:4306. doi:10.1038/s41467-018-06634-y
+8. Drouin A, Letarte G, Raymond F, Marchand M, Corbeil J, Laviolette F. Interpretable genotype-to-phenotype classifiers with performance guarantees. *Scientific reports*. 2019;9:4071. doi:10.1038/s41598-019-40561-2
+9. Nguyen M, Brettin T, Long SW, Musser JM, Olsen RJ, Olson R, et al. Developing an in silico minimum inhibitory concentration panel test for Klebsiella pneumoniae. *Scientific reports*. 2018;8:421. doi:10.1038/s41598-017-18972-w
+10. Nguyen M, Long SW, McDermott PF, Olsen RJ, Olson R, Stevens RL, et al. Using Machine Learning To Predict Antimicrobial MICs and Associated Genomic Features for Nontyphoidal <i>Salmonella</i>. *Journal of clinical microbiology*. 2019;57:e01260-18. doi:10.1128/jcm.01260-18
+11. A comparative analysis of graph neural networks and classical machine learning for carbapenem resistance prediction. *Frontiers in Bioinformatics*. 2026;6:1885813. doi:10.3389/fbinf.2026.1885813
+12. Su M, Satola SW, Read TD. Genome-based prediction of bacterial antibiotic resistance. *Journal of Clinical Microbiology*. 2019;57(3). doi:10.1128/jcm.01405-18
+13. Ren Y, Chakraborty T, Doijad S, Falgenhauer L, Falgenhauer J, Goesmann A, et al. Prediction of antimicrobial resistance based on whole-genome sequencing and machine learning. *Bioinformatics*. 2022;38(2):325–334. doi:10.1093/bioinformatics/btab681
+14. Hu K, Meyer F, Deng Z, Asgari E, Kuo T, Münch PC, et al. Assessing computational predictions of antimicrobial resistance phenotypes from microbial genomes. *Briefings in Bioinformatics*. 2024;25(3). doi:10.1093/bib/bbae206
+15. Bortolaia V, Kaas RS, Ruppe E, Roberts MC, Schwarz S, Cattoir V, et al. ResFinder 4.0 for predictions of phenotypes from genotypes. *The Journal of antimicrobial chemotherapy*. 2020;75:3491-3500. doi:10.1093/jac/dkaa345
+16. Alcock BP, Raphenya AR, Lau TTY, Tsang KK, Bouchard M, Edalatmand A, et al. CARD 2020: antibiotic resistome surveillance with the comprehensive antibiotic resistance database. *Nucleic acids research*. 2020;48:D517-D525. doi:10.1093/nar/gkz935
+17. Feldgarden M, Brover V, Gonzalez-Escalona N, Frye JG, Haendiges J, Haft DH, et al. AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence. *Scientific reports*. 2021;11:12728. doi:10.1038/s41598-021-91456-0
+18. Gonçalves RS, Musen MA. The variable quality of metadata about biological samples used in biomedical experiments. *Scientific data*. 2019;6:190021. doi:10.1038/sdata.2019.21
+19. Wilkinson MD, Dumontier M, Aalbersberg IJ, Appleton G, Axton M, Baak A, et al. The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data*. 2016;3:160018. doi:10.1038/sdata.2016.18
+20. Frénay B, Verleysen M. Classification in the presence of label noise: a survey. *IEEE transactions on neural networks and learning systems*. 2014;25:845-869. doi:10.1109/tnnls.2013.2292894
+21. Stoesser N, Batty EM, Eyre DW, Morgan M, Wyllie DH, Del Ojo Elias C, et al. Predicting antimicrobial susceptibilities for Escherichia coli and Klebsiella pneumoniae isolates using whole genomic sequence data. *The Journal of antimicrobial chemotherapy*. 2013;68:2234-2244. doi:10.1093/jac/dkt180
+22. Pesesky MW, Hussain T, Wallace M, Patel S, Andleeb S, Burnham CD, et al. Evaluation of Machine Learning and Rules-Based Approaches for Predicting Antimicrobial Resistance Profiles in Gram-negative Bacilli from Whole Genome Sequence Data. *Frontiers in microbiology*. 2016;7:1887. doi:10.3389/fmicb.2016.01887
+23. Wan F, Tong W, Wu W, Liu J, Huang H, Zhang P, et al. Utilizing whole genome sequencing data for machine learning driven prediction of antibiotic resistance. *Frontiers in Microbiology*. 2026;17. doi:10.3389/fmicb.2026.1842717
+24. Zankari E, Allesøe R, Joensen KG, Cavaco LM, Lund O, Aarestrup FM. PointFinder: a novel web tool for WGS-based detection of antimicrobial resistance associated with chromosomal point mutations in bacterial pathogens. *The Journal of antimicrobial chemotherapy*. 2017;72:2764-2768. doi:10.1093/jac/dkx217
+25. Architectural good practices for reproducible benchmarking in protein machine learning. *Frontiers in Bioinformatics*. 2026;6:1925740. doi:10.3389/fbinf.2026.1925740
+26. Whalen S, Schreiber J, Noble WS, Pollard KS. Navigating the pitfalls of applying machine learning in genomics. *Nature reviews. Genetics*. 2022;23:169-181. doi:10.1038/s41576-021-00434-9
+27. Kaufman S, Rosset S, Perlich C, Stitelman O. Leakage in data mining: formulation, detection, and avoidance. *ACM Transactions on Knowledge Discovery from Data*. 2012;6(4):1–21. doi:10.1145/2020408.2020496
+28. Doyle RM, O'Sullivan DM, Aller SD, Bruchmann S, Clark T, Coello Pelegrin A, et al. Discordant bioinformatic predictions of antimicrobial resistance from whole-genome sequencing data of bacterial isolates: an inter-laboratory study. *Microbial genomics*. 2020;6. doi:10.1099/mgen.0.000335
+29. Verschuuren T, Bosch T, Mascaro V, Willems R, Kluytmans J. External validation of WGS-based antimicrobial susceptibility prediction tools, KOVER-AMR and ResFinder 4.1. *Clinical Microbiology and Infection*. 2022;28(11):1465–1470. doi:10.1016/j.cmi.2022.05.024
+30. Hicks AL, Wheeler N, Sánchez-Busó L, Rakeman JL, Harris SR, Grad YH. Evaluation of parameters affecting performance and reliability of machine learning-based antibiotic susceptibility testing from whole genome sequencing data. *PLOS Computational Biology*. 2019;15(9):e1007349. doi:10.1371/journal.pcbi.1007349
+31. Lüftinger L, Májek P, Beisken S, Rattei T, Posch AE. Learning from limited data: towards best practice techniques for antimicrobial resistance prediction from whole genome sequencing data. *Frontiers in Cellular and Infection Microbiology*. 2021;11:610348. doi:10.3389/fcimb.2021.610348
+32. Lam MMC, Wick RR, Watts SC, Cerdeira LT, Wyres KL, Holt KE. A genomic surveillance framework and genotyping tool for Klebsiella pneumoniae and its related species complex. *Nature communications*. 2021;12:4188. doi:10.1038/s41467-021-24448-3
+33. Bradley P, Gordon NC, Walker TM, Dunn L, Heys S, Huang B, et al. Rapid antibiotic-resistance predictions from genome sequence data for Staphylococcus aureus and Mycobacterium tuberculosis. *Nature communications*. 2015;6:10063. doi:10.1038/ncomms10063
+34. Hunt M, Bradley P, Lapierre SG, Heys S, Thomsit M, Hall MB, et al. Antibiotic resistance prediction for *Mycobacterium tuberculosis* from genome sequence data with Mykrobe. *Wellcome open research*. 2019;4:191. doi:10.12688/wellcomeopenres.15603.1
+35. Collins GS, Reitsma JB, Altman DG, Moons KG. Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement. *British journal of cancer*. 2015;112:251-259. doi:10.1038/bjc.2014.639
+36. Cusack TP, Ashley EA, Ling CL, Rattanavong S, Roberts T, Turner P, et al. Impact of CLSI and EUCAST breakpoint discrepancies on reporting of antimicrobial susceptibility and AMR surveillance. *Clinical microbiology and infection : the official publication of the European Society of Clinical Microbiology and Infectious Diseases*. 2019;25:910-911. doi:10.1016/j.cmi.2019.03.007

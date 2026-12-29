@@ -204,6 +204,8 @@ def collect() -> dict:
     rob = jload("results/adjudication_robustness.json")
     pce = jload("results/paired_construction_effects.json")
     cov = jload("results/coverage_audit.json")
+    cap = jload("results/capacity_ladder.json")
+    fit = jload("results/benchmark/journal_fit.json")
 
     concord = {}
     cp = "results/label_concordance.json"
@@ -290,6 +292,14 @@ def collect() -> dict:
             "n_groups": sel.get("n_cohort_model_groups"),
         } if sel else {},
         "demo": demo if demo else {},
+        #: The answer to "your models are just weak", with the honest caveat
+        #: that it tests capacity and not feature richness.
+        "capacity": {
+            "ladder": cap.get("ladder_sorted_by_random_split_skill"),
+            "trained": cap.get("trained_models"),
+            "mean_features": cap.get("mean_features_per_cohort"),
+            "max_features": cap.get("max_features_per_cohort"),
+        } if cap else {},
         "additivity": {
             k.replace("interaction_with_", ""): {
                 "mean_gap": v.get("mean_gap"),
@@ -360,6 +370,7 @@ TEMPLATE = r"""<!DOCTYPE html>
      The control is a context gray and is deliberately not a categorical slot. */
   --m1:#0b5fa5; --m2:#f47230; --m3:#45a8d8; --mc:#3d3d3d;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --cap-a:#0b4a80; --cap-b:#a8cdf0;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 html[data-theme="dark"]{
@@ -542,6 +553,22 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   .fill{transition:none}
   .reveal.armed,.reveal.armed.in{opacity:1;transform:none;transition:none}
 }
+
+/* capacity ladder: two bars per model, so the reader sees every model lose */
+.caprow{display:grid;grid-template-columns:1fr;gap:3px;margin:0 0 14px}
+.caphead{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:.82rem}
+.caphead .nm{color:var(--text-1);font-weight:600}
+.caphead .dl{color:var(--text-2);font-variant-numeric:tabular-nums}
+.capbars{position:relative;height:26px}
+.capbar{position:absolute;left:0;height:11px;border-radius:0 3px 3px 0;
+  transition:width .9s cubic-bezier(.22,1,.36,1)}
+.capbar.r{top:0;background:var(--cap-b)}
+.capbar.s{top:15px;background:var(--cap-a)}
+.capleg{display:flex;gap:16px;font-size:.78rem;color:var(--text-2);
+  margin:0 0 12px}
+.capleg i{display:inline-block;width:11px;height:11px;border-radius:2px;
+  margin-right:5px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -632,6 +659,22 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   held-out half, so the coverage is not the optimistic in-sample figure.</p>
   <div id="selective"></div>
   <p class="hint" id="sel-note"></p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>&ldquo;Your models are just weak&rdquo;</h2>
+  <p class="lede">The obvious objection to all of this: a stronger learner
+  would read the resistance mechanism rather than the population, and would not
+  care how the data is split. So we built a stronger one &mdash; 800 trees
+  against 300 &mdash; and ordered every model by how well it does on the
+  easiest protocol. The best model is best under <em>both</em> protocols, and
+  still loses.</p>
+  <div class="capleg">
+    <span><i style="background:var(--cap-b)"></i>Random split</span>
+    <span><i style="background:var(--cap-a)"></i>Study-aware split</span>
+  </div>
+  <div id="capacity"></div>
+  <p class="hint" id="cap-note"></p>
 </div></section>
 
 <section><div class="wrap reveal">
@@ -1359,6 +1402,64 @@ drawSlope();
     host.innerHTML = '<table class="tbl"><tbody>' + rows.map(
       r => '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('')
       + '</tbody></table>';
+  }
+})();
+
+/* ---------- capacity ladder ---------- */
+/* Deliberately NOT drawn as a trend line. Four trained models spanning 0.0064
+   of random-split skill cannot support one, and an earlier version of this
+   analysis reported a slope that came entirely from the untrained baselines
+   at the bottom of the range. Bars only. */
+(function(){
+  const C = D.capacity || {};
+  const host = $('#capacity');
+  if(!host || !C.ladder) return;
+  const NAMES = {
+    majority:'Majority class', catalogue:'Rules catalogue (untrained)',
+    logreg_elasticnet:'Elastic-net logistic regression',
+    random_forest:'Random forest',
+    lightgbm:'Gradient boosting (300 trees)',
+    lightgbm_large:'Gradient boosting (800 trees, 63 leaves)'
+  };
+  const max = Math.max.apply(null, C.ladder.map(e => e.mean_random));
+  host.innerHTML = C.ladder.map(function(e){
+    const w = v => (100 * v / (max * 1.04)).toFixed(2) + '%';
+    const gap = e.mean_gap;
+    return '<div class="caprow"><div class="caphead">'
+      + '<span class="nm">' + (NAMES[e.model] || e.model) + '</span>'
+      + '<span class="dl">' + e.mean_random.toFixed(4) + ' &rarr; '
+      + e.mean_study.toFixed(4)
+      + (gap > 0.0001 ? '  &nbsp;&minus;' + gap.toFixed(4) : '  &nbsp;no change')
+      + '</span></div>'
+      + '<div class="capbars">'
+      + '<div class="capbar r" data-w="' + w(e.mean_random) + '"></div>'
+      + '<div class="capbar s" data-w="' + w(e.mean_study) + '"></div>'
+      + '</div></div>';
+  }).join('');
+  /* grow the bars once the section scrolls in */
+  const grow = () => host.querySelectorAll('.capbar').forEach(
+    b => { b.style.width = b.dataset.w; });
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if(en.isIntersecting){ grow(); io.disconnect(); }
+    }), {threshold:0.2});
+    io.observe(host);
+  } else { grow(); }
+
+  const T = C.trained || {};
+  const note = $('#cap-note');
+  if(note && T.strongest_model_gap != null){
+    note.textContent =
+      'The strongest model loses ' + T.strongest_model_gap.toFixed(4)
+      + ' balanced accuracy (paired Wilcoxon p = '
+      + T.strongest_model_wilcoxon_p.toExponential(2) + '). Across the four '
+      + 'trained models the penalty runs ' + T.gap_min.toFixed(4) + '-'
+      + T.gap_max.toFixed(4) + '. No trend is claimed: those four span only '
+      + T.random_skill_span.toFixed(4) + ' of random-split accuracy, which is '
+      + 'far too narrow to fit one. And this varies model capacity, not '
+      + 'features \u2014 cohorts carry a mean of '
+      + Math.round(C.mean_features) + ' binary gene indicators, so there is '
+      + 'not much more for a bigger model to find.';
   }
 })();
 

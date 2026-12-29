@@ -51,6 +51,16 @@ SHARED = [
     # error, what the inversion test measured, and the phenotype signature.
     ("results/adjudication_robustness.json",
      "supplementary/S9_adjudication_robustness.json"),
+    # The answer to "the effect is an artefact of weak models", including the
+    # trend the experiment is NOT powered to claim and why.
+    ("results/capacity_ladder.json",
+     "supplementary/S10_capacity_ladder.json"),
+    # Every reference resolved from title to DOI by machine, with the
+    # retrieval route for each, so the bibliography is checkable.
+    ("data/reference/bibliography.json",
+     "supplementary/S11_bibliography_verified.json"),
+    ("REVIEW/citation_check.json",
+     "supplementary/S12_citation_check.json"),
 ]
 
 

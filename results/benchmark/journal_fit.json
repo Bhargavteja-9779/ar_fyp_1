@@ -1,0 +1,62 @@
+{
+ "_description": "Form comparison of each manuscript against recently published articles in its target journal.",
+ "_what_this_cannot_do": "This does not and cannot estimate a probability of acceptance. CrossRef lists published articles only; the denominator of submissions is not public for these journals, so there is no base rate to condition on. Any acceptance percentage would be fabricated. What is reported is whether each manuscript looks typical of the venue on measurable features.",
+ "journals": {
+  "Frontiers in Bioinformatics": {
+   "manuscript": {
+    "figures": 1,
+    "references": 36,
+    "tables": 6,
+    "words": 8647
+   },
+   "manuscript_reference_percentile": 23.3,
+   "n_recent_articles": 94,
+   "published_author_count": {
+    "max": 14,
+    "median": 4.0,
+    "min": 1,
+    "n": 94,
+    "q1": 3,
+    "q3": 6
+   },
+   "published_reference_count": {
+    "max": 331,
+    "median": 47.5,
+    "min": 2,
+    "n": 90,
+    "q1": 36,
+    "q3": 64
+   },
+   "reference_gap_to_median": 11.5,
+   "verdict_references": "typical"
+  },
+  "Frontiers in Microbiology": {
+   "manuscript": {
+    "figures": 5,
+    "references": 43,
+    "tables": 11,
+    "words": 12768
+   },
+   "manuscript_reference_percentile": 36.2,
+   "n_recent_articles": 71,
+   "published_author_count": {
+    "max": 16,
+    "median": 7,
+    "min": 1,
+    "n": 71,
+    "q1": 5,
+    "q3": 9
+   },
+   "published_reference_count": {
+    "max": 160,
+    "median": 51,
+    "min": 1,
+    "n": 69,
+    "q1": 38,
+    "q3": 77
+   },
+   "reference_gap_to_median": 8,
+   "verdict_references": "typical"
+  }
+ }
+}

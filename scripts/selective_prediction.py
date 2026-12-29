@@ -98,7 +98,7 @@ def _proba(model, X_tr, y_tr, X_te, seed):
         from sklearn.ensemble import RandomForestClassifier
         cfg["random_state"] = seed
         clf = RandomForestClassifier(**cfg)
-    elif model == "lightgbm":
+    elif model.startswith("lightgbm"):
         import lightgbm as lgb
         cfg["random_state"] = seed
         cfg["verbose"] = -1
