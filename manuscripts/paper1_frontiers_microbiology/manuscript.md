@@ -33,11 +33,42 @@ traceable to results/all_cells.jsonl.
 
 ## Abstract
 
-<!-- WRITTEN LAST. An abstract is a summary of results; it cannot be drafted
-     before the results exist without inviting the writer to aim the experiments
-     at a sentence already on the page. -->
+**Introduction.** Reported accuracies for genome-based prediction of antimicrobial
+susceptibility vary widely across studies, and the variation is usually attributed to the
+organism, the antibiotic or the model. Between the archived measurement and the trained
+classifier, however, sit a series of construction choices — which records are admitted, which
+breakpoint table defines the label, what is done with Intermediate isolates, and how the data
+are split — that are made differently by different groups and are rarely reported in full. We
+measured how much of the reported accuracy those choices determine.
 
-*To be written once Section 3 is complete.*
+**Methods.** From 367,346 laboratory-evidence susceptibility records covering 17,449 annotated
+genomes, we built 15 organism–antibiotic cohorts and ran a factorial grid of 14,212 cells over
+four labelling conventions, five cohort-admission rules, four Intermediate rules, four
+splitting protocols and five models, including a majority-class baseline and an untrained
+catalogue of acquired resistance determinants. Every comparison is paired within cohort, so
+that a construction choice is never confounded with the cohort it changes. 13,311 cells carry
+results; the remainder are reported with the reason they do not.
+
+**Results.** Re-deriving labels from the raw measurements reproduces the depositor's own call
+for 90.10% of CLSI-scored and 94.29% of EUCAST-scored records. Varying only the Intermediate
+rule moves balanced accuracy by 0.032 for the same model on the same genomes. Requiring that a
+record name its testing standard raises balanced accuracy by 0.017 while discarding 37% of the
+genomes. The largest effect is the splitting protocol: replacing random splitting with
+study-aware splitting costs trained models 0.102–0.122 balanced accuracy (paired Wilcoxon,
+*p* < 2×10⁻¹⁶, n = 93 cohorts), while the untrained catalogue, which cannot leak population
+structure, scores bit-identically under both. Consequently the apparent advantage of learning
+over the rules catalogue falls from 0.17 balanced accuracy under random splitting to 0.05–0.07
+under study-aware splitting. Finally, the ranking of Intermediate rules **inverts** between
+metrics: balanced accuracy makes merging Intermediate into Resistant the worst rule, and very
+major error makes it the best.
+
+**Discussion.** Construction choices move the headline number by as much as the choice of model
+does, and in the case of the splitting protocol by more. Reported accuracies are therefore not
+comparable across studies that do not state these choices, and a benchmark table assembled from
+such numbers compares protocols rather than methods. We recommend that studies report the
+admission rule, the breakpoint standard and version, the Intermediate rule and the splitting
+protocol alongside any accuracy figure, and that an untrained incumbent be included as a
+control, since it measures leakage directly at no modelling cost.
 
 **Keywords:** antimicrobial resistance, antimicrobial susceptibility testing, machine
 learning, clinical breakpoints, EUCAST, CLSI, data leakage, reproducibility
@@ -323,18 +354,174 @@ written before the code that produces it had been run.
 
 ## 3 Results
 
-<!-- EMPTY BY DESIGN. The grid is still running. Numbers enter here only from
-     results/tables/, and each will be traceable to results/all_cells.jsonl. -->
+The completed grid holds 14,212 cell records. Of these, 357 could not be run because the
+requested split regime has no valid folds for that cohort, and 544 ran but produced no metrics
+because every fold had an empty feature vocabulary — cohorts in which the training genomes
+carry no AMR gene annotation at all. **13,311 cells carry results**, and that is the
+denominator for every statement below. Each is traceable to a record in
+`results/experiment_logs/`.
 
-*Pending completion of the experiment grid.*
+Throughout, comparisons are **paired within cohort**. Construction choices change which
+isolates a cohort contains, so comparing marginal means across choices would confound the
+choice with the cohort. Every comparison below is restricted to the cohorts for which every
+arm being compared is defined, and the number of such cohorts is reported with it.
 
 ### 3.1 What the archive contains
+
+The susceptibility collection holds 17,994,987 records. **16,408,483 of them (91.18%) are
+computational predictions, not laboratory measurements**, leaving 1,537,259 laboratory records.
+A study that does not filter on the evidence field trains on inferences from genotype and then
+reports that genotype predicts them.
+
+Our retrieved subset is 367,346 laboratory-evidence records over 66,589 genomes across 8
+species. After assembly and annotation retrieval, 17,449 genomes carry both features and
+metadata. Applying the construction pipeline leaves **15 organism–antibiotic pairs** that
+support a cohort of at least 150 genomes with at least 20 in the minority class, spanning 7
+species and 8 antibiotics and 21,954 genomes in total. Cohort sizes run from 506 to 2,778,
+median 1,454.
+
+Breakpoint resolution is not a species-level lookup. Of 2,095 usable breakpoint entries, 732
+sit at the species rank and **1,363 (65.1%) are reached only through a broader taxonomic rank**
+— 889 one rank up and 474 two. A pipeline that looks up breakpoints by species alone silently
+fails to label the majority of these pairs.
+
 ### 3.2 Concordance between deposited and re-derived labels
+
+Re-deriving S/I/R from the raw measurement and a named breakpoint table, and comparing against
+the phenotype the depositor recorded:
+
+| Standard | Agreement | n |
+| --- | --- | --- |
+| CLSI 2026 | **90.10%** | 48,218 / 53,519 |
+| EUCAST 2026 | **94.29%** | 18,178 / 19,279 |
+
+Roughly one CLSI-scored record in ten does not reproduce its own deposited call. The
+disagreements are not symmetric: under CLSI the largest cells are deposited-S re-derived I
+(1,745) and deposited-R re-derived I (1,388), with outright sign reversals rarer (R→S 561,
+S→R 206). The Intermediate category absorbs most of the disagreement, which is why the rule
+chosen for handling it (Section 3.5) matters as much as it does.
+
 ### 3.3 The label effect under the fixed-genome design
+
+Holding the genome set fixed and varying only the labelling convention, 44 of 268 cells admit
+all four conventions. **In all 44, the conventions do not produce the same number of classes**:
+`uniform_eucast` yields two where the others yield three, because EUCAST removed the
+Intermediate category for several of these agents.
+
+This makes balanced accuracy **uninterpretable across conventions here**, and the apparent
+result a trap. Under lineage-aware splitting, `uniform_eucast` scores 0.6977 against 0.4594 for
+`deposited` — a gap of 0.24 that would ordinarily read as a large effect. Its chance level is
+0.5 against 0.333. The gap is the label space, not the labelling.
+
+Scored on very major error, which is defined on S and R alone and so is comparable:
+
+| Split | deposited | record_own_standard | uniform_clsi | uniform_eucast |
+| --- | --- | --- | --- | --- |
+| random | 0.388 | 0.388 | 0.388 | 0.453 |
+| lineage | 0.422 | 0.413 | 0.413 | 0.480 |
+| study | 0.616 | 0.594 | 0.594 | 0.704 |
+| temporal | 0.646 | 0.649 | 0.649 | 0.547 |
+
+On the metric that survives the comparison, `uniform_eucast` is the **worst** convention under
+three of four regimes — the reverse of what balanced accuracy suggested.
+
 ### 3.4 The cohort-admission effect
+
+Varying only which records are admitted, paired across 83 cohorts:
+
+| Model | all_lab | has_mic | names_standard | qc_pass | single_standard |
+| --- | --- | --- | --- | --- | --- |
+| logreg_elasticnet | 0.7171 | 0.7170 | **0.7341** | 0.7195 | 0.7340 |
+| random_forest | 0.7113 | 0.7113 | **0.7283** | 0.7129 | 0.7283 |
+| lightgbm | 0.7060 | 0.7060 | **0.7153** | 0.7105 | 0.7153 |
+| catalogue | 0.6170 | 0.6170 | 0.5999 | 0.6154 | 0.5999 |
+| majority | 0.4871 | 0.4871 | 0.4904 | 0.4867 | 0.4904 |
+| *median cohort size* | *2,106* | *2,106* | *1,336* | *2,083* | *1,336* |
+
+Requiring that a record name its testing standard raises balanced accuracy by about 0.017 and
+lowers very major error from 0.340 to 0.324, **while discarding 37% of the genomes**. Stricter
+admission buys a better-looking number on a smaller, cleaner cohort. Neither choice is wrong;
+they are not the same experiment, and a paper reporting only the second is not comparable to
+one reporting the first.
+
+Note that the untrained catalogue moves in the *opposite* direction under the same change
+(0.6170 to 0.5999). The admission rule is not simply making the task easier.
+
 ### 3.5 The Intermediate-rule effect
+
+Varying only the handling of Intermediate isolates, paired across 54 cohorts:
+
+| Model | exclude | merge_to_r | merge_to_s | three_class |
+| --- | --- | --- | --- | --- |
+| logreg_elasticnet | 0.6921 | 0.6598 | 0.6739 | 0.4962 |
+| random_forest | 0.6956 | 0.6647 | 0.6822 | 0.5030 |
+| lightgbm | 0.6856 | 0.6607 | 0.6748 | 0.4957 |
+
+The three binary rules span **0.032 balanced accuracy** for the same model on the same genomes
+with the same features. The only difference is what was done with the isolates a laboratory
+could not call. `three_class` is lower again, but it is a three-class problem and is not
+comparable on this metric.
+
 ### 3.6 The splitting effect
+
+This is the largest effect in the study. Paired across the 93 cohorts for which all four
+regimes are defined:
+
+| Model | random | lineage | study | temporal | random − study | *p* |
+| --- | --- | --- | --- | --- | --- | --- |
+| logreg_elasticnet | 0.7909 | 0.7497 | 0.6887 | 0.6907 | **+0.1022** | 1.2×10⁻¹⁶ |
+| random_forest | 0.7891 | 0.7434 | 0.6696 | 0.6790 | **+0.1195** | 1.9×10⁻¹⁶ |
+| lightgbm | 0.7897 | 0.7425 | 0.6680 | 0.6616 | **+0.1217** | 6.5×10⁻¹⁷ |
+| catalogue | 0.6187 | 0.6187 | 0.6187 | 0.6098 | **+0.0000** | — |
+| majority | 0.4981 | 0.4917 | 0.4724 | 0.4882 | +0.0257 | 8.6×10⁻⁵ |
+
+*Paired Wilcoxon signed-rank, random against study.*
+
+**The catalogue is the control that makes this interpretable.** It does not train, so it cannot
+carry population structure from a training set into a test set, and its score is *bit-identical*
+under random, lineage and study splitting. A deterministic per-genome rule scored on a full
+partition must give the same answer whatever the partition, and it does. The trained models lose
+0.10–0.12 over the same cohorts. The loss is therefore a property of learning from structured
+populations, not of the harder splits having drawn harder cohorts.
+
+The consequence for how such results are read:
+
+| Model | margin over catalogue, random split | margin under study-aware split |
+| --- | --- | --- |
+| logreg_elasticnet | 0.1722 | **0.0700** |
+| random_forest | 0.1704 | **0.0509** |
+| lightgbm | 0.1710 | **0.0493** |
+
+**Random splitting overstates the advantage of learning over a rules catalogue by a factor of
+2.5 to 3.5.** Under a random split a trained model appears to add 0.17 balanced accuracy over
+the incumbent; under study-aware splitting it adds 0.05 to 0.07. Both numbers are real
+measurements of the same models on the same genomes. Only the splitting protocol differs.
+
+One caveat belongs with the temporal column. Forward-chaining never tests the earliest block,
+so a temporal number rests on 44.8% of its cohort against 99.5% for the other three regimes.
+Temporal and non-temporal figures are not interchangeable even within a row.
+
 ### 3.7 Why balanced accuracy inverts the ranking
+
+The Intermediate rules of Section 3.5, scored on very major error — the fraction of resistant
+isolates called susceptible, which is the error that matters clinically:
+
+| Model | exclude | merge_to_r | merge_to_s |
+| --- | --- | --- | --- |
+| logreg_elasticnet | 0.3861 | **0.3698** | 0.4238 |
+| random_forest | 0.3778 | **0.3689** | 0.4046 |
+| lightgbm | 0.4002 | **0.3734** | 0.4206 |
+
+**The ranking inverts.** Balanced accuracy makes `merge_to_r` the *worst* of the three rules for
+every model; very major error makes it the *best* for every model. The explanation is not
+subtle: merging Intermediate into Resistant supplies more resistant training examples, so fewer
+resistant isolates are missed, while the extra false-resistant calls cost balanced accuracy.
+
+Which rule is better depends entirely on which error is being counted, and a study reporting
+only balanced accuracy would select the rule that misses the most resistant isolates. This is
+not an argument against balanced accuracy. It is an argument that a single aggregate metric
+cannot adjudicate a construction choice whose whole effect is to trade one error against the
+other.
 
 ## 4 Discussion
 

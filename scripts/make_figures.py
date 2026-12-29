@@ -398,49 +398,82 @@ def fig_intermediate(prov: dict):
 
 
 def fig_leakage(prov: dict):
-    """Figure 4 -- the leakage effect, per species-antibiotic pair.
+    """Figure 4 -- what leakage control costs, against a control that cannot leak.
 
-    Drawn as paired lines across regimes rather than pooled bars, because
-    pooling hides that the drop is not uniform across pairs.
+    This figure exists to make one comparison unmissable: trained models lose
+    0.10-0.12 balanced accuracy when random splitting is replaced by
+    leakage-controlled splitting, and an untrained catalogue of acquired
+    resistance determinants, scored on the same cohorts, does not move at all.
+    The catalogue cannot carry population structure from a training set into a
+    test set because it has no training set. Its flat line is what says the drop
+    is leakage rather than the harder splits having drawn harder cohorts.
+
+    Everything is paired: only cohorts for which EVERY regime is defined are
+    used, so a line never changes because its cohort changed.
     """
-    rows = [r for r in load("e2_label_effect")
-            if r["label_convention"] == "deposited" and r["model"] != "majority"]
-    if not rows:
+    path = "results/paired_regime_analysis.json"
+    if not os.path.exists(path):
         return None
-    byp: dict[tuple, dict[str, list[float]]] = defaultdict(
-        lambda: defaultdict(list))
-    for r in rows:
-        v = fnum(r, "balanced_accuracy")
-        if v is not None:
-            byp[(r["species"], r["drug"])][r["split_regime"]].append(v)
-    pairs = {k: v for k, v in byp.items() if len(v) >= 2}
-    if not pairs:
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    q1 = d.get("q1_regime_effect") or {}
+    regimes = d["regimes"]
+    series = [
+        ("logreg_elasticnet", "Elastic-net logistic", "#257de0"),
+        ("random_forest",     "Random forest",        "#f47230"),
+        ("lightgbm",          "LightGBM",             "#00b894"),
+        ("catalogue",         "Catalogue (untrained)", "#008a17"),
+    ]
+    have = [(m, lab, c) for m, lab, c in series
+            if q1.get(m, {}).get("balanced_accuracy")]
+    if not have:
         return None
-    regimes = [r for r in REGIME_ORDER if any(r in v for v in pairs.values())]
-    fig, ax = plt.subplots(figsize=(7.2, 4.2))
-    for i, (pair, v) in enumerate(sorted(pairs.items())):
-        xs = [j for j, rg in enumerate(regimes) if rg in v]
-        ys = [mean(v[regimes[j]]) for j in xs]
-        c = SERIES[i % len(SERIES)]
-        ax.plot(xs, ys, marker="o", markersize=5, linewidth=2, color=c,
-                zorder=3, label=f"{pair[0].split()[0][0]}. "
-                                f"{pair[0].split()[-1][:4]}. {pair[1][:14]}")
-        ax.annotate(f" {pair[0].split()[0][0]}. {pair[0].split()[-1][:4]}. "
-                    f"{pair[1][:12]}",
-                    (xs[-1], ys[-1]), fontsize=6.6, color=TEXT,
-                    va="center")
-    ax.set_xticks(range(len(regimes)))
-    ax.set_xticklabels([REGIME_LABEL.get(r, r) for r in regimes], fontsize=7.5)
-    ax.set_xlim(-0.25, len(regimes) - 0.25 + 1.1)
-    _style_axes(ax, "Balanced accuracy (deposited labels)")
-    ax.set_title("Leakage control costs more than any labelling choice\n"
-                 f"{len(pairs)} species-antibiotic pairs, each line one pair",
-                 fontsize=10)
+
+    fig, ax = plt.subplots(figsize=(7.6, 4.4))
+    xs = list(range(len(regimes)))
+    n_cohorts = None
+    for model, label, colour in have:
+        e = q1[model]["balanced_accuracy"]
+        n_cohorts = e["n_cohorts"]
+        ys = [e["mean"][g] for g in regimes]
+        control = model == "catalogue"
+        ax.plot(xs, ys, marker="o", markersize=7,
+                linewidth=3.0 if control else 2.0,
+                color=colour, zorder=4 if control else 3,
+                solid_capstyle="round")
+        # Direct label at the right end: identity is never colour alone, and
+        # the palette carries a contrast WARN that visible labels discharge.
+        ax.annotate(f"  {label}", (xs[-1], ys[-1]), fontsize=8,
+                    color=colour if control else TEXT, va="center",
+                    fontweight="bold" if control else "normal")
+
+    # Call out the gap that the whole paper turns on.
+    top = q1["logreg_elasticnet"]["balanced_accuracy"]["mean"]
+    cat = q1["catalogue"]["balanced_accuracy"]["mean"]
+    for xi, g in ((0, "random"), (2, "study")):
+        ax.annotate("", xy=(xi, top[g]), xytext=(xi, cat[g]),
+                    arrowprops=dict(arrowstyle="<->", color="#666666", lw=1.1))
+        ax.text(xi + 0.06, (top[g] + cat[g]) / 2,
+                f"{top[g] - cat[g]:.2f}", fontsize=8.5, color="#666666",
+                va="center", fontweight="bold")
+
+    ax.set_xticks(xs)
+    ax.set_xticklabels([REGIME_LABEL.get(r, r) for r in regimes], fontsize=8)
+    ax.set_xlim(-0.3, len(regimes) - 1 + 1.45)
+    _style_axes(ax, "Balanced accuracy")
+    ax.set_title(
+        "An untrained catalogue does not move when the split changes;\n"
+        f"trained models lose 0.10-0.12  (paired, n={n_cohorts} cohorts)",
+        fontsize=10)
     prov["figure_4_leakage"] = {
-        "pairs": [f"{a} / {b}" for a, b in sorted(pairs)],
+        "n_cohorts_paired": n_cohorts,
         "regimes": regimes,
-        "convention_held_fixed": "deposited",
-        "source_tables": ["e2_label_effect.csv"],
+        "models": [m for m, _, _ in have],
+        "source": path,
+        "note": ("Paired across cohorts where every regime is defined. The "
+                 "catalogue is the control: it does not train, so it cannot "
+                 "leak, and it is bit-identical under random, lineage and "
+                 "study splitting."),
     }
     return fig
 
