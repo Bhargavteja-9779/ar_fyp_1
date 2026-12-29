@@ -196,6 +196,15 @@ def collect() -> dict:
         except (OSError, json.JSONDecodeError):
             return {}
 
+    def _round_feature_counts(h):
+        if not h:
+            return h
+        out = dict(h)
+        for k in ("genes_n_features", "qrdr_n_features"):
+            if out.get(k) is not None:
+                out[k] = int(f"{out[k]:.0f}")
+        return out
+
     pra = jload("results/paired_regime_analysis.json")
     nov = jload("results/novelty_evidence.json")
     sel = jload("results/selective_prediction.json")
@@ -206,6 +215,8 @@ def collect() -> dict:
     cov = jload("results/coverage_audit.json")
     cap = jload("results/capacity_ladder.json")
     fit = jload("results/benchmark/journal_fit.json")
+    qrdr = jload("results/qrdr_experiment.json")
+    qval = jload("results/qrdr_validation.json")
 
     concord = {}
     cp = "results/label_concordance.json"
@@ -300,6 +311,22 @@ def collect() -> dict:
             "mean_features": cap.get("mean_features_per_cohort"),
             "max_features": cap.get("max_features_per_cohort"),
         } if cap else {},
+        #: Mechanism features versus the accessory genome. The one cohort
+        #: balanced enough to carry the comparison; the other two are named
+        #: on the panel rather than quietly dropped.
+        "qrdr": {
+            #: Rounded HERE, not in the page. A mean of 364.5 features
+            #: renders as 364 from a Python f-string and 365 from
+            #: JavaScript's Math.round, and the manuscript and the dashboard
+            #: were showing different numbers for the same quantity.
+            "headline": _round_feature_counts(
+                qrdr.get("headline", {}).get(
+                    "escherichia_coli_ciprofloxacin")),
+            "balance": qrdr.get("cohort_class_balance"),
+            "dose": ((qval.get("cohorts") or {}).get(
+                "Escherichia coli|ciprofloxacin") or {}).get(
+                    "by_substitution_count"),
+        } if qrdr else {},
         "additivity": {
             k.replace("interaction_with_", ""): {
                 "mean_gap": v.get("mean_gap"),
@@ -675,6 +702,26 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   </div>
   <div id="capacity"></div>
   <p class="hint" id="cap-note"></p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>Thirteen features that beat three hundred and sixty-four</h2>
+  <p class="lede">Fluoroquinolone resistance is caused by a handful of point
+  mutations, and a catalogue of which genes a genome carries cannot express
+  them at all. So we read the actual residues out of the archive &mdash;
+  <em>gyrA</em> 83 and 87, <em>parC</em> 80 and 84 &mdash; and ran the whole
+  comparison again. The mutations do two things at once: they are far more
+  accurate, and the leakage penalty vanishes.</p>
+  <div class="capleg">
+    <span><i style="background:var(--cap-b)"></i>Random split</span>
+    <span><i style="background:var(--cap-a)"></i>Study-aware split</span>
+  </div>
+  <div id="qrdr"></div>
+  <p class="hint" id="qrdr-note"></p>
+  <h3 class="sub">The check that says the residue calls are real</h3>
+  <p class="lede">Nothing to do with any model: resistance should accumulate
+  step by step as mutations are added, and it does.</p>
+  <div id="qrdrdose"></div>
 </div></section>
 
 <section><div class="wrap reveal">
@@ -1460,6 +1507,84 @@ drawSlope();
       + 'features \u2014 cohorts carry a mean of '
       + Math.round(C.mean_features) + ' binary gene indicators, so there is '
       + 'not much more for a bigger model to find.';
+  }
+})();
+
+/* ---------- mechanism features versus the accessory genome ---------- */
+(function(){
+  const Q = D.qrdr || {};
+  const H = Q.headline;
+  const host = $('#qrdr');
+  if(!host || !H) return;
+  const rows = [
+    {nm:'Gene presence / absence', n:H.genes_n_features,
+     r:H.genes_random_bacc, s:H.genes_study_bacc, g:H.genes_gap},
+    {nm:'QRDR substitutions only', n:H.qrdr_n_features,
+     r:H.qrdr_random_bacc, s:H.qrdr_study_bacc, g:H.qrdr_gap}
+  ];
+  const max = Math.max.apply(null, rows.map(e => e.r));
+  host.innerHTML = rows.map(function(e){
+    const w = v => (100 * v / (max * 1.04)).toFixed(2) + '%';
+    return '<div class="caprow"><div class="caphead">'
+      + '<span class="nm">' + e.nm + ' <span style="font-weight:400;'
+      + 'color:var(--text-2)">&middot; ' + e.n
+      + ' features</span></span>'
+      + '<span class="dl">' + e.r.toFixed(4) + ' &rarr; ' + e.s.toFixed(4)
+      + '  &nbsp;' + (Math.abs(e.g) < 0.005
+          ? 'no penalty' : '&minus;' + e.g.toFixed(4)) + '</span></div>'
+      + '<div class="capbars">'
+      + '<div class="capbar r" data-w="' + w(e.r) + '"></div>'
+      + '<div class="capbar s" data-w="' + w(e.s) + '"></div>'
+      + '</div></div>';
+  }).join('');
+  const grow = () => host.querySelectorAll('.capbar').forEach(
+    b => { b.style.width = b.dataset.w; });
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if(en.isIntersecting){ grow(); io.disconnect(); }
+    }), {threshold:0.2});
+    io.observe(host);
+  } else { grow(); }
+
+  /* The two cohorts that cannot carry this comparison are named, not
+     dropped. A 98.6%-resistant cohort makes very major error look superb
+     for a model that simply calls everything resistant. */
+  const bal = Q.balance || {};
+  const bad = Object.keys(bal).filter(k => !bal[k].usable_for_this_comparison)
+    .map(k => k.split('|')[0] + ' ('
+      + (100 * bal[k].fraction_resistant).toFixed(1) + '% resistant)');
+  const note = $('#qrdr-note');
+  if(note){
+    note.textContent =
+      'Escherichia coli / ciprofloxacin, ' + H.n_genomes.toLocaleString()
+      + ' genomes, ' + (100 * H.fraction_resistant).toFixed(1)
+      + '% resistant. Thirteen mutation features score '
+      + H.qrdr_study_bacc.toFixed(4) + ' under study-aware splitting against '
+      + H.genes_study_bacc.toFixed(4) + ' for '
+      + H.genes_n_features + ' gene features, and their leakage '
+      + 'penalty is ' + H.qrdr_gap.toFixed(4) + ' against '
+      + H.genes_gap.toFixed(4) + ' \u2014 the same behaviour as the untrained '
+      + 'catalogue, which also cannot encode a lineage. Very major error with '
+      + 'both feature sets is ' + H.genes_qrdr_study_vme.toFixed(4)
+      + ', far better and still not a clinical result. '
+      + (bad.length ? 'Shown for one cohort only: ' + bad.join(' and ')
+          + ' are too imbalanced for balanced accuracy to mean anything.'
+          : '');
+  }
+
+  /* dose-response: the model-free check */
+  const dose = Q.dose || {};
+  const dh = $('#qrdrdose');
+  if(dh){
+    const keys = ['0','1','2','3','4'].filter(k => dose[k]);
+    dh.innerHTML = '<table class="tbl"><thead><tr><th>QRDR substitutions</th>'
+      + keys.map(k => '<th>' + k + '</th>').join('') + '</tr></thead><tbody>'
+      + '<tr><th>Isolates</th>' + keys.map(
+          k => '<td>' + dose[k].n.toLocaleString() + '</td>').join('')
+      + '</tr><tr><th>Resistant in the laboratory</th>' + keys.map(
+          k => '<td>' + (100 * dose[k].fraction_resistant).toFixed(1)
+            + '%</td>').join('')
+      + '</tr></tbody></table>';
   }
 })();
 

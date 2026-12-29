@@ -34,3 +34,4 @@ results/selective_cache/
 # scripts/capacity_ladder.py. The aggregate it feeds, results/capacity_ladder.json,
 # is committed.
 results/capacity_cache/
+results/qrdr_cache/

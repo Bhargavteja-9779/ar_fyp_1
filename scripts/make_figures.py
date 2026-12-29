@@ -750,6 +750,140 @@ def fig_selective(prov: dict):
     return fig
 
 
+def fig_qrdr(prov: dict):
+    """Mechanism features against the accessory genome.
+
+    Panel A: balanced accuracy under random and study-aware splitting for
+    three feature sets on the one ciprofloxacin cohort balanced enough to
+    carry the comparison. The point is the pair of gaps -- wide for the
+    accessory genome, absent for the mechanism features.
+
+    Panel B: the model-free check. The proportion of isolates the laboratory
+    called resistant, by how many QRDR substitutions the genome carries. If
+    the residue calls were wrong this would be flat.
+
+    One hue in graded lightness for the two protocols, because they are
+    ordered (random removes less leakage than study-aware) rather than
+    categorical; no colour-vision risk to validate away.
+    """
+    path = "results/qrdr_experiment.json"
+    vpath = "results/qrdr_validation.json"
+    if not (os.path.exists(path) and os.path.exists(vpath)):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    with open(vpath, encoding="utf-8") as fh:
+        v = json.load(fh)
+    h = (d.get("headline") or {}).get("escherichia_coli_ciprofloxacin")
+    ec = (v.get("cohorts") or {}).get("Escherichia coli|ciprofloxacin")
+    if not (h and ec):
+        return None
+
+    import numpy as np
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.4, 4.1),
+                                 gridspec_kw={"width_ratios": [1.25, 1]})
+
+    # ---- Panel A ----
+    pc = d["per_cohort"]["Escherichia coli|ciprofloxacin"]
+    sets = [("genes", "Gene presence/absence"),
+            ("qrdr", "QRDR substitutions"),
+            ("genes_qrdr", "Both")]
+    import statistics as _st
+    rows = []
+    for key, label in sets:
+        r = pc.get("random", {}).get(key, {})
+        t = pc.get("study", {}).get(key, {})
+        if not (r and t):
+            continue
+        nf = _st.mean(x["n_features"] for x in r.values())
+        rows.append((f"{label}\n{nf:.0f} features",
+                     _st.mean(x["balanced_accuracy"] for x in r.values()),
+                     _st.mean(x["balanced_accuracy"] for x in t.values())))
+    y = np.arange(len(rows))
+    bh = 0.26
+    ax.barh(y + bh / 2 + 0.018, [r[1] for r in rows], height=bh,
+            color="#a8cdf0", zorder=3)
+    ax.barh(y - bh / 2 - 0.018, [r[2] for r in rows], height=bh,
+            color="#0b4a80", zorder=3)
+    for i, (_, rr, ss) in enumerate(rows):
+        ax.text(rr + .008, i + bh / 2 + 0.018, f"{rr:.3f}", va="center",
+                fontsize=8, color=TEXT)
+        ax.text(ss + .008, i - bh / 2 - 0.018, f"{ss:.3f}", va="center",
+                fontsize=8, color=TEXT)
+        gap = rr - ss
+        ax.text(1.0, i, "no penalty" if abs(gap) < 0.005
+                else f"\u2212{gap:.3f}", va="center", ha="right",
+                fontsize=8.5, color=MUTED if abs(gap) < 0.005 else TEXT,
+                fontweight="normal" if abs(gap) < 0.005 else "bold")
+    ax.set_yticks(y)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=8.5)
+    ax.set_xlim(0.4, 1.04)
+    ax.set_xlabel("Balanced accuracy")
+    ax.axvline(0.5, color=GRID, lw=1, zorder=1)
+    #: Direct labels in the top pair rather than a legend. Every horizontal
+    #: band is occupied by a bar, so an in-axes legend sits on the data, and
+    #: above the axes it sits on the title. Two series, labelled once.
+    if rows:
+        top = len(rows) - 1
+        ax.text(0.408, top + bh / 2 + 0.018, "Random split", va="center",
+                ha="left", fontsize=8.5, color=TEXT, zorder=4)
+        ax.text(0.408, top - bh / 2 - 0.018, "Study-aware split", va="center",
+                ha="left", fontsize=8.5, color="#ffffff", zorder=4,
+                fontweight="medium")
+    ax.set_title("A  Mechanism features carry no leakage penalty",
+                 loc="left", fontsize=10)
+    ax.grid(axis="x", color=GRID, lw=.7, zorder=0)
+    ax.set_axisbelow(True)
+    for sp_ in ("top", "right", "left"):
+        ax.spines[sp_].set_visible(False)
+
+    # ---- Panel B ----
+    by = ec["by_substitution_count"]
+    ks = [k for k in ("0", "1", "2", "3", "4") if k in by]
+    fr = [100 * by[k]["fraction_resistant"] for k in ks]
+    ns = [by[k]["n"] for k in ks]
+    bx.plot(range(len(ks)), fr, "-o", color="#0b4a80", lw=2, ms=7, zorder=3)
+    #: One short label per point, not two lines: the counts move to the tick
+    #: labels. Offsets are per point because the curve is steep between 1 and
+    #: 2, where a uniform offset puts the text on the line.
+    OFFSETS = {0: (-7, 8, "right"), 1: (11, -5, "left"),
+               2: (11, -5, "left"), 3: (0, 11, "center"),
+               4: (0, 11, "center")}
+    for i, f_ in enumerate(fr):
+        dx, dy, ha = OFFSETS.get(i, (0, 11, "center"))
+        bx.annotate(f"{f_:.1f}%", (i, f_), textcoords="offset points",
+                    xytext=(dx, dy), ha=ha, fontsize=8.5, color=TEXT)
+    bx.set_xticks(range(len(ks)))
+    bx.set_xticklabels([f"{k}\nn={n:,}" for k, n in zip(ks, ns)],
+                       fontsize=8.5)
+    bx.set_xlabel("QRDR substitutions carried")
+    bx.set_ylabel("Resistant in the laboratory (%)")
+    bx.set_xlim(-0.45, len(ks) - 0.4)
+    bx.set_ylim(-10, 124)
+    bx.set_title("B  The check that the residue calls are real",
+                 loc="left", fontsize=10)
+    bx.grid(axis="y", color=GRID, lw=.7, zorder=0)
+    bx.set_axisbelow(True)
+    for sp_ in ("top", "right"):
+        bx.spines[sp_].set_visible(False)
+
+    prov["figure_qrdr"] = {
+        "cohort": "Escherichia coli|ciprofloxacin",
+        "n_genomes": h["n_genomes"],
+        "fraction_resistant": h["fraction_resistant"],
+        "panel_a": {lbl.replace("\n", " "): {"random": r, "study": t}
+                    for lbl, r, t in rows},
+        "panel_b_counts": dict(zip(ks, ns)),
+        "panel_b_fraction_resistant": dict(zip(ks, [round(x / 100, 4)
+                                                    for x in fr])),
+        "_why_one_cohort": (
+            "The other two ciprofloxacin cohorts are 98.6% and 3.8% "
+            "resistant; balanced accuracy sits near chance there and the "
+            "comparison would not mean anything."),
+    }
+    return fig
+
+
 FIGURES = [
     ("figure_1_decomposition", fig_decomposition),
     ("figure_2_metric_trap", fig_metric_trap),
@@ -757,6 +891,7 @@ FIGURES = [
     ("figure_4_leakage", fig_leakage),
     ("figure_adjudication", fig_adjudication),
     ("figure_selective", fig_selective),
+    ("figure_qrdr", fig_qrdr),
 ]
 
 

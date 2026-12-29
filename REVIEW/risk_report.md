@@ -133,6 +133,49 @@ baselines.
 
 ---
 
+### 1.3 "Your features cannot represent the mechanism, so the result is an artefact"
+
+**The strongest remaining objection to Paper 1, and it is now partly conceded.**
+A reviewer can say: you report a large leakage penalty on a feature set of gene
+presence/absence, but for several of your drugs resistance is caused by point
+mutations your features cannot express. Your models are therefore learning
+population structure because that is the only signal available to them, and your
+headline effect is an artefact of a deliberately impoverished representation.
+
+**What we did about it.** Section 3.11 adds QRDR substitutions in *gyrA* and
+*parC* for the ciprofloxacin cohorts and repeats the whole comparison. The
+objection is substantially correct on absolute performance and substantially
+wrong on the headline effect.
+
+- Correct on absolute level: 13 mechanism features reach
+  0.9667 balanced accuracy under study-aware splitting where
+  364 gene features reach 0.6803.
+  The paper now states that its absolute figures are a floor set by the
+  representation, in the abstract, in Section 4.3 and in the limitations.
+- Wrong on the mechanism of the headline effect, and in a way that supports the
+  paper: with mechanism features the leakage penalty in that cohort falls from
+  0.1683 to 0.0005. That is the paper's own explanation
+  confirmed — the penalty is carried by features that proxy lineage, and a feature
+  set of causal determinants has nothing to proxy with. It behaves like the
+  untrained catalogue control, which is bit-identical under both regimes.
+
+**Residual risk, stated plainly.** This rests on one cohort. The other two
+ciprofloxacin cohorts are 98.6%
+and 3.8%
+resistant and cannot carry the comparison; the manuscript says so before giving
+the numbers rather than after. The pooled test across all three is not
+significant for the mechanism-only feature set
+(*p* = 0.47, n = 12), which
+is absence of evidence at low power and is not reported as evidence of absence.
+The experiment is post hoc (deviation D-016). A reviewer may reasonably ask for
+more drug classes; the honest answer is that point mutations dominate for
+fluoroquinolones and rifampicin, that we covered the first, and that for
+acquired-gene drug classes the accessory genome *is* the mechanism so no such
+separation exists to demonstrate.
+
+**Verdict: the objection is now answered with an experiment rather than an
+argument, and the concession it forces has been made in the abstract.**
+
 ## 2 The five things most likely to cost a recommendation
 
 **2.1 "This is not new — leakage in genomic AMR prediction is already documented." (HIGH)**

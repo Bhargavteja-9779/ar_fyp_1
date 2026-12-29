@@ -609,3 +609,113 @@ def test_manuscripts_are_within_the_publisher_word_limit():
     for name, m in rep["manuscripts"].items():
         assert m["counted_words"] <= limit, (
             f"{name}: {m['counted_words']} words against a {limit} limit")
+
+
+# --------------------------------------------------------------------------
+# Mutation-aware features (Section 3.11)
+# --------------------------------------------------------------------------
+
+def _qrdr():
+    p = os.path.join(ROOT, "results", "qrdr_experiment.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _qrdr_validation():
+    p = os.path.join(ROOT, "results", "qrdr_validation.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def test_qrdr_calls_track_the_phenotype_stepwise():
+    """The check that the residue calling is right at all. Fluoroquinolone
+    resistance accumulates stepwise through target mutations, so the fraction
+    of laboratory-resistant isolates must rise with the substitution count.
+    If this ordering breaks, the calls are wrong and Section 3.11 is void."""
+    v = _qrdr_validation()
+    if v is None:
+        return
+    ec = v["cohorts"].get("Escherichia coli|ciprofloxacin")
+    assert ec, "the informative cohort is missing"
+    by = ec["by_substitution_count"]
+    fracs = [by[k]["fraction_resistant"] for k in ("0", "1", "2", "3")
+             if k in by]
+    assert len(fracs) >= 3
+    assert fracs == sorted(fracs), (
+        f"resistance does not rise with substitution count: {fracs}")
+    assert by["0"]["fraction_resistant"] < 0.10, (
+        "wild-type isolates are mostly resistant; the calls are suspect")
+    assert by["3"]["fraction_resistant"] > 0.90, (
+        "triple mutants are not resistant; the calls are suspect")
+
+
+def test_qrdr_experiment_names_which_cohorts_are_degenerate():
+    """Two of the three cohorts are too imbalanced to carry the comparison,
+    and the manuscript reports that before the result rather than after."""
+    q = _qrdr()
+    if q is None:
+        return
+    bal = q["cohort_class_balance"]
+    usable = [k for k, v in bal.items() if v["usable_for_this_comparison"]]
+    assert len(usable) == 1, (
+        f"the set of informative cohorts has changed to {usable}; Section "
+        "3.11 states there is exactly one and reports that cohort alone")
+    assert q["headline"]["n_cohorts_too_imbalanced"] == 2
+
+
+def test_mechanism_features_beat_accessory_genome_under_study_splitting():
+    """Section 3.11's first claim."""
+    q = _qrdr()
+    if q is None:
+        return
+    h = q["headline"]["escherichia_coli_ciprofloxacin"]
+    assert h["qrdr_study_bacc"] > h["genes_study_bacc"] + 0.1, (
+        "mechanism features no longer beat the gene set by a wide margin")
+    assert h["qrdr_n_features"] < 30, (
+        "the 'thirteen features' framing in Section 3.11 is out of date")
+
+
+def test_leakage_penalty_collapses_with_mechanism_features():
+    """Section 3.11's second and more important claim: the penalty is a
+    property of the representation. If this fails the section's central
+    argument is wrong, not merely its numbers."""
+    q = _qrdr()
+    if q is None:
+        return
+    h = q["headline"]["escherichia_coli_ciprofloxacin"]
+    assert h["genes_gap"] > 0.1, "the gene-feature penalty has gone"
+    assert abs(h["qrdr_gap"]) < 0.02, (
+        f"the mechanism-feature penalty is {h['qrdr_gap']}, no longer near "
+        "zero; Section 3.11 says it is absent in this cohort")
+
+
+def test_qrdr_does_not_claim_clinical_usability():
+    """Very major error improves a great deal and is still not a clinical
+    result. The manuscript must not have quietly started claiming otherwise."""
+    q = _qrdr()
+    if q is None:
+        return
+    h = q["headline"]["escherichia_coli_ciprofloxacin"]
+    assert h["genes_qrdr_study_vme"] > 0.015, (
+        "very major error has dropped below the device expectation; Section "
+        "4.3's conclusion would need rewriting rather than this test "
+        "loosening")
+    src = os.path.join(ROOT, "manuscripts", "paper1_frontiers_microbiology",
+                       "manuscript.src.md")
+    if os.path.exists(src):
+        with open(src, encoding="utf-8") as fh:
+            text = fh.read()
+        assert "not a clinical result" in text
+
+
+def test_qrdr_feature_set_records_what_it_does_not_cover():
+    q = _qrdr()
+    if q is None:
+        return
+    nc = q["_what_is_not_covered"].lower()
+    for term in ("gyrb", "pare", "efflux"):
+        assert term in nc, f"{term} is no longer named as uncovered"

@@ -8,7 +8,8 @@
    "figure_3_intermediate",
    "figure_4_leakage",
    "figure_adjudication",
-   "figure_selective"
+   "figure_selective",
+   "figure_qrdr"
   ]
  },
  "figure_1_decomposition": {
@@ -114,6 +115,40 @@
    "zone_diameter": 21577
   },
   "source": "results/method_field_adjudication.json"
+ },
+ "figure_qrdr": {
+  "_why_one_cohort": "The other two ciprofloxacin cohorts are 98.6% and 3.8% resistant; balanced accuracy sits near chance there and the comparison would not mean anything.",
+  "cohort": "Escherichia coli|ciprofloxacin",
+  "fraction_resistant": 0.3603,
+  "n_genomes": 2734,
+  "panel_a": {
+   "Both 378 features": {
+    "random": 0.9793575,
+    "study": 0.97259275
+   },
+   "Gene presence/absence 364 features": {
+    "random": 0.8485865,
+    "study": 0.68027225
+   },
+   "QRDR substitutions 13 features": {
+    "random": 0.967252,
+    "study": 0.9667375
+   }
+  },
+  "panel_b_counts": {
+   "0": 1594,
+   "1": 197,
+   "2": 22,
+   "3": 502,
+   "4": 404
+  },
+  "panel_b_fraction_resistant": {
+   "0": 0.0182,
+   "1": 0.1574,
+   "2": 0.8636,
+   "3": 0.998,
+   "4": 1.0
+  }
  },
  "figure_selective": {
   "panel_a_mean_random": 0.249472,

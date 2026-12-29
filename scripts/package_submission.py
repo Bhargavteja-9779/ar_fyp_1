@@ -20,7 +20,7 @@ PAPERS = {
         "journal": "Frontiers in Microbiology",
         "figures": ["figure_1_decomposition", "figure_2_metric_trap",
                     "figure_3_intermediate", "figure_4_leakage",
-                    "figure_selective"],
+                    "figure_selective", "figure_qrdr"],
     },
     "paper2_frontiers_bioinformatics": {
         "journal": "Frontiers in Bioinformatics",
@@ -61,6 +61,18 @@ SHARED = [
      "supplementary/S11_bibliography_verified.json"),
     ("REVIEW/citation_check.json",
      "supplementary/S12_citation_check.json"),
+    # The mutation-aware experiment of Section 3.11: 720 cells, with the
+    # class balance of all three cohorts so a reader can see for themselves
+    # that only one of them can carry the comparison.
+    ("results/qrdr_experiment.json",
+     "supplementary/S13_mutation_features.json"),
+    # The model-free check on the residue calls, and the called
+    # substitutions per genome, so the calling can be audited without
+    # re-running anything.
+    ("results/qrdr_validation.json",
+     "supplementary/S14_qrdr_validation.json"),
+    ("data/interim/qrdr_calls.jsonl",
+     "supplementary/S15_qrdr_calls.jsonl"),
 ]
 
 

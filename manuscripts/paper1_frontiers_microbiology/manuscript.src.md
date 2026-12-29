@@ -68,11 +68,21 @@ study-aware splitting supports 14.88% (difference 10.07 points, paired Wilcoxon
 *p* = 1.67×10⁻⁵, n = 42 cohort-models), with thresholds chosen on held-out calibration data.
 The effect is not a property of weak models: the highest-capacity model is the best under both
 protocols and still loses 0.1130 balanced accuracy
-(*p* = 3.34e-06, n = 22 cohorts).
+(*p* = 3.34e-06, n = 22 cohorts). It is, however, a property of the feature set. For the one
+ciprofloxacin cohort balanced enough to measure it, replacing 364
+accessory-genome features with 13 quinolone-resistance-determining
+substitutions raises study-aware balanced accuracy from 0.6803 to
+0.9667 and collapses the leakage penalty from 0.1683 to
+0.0005 — the behaviour of the untrained catalogue control, and direct evidence
+that the penalty is carried by features proxying population structure rather than by the
+task.
 
-**Discussion.** No model here is clinically usable: very major error runs 0.24–0.46, so a
-quarter to a half of resistant isolates would be reported susceptible, against regulatory
-expectations in the low single digits. Restricting a model to the subset it is confident
+**Discussion.** No model here is clinically usable: very major error runs 0.24–0.46 on gene
+features, so a quarter to a half of resistant isolates would be reported susceptible, against
+regulatory expectations in the low single digits. Mutation-aware features narrow but do not
+close that gap — 0.0375 for the one cohort where they apply and can
+be measured — and that figure is one organism, one drug, and calibrated within the same
+archive. Restricting a model to the subset it is confident
 about does not rescue it either — in 19 of 42 cohort-models no subset meets a 3% error bound
 at all — but it does convert the leakage effect into the quantity a laboratory would plan
 against. The contribution is a measurement, not a predictor.
@@ -477,6 +487,44 @@ axis — across the four split regimes, three trained models and five seeds. Of 
 produced out-of-fold predictions; the remainder fell below the minimum cohort or minority-class
 size and are reported rather than dropped.
 
+### 2.11 A mutation-aware feature set for the fluoroquinolone cohorts
+
+Section 2.8 records that gene presence/absence cannot represent point-mutation
+resistance. For fluoroquinolones that is not a minor gap but the dominant mechanism, so for
+the three qualifying ciprofloxacin cohorts we built a feature set that can represent it and
+repeated the comparison.
+
+The quinolone-resistance-determining regions of *gyrA* and *parC* were obtained from the
+archive directly rather than by re-annotating assemblies. For each genome the two proteins
+were retrieved and the residues at *gyrA* 83 and 87 and *parC* 80 and 84 read off; a
+substitution relative to the wild-type residue becomes a binary feature such as
+`gyrA_S83L`. Two further tokens per gene record that the gene was found and unmutated, or
+could not be resolved, so that an unresolvable genome is distinguishable from a susceptible
+one rather than silently resembling it.
+
+**Residue positions are located by anchor, not by index.** Indexing at an absolute position
+breaks on any allele carrying an indel or a different start codon. Each sequence is instead
+anchored on the motif `HPHGD`, which is strongly conserved in both proteins and, in the
+*E. coli* K-12 reference, ends immediately before the first residue of interest in each; the
+two codons then sit at fixed offsets from it. A sequence not containing exactly one
+occurrence of the anchor is recorded as uncallable rather than guessed at, as is a genome
+whose duplicate annotations of the same protein disagree.
+
+Of 6,337 genomes, 6,329 yielded at least one callable protein; 5 sequences were uncallable
+and 9 genomes carried disagreeing copies. The 6,337 genomes resolve to only 366 distinct
+protein sequences, which is why this is cheap.
+
+**What this feature set does not cover**, since it bounds every result derived from it:
+*gyrB* and *parE* carry their own quinolone-resistance regions and are not included; neither
+is efflux-mediated nor plasmid-mediated quinolone resistance. It is a mutation-aware feature
+set for the dominant mechanism, not a complete one. Dedicated tools exist for calling
+resistance point mutations across the genome {@pointfinder} and would cover more; the narrow
+approach here was chosen because it is verifiable from the archive without re-annotation.
+
+Three feature sets are then compared on identical cohorts, folds, models and seeds: the
+standard gene presence/absence (`genes`), the QRDR substitutions alone (`qrdr`), and both
+(`genes+qrdr`).
+
 ## 3 Results
 
 The completed grid holds 14,212 cell records. Of these, 357 could not be run because the
@@ -841,8 +889,91 @@ experiment varies model capacity, not feature richness. Cohorts here carry a mea
 408, so a higher-capacity learner has limited additional signal
 available to it, and the near-identical random-split performance of all four trained models is
 itself evidence that the representation, not the learner, is the binding constraint. A
-mutation-aware or sequence-based feature set could behave differently, and this experiment
-says nothing about that case.
+mutation-aware feature set could behave differently, and this experiment says nothing about
+that case. Section 3.11 tests it directly for the cohorts where the distinction matters most,
+and finds that it behaves very differently indeed.
+
+### 3.11 What happens when the features can represent the mechanism
+
+Section 3.10 could not answer whether its result was bounded by the representation rather
+than the learner, and named that as open. For the fluoroquinolone cohorts it can now be
+answered, and the answer is the most consequential single result in this paper after the
+splitting effect itself.
+
+**The residue calls are right, and this is checkable without reference to any model.** In
+*Escherichia coli* the proportion of isolates the laboratory called resistant rises with the
+number of QRDR substitutions exactly as the mechanism predicts: 0.018
+with none (1,594 isolates), 0.157 with one,
+0.864 with two, 0.998 with three
+and 1.000 with four. The stepwise accumulation of resistance
+through successive target mutations is a textbook property of this drug class, and
+recovering it from the archive is the strongest available evidence that the calls are sound.
+
+**Only one of the three cohorts can carry the comparison, and this is reported before the
+result rather than after it.** *Klebsiella pneumoniae* ciprofloxacin is
+98.6%
+resistant and *Salmonella enterica* ciprofloxacin is
+3.8%
+resistant. In cohorts that imbalanced, balanced accuracy sits near chance for a small feature
+set and very major error is driven to near zero by a model that simply calls everything
+resistant; neither number means what it appears to mean. Only *E. coli* ciprofloxacin, at
+36.0% resistant over 2,734 genomes, is
+informative. The figures below are that cohort.
+
+| Feature set | Features | Random | Study-aware | Leakage penalty |
+| --- | --- | --- | --- | --- |
+| Gene presence/absence | 364 | 0.8486 | 0.6803 | **0.1683** |
+| QRDR substitutions only | 13 | 0.9673 | 0.9667 | **0.0005** |
+| Both | 378 | — | 0.9726 | — |
+
+**Figure 6.** Mechanism features against the accessory genome, *Escherichia coli* /
+ciprofloxacin (2,734 genomes, 36.0% resistant).
+**(A)** Balanced accuracy under random and study-aware splitting for three feature sets,
+averaged over four models and five seeds. The gap, not the height, is the point: wide for
+gene presence/absence, absent for the 13 mechanism features.
+**(B)** The model-free check — the proportion of isolates the laboratory called resistant,
+by the number of QRDR substitutions the genome carries. A flat line here would mean the
+residue calls were wrong.
+
+Figure 6 shows both the comparison and the check. Two things follow, and they point in
+different directions for this paper.
+
+**First, the absolute pessimism of the main results is substantially a property of the
+feature set.** Thirteen mechanism features beat 364 accessory-genome
+features by 0.2865 balanced accuracy under
+study-aware splitting — 0.97 against 0.68. Adding QRDR features to the gene set improves
+every regime: +0.0956 under random,
++0.1267 under lineage-aware, +0.1373 under
+study-aware and +0.0482 under temporal, pooled over the 12
+cohort-models. Section 4.3's statement that these models are not clinically usable is
+unchanged for the archive as a whole, but the reason it gave — that the representation cannot
+express the dominant fluoroquinolone mechanism — is now measured rather than conjectured.
+
+**Second, and more important for this paper's central claim, the leakage penalty is a
+property of the representation and not of the task.** With gene presence/absence the penalty
+in this cohort is 0.1683. With mechanism features alone it is
+0.0005 — not merely smaller but absent. That is precisely the behaviour of the
+untrained catalogue control in Section 3.6, which scored bit-identically under both regimes
+because it cannot encode population structure. A feature set containing only causal
+resistance determinants has nothing with which to recognise a lineage, so study-aware
+splitting costs it nothing.
+
+This is the mechanism behind the paper's headline effect, demonstrated directly rather than
+inferred. The accessory genome tracks lineage; a model given the accessory genome learns the
+lineage; study-aware splitting removes the lineage shortcut and the model falls back to what
+little mechanism it encoded. Give it the mechanism instead and the shortcut is not worth
+taking.
+
+**Three cautions, because the result is attractive and attractive results invite
+overreading.** It rests on one cohort, one organism and one drug class, chosen because it is
+where point mutations dominate — it is not evidence that mechanism features eliminate leakage
+generally, and for drug classes where resistance is carried by acquired genes the accessory
+genome *is* the mechanism and no such separation is available. The QRDR feature set is
+incomplete (Section 2.11). And the absence of a penalty in the `qrdr` row is a single cohort's
+point estimate, not a demonstration that the penalty is zero; pooled across all three cohorts
+the `qrdr` penalty is not statistically distinguishable from zero
+(*p* = 0.47, n = 12 cohort-models),
+but with two of the three cohorts degenerate that pooled test is weak evidence for anything.
 
 ## 4 Discussion
 
@@ -922,8 +1053,21 @@ single digits. **Nothing in this study is a candidate for clinical use**, and a 
 accuracy of 0.79 under a random split should not be read as approaching one.
 
 This is partly a property of the feature set, which encodes gene presence and absence and so
-cannot represent the point mutations that drive fluoroquinolone and rifampicin resistance. It
-is also a property of the task as posed on archive data. We report the absolute level plainly
+cannot represent the point mutations that drive fluoroquinolone and rifampicin resistance.
+**That explanation is no longer a conjecture.** Section 3.11 adds QRDR substitutions for the
+ciprofloxacin cohorts and, in the one cohort balanced enough to measure, very major error
+under study-aware splitting falls from 0.0993 on gene features to
+0.0375 with the mutations included
+(0.0361 for the best single model), with balanced accuracy at
+0.9726.
+
+That is a large improvement and it does not change this section's conclusion, which is worth
+being exact about. A very major error of 0.0375 remains above the
+low-single-digit expectation for a susceptibility testing device, it is one organism and one
+drug, and it is calibrated and evaluated within the same archive. The honest statement is
+that the pessimism reported here is partly an artefact of the representation and partly
+real, that Section 3.11 separates the two for one cohort, and that even the better number is
+not a clinical result. It is also a property of the task as posed on archive data. We report the absolute level plainly
 because a reader who takes only the relative findings away could still leave with an inflated
 sense of how well the underlying problem is solved.
 
@@ -997,10 +1141,18 @@ released in `results/selective_prediction.json`.
 study-aware splitting at the 1% error budget, which we report in Section 3.9 without an
 explanation we are confident in.
 
-**The feature set is gene presence and absence.** It cannot encode resistance-conferring point
-mutations. Absolute error rates are therefore pessimistic, and this paper's claims are
-restricted to the *relative* effect of construction choices, which the feature set cannot bias
-because it is held constant across them.
+**The feature set is gene presence and absence** everywhere except Section 3.11. It cannot
+encode resistance-conferring point mutations. Absolute error rates are therefore pessimistic,
+and this paper's claims are restricted to the *relative* effect of construction choices, which
+the feature set cannot bias because it is held constant across them. Section 3.11 quantifies
+how pessimistic for one case: thirteen QRDR features raise study-aware balanced accuracy in
+*E. coli* ciprofloxacin from 0.6803 to 0.9667, so the
+main grid's absolute figures should be read as a floor set by the representation rather than
+as the achievable level. The same section shows the leakage penalty in that cohort falling
+from 0.1683 to 0.0005 with mechanism features, which is a
+limitation of the generality of the headline effect as much as a confirmation of its cause:
+where resistance is carried by acquired genes rather than point mutations, no such separation
+between mechanism and population structure is available.
 
 **Breakpoints come from a third-party encoding** of CLSI and EUCAST rather than from the
 primary documents, which were not reachable from our environment. Errors in that encoding would

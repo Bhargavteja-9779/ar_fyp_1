@@ -1,0 +1,330 @@
+{
+ "_description": "Association between called QRDR substitutions and the laboratory ciprofloxacin phenotype. A check on the residue calling, independent of any model.",
+ "cohorts": {
+  "Escherichia coli|ciprofloxacin": {
+   "by_gyrA_parC_pattern": {
+    "gyrA=0,parC=0": {
+     "fraction_resistant": 0.0182,
+     "n": 1594
+    },
+    "gyrA=1,parC=0": {
+     "fraction_resistant": 0.1574,
+     "n": 197
+    },
+    "gyrA=1,parC=1": {
+     "fraction_resistant": 0.9474,
+     "n": 19
+    },
+    "gyrA=2,parC=0": {
+     "fraction_resistant": 0.3333,
+     "n": 3
+    },
+    "gyrA=2,parC=1": {
+     "fraction_resistant": 0.998,
+     "n": 502
+    },
+    "gyrA=2,parC=2": {
+     "fraction_resistant": 1.0,
+     "n": 404
+    }
+   },
+   "by_substitution": {
+    "gyrA_D87A": {
+     "fraction_resistant": 1.0,
+     "n": 2
+    },
+    "gyrA_D87G": {
+     "fraction_resistant": 0.0,
+     "n": 2
+    },
+    "gyrA_D87H": {
+     "fraction_resistant": 1.0,
+     "n": 10
+    },
+    "gyrA_D87N": {
+     "fraction_resistant": 0.9932,
+     "n": 886
+    },
+    "gyrA_D87T": {
+     "fraction_resistant": 0.3333,
+     "n": 3
+    },
+    "gyrA_D87Y": {
+     "fraction_resistant": 0.9444,
+     "n": 18
+    },
+    "gyrA_S83A": {
+     "fraction_resistant": 0.0625,
+     "n": 32
+    },
+    "gyrA_S83L": {
+     "fraction_resistant": 0.8785,
+     "n": 1078
+    },
+    "parC_E84G": {
+     "fraction_resistant": 1.0,
+     "n": 37
+    },
+    "parC_E84V": {
+     "fraction_resistant": 1.0,
+     "n": 370
+    },
+    "parC_S80I": {
+     "fraction_resistant": 0.9989,
+     "n": 899
+    },
+    "parC_S80R": {
+     "fraction_resistant": 0.9524,
+     "n": 21
+    }
+   },
+   "by_substitution_count": {
+    "0": {
+     "fraction_resistant": 0.0182,
+     "labels": {
+      "R": 29,
+      "S": 1565
+     },
+     "n": 1594
+    },
+    "1": {
+     "fraction_resistant": 0.1574,
+     "labels": {
+      "R": 31,
+      "S": 166
+     },
+     "n": 197
+    },
+    "2": {
+     "fraction_resistant": 0.8636,
+     "labels": {
+      "R": 19,
+      "S": 3
+     },
+     "n": 22
+    },
+    "3": {
+     "fraction_resistant": 0.998,
+     "labels": {
+      "R": 501,
+      "S": 1
+     },
+     "n": 502
+    },
+    "4": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 404
+     },
+     "n": 404
+    },
+    "uncalled": {
+     "fraction_resistant": 0.0667,
+     "labels": {
+      "R": 1,
+      "S": 14
+     },
+     "n": 15
+    }
+   },
+   "label_distribution": {
+    "R": 985,
+    "S": 1749
+   },
+   "n_genomes": 2734
+  },
+  "Klebsiella pneumoniae|ciprofloxacin": {
+   "by_gyrA_parC_pattern": {
+    "gyrA=0,parC=0": {
+     "fraction_resistant": 0.9038,
+     "n": 343
+    },
+    "gyrA=1,parC=0": {
+     "fraction_resistant": 0.9762,
+     "n": 42
+    },
+    "gyrA=1,parC=1": {
+     "fraction_resistant": 1.0,
+     "n": 856
+    },
+    "gyrA=2,parC=1": {
+     "fraction_resistant": 1.0,
+     "n": 1169
+    }
+   },
+   "by_substitution": {
+    "gyrA_D87A": {
+     "fraction_resistant": 1.0,
+     "n": 198
+    },
+    "gyrA_D87E": {
+     "fraction_resistant": 1.0,
+     "n": 2
+    },
+    "gyrA_D87G": {
+     "fraction_resistant": 1.0,
+     "n": 33
+    },
+    "gyrA_D87N": {
+     "fraction_resistant": 0.9989,
+     "n": 928
+    },
+    "gyrA_D87Y": {
+     "fraction_resistant": 1.0,
+     "n": 19
+    },
+    "gyrA_S83F": {
+     "fraction_resistant": 1.0,
+     "n": 423
+    },
+    "gyrA_S83I": {
+     "fraction_resistant": 1.0,
+     "n": 1570
+    },
+    "gyrA_S83L": {
+     "fraction_resistant": 1.0,
+     "n": 3
+    },
+    "gyrA_S83Y": {
+     "fraction_resistant": 1.0,
+     "n": 68
+    },
+    "parC_E84K": {
+     "fraction_resistant": 1.0,
+     "n": 175
+    },
+    "parC_S80I": {
+     "fraction_resistant": 1.0,
+     "n": 1853
+    },
+    "parC_S80L": {
+     "fraction_resistant": 1.0,
+     "n": 2
+    }
+   },
+   "by_substitution_count": {
+    "0": {
+     "fraction_resistant": 0.9038,
+     "labels": {
+      "R": 310,
+      "S": 33
+     },
+     "n": 343
+    },
+    "1": {
+     "fraction_resistant": 0.9762,
+     "labels": {
+      "R": 41,
+      "S": 1
+     },
+     "n": 42
+    },
+    "2": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 856
+     },
+     "n": 856
+    },
+    "3": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 1169
+     },
+     "n": 1169
+    },
+    "uncalled": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 18
+     },
+     "n": 18
+    }
+   },
+   "label_distribution": {
+    "R": 2394,
+    "S": 34
+   },
+   "n_genomes": 2428
+  },
+  "Salmonella enterica|ciprofloxacin": {
+   "by_gyrA_parC_pattern": {
+    "gyrA=0,parC=0": {
+     "fraction_resistant": 0.0207,
+     "n": 1112
+    },
+    "gyrA=1,parC=0": {
+     "fraction_resistant": 0.2807,
+     "n": 57
+    },
+    "gyrA=2,parC=1": {
+     "fraction_resistant": 1.0,
+     "n": 5
+    }
+   },
+   "by_substitution": {
+    "gyrA_D87G": {
+     "fraction_resistant": 0.3571,
+     "n": 14
+    },
+    "gyrA_D87N": {
+     "fraction_resistant": 0.25,
+     "n": 8
+    },
+    "gyrA_D87Y": {
+     "fraction_resistant": 0.3514,
+     "n": 37
+    },
+    "gyrA_S83F": {
+     "fraction_resistant": 0.8333,
+     "n": 6
+    },
+    "gyrA_S83Y": {
+     "fraction_resistant": 0.5,
+     "n": 2
+    },
+    "parC_S80I": {
+     "fraction_resistant": 1.0,
+     "n": 5
+    }
+   },
+   "by_substitution_count": {
+    "0": {
+     "fraction_resistant": 0.0207,
+     "labels": {
+      "R": 23,
+      "S": 1089
+     },
+     "n": 1112
+    },
+    "1": {
+     "fraction_resistant": 0.2807,
+     "labels": {
+      "R": 16,
+      "S": 41
+     },
+     "n": 57
+    },
+    "3": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 5
+     },
+     "n": 5
+    },
+    "uncalled": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 1
+     },
+     "n": 1
+    }
+   },
+   "label_distribution": {
+    "R": 45,
+    "S": 1130
+   },
+   "n_genomes": 1175
+  }
+ }
+}

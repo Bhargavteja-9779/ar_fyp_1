@@ -570,3 +570,71 @@ source. An earlier CrossRef-based pass is retained in
 `results/benchmark/reference_candidates.json` and is **not** used: roughly half
 its top hits were peer-review reports, preprints or supplementary files rather
 than the articles sought.
+
+
+---
+
+## D-016 — Mutation-aware features, added after the main results
+
+**What was added.** QRDR substitution features for *gyrA* (residues 83, 87) and
+*parC* (80, 84) on the three qualifying ciprofloxacin cohorts, and a
+three-way feature-set comparison (`genes`, `qrdr`, `genes+qrdr`) across the
+four split regimes, four models and five seeds — 720 cells.
+
+**Why, and when.** The pre-registration fixed the feature set as AMR gene
+presence/absence. This was added after Section 3.10 found that the capacity
+result was bounded by the representation and named the question as open. It
+is therefore **post hoc and exploratory**, and Section 3.11 says so.
+
+**What it changed in the paper's claims.** Two things, and both were
+weakenings of earlier statements rather than strengthenings.
+
+1. Section 4.3 asserted that the poor absolute error rates were "partly a
+   property of the feature set". That was a conjecture stated as an aside.
+   It is now measured: very major error under study-aware splitting in
+   *E. coli* ciprofloxacin falls from 0.0993 to
+   0.0375. The section's conclusion is unchanged —
+   0.0375 is still above a device expectation in the
+   low single digits — but the paper no longer asserts the cause without
+   evidence, and the abstract now qualifies the 0.24–0.46 range as applying
+   to gene features.
+2. The limitation "absolute error rates are therefore pessimistic" was
+   unquantified. It is now quantified for one case, and the main grid's
+   absolute figures are described as a floor set by the representation.
+
+**What it confirmed.** The leakage penalty in that cohort falls from
+0.1683 with gene features to 0.0005 with mechanism
+features — the behaviour of the untrained catalogue control in Section 3.6.
+This supports the paper's explanation of its own headline effect. It is
+reported as support, not as proof: it is one cohort.
+
+**How the residues are called, and the failure mode avoided.** Positions are
+located by anchoring on the conserved motif `HPHGD` rather than by absolute
+index, so an allele with an indel or a different start codon does not produce
+a wrong residue silently. A sequence without exactly one anchor, or a genome
+whose duplicate annotations disagree, is recorded uncallable. 5 sequences were
+uncallable and 9 genomes disagreed, out of 6,337.
+
+**A bug worth recording, because it is this project's own subject matter.**
+The first version queried the archive by gene symbol. Most genomes in these
+cohorts are RAST-annotated and carry no gene symbol, only a product string,
+so the query returned nothing for them — and returned it as an empty result
+set with no error, which is indistinguishable from "this archive has no
+gyrA". It wrote 6,337 records of absence before the hit rate (211 of 2,460)
+made it obvious. The fetcher now matches on the product with a wildcard,
+reaching 6,329 of 6,337, and raises rather than proceeds if a first batch
+returns nothing at all. Paper 2 is about exactly this failure mode and it
+still caught this project out.
+
+**What the feature set does not cover**, and therefore what the result does
+not bound: *gyrB* and *parE*, efflux-mediated and plasmid-mediated quinolone
+resistance.
+
+**Cohorts that could not carry the comparison, stated before the result.**
+*K. pneumoniae* ciprofloxacin is 98.6%
+resistant and *S. enterica* ciprofloxacin 3.8%.
+At that imbalance balanced accuracy sits near chance and very major error is
+driven to zero by a model that calls everything resistant. Only *E. coli* is
+reported as informative; the pooled figures across all three
+(+0.1373 under study-aware splitting) are reported too,
+with that caveat attached.
