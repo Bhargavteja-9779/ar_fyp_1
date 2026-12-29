@@ -417,11 +417,20 @@ test, and looking harder found that the premise was wrong.
 species–antibiotic pair on the measured values (`scripts/method_field_adjudication.py`,
 `results/method_field_adjudication.json`):
 
+Of the 28,960 disputed records, 28,561 fall in pairs large enough to adjudicate (at least 100
+disputed and 100 reference records); the other 399 are left unclassified. Shares are of 28,561:
+
 | Verdict | Records | Share |
 | --- | --- | --- |
-| Zone diameters in mm — the **unit** field is wrong | 21,577 | 74.5% |
-| Genuine MICs in mg/L — the **method** field is wrong | 6,502 | 22.5% |
+| Zone diameters in mm — the **unit** field is wrong | 21,577 | 75.5% |
+| Genuine MICs in mg/L — the **method** field is wrong | 6,502 | 22.8% |
 | Ambiguous, consistent with a mixture | 482 | 1.7% |
+| Not adjudicated — pair too small | 399 | — |
+
+**Correction.** These shares were first recorded as 74.5% / 22.5% / 1.7%, computed against the
+full 28,960-record block without saying so. They summed to 98.7% and so implied a partition
+that excluded 399 records silently. Caught by `scripts/verify_manuscript_numbers.py`, which
+could not trace "74.5" to any generated file.
 
 The decisive discriminator is physical, not statistical: **a disc-diffusion zone is measured
 from the edge of a 6 mm disc, so a zone diameter cannot be below 6.** Across the zone-verdict

@@ -1,0 +1,2422 @@
+{
+ "_description": "Within-cohort paired effects of labelling convention, cohort admission and Intermediate handling, plus the subset and cell census. Every manuscript number on these axes comes from here.",
+ "census": {
+  "retrieved_subset": {
+   "n_records": 367346,
+   "n_unique_genomes": 66589
+  },
+  "cells": {
+   "total_records": 14212,
+   "unrunnable_no_valid_folds": 357,
+   "ran_but_no_metrics_empty_vocabulary": 544,
+   "usable": 13311,
+   "_note": "`usable` is the denominator for any claim about how many cells support a finding."
+  }
+ },
+ "axes": {
+  "label_convention": {
+   "levels": [
+    "deposited",
+    "record_own_standard",
+    "uniform_clsi",
+    "uniform_eucast"
+   ],
+   "n_table_rows": 565,
+   "by_metric": {
+    "balanced_accuracy": {
+     "majority": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.298418,
+       "record_own_standard": 0.2878,
+       "uniform_clsi": 0.2878,
+       "uniform_eucast": 0.4581
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.1703,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.010618,
+       "wilcoxon": {
+        "statistic": 4.0,
+        "p_value": 0.4375,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.010618,
+       "wilcoxon": {
+        "statistic": 4.0,
+        "p_value": 0.4375,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.159682,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.0009765625,
+        "n_pairs": 11
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.417809,
+       "record_own_standard": 0.415918,
+       "uniform_clsi": 0.415918,
+       "uniform_eucast": 0.615455
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.199536,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.001891,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.015625,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.001891,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.015625,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.197645,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.0009765625,
+        "n_pairs": 11
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.465682,
+       "record_own_standard": 0.459455,
+       "uniform_clsi": 0.459418,
+       "uniform_eucast": 0.681418
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.222,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.006227,
+       "wilcoxon": {
+        "statistic": 11.0,
+        "p_value": 0.3828125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.006264,
+       "wilcoxon": {
+        "statistic": 9.0,
+        "p_value": 0.46875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.215736,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.0009765625,
+        "n_pairs": 11
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.491818,
+       "record_own_standard": 0.467864,
+       "uniform_clsi": 0.467864,
+       "uniform_eucast": 0.681045
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.213182,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.023955,
+       "wilcoxon": {
+        "statistic": 3.0,
+        "p_value": 0.078125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.023955,
+       "wilcoxon": {
+        "statistic": 3.0,
+        "p_value": 0.078125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.189227,
+       "wilcoxon": {
+        "statistic": 1.0,
+        "p_value": 0.001953125,
+        "n_pairs": 11
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.460218,
+       "record_own_standard": 0.459836,
+       "uniform_clsi": 0.459836,
+       "uniform_eucast": 0.661018
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.201182,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.000382,
+       "wilcoxon": {
+        "statistic": 12.0,
+        "p_value": 0.8125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.000382,
+       "wilcoxon": {
+        "statistic": 12.0,
+        "p_value": 0.8125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.2008,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.0009765625,
+        "n_pairs": 11
+       }
+      }
+     }
+    },
+    "very_major_error": {
+     "majority": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.717173,
+       "record_own_standard": 0.633909,
+       "uniform_clsi": 0.633909,
+       "uniform_eucast": 0.575427
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.141745,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.083264,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.25,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.083264,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.25,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": 0.141745,
+       "wilcoxon": {
+        "statistic": 6.0,
+        "p_value": 0.40625,
+        "n_pairs": 11
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.720318,
+       "record_own_standard": 0.722936,
+       "uniform_clsi": 0.722936,
+       "uniform_eucast": 0.737427
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.017109,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": -0.002618,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.03125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": -0.002618,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.03125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.017109,
+       "wilcoxon": {
+        "statistic": 18.0,
+        "p_value": 0.6484375,
+        "n_pairs": 11
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.420273,
+       "record_own_standard": 0.423591,
+       "uniform_clsi": 0.423591,
+       "uniform_eucast": 0.441882
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.021609,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": -0.003318,
+       "wilcoxon": {
+        "statistic": 11.0,
+        "p_value": 0.6875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": -0.003318,
+       "wilcoxon": {
+        "statistic": 11.0,
+        "p_value": 0.6875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.021609,
+       "wilcoxon": {
+        "statistic": 28.0,
+        "p_value": 0.7001953125,
+        "n_pairs": 11
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.365573,
+       "record_own_standard": 0.352609,
+       "uniform_clsi": 0.352609,
+       "uniform_eucast": 0.414773
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.062164,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.012964,
+       "wilcoxon": {
+        "statistic": 9.0,
+        "p_value": 0.46875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.012964,
+       "wilcoxon": {
+        "statistic": 9.0,
+        "p_value": 0.46875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.0492,
+       "wilcoxon": {
+        "statistic": 21.0,
+        "p_value": 0.3203125,
+        "n_pairs": 11
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.355591,
+       "record_own_standard": 0.333755,
+       "uniform_clsi": 0.333755,
+       "uniform_eucast": 0.474536
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.140782,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.021836,
+       "wilcoxon": {
+        "statistic": 3.0,
+        "p_value": 0.15625,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.021836,
+       "wilcoxon": {
+        "statistic": 3.0,
+        "p_value": 0.15625,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.118945,
+       "wilcoxon": {
+        "statistic": 19.0,
+        "p_value": 0.240234375,
+        "n_pairs": 11
+       }
+      }
+     }
+    },
+    "major_error": {
+     "majority": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.244809,
+       "record_own_standard": 0.249482,
+       "uniform_clsi": 0.249482,
+       "uniform_eucast": 0.508364
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.263555,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": -0.004673,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.5,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": -0.004673,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.5,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.263555,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.03125,
+        "n_pairs": 11
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.026291,
+       "record_own_standard": 0.0293,
+       "uniform_clsi": 0.0293,
+       "uniform_eucast": 0.031673
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.005382,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": -0.003009,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": -0.003009,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.005382,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.015625,
+        "n_pairs": 11
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.063518,
+       "record_own_standard": 0.060709,
+       "uniform_clsi": 0.060727,
+       "uniform_eucast": 0.195309
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.1346,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": 0.002809,
+       "wilcoxon": {
+        "statistic": 12.0,
+        "p_value": 0.4609375,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": 0.002791,
+       "wilcoxon": {
+        "statistic": 10.0,
+        "p_value": 0.578125,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.131791,
+       "wilcoxon": {
+        "statistic": 16.0,
+        "p_value": 0.1474609375,
+        "n_pairs": 11
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.080036,
+       "record_own_standard": 0.119291,
+       "uniform_clsi": 0.119291,
+       "uniform_eucast": 0.223136
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.1431,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": -0.039255,
+       "wilcoxon": {
+        "statistic": 12.0,
+        "p_value": 0.796875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": -0.039255,
+       "wilcoxon": {
+        "statistic": 12.0,
+        "p_value": 0.796875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.1431,
+       "wilcoxon": {
+        "statistic": 22.0,
+        "p_value": 0.365234375,
+        "n_pairs": 11
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 11,
+      "mean": {
+       "deposited": 0.057418,
+       "record_own_standard": 0.099718,
+       "uniform_clsi": 0.099718,
+       "uniform_eucast": 0.203418
+      },
+      "n_classes_per_level": {
+       "deposited": [
+        "3"
+       ],
+       "record_own_standard": [
+        "3"
+       ],
+       "uniform_clsi": [
+        "3"
+       ],
+       "uniform_eucast": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.146,
+      "deposited_vs_record_own_standard": {
+       "mean_difference": -0.0423,
+       "wilcoxon": {
+        "statistic": 4.0,
+        "p_value": 0.875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_clsi": {
+       "mean_difference": -0.0423,
+       "wilcoxon": {
+        "statistic": 4.0,
+        "p_value": 0.875,
+        "n_pairs": 11
+       }
+      },
+      "deposited_vs_uniform_eucast": {
+       "mean_difference": -0.146,
+       "wilcoxon": {
+        "statistic": 15.0,
+        "p_value": 0.1181640625,
+        "n_pairs": 11
+       }
+      }
+     }
+    }
+   }
+  },
+  "admission": {
+   "levels": [
+    "all_lab",
+    "has_mic",
+    "names_standard",
+    "qc_pass",
+    "single_standard"
+   ],
+   "n_table_rows": 2170,
+   "by_metric": {
+    "balanced_accuracy": {
+     "majority": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.487088,
+       "has_mic": 0.487088,
+       "names_standard": 0.490392,
+       "qc_pass": 0.486727,
+       "single_standard": 0.490392
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.003665,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": -0.003304,
+       "wilcoxon": {
+        "statistic": 27.0,
+        "p_value": 0.5937116848746409,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": 0.000361,
+       "wilcoxon": {
+        "statistic": 15.5,
+        "p_value": 0.40652926629258523,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": -0.003304,
+       "wilcoxon": {
+        "statistic": 27.0,
+        "p_value": 0.5937116848746409,
+        "n_pairs": 83
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.617047,
+       "has_mic": 0.617047,
+       "names_standard": 0.599889,
+       "qc_pass": 0.615416,
+       "single_standard": 0.599889
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.017158,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.017158,
+       "wilcoxon": {
+        "statistic": 527.0,
+        "p_value": 0.017304994474865835,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": 0.001631,
+       "wilcoxon": {
+        "statistic": 1076.5,
+        "p_value": 0.5552144766419336,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.017158,
+       "wilcoxon": {
+        "statistic": 527.0,
+        "p_value": 0.017304994474865835,
+        "n_pairs": 83
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.717067,
+       "has_mic": 0.716963,
+       "names_standard": 0.73411,
+       "qc_pass": 0.719478,
+       "single_standard": 0.73396
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.017147,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.000105,
+       "wilcoxon": {
+        "statistic": 233.5,
+        "p_value": 0.18147649664146104,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": -0.017042,
+       "wilcoxon": {
+        "statistic": 881.5,
+        "p_value": 0.07488296614620363,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": -0.002411,
+       "wilcoxon": {
+        "statistic": 1047.5,
+        "p_value": 0.09575192638867,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": -0.016893,
+       "wilcoxon": {
+        "statistic": 864.0,
+        "p_value": 0.08582501067585903,
+        "n_pairs": 83
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.711346,
+       "has_mic": 0.711346,
+       "names_standard": 0.728334,
+       "qc_pass": 0.712945,
+       "single_standard": 0.728334
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.016988,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": -0.016988,
+       "wilcoxon": {
+        "statistic": 599.0,
+        "p_value": 0.03087061518083913,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": -0.001599,
+       "wilcoxon": {
+        "statistic": 881.0,
+        "p_value": 0.022911716679080117,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": -0.016988,
+       "wilcoxon": {
+        "statistic": 599.0,
+        "p_value": 0.03087061518083913,
+        "n_pairs": 83
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.706045,
+       "has_mic": 0.706045,
+       "names_standard": 0.715257,
+       "qc_pass": 0.710483,
+       "single_standard": 0.715257
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.009212,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": -0.009212,
+       "wilcoxon": {
+        "statistic": 696.0,
+        "p_value": 0.10692037065793744,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": -0.004439,
+       "wilcoxon": {
+        "statistic": 1013.5,
+        "p_value": 0.02977588019737321,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": -0.009212,
+       "wilcoxon": {
+        "statistic": 696.0,
+        "p_value": 0.10692037065793744,
+        "n_pairs": 83
+       }
+      }
+     }
+    },
+    "very_major_error": {
+     "majority": {
+      "n_cohorts": 82,
+      "mean": {
+       "all_lab": 0.706816,
+       "has_mic": 0.706816,
+       "names_standard": 0.708062,
+       "qc_pass": 0.699885,
+       "single_standard": 0.708062
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.008177,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": -0.001246,
+       "wilcoxon": {
+        "statistic": 27.0,
+        "p_value": 0.9593536340401635,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": 0.00693,
+       "wilcoxon": {
+        "statistic": 7.0,
+        "p_value": 0.12348527214454898,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": -0.001246,
+       "wilcoxon": {
+        "statistic": 27.0,
+        "p_value": 0.9593536340401635,
+        "n_pairs": 82
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 82,
+      "mean": {
+       "all_lab": 0.452513,
+       "has_mic": 0.452513,
+       "names_standard": 0.430729,
+       "qc_pass": 0.450713,
+       "single_standard": 0.430729
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.021784,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.021784,
+       "wilcoxon": {
+        "statistic": 585.0,
+        "p_value": 0.12103440101005468,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": 0.0018,
+       "wilcoxon": {
+        "statistic": 348.0,
+        "p_value": 0.0004052640386386616,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.021784,
+       "wilcoxon": {
+        "statistic": 585.0,
+        "p_value": 0.12103440101005468,
+        "n_pairs": 82
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 82,
+      "mean": {
+       "all_lab": 0.339951,
+       "has_mic": 0.33982,
+       "names_standard": 0.324356,
+       "qc_pass": 0.341515,
+       "single_standard": 0.324574
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.017159,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.000132,
+       "wilcoxon": {
+        "statistic": 198.5,
+        "p_value": 0.4841996045682797,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.015595,
+       "wilcoxon": {
+        "statistic": 1041.0,
+        "p_value": 0.6803149847685546,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": -0.001563,
+       "wilcoxon": {
+        "statistic": 1045.5,
+        "p_value": 0.435920234146535,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.015377,
+       "wilcoxon": {
+        "statistic": 1053.0,
+        "p_value": 0.73734148776334,
+        "n_pairs": 82
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 82,
+      "mean": {
+       "all_lab": 0.339433,
+       "has_mic": 0.339433,
+       "names_standard": 0.324815,
+       "qc_pass": 0.340135,
+       "single_standard": 0.324815
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.015321,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.014618,
+       "wilcoxon": {
+        "statistic": 712.5,
+        "p_value": 0.4855296533535841,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": -0.000702,
+       "wilcoxon": {
+        "statistic": 1055.0,
+        "p_value": 0.5997737339521869,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.014618,
+       "wilcoxon": {
+        "statistic": 712.5,
+        "p_value": 0.4855296533535841,
+        "n_pairs": 82
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 82,
+      "mean": {
+       "all_lab": 0.359067,
+       "has_mic": 0.359067,
+       "names_standard": 0.356256,
+       "qc_pass": 0.358678,
+       "single_standard": 0.356256
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.002811,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.002811,
+       "wilcoxon": {
+        "statistic": 806.5,
+        "p_value": 0.5535036211084369,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": 0.000389,
+       "wilcoxon": {
+        "statistic": 1009.0,
+        "p_value": 0.17178322816747726,
+        "n_pairs": 82
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.002811,
+       "wilcoxon": {
+        "statistic": 806.5,
+        "p_value": 0.5535036211084369,
+        "n_pairs": 82
+       }
+      }
+     }
+    },
+    "major_error": {
+     "majority": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.322495,
+       "has_mic": 0.322495,
+       "names_standard": 0.319686,
+       "qc_pass": 0.330059,
+       "single_standard": 0.319686
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.010373,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.00281,
+       "wilcoxon": {
+        "statistic": 33.0,
+        "p_value": 1.0,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": -0.007564,
+       "wilcoxon": {
+        "statistic": 10.0,
+        "p_value": 0.1386406338132186,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.00281,
+       "wilcoxon": {
+        "statistic": 33.0,
+        "p_value": 1.0,
+        "n_pairs": 83
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.315095,
+       "has_mic": 0.315095,
+       "names_standard": 0.374667,
+       "qc_pass": 0.32016,
+       "single_standard": 0.374667
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.059572,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": -0.059572,
+       "wilcoxon": {
+        "statistic": 440.0,
+        "p_value": 0.036528499374614824,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": -0.005065,
+       "wilcoxon": {
+        "statistic": 691.0,
+        "p_value": 0.005126291086725532,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": -0.059572,
+       "wilcoxon": {
+        "statistic": 440.0,
+        "p_value": 0.036528499374614824,
+        "n_pairs": 83
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.227493,
+       "has_mic": 0.227823,
+       "names_standard": 0.211313,
+       "qc_pass": 0.221136,
+       "single_standard": 0.211406
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.01651,
+      "all_lab_vs_has_mic": {
+       "mean_difference": -0.00033,
+       "wilcoxon": {
+        "statistic": 61.5,
+        "p_value": 0.011414925467412925,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.01618,
+       "wilcoxon": {
+        "statistic": 803.5,
+        "p_value": 0.11373905810621562,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": 0.006357,
+       "wilcoxon": {
+        "statistic": 808.5,
+        "p_value": 0.03896400943223289,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.016087,
+       "wilcoxon": {
+        "statistic": 756.5,
+        "p_value": 0.12296420719770251,
+        "n_pairs": 83
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.239064,
+       "has_mic": 0.239064,
+       "names_standard": 0.222434,
+       "qc_pass": 0.235564,
+       "single_standard": 0.222434
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.01663,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.01663,
+       "wilcoxon": {
+        "statistic": 642.0,
+        "p_value": 0.06662664316572264,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": 0.0035,
+       "wilcoxon": {
+        "statistic": 605.0,
+        "p_value": 0.005797492228105921,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.01663,
+       "wilcoxon": {
+        "statistic": 642.0,
+        "p_value": 0.06662664316572264,
+        "n_pairs": 83
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 83,
+      "mean": {
+       "all_lab": 0.230294,
+       "has_mic": 0.230294,
+       "names_standard": 0.217522,
+       "qc_pass": 0.222234,
+       "single_standard": 0.217522
+      },
+      "n_classes_per_level": {
+       "all_lab": [
+        "2"
+       ],
+       "has_mic": [
+        "2"
+       ],
+       "names_standard": [
+        "2"
+       ],
+       "qc_pass": [
+        "2"
+       ],
+       "single_standard": [
+        "2"
+       ]
+      },
+      "comparable_across_levels": true,
+      "range_across_levels": 0.012772,
+      "all_lab_vs_has_mic": {
+       "mean_difference": 0.0,
+       "wilcoxon": null
+      },
+      "all_lab_vs_names_standard": {
+       "mean_difference": 0.012772,
+       "wilcoxon": {
+        "statistic": 710.0,
+        "p_value": 0.259949019580513,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_qc_pass": {
+       "mean_difference": 0.00806,
+       "wilcoxon": {
+        "statistic": 941.5,
+        "p_value": 0.1571985012220737,
+        "n_pairs": 83
+       }
+      },
+      "all_lab_vs_single_standard": {
+       "mean_difference": 0.012772,
+       "wilcoxon": {
+        "statistic": 710.0,
+        "p_value": 0.259949019580513,
+        "n_pairs": 83
+       }
+      }
+     }
+    }
+   }
+  },
+  "intermediate": {
+   "levels": [
+    "exclude",
+    "merge_to_r",
+    "merge_to_s",
+    "three_class"
+   ],
+   "n_table_rows": 1620,
+   "by_metric": {
+    "balanced_accuracy": {
+     "majority": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.4809,
+       "merge_to_r": 0.476528,
+       "merge_to_s": 0.491556,
+       "three_class": 0.329102
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.162454,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.004372,
+       "wilcoxon": {
+        "statistic": 43.0,
+        "p_value": 0.8613042569883052,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": -0.010656,
+       "wilcoxon": {
+        "statistic": 2.0,
+        "p_value": 0.015155973880974605,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.151798,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 1.470233027246424e-10,
+        "n_pairs": 54
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.620098,
+       "merge_to_r": 0.595506,
+       "merge_to_s": 0.619241,
+       "three_class": 0.429719
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.19038,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.024593,
+       "wilcoxon": {
+        "statistic": 163.0,
+        "p_value": 3.694381822241792e-05,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": 0.000857,
+       "wilcoxon": {
+        "statistic": 382.0,
+        "p_value": 0.12592331200006016,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.19038,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 1.0981301731918763e-09,
+        "n_pairs": 54
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.692107,
+       "merge_to_r": 0.659841,
+       "merge_to_s": 0.673907,
+       "three_class": 0.496167
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.195941,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.032267,
+       "wilcoxon": {
+        "statistic": 348.0,
+        "p_value": 0.005196008123997716,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": 0.0182,
+       "wilcoxon": {
+        "statistic": 170.0,
+        "p_value": 3.815820754479529e-06,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.195941,
+       "wilcoxon": {
+        "statistic": 6.0,
+        "p_value": 3.3632316425873054e-10,
+        "n_pairs": 54
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.695563,
+       "merge_to_r": 0.664652,
+       "merge_to_s": 0.682219,
+       "three_class": 0.502956
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.192607,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.030911,
+       "wilcoxon": {
+        "statistic": 249.5,
+        "p_value": 0.0014761532282259392,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": 0.013344,
+       "wilcoxon": {
+        "statistic": 92.0,
+        "p_value": 9.575067374393555e-07,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.192607,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 7.550097219539461e-10,
+        "n_pairs": 54
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.68563,
+       "merge_to_r": 0.660726,
+       "merge_to_s": 0.674811,
+       "three_class": 0.495717
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.189913,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.024904,
+       "wilcoxon": {
+        "statistic": 306.0,
+        "p_value": 0.010406554986848508,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": 0.010819,
+       "wilcoxon": {
+        "statistic": 124.5,
+        "p_value": 9.159744296942645e-06,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.189913,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 1.1090503847150325e-09,
+        "n_pairs": 54
+       }
+      }
+     }
+    },
+    "very_major_error": {
+     "majority": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.748161,
+       "merge_to_r": 0.633381,
+       "merge_to_s": 0.821054,
+       "three_class": 0.717983
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.187672,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.11478,
+       "wilcoxon": {
+        "statistic": 2.0,
+        "p_value": 0.0009847668593688057,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": -0.072893,
+       "wilcoxon": {
+        "statistic": 3.0,
+        "p_value": 0.012458141993823996,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.030178,
+       "wilcoxon": {
+        "statistic": 8.0,
+        "p_value": 0.08583095844428565,
+        "n_pairs": 54
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.506498,
+       "merge_to_r": 0.555681,
+       "merge_to_s": 0.506476,
+       "three_class": 0.508615
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.049206,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": -0.049183,
+       "wilcoxon": {
+        "statistic": 196.0,
+        "p_value": 3.4050383419833915e-05,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": 2.2e-05,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.31731050786291415,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": -0.002117,
+       "wilcoxon": {
+        "statistic": 37.0,
+        "p_value": 0.8748509291024451,
+        "n_pairs": 54
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.386143,
+       "merge_to_r": 0.369783,
+       "merge_to_s": 0.423767,
+       "three_class": 0.355609
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.068157,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.016359,
+       "wilcoxon": {
+        "statistic": 513.0,
+        "p_value": 0.4417473218887895,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": -0.037624,
+       "wilcoxon": {
+        "statistic": 32.5,
+        "p_value": 1.8609270489046014e-08,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.030533,
+       "wilcoxon": {
+        "statistic": 250.5,
+        "p_value": 0.00011037393543219809,
+        "n_pairs": 54
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.377804,
+       "merge_to_r": 0.3689,
+       "merge_to_s": 0.404591,
+       "three_class": 0.347722
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.056869,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.008904,
+       "wilcoxon": {
+        "statistic": 478.0,
+        "p_value": 0.6556996118344848,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": -0.026787,
+       "wilcoxon": {
+        "statistic": 55.0,
+        "p_value": 2.8225139911308564e-07,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.030081,
+       "wilcoxon": {
+        "statistic": 331.0,
+        "p_value": 0.05562729040468701,
+        "n_pairs": 54
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.400185,
+       "merge_to_r": 0.37337,
+       "merge_to_s": 0.420631,
+       "three_class": 0.347487
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.073144,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 0.026815,
+       "wilcoxon": {
+        "statistic": 514.0,
+        "p_value": 0.7721799853667733,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": -0.020446,
+       "wilcoxon": {
+        "statistic": 140.0,
+        "p_value": 2.0331357907619878e-05,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.052698,
+       "wilcoxon": {
+        "statistic": 168.0,
+        "p_value": 7.980020699300264e-05,
+        "n_pairs": 54
+       }
+      }
+     }
+    },
+    "major_error": {
+     "majority": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.290035,
+       "merge_to_r": 0.413563,
+       "merge_to_s": 0.195835,
+       "three_class": 0.28937
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.217728,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": -0.123528,
+       "wilcoxon": {
+        "statistic": 1.0,
+        "p_value": 0.0018654246143055666,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": 0.0942,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.0033300139117459797,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.000665,
+       "wilcoxon": {
+        "statistic": 10.0,
+        "p_value": 0.916511907863894,
+        "n_pairs": 54
+       }
+      }
+     },
+     "catalogue": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.253306,
+       "merge_to_r": 0.253289,
+       "merge_to_s": 0.255052,
+       "three_class": 0.257389
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.0041,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": 1.7e-05,
+       "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.31731050786291415,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": -0.001746,
+       "wilcoxon": {
+        "statistic": 382.0,
+        "p_value": 0.12600480106989656,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": -0.004083,
+       "wilcoxon": {
+        "statistic": 3.0,
+        "p_value": 0.06063244747062036,
+        "n_pairs": 54
+       }
+      }
+     },
+     "logreg_elasticnet": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.229637,
+       "merge_to_r": 0.310528,
+       "merge_to_s": 0.228428,
+       "three_class": 0.217472
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.093056,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": -0.080891,
+       "wilcoxon": {
+        "statistic": 91.0,
+        "p_value": 5.574727629746645e-07,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": 0.001209,
+       "wilcoxon": {
+        "statistic": 544.0,
+        "p_value": 0.4956169527717599,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.012165,
+       "wilcoxon": {
+        "statistic": 329.0,
+        "p_value": 0.007896110669088605,
+        "n_pairs": 54
+       }
+      }
+     },
+     "random_forest": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.231061,
+       "merge_to_r": 0.301804,
+       "merge_to_s": 0.23097,
+       "three_class": 0.228511
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.073293,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": -0.070743,
+       "wilcoxon": {
+        "statistic": 93.0,
+        "p_value": 1.6545334539950821e-06,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": 9.1e-05,
+       "wilcoxon": {
+        "statistic": 317.0,
+        "p_value": 0.023625080235944847,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.00255,
+       "wilcoxon": {
+        "statistic": 218.0,
+        "p_value": 0.0020757889958039322,
+        "n_pairs": 54
+       }
+      }
+     },
+     "lightgbm": {
+      "n_cohorts": 54,
+      "mean": {
+       "exclude": 0.228569,
+       "merge_to_r": 0.305174,
+       "merge_to_s": 0.229739,
+       "three_class": 0.22512
+      },
+      "n_classes_per_level": {
+       "exclude": [
+        "2"
+       ],
+       "merge_to_r": [
+        "2"
+       ],
+       "merge_to_s": [
+        "2"
+       ],
+       "three_class": [
+        "2",
+        "3"
+       ]
+      },
+      "comparable_across_levels": false,
+      "range_across_levels": 0.080054,
+      "exclude_vs_merge_to_r": {
+       "mean_difference": -0.076606,
+       "wilcoxon": {
+        "statistic": 45.0,
+        "p_value": 1.5075795910760332e-07,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_merge_to_s": {
+       "mean_difference": -0.00117,
+       "wilcoxon": {
+        "statistic": 281.0,
+        "p_value": 0.00759629218612394,
+        "n_pairs": 54
+       }
+      },
+      "exclude_vs_three_class": {
+       "mean_difference": 0.003448,
+       "wilcoxon": {
+        "statistic": 189.0,
+        "p_value": 0.0050307681236490985,
+        "n_pairs": 54
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

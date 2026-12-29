@@ -76,9 +76,10 @@ resistant.
 That account is incomplete, and testing it showed why. Scored against breakpoints, the disputed
 records call 3.62% of depositor-susceptible isolates resistant, *fewer* than the 7.79% seen in
 genuine-MIC controls. Adjudicating each species–antibiotic pair on its values rather than on
-either field partitions the block in both directions: 21,577 records (74.5%) are zone diameters
-whose unit field is wrong, 6,502 (22.5%) are genuine MICs whose method field is wrong, and 482
-(1.7%) are an inseparable mixture. The discriminator is physical rather than statistical — a
+either field partitions the block in both directions. Of the 28,960 disputed records, 28,561
+fall in pairs large enough to adjudicate; of those, 21,577 (75.5%) are zone diameters whose
+unit field is wrong, 6,502 (22.8%) are genuine MICs whose method field is wrong, and 482 (1.7%)
+are an inseparable mixture. The discriminator is physical rather than statistical — a
 zone cannot be below 6 mm, and zone-verdict pairs have 0.0–0.1% of values below 6 against
 72.1–99.5% for MIC-verdict pairs. A Kolmogorov–Smirnov test classified nothing, rejecting the
 null for every pair including one whose medians agree to three decimal places.
@@ -398,11 +399,17 @@ examine the premise, and the premise was wrong.
 **The block is not one phenomenon.** Adjudicating each species–antibiotic pair on the measured
 values rather than on either metadata field (Section 2.6) partitions it cleanly:
 
+Of the 28,960 disputed records, **28,561 fall in species–antibiotic pairs holding at least 100
+disputed and 100 reference records**, which is the minimum for a distributional comparison to
+mean anything. The remaining 399 sit in pairs too small to adjudicate and are left unclassified
+rather than assigned. Shares below are of the 28,561 adjudicated:
+
 | Verdict | Records | Share | Which field is wrong |
 | --- | --- | --- | --- |
-| Zone diameters in millimetres | 21,577 | 74.5% | `measurement_unit` |
-| Genuine MICs in mg/L | 6,502 | 22.5% | `laboratory_typing_method` |
+| Zone diameters in millimetres | 21,577 | 75.5% | `measurement_unit` |
+| Genuine MICs in mg/L | 6,502 | 22.8% | `laboratory_typing_method` |
 | Ambiguous — consistent with a mixture | 482 | 1.7% | indeterminable per record |
+| *Not adjudicated — pair too small* | *399* | *—* | *unknown* |
 
 The decisive discriminator is physical rather than statistical. **A disc-diffusion zone is
 measured from the edge of a 6 mm disc, so a zone diameter cannot be smaller than 6.** An MIC
@@ -445,9 +452,9 @@ error it makes discards usable data, and none admits an inverted label. For a ta
 major error carries clinical weight that is the right direction in which to be wrong, but it
 should be adopted knowingly and not mistaken for a resolution of the contradiction.
 
-**Neither field can be preferred.** That is the finding. `measurement_unit` is wrong for 74.5%
-of the disputed records and `laboratory_typing_method` is wrong for 22.5% of them, in the same
-archive, in the same column pair. No rule that resolves the disagreement by trusting one field
+**Neither field can be preferred.** That is the finding. `measurement_unit` is wrong for 75.5%
+of the adjudicated disputed records and `laboratory_typing_method` is wrong for 22.8% of them,
+in the same archive, in the same column pair. No rule that resolves the disagreement by trusting one field
 can be right about both groups. The values have to adjudicate.
 
 ### 3.5 Consequences for derivability
