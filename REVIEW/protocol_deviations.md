@@ -466,3 +466,40 @@ is carried into the Phase L risk report.
 **Neither field in this archive is authoritative.** That is the finding, and it is stronger
 than the one D-009 recorded. A pipeline cannot resolve the disagreement by preferring a field;
 it has to look at the values.
+
+## D-013 — Selective prediction (rule-out triage) added after the fact
+
+**What changed.** A selective-prediction analysis was added that the
+pre-registration does not contain: instead of requiring a model to call every
+isolate, report Susceptible only when the estimated probability of resistance
+is at or below a threshold and send every other isolate for full phenotypic
+testing. Coverage and error are reported at accepted error rates.
+
+**Why.** The pre-registered analysis establishes that no model here is usable,
+because very major error runs 0.24-0.46 when every isolate must be called. That
+is a true finding and it is retained unchanged. It is also not the question a
+diagnostic laboratory asks, which is whether some part of the caseload can be
+cleared early. The pre-registration did not anticipate the question; adding it
+is a genuine extension, not a reinterpretation of a result that disappointed.
+
+**Status: exploratory, and labelled as such in the manuscript.** It is not
+presented as a confirmatory test and no pre-registered hypothesis is restated
+in its terms.
+
+**Guard against the obvious abuse.** Choosing the release threshold on the same
+isolates used to report coverage would inflate coverage exactly as evaluating a
+model on its training data does. Every reported operating point therefore
+chooses the threshold on a calibration half and measures coverage and error on
+a held-out half, averaged over 20 random halvings. The naive in-sample figure is
+computed as well and stored beside each held-out figure, so the size of the
+optimism is visible in the released results rather than hidden.
+
+**Two error rates, not one.** The operational quantity is P(truly resistant |
+reported susceptible), the error among released results. The regulatory
+quantity is P(reported susceptible | truly resistant), the conventional very
+major error. They are different numbers and both are reported; the thresholds
+are selected against the first.
+
+**Scope.** 15 qualifying species-antibiotic pairs, the four split regimes, three
+trained models, five seeds, at admission `all_lab`, convention `uniform_clsi`,
+Intermediate `exclude` -- the same configuration as the paper's admission axis.

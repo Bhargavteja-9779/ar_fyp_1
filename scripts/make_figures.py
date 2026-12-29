@@ -597,12 +597,166 @@ def fig_adjudication(prov: dict):
     return fig
 
 
+def fig_selective(prov: dict):
+    """What a laboratory could actually automate, and what leakage hides.
+
+    Panel A pairs each cohort-model: the share of isolates a rule-out model
+    could release early under a random split against the share under
+    study-aware splitting, at a 3% error among released results. Panel B shows
+    the same quantity across all four regimes at three accepted error rates.
+
+    Both panels are restricted to cohort-models evaluated under EVERY regime
+    drawn. Marginal means over different cohort sets would confound a change
+    of regime with a change of population -- the error this paper documents in
+    Section 3.8, and one worth not repeating in its own figure.
+
+    The regimes are ordered by how much leakage they remove, so panel B uses
+    one hue in graded lightness rather than four categorical colours: the
+    encoding then carries the ordering, and there is no colour-vision risk to
+    validate away.
+    """
+    path = "results/selective_prediction.json"
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        sel = json.load(fh)
+
+    REG = ["random", "lineage", "study", "temporal"]
+    LAB = {"random": "Random", "lineage": "Lineage-aware",
+           "study": "Study-aware", "temporal": "Temporal"}
+    #: One hue, light to dark, following increasing strictness.
+    RAMP = ["#a8cdf0", "#6ba7e0", "#2f7bc4", "#0b4a80"]
+
+    def coverage(target):
+        out = defaultdict(dict)
+        for r in sel.get("per_cohort", []):
+            h = (r.get("operating_points", {}).get(target) or {}).get("held_out")
+            if h:
+                out[(r["species"], r["drug"], r["model"])][
+                    r["split_regime"]] = h["coverage_mean"]
+        return out
+
+    c03 = coverage("0.03")
+    paired2 = [(v["random"], v["study"]) for v in c03.values()
+               if "random" in v and "study" in v]
+    if len(paired2) < 5:
+        return None
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.5))
+
+    # ---- panel A: paired scatter -------------------------------------
+    ax = axes[0]
+    xs = [a * 100 for a, _ in paired2]
+    ys = [b * 100 for _, b in paired2]
+    hi = max(max(xs), max(ys), 5) * 1.08
+    ax.plot([0, hi], [0, hi], color=MUTED, lw=1, ls="--", zorder=1)
+    ax.scatter(xs, ys, s=46, color=RAMP[2], alpha=.78,
+               edgecolor="white", linewidth=.9, zorder=3)
+    lower = sum(1 for a, b in zip(xs, ys) if a > b)
+    higher = sum(1 for a, b in zip(xs, ys) if a < b)
+    tied_zero = sum(1 for a, b in zip(xs, ys) if a == b == 0)
+    tied_other = len(xs) - lower - higher - tied_zero
+    #: The ties are not a detail. In 19 of 42 cohort-models NEITHER
+    #: protocol can release anything at this error rate, and a figure
+    #: reporting only "20 fall below the line" would hide the larger
+    #: finding.
+    if tied_zero:
+        ax.annotate(f"{tied_zero} cohort-models sit here:\n"
+                    f"nothing can be released safely\n"
+                    f"under either protocol",
+                    xy=(0, 0), xytext=(.07 * hi, .33 * hi),
+                    fontsize=7.6, color=TEXT, linespacing=1.45,
+                    #: Curved and arrow-headed on purpose: a straight leader
+                    #: from this label to the origin read as a fitted trend
+                    #: line against the identity line.
+                    arrowprops=dict(arrowstyle="->", color=MUTED, lw=.8,
+                                    shrinkB=7,
+                                    connectionstyle="arc3,rad=-0.3"))
+    ax.text(.97, .03,
+            f"Of the {lower + higher + tied_other} where anything is "
+            f"releasable,\n{lower} fall below the line: a random "
+            f"split says more\nof the caseload could be cleared than "
+            f"study-aware\nsplitting does. {higher} go the other way.",
+            transform=ax.transAxes, ha="right", va="bottom",
+            fontsize=8, color=TEXT, linespacing=1.5)
+    ax.set_xlabel("Releasable under a random split (% of isolates)")
+    ax.set_ylabel("Releasable under study-aware splitting (%)")
+    ax.set_title("A  The same cohorts, measured two ways", loc="left",
+                 fontsize=10, fontweight="bold")
+    ax.set_xlim(0, hi)
+    ax.set_ylim(0, hi)
+    ax.grid(True, color=GRID, lw=.7)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+
+    # ---- panel B: coverage by regime at each target -------------------
+    ax = axes[1]
+    targets = ["0.01", "0.03", "0.05"]
+    width = .2
+    rows = {}
+    for ti, t in enumerate(targets):
+        cov = coverage(t)
+        full = [v for v in cov.values() if all(r in v for r in REG)]
+        rows[t] = {"n": len(full),
+                   "means": [mean([v[r] for v in full]) * 100 for r in REG]
+                   if full else [0] * 4}
+        for ri, r in enumerate(REG):
+            ax.bar(ti + (ri - 1.5) * width, rows[t]["means"][ri], width * .92,
+                   color=RAMP[ri], zorder=3,
+                   label=LAB[r] if ti == 0 else None)
+    ax.set_xticks(range(len(targets)))
+    ax.set_xticklabels([f"{float(t):.0%}" for t in targets])
+    ax.set_xlabel("Accepted error among released results")
+    ax.set_ylabel("Releasable (% of isolates)")
+    ax.set_title("B  Less can be automated once leakage is controlled",
+                 loc="left", fontsize=10, fontweight="bold")
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
+    ax.grid(True, axis="y", color=GRID, lw=.7)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ns = {t: rows[t]["n"] for t in targets}
+    #: The ordering is not monotone everywhere, and the figure says so
+    #: rather than letting the title imply a trend the data lacks.
+    exc = []
+    for t in targets:
+        m = dict(zip(REG, rows[t]["means"]))
+        if m["temporal"] > m["study"]:
+            exc.append(f"{float(t):.0%}")
+    note = "paired cohort-models: " + ", ".join(
+        f"{float(t):.0%} n={rows[t][chr(110)]}" for t in targets)
+    if exc:
+        note += ("  |  temporal exceeds study-aware at "
+                 + ", ".join(exc) + ": the ordering is not monotone")
+    ax.text(.99, -.19, note, transform=ax.transAxes, ha="right",
+            va="top", fontsize=7, color=MUTED)
+
+    fig.tight_layout()
+    prov["figure_selective"] = {
+        "source": path,
+        "panel_a_n_paired": len(paired2),
+        "panel_a_random_higher": lower,
+        "panel_a_study_higher": higher,
+        "panel_a_tied_at_zero": tied_zero,
+        "panel_a_tied_nonzero": tied_other,
+        "panel_a_mean_random": round(mean([a for a, _ in paired2]), 6),
+        "panel_a_mean_study": round(mean([b for _, b in paired2]), 6),
+        "panel_b_n_paired_all_four": ns,
+        "panel_b_means_percent": {t: [round(x, 4) for x in rows[t]["means"]]
+                                  for t in targets},
+        "regime_order": REG,
+    }
+    return fig
+
+
 FIGURES = [
     ("figure_1_decomposition", fig_decomposition),
     ("figure_2_metric_trap", fig_metric_trap),
     ("figure_3_intermediate", fig_intermediate),
     ("figure_4_leakage", fig_leakage),
     ("figure_adjudication", fig_adjudication),
+    ("figure_selective", fig_selective),
 ]
 
 

@@ -305,3 +305,118 @@ def test_interaction_size_comes_from_paired_differences_not_marginals():
         if not r.get("interaction_detected"):
             assert "underpowered" in r, (
                 f"{key} reports a null without stating whether it is powered")
+
+
+# --------------------------------------------------------------------------
+# Selective prediction. The claim in Section 3.9 is an operating point with a
+# guarantee, so the guarantee is what gets tested: a threshold must be chosen
+# without seeing the data it is scored on, and it must not be backed by a
+# handful of lucky isolates.
+# --------------------------------------------------------------------------
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+
+
+def _curves():
+    import selective_curves
+    return selective_curves
+
+
+def test_sweep_coverage_is_monotone_in_the_threshold():
+    """Releasing at a higher threshold can never release fewer isolates."""
+    sc = _curves()
+    rng = np.random.default_rng(7)
+    prob = rng.random(400)
+    truth = np.asarray(["R" if p > 0.6 else "S" for p in prob], dtype=object)
+    sw = sc._sweep(truth, prob)
+    cov = sw["coverage"]
+    assert np.all(np.diff(cov) >= 0), "coverage must not fall as t rises"
+    assert np.all(np.diff(sw["threshold"]) > 0), "thresholds must be distinct"
+    # Ties must be released together, never split across the threshold.
+    tied = np.concatenate([np.zeros(50), np.linspace(.1, .9, 50)])
+    t2 = np.asarray(["S"] * 100, dtype=object)
+    sw2 = sc._sweep(t2, tied)
+    assert sw2["n_released"][0] == 50, "a run of equal probabilities split"
+
+
+def test_conservative_selection_requires_enough_released_isolates():
+    """A threshold backed by a couple of isolates cannot be chosen."""
+    sc = _curves()
+    # Three clean isolates at the bottom, then a resistant one. A point
+    # estimate would happily release the three and call the error zero.
+    prob = np.asarray([0.01, 0.02, 0.03] + list(np.linspace(.3, .9, 60)))
+    truth = np.asarray(["S", "S", "S"] + ["R"] * 60, dtype=object)
+    naive = sc._best_threshold(truth, prob, 0.03, conservative=False)
+    strict = sc._best_threshold(truth, prob, 0.03, conservative=True)
+    assert naive is not None and naive["n_released"] == 3
+    assert strict is None, (
+        "conservative selection accepted a threshold backed by 3 isolates")
+
+
+def test_upper_bound_exceeds_the_point_estimate():
+    sc = _curves()
+    k = np.asarray([0.0, 1.0, 5.0])
+    n = np.asarray([20.0, 50.0, 100.0])
+    ub = sc._upper_bound(k, n)
+    assert np.all(ub >= k / n), "bound below the point estimate"
+    assert np.all(ub <= 1.0)
+    # A smaller sample must give a looser bound for the same observed rate.
+    assert sc._upper_bound(np.array([1.0]), np.array([10.0]))[0] > \
+        sc._upper_bound(np.array([10.0]), np.array([100.0]))[0]
+
+
+def test_reported_operating_points_are_held_out_not_in_sample():
+    """Every published operating point must carry its out-of-sample figure,
+    and the in-sample one must be labelled as optimistic rather than used."""
+    path = os.path.join(os.path.dirname(__file__), "..", "results",
+                        "selective_prediction.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        sel = json.load(fh)
+    assert sel.get("headline"), "no headline block to quote from"
+    for target, ent in sel["headline"].items():
+        for reg, v in ent.get("by_regime", {}).items():
+            if v.get("mean_in_sample_optimism") is None:
+                continue
+            assert v["mean_in_sample_optimism"] >= -1e-9, (
+                f"{target}/{reg}: in-sample coverage below held-out, which "
+                "means the optimism was computed the wrong way round")
+        ps = ent.get("paired_split", {})
+        if ps:
+            assert (ps["random_higher"] + ps["study_higher"]
+                    + ps["neither_releases_anything"]) <= ps["n"]
+    for r in sel.get("per_cohort", []):
+        for target, op in r.get("operating_points", {}).items():
+            if op.get("in_sample_OPTIMISTIC") is not None:
+                assert "held_out" in op, (
+                    "an in-sample figure is stored without the held-out one "
+                    "beside it")
+
+
+def test_demo_cases_tally_only_counts_the_random_sample():
+    """The dashboard's running tally must converge on the real release rate,
+    so deliberately located failures are flagged and excluded."""
+    path = os.path.join(os.path.dirname(__file__), "..", "results",
+                        "demo_cases.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    cases = d["cases"]
+    assert all("sampled" in c for c in cases), "a case without a sampled flag"
+    n_sampled = sum(1 for c in cases if c["sampled"])
+    assert n_sampled == d["n_sampled"]
+    thr = d["operating_threshold"]
+    if thr is None:
+        return
+    # Every deliberate failure must actually be one.
+    for c in cases:
+        if not c["sampled"]:
+            assert c["truth"] == "R" and c["prob_r"] <= thr, (
+                "a case flagged as a deliberate failure is not a very major "
+                "error")
+    rel = [c for c in cases if c["sampled"] and c["prob_r"] <= thr]
+    bad = [c for c in rel if c["truth"] == "R"]
+    assert len(rel) == d["sampled_released"]
+    assert len(bad) == d["sampled_released_errors"]

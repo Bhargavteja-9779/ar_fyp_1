@@ -25,3 +25,8 @@ models/checkpoints/
 # consolidated archive of every cell written by scripts/aggregate_results.py --
 # that file, not these, is what manuscript numbers trace back to.
 results/experiment_logs/
+
+# Out-of-fold probability cache for Section 3.9. 59 MB of intermediate data,
+# regenerated in ~15 minutes by scripts/selective_prediction.py. The derived
+# results (selective_prediction.json, demo_cases.json) ARE committed.
+results/selective_cache/

@@ -7,7 +7,8 @@
    "figure_2_metric_trap",
    "figure_3_intermediate",
    "figure_4_leakage",
-   "figure_adjudication"
+   "figure_adjudication",
+   "figure_selective"
   ]
  },
  "figure_1_decomposition": {
@@ -113,5 +114,46 @@
    "zone_diameter": 21577
   },
   "source": "results/method_field_adjudication.json"
+ },
+ "figure_selective": {
+  "panel_a_mean_random": 0.249472,
+  "panel_a_mean_study": 0.14878,
+  "panel_a_n_paired": 42,
+  "panel_a_random_higher": 20,
+  "panel_a_study_higher": 3,
+  "panel_a_tied_at_zero": 19,
+  "panel_a_tied_nonzero": 0,
+  "panel_b_means_percent": {
+   "0.01": [
+    9.8174,
+    6.8247,
+    3.3271,
+    7.7179
+   ],
+   "0.03": [
+    23.8158,
+    18.167,
+    12.9318,
+    9.36
+   ],
+   "0.05": [
+    29.6591,
+    26.5442,
+    20.8294,
+    12.9145
+   ]
+  },
+  "panel_b_n_paired_all_four": {
+   "0.01": 36,
+   "0.03": 36,
+   "0.05": 36
+  },
+  "regime_order": [
+   "random",
+   "lineage",
+   "study",
+   "temporal"
+  ],
+  "source": "results/selective_prediction.json"
  }
 }

@@ -37,6 +37,20 @@ kind a reviewer can also dismiss as negative or incremental if they are unsympat
 mitigation is not rhetorical: it is that the measurements are paired, controlled, pre-registered
 and traceable, and that the papers say plainly what they do not show.
 
+**Update — Section 3.9 changes the shape of that reservation for Paper 1.** The
+selective-prediction analysis gives the paper something it previously lacked: a result stated
+in a quantity a laboratory would act on, rather than a difference in a classification metric.
+"A random split indicates 24.95% of the caseload could be cleared early, study-aware splitting
+supports 14.88%" is a sentence an applied reviewer can use, and it answers the "so what"
+directly. It also produced a finding the metric comparison could not reach — that for 19 of 42
+cohort-models no safely releasable subset exists under either protocol.
+
+Two cautions attach to it and both are in the manuscript. It is exploratory and
+post-registration (D-013), which a strict reviewer will weigh, and it is calibrated and
+evaluated within the same archive, so it bounds what this data supports rather than
+predicting prospective performance. I judge it to raise Paper 1's expected decision slightly
+within the major-revision band rather than to move it to minor.
+
 ---
 
 ## 2 The five things most likely to cost a recommendation
@@ -79,6 +93,29 @@ disputed records.
 *Standing:* this started as a contradiction between Paper 1 and our own evidence and was a
 blocker in review round 4. Section 2.1 now describes the rule as conservative rather than
 correct and names the cost. A reviewer raising it is agreeing with the paper.
+
+---
+
+**2.6 "Your deployment claim is calibrated and tested on the same archive." (MEDIUM — new)**
+Section 3.9 selects thresholds on a calibration half and scores them on a held-out half, which
+defeats in-sample threshold optimism and is stated as such. It does not defeat the deeper
+objection: both halves come from the same pooled out-of-fold predictions over the same public
+archive, so the coverage figures estimate what this data supports, not what a laboratory would
+obtain on its own isolates.
+*Standing:* fair, unanswerable with the data available, and conceded explicitly in Section 4.3
+and the Limitations. No prospective evaluation has been performed and the manuscript says the
+operating points are not a validated triage rule. A reviewer may still ask for external
+validation on an independent collection; that would be a reasonable major-revision request and
+we could not satisfy it without new data.
+
+**2.7 "Nineteen of forty-two cohorts release nothing — is the mean meaningful?" (MEDIUM — new)**
+The coverage distribution is bimodal, so a mean of 14.88% does not describe a typical cohort.
+*Standing:* correct, and the manuscript says so rather than leaving it to be found. Section 3.9
+reports the split explicitly, Figure 5A draws the 19 at the origin with a label, the Limitations
+state that a laboratory could not infer its own achievable coverage from the mean, and the
+per-cohort values ship as supplementary S8. The paired Wilcoxon is computed over all 42 pairs
+including the ties, which is the conservative choice: dropping them would raise the apparent
+effect.
 
 ---
 

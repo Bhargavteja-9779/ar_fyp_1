@@ -19,7 +19,8 @@ PAPERS = {
     "paper1_frontiers_microbiology": {
         "journal": "Frontiers in Microbiology",
         "figures": ["figure_1_decomposition", "figure_2_metric_trap",
-                    "figure_3_intermediate", "figure_4_leakage"],
+                    "figure_3_intermediate", "figure_4_leakage",
+                    "figure_selective"],
     },
     "paper2_frontiers_bioinformatics": {
         "journal": "Frontiers in Bioinformatics",
@@ -41,6 +42,11 @@ SHARED = [
     ("data/accessions/genome_ids.txt", "supplementary/S6_genome_accessions.txt"),
     ("data/accessions/ast_records_manifest.json",
      "supplementary/S7_ast_records_manifest.json"),
+    # Section 3.9's per-cohort operating points. The means in the text hide a
+    # bimodal distribution, so the per-cohort values travel with the paper
+    # rather than being available only on request.
+    ("results/selective_prediction.json",
+     "supplementary/S8_selective_prediction.json"),
 ]
 
 

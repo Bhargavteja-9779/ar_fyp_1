@@ -58,13 +58,20 @@ study-aware splitting costs trained models 0.102–0.122 balanced accuracy (pair
 *p* < 2×10⁻¹⁶, n = 93 cohorts), while the untrained catalogue, which cannot leak population
 structure, scores bit-identically under both. Consequently the apparent advantage of learning
 over the rules catalogue falls from 0.17 balanced accuracy under random splitting to 0.05–0.07
-under study-aware splitting. Finally, the ranking of Intermediate rules **inverts** between
+under study-aware splitting. The ranking of Intermediate rules **inverts** between
 metrics: balanced accuracy makes merging Intermediate into Resistant the worst rule, and very
-major error makes it the best.
+major error makes it the best. Finally, expressing the leakage effect in deployment terms —
+how much of a caseload a model could clear early while meeting an error budget — a random
+split indicates 24.95% of isolates releasable at a 3% error among released results where
+study-aware splitting supports 14.88% (difference 10.07 points, paired Wilcoxon
+*p* = 1.67×10⁻⁵, n = 42 cohort-models), with thresholds chosen on held-out calibration data.
 
 **Discussion.** No model here is clinically usable: very major error runs 0.24–0.46, so a
 quarter to a half of resistant isolates would be reported susceptible, against regulatory
-expectations in the low single digits. The contribution is a measurement, not a predictor.
+expectations in the low single digits. Restricting a model to the subset it is confident
+about does not rescue it either — in 19 of 42 cohort-models no subset meets a 3% error bound
+at all — but it does convert the leakage effect into the quantity a laboratory would plan
+against. The contribution is a measurement, not a predictor.
 Construction choices move the headline number by as much as the choice of model does, and in
 the case of the splitting protocol by more. Reported accuracies are therefore not
 comparable across studies that do not state these choices, and a benchmark table assembled from
@@ -157,6 +164,13 @@ The contribution is therefore not a better predictor. It is a measurement of how
 reported predictor's performance is attributable to decisions made before the model was
 fitted, and a demonstration that at least one widely used comparison is invalid in a way that
 flatters whichever convention collapses the label space.
+
+Because a difference in balanced accuracy is hard to act on, Section 3.9 restates the largest
+of these effects in operational terms. Instead of requiring a model to call every isolate, it
+asks how much of a caseload a model could clear early at an error rate a laboratory would
+accept, and shows that the answer measured on a randomly split dataset is roughly a third
+larger than the answer the same cohorts support once study structure is respected. That
+analysis was not pre-registered and is reported as exploratory.
 
 ## 2 Materials and Methods
 
@@ -381,6 +395,42 @@ individually with the file and key they derive from. All 215 numeric claims in t
 The check has already caught two faults in our own drafting: three figures quoted from an
 unsaved interactive computation, and a set of percentages computed against an undeclared
 denominator that silently excluded 399 records while reading as a partition.
+
+### 2.10 Selective prediction: a rule-out operating point
+
+Sections 2.1–2.9 evaluate models that must call every isolate. Section 3.9 relaxes that
+requirement, because a diagnostic laboratory would not deploy a model that way. The rule
+evaluated is one-sided: report Susceptible from the genome when the model's estimated
+probability of resistance is at or below a threshold *t*, and send every other isolate for
+full phenotypic testing. The quantity of interest is **coverage** — the share of isolates
+released early — at an error the laboratory would accept among those released.
+
+Two error rates are distinguished throughout, because they are different numbers and
+conflating them is the easy mistake. The **released error rate** is P(truly resistant |
+reported susceptible): of the results released early, the share wrong in the direction that
+harms a patient. This is the operational quantity and thresholds are selected against it. The
+**very major error** is P(reported susceptible | truly resistant), the conventional
+device-regulatory quantity, reported alongside.
+
+Threshold selection is where this analysis can most easily be made to lie. Choosing *t* on
+the same isolates used to report coverage inflates coverage exactly as evaluating a model on
+its training data does. Every operating point below therefore selects *t* on a calibration
+half of the out-of-fold predictions and measures coverage and error on the held-out half,
+averaged over 20 random halvings. Two further guards proved necessary. Selecting the
+highest-coverage threshold whose *point* estimate cleared the target did not survive the
+split — a 3% target came back at 20% on held-out isolates, because the chosen threshold sat
+exactly where the calibration sample happened to look clean. Selection therefore uses a
+one-sided Clopper–Pearson upper bound on the released error rate at α = 0.05, and a threshold
+must release at least 20 calibration isolates to be eligible at all. The naive in-sample
+figure is computed as well and stored beside every held-out figure, so the size of the
+optimism is visible in the released results rather than hidden.
+
+This analysis was not pre-registered and is reported as exploratory; it is recorded as
+deviation D-013 with its reasoning. It uses the 15 qualifying pairs at admission `all_lab`,
+convention `uniform_clsi` and Intermediate `exclude` — the configuration of the admission
+axis — across the four split regimes, three trained models and five seeds. Of 900 cells, 811
+produced out-of-fold predictions; the remainder fell below the minimum cohort or minority-class
+size and are reported rather than dropped.
 
 ## 3 Results
 
@@ -660,6 +710,48 @@ the same error the paper is about, encountered in our own analysis, and the rele
 records the marginal figure explicitly labelled as confounded so the two cannot be mistaken
 for one another.
 
+### 3.9 What a laboratory could actually automate, and what leakage hides
+
+Every result above holds the model to calling each isolate, and on that basis none of them is
+usable. A laboratory does not need that. It needs to know whether some part of the caseload
+can be cleared early while the rest goes for culture. Under the rule-out rule of Section 2.10,
+that question has an answer, and the answer depends on how the evaluation was split.
+
+Accepting a 3% error among released results, a random split suggests that **24.95%** of
+isolates could be reported susceptible from the genome without waiting for phenotypic testing.
+Under study-aware splitting the same cohorts and models support **14.88%**. The difference,
+paired within cohort and model across 42 cohort-models, is **10.07 percentage points** (paired
+Wilcoxon, *p* = 1.67×10⁻⁵). At a 1% accepted error the figures are 11.47% and 6.07% (difference
+5.40 points, *p* = 0.017); at 5%, 32.37% and 24.81% (difference 7.56 points, *p* = 1.01×10⁻⁵).
+
+This is the paper's central finding expressed in the units a deployment decision is actually
+made in. The leakage gap of Section 3.6 is a difference in balanced accuracy, and a reader may
+reasonably ask what 0.10 balanced accuracy costs in practice. It costs, at a 3% error budget,
+roughly 10% of the caseload: a laboratory sizing a genome-based triage step from a
+randomly-split published accuracy would plan for a third more automation than the protocol
+delivers.
+
+Three qualifications matter more than the headline. First, in **19 of the 42 cohort-models
+nothing at all can be released safely under either protocol** — the model cannot identify any
+subset meeting a 3% error bound. The 10-point gap is therefore concentrated in the 23
+cohort-models where rule-out is possible at all, and of those, 20 favour the random split and
+3 go the other way (Figure 5A). Second, the held-out released error rate under study-aware
+splitting averages **0.0067** against the 3% target, so the conservative selection delivers its
+guarantee with room to spare; the price is the 19 cohorts where it refuses to release anything.
+The corresponding very major error — the share of *resistant* isolates released — is **0.0666**,
+still above device-regulatory expectations, which is why Section 4.3 does not retract its
+conclusion. Third, the in-sample optimism is real and substantial: choosing the threshold on
+the evaluation data would have added **4.95 percentage points** of apparent coverage under
+study-aware splitting, which is half the leakage effect itself.
+
+The ordering across regimes is not monotone everywhere (Figure 5B). At a 3% and 5% error
+budget coverage falls steadily from random through lineage-aware and study-aware to temporal.
+At a 1% budget temporal splitting (7.7%) exceeds study-aware (3.3%), on the 36 cohort-models
+evaluated under all four regimes. We do not have a confident explanation; temporal evaluation
+tests only 44.8% of each cohort (Section 3.6), and a different and smaller test population is
+the obvious candidate. We report the exception rather than describing a trend the data do not
+carry.
+
 ## 4 Discussion
 
 ### 4.1 What the measurements say
@@ -709,6 +801,17 @@ rules. That is what makes a common scale legitimate rather than merely convenien
 converts a known phenomenon into transferable advice. We are not aware of a prior study that
 reports it.
 
+A third claim concerns the units the effect is reported in. The leakage literature reports it
+as a drop in a classification metric, which leaves the reader to guess what the drop costs.
+Section 3.9 converts it into coverage under an error budget: the share of a caseload a model
+could clear early. Expressed that way the effect is 10.07 percentage points of caseload at a
+3% released-error budget, and the measurement also exposes something a metric gap conceals —
+that for 19 of 42 cohort-models the releasable subset is empty under either protocol, so the
+gap exists only where rule-out is feasible at all. We are not aware of a prior study of
+construction effects in this field that reports a deployment-relevant operating point, with
+thresholds selected out of sample, rather than a metric difference. This analysis is
+exploratory and was added after pre-registration.
+
 A smaller methodological point, which we do not claim as novel given [1]'s use of ResFinder
 across regimes, is worth stating as a practice: scoring an **untrained incumbent alongside the
 models under every regime** costs nothing, and its invariance confirms that the evaluation set
@@ -730,6 +833,19 @@ cannot represent the point mutations that drive fluoroquinolone and rifampicin r
 is also a property of the task as posed on archive data. We report the absolute level plainly
 because a reader who takes only the relative findings away could still leave with an inflated
 sense of how well the underlying problem is solved.
+
+Section 3.9 does not overturn this and should not be read as a route around it. Allowing the
+model to abstain does identify subsets it calls reliably — under study-aware splitting the
+released error rate holds at 0.0067 against a 3% budget — but three facts bound what that
+means. In 19 of 42 cohort-models no releasable subset exists at all. Where one does, it covers
+a mean of 14.88% of isolates, so the overwhelming majority of the caseload still requires
+culture. And the very major error among the released, 0.0666, remains above device-regulatory
+expectations even though the released error rate is far below the budget, because resistant
+isolates are the minority: a small absolute number of missed resistant isolates is a small
+share of everything released and a much larger share of everything resistant. Section 3.9 is
+offered as a way of expressing the leakage effect in units a laboratory can plan with, and as
+an upper bound on what retrospective archive data can support. It is not a validated triage
+rule, and nothing here has been evaluated prospectively.
 
 ### 4.4 Recommendations
 
@@ -761,6 +877,25 @@ still check every figure in this paper against the files that generated it.
 
 These are stated here rather than deferred, because they are known now and do not depend on
 the results.
+
+**The selective-prediction analysis is exploratory and narrow.** It was not pre-registered
+(deviation D-013), it was run at a single admission rule, labelling convention and
+Intermediate rule rather than across the factorial grid, and it rests on 811 of 900 attempted
+cells. Its thresholds are chosen out of sample, but out of sample within the same archive: the
+calibration and evaluation halves come from the same pooled out-of-fold predictions, so the
+figures estimate what this data supports, not what a laboratory would obtain prospectively on
+its own isolates. No prospective evaluation has been performed and none of these operating
+points is a validated triage rule.
+
+**The rule-out coverage figures are unstable across cohorts.** The means conceal a bimodal
+distribution: 19 of 42 cohort-models release nothing at all, and some of the remainder release
+most of the caseload. A mean coverage of 14.88% does not describe a typical cohort, and a
+laboratory could not infer its own achievable coverage from it. The per-cohort values are
+released in `results/selective_prediction.json`.
+
+**The regime ordering for rule-out coverage is not monotone.** Temporal splitting exceeds
+study-aware splitting at the 1% error budget, which we report in Section 3.9 without an
+explanation we are confident in.
 
 **The feature set is gene presence and absence.** It cannot encode resistance-conferring point
 mutations. Absolute error rates are therefore pessimistic, and this paper's claims are
@@ -867,7 +1002,21 @@ on 44.8% of each cohort because forward-chaining never tests the earliest block.
 `results/paired_regime_analysis.json`.
 *File:* `figure_4_leakage.png` / `.pdf`.
 
-All four figures are regenerated by `scripts/make_figures.py`, which writes
+**Figure 5. What could be automated, and what a random split would have promised.** Panel A
+pairs each cohort-model: the share of isolates a rule-out model could release early under a
+random split (x) against the share under study-aware splitting (y), at a 3% error among
+released results, thresholds selected on held-out calibration halves. Nineteen cohort-models
+sit at the origin — nothing can be released safely under either protocol — and of the 23 where
+rule-out is feasible, 20 fall below the identity line and 3 above it. Panel B gives mean
+coverage across all four split regimes at three accepted error rates, restricted to the 36
+cohort-models evaluated under every regime, so that the comparison is paired rather than
+marginal (Section 3.8). The regimes are ordered by how much leakage they remove, so one hue in
+graded lightness carries the ordering. The ordering is not monotone: temporal exceeds
+study-aware at the 1% budget, as the panel notes. Drawn from
+`results/selective_prediction.json`.
+*File:* `figure_selective.png` / `.pdf`.
+
+All five figures are regenerated by `scripts/make_figures.py`, which writes
 `results/figures/figure_provenance.json` recording the source table and paired-cell count behind
 every panel.
 

@@ -198,6 +198,8 @@ def collect() -> dict:
 
     pra = jload("results/paired_regime_analysis.json")
     nov = jload("results/novelty_evidence.json")
+    sel = jload("results/selective_prediction.json")
+    demo = jload("results/demo_cases.json")
     adj = jload("results/method_field_adjudication.json")
     pce = jload("results/paired_construction_effects.json")
     cov = jload("results/coverage_audit.json")
@@ -265,6 +267,12 @@ def collect() -> dict:
             "n_scanned": adj.get("n_rows_scanned"),
         } if adj else {},
         "intermediate_audit": (pce.get("intermediate_genome_audit") or {}),
+        "selective": {
+            "targets": sel.get("targets"),
+            "overstatement": sel.get("leakage_overstates_deployable_coverage"),
+            "n_groups": sel.get("n_cohort_model_groups"),
+        } if sel else {},
+        "demo": demo if demo else {},
         "additivity": {
             k.replace("interaction_with_", ""): {
                 "mean_gap": v.get("mean_gap"),
@@ -384,6 +392,49 @@ html[data-theme="dark"]{
 .spfill{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;
   background:var(--m1);transition:width .9s cubic-bezier(.22,1,.36,1)}
 .spval{font:600 12px var(--mono);text-align:right}
+/* --- live demo ---------------------------------------------------------- */
+.demo{border:1px solid var(--line);border-radius:14px;background:var(--surface-1);
+  padding:22px 24px;margin:22px 0 0}
+.flag{font:600 11px var(--sans);color:var(--warn);border:1px solid currentColor;
+  border-radius:7px;padding:7px 11px;margin-bottom:14px;line-height:1.45}
+button.ghost{background:transparent}
+.demo-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;
+  justify-content:space-between;margin-bottom:4px}
+.demo-org{font:600 17px var(--sans);font-style:italic}
+.demo-org span{font-style:normal;color:var(--text-2);font-weight:500}
+.demo-id{font:500 11px var(--mono);color:var(--text-2)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}
+@media(max-width:720px){.demo-grid{grid-template-columns:1fr}}
+.demo-lab{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-2);margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 11px var(--mono);background:var(--surface-2);border:1px solid var(--line);
+  border-radius:6px;padding:3px 8px;white-space:nowrap}
+.chip.more{color:var(--text-2);background:transparent}
+.gauge{position:relative;height:14px;border-radius:7px;background:var(--surface-2);
+  overflow:visible;margin:16px 0 30px}
+.gauge .bar{position:absolute;inset:0 auto 0 0;width:0;border-radius:7px;
+  background:var(--m1);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.gauge .thr{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--text-1);
+  opacity:.65}
+/* Below the bar, never above: above, this label ran straight through the
+   probability figure, which the rendering check caught. */
+.gauge .thr b{position:absolute;top:calc(100% + 4px);left:0;
+  transform:translateX(-50%);font:600 9px var(--mono);white-space:nowrap;
+  color:var(--text-2)}
+.pval{font:700 28px var(--mono);letter-spacing:-.02em;line-height:1}
+.pval small{font:500 12px var(--sans);color:var(--text-2);margin-left:7px}
+.decision{display:inline-flex;align-items:center;gap:9px;border-radius:9px;
+  padding:9px 14px;font:600 13px var(--sans);margin-top:14px;
+  border:1.5px solid currentColor}
+.decision.rel{color:var(--m1)}
+.decision.ast{color:var(--m2)}
+.outcome{margin-top:14px;font:500 13px var(--sans);display:none}
+.outcome.on{display:block}
+.outcome b{font-weight:700}
+.outcome.bad{color:var(--warn)}
+.demo-ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.tally{margin-left:auto;font:500 12px var(--mono);color:var(--text-2)}
 /* --- adjudication split ------------------------------------------------- */
 .adjbar{display:flex;height:40px;border-radius:9px;overflow:hidden;
   margin:18px 0 10px;background:var(--surface-2)}
@@ -545,6 +596,25 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   does not travel.</p>
   <div id="species"></div>
   <p class="hint" id="species-note"></p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>See it work: triage a real isolate</h2>
+  <p class="lede">Susceptibility testing takes a day or two. At the error rates
+  measured here no model may report a result for every isolate &mdash; but a
+  laboratory does not need that. It needs to know which isolates it can clear
+  early. Step through real genomes below: real detected genes, the model's real
+  probability, the real laboratory result.</p>
+  <div class="demo" id="demo"></div>
+  <p class="hint" id="demo-note"></p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>What early release would actually buy, and what leakage hides</h2>
+  <p class="lede">Thresholds chosen on a calibration half and scored on a
+  held-out half, so the coverage is not the optimistic in-sample figure.</p>
+  <div id="selective"></div>
+  <p class="hint" id="sel-note"></p>
 </div></section>
 
 <section><div class="wrap reveal">
@@ -987,6 +1057,186 @@ drawSlope();
        + ', which is the floor attainable at this n, so the concordance of '
        + 'direction is the evidence rather than the p-value' : '')
     + '. The catalogue control moves in none of them.';
+})();
+
+/* ---------- live demo: triage a real isolate ---------------------------- */
+(function(){
+  const host = $('#demo'), DM = D.demo || {};
+  const cases = DM.cases || [];
+  if(!cases.length){
+    host.innerHTML = '<p class="hint">Demonstration data not yet generated.</p>';
+    return;
+  }
+  const THR = DM.operating_threshold;
+  /* The tally counts ONLY the random sample. The deliberately located
+     failures are browsable but excluded, so what a viewer counts converges on
+     the real released error rate instead of a curated one. */
+  const ix = cases.map((c,k)=>k);
+  const order = ix.filter(k=>cases[k].sampled)
+                  .concat(ix.filter(k=>!cases[k].sampled));
+  let i = order[0], revealed = false;
+  const seen = new Set();
+  let nRel = 0, nAst = 0, nErr = 0;
+
+  function render(){
+    const c = cases[i];
+    const released = THR != null && c.prob_r <= THR;
+    const pct = Math.min(100, Math.max(0, c.prob_r * 100));
+    const thrPct = THR != null ? Math.min(100, THR * 100) : null;
+    host.innerHTML =
+      (c.sampled ? '' :
+       '<div class="flag">&#9888; Deliberately selected failure &mdash; '
+       + 'sought out so you can see one, and not counted in the tally.</div>')
+      + '<div class="demo-head">'
+      + '<div class="demo-org">' + c.species
+      + ' <span>&mdash; ' + c.drug + '</span></div>'
+      + '<div class="demo-id">' + c.genome_id
+      + (c.year ? ' &middot; ' + c.year : '')
+      + (c.country ? ' &middot; ' + c.country : '') + '</div></div>'
+      + '<div class="demo-grid"><div>'
+      + '<div class="demo-lab">Resistance genes detected ('
+      + c.n_genes + ')</div><div class="chips">'
+      + (c.genes.length
+         ? c.genes.map(g=>'<span class="chip">'+g+'</span>').join('')
+           + (c.genes_truncated
+              ? '<span class="chip more">+'+c.genes_truncated+' more</span>' : '')
+         : '<span class="chip more">none detected</span>')
+      + '</div></div><div>'
+      + '<div class="demo-lab">Model estimate</div>'
+      + '<div class="pval">' + (c.prob_r * 100).toFixed(1)
+      + '%<small>probability resistant</small></div>'
+      + '<div class="gauge"><div class="bar" data-w="'+pct+'"></div>'
+      + (thrPct != null
+         ? '<div class="thr" style="left:'+thrPct+'%"><b>release below '
+           + (THR*100).toFixed(1) + '%</b></div>' : '')
+      + '</div>'
+      + '<div class="decision ' + (released ? 'rel' : 'ast') + '">'
+      + (released ? '&#9205; Release as Susceptible now'
+                  : '&#8635; Send for full susceptibility testing')
+      + '</div>'
+      + '<div class="outcome" id="oc"></div>'
+      + '</div></div>'
+      + '<div class="demo-ctl">'
+      + '<button id="rev">Reveal laboratory result</button>'
+      + '<button id="nxt">Next isolate</button>'
+      + (DM.n_deliberate_failures
+         ? '<button id="fail" class="ghost">Show a very major error</button>'
+         : '')
+      + '<span class="tally" id="tal"></span></div>';
+    requestAnimationFrame(()=>{
+      const b = host.querySelector('.bar');
+      if(b) b.style.width = b.dataset.w + '%';
+    });
+    revealed = false;
+    tally();
+    $('#rev').onclick = reveal;
+    $('#nxt').onclick = ()=>{
+      i = order[(order.indexOf(i) + 1) % order.length];
+      render();
+    };
+    const fb = $('#fail');
+    if(fb) fb.onclick = ()=>{
+      const f = order.filter(k=>!cases[k].sampled);
+      if(f.length){
+        i = f[Math.floor(Math.random() * f.length)];
+        render();
+        reveal();
+      }
+    };
+  }
+
+  function reveal(){
+    if(revealed) return;
+    revealed = true;
+    const c = cases[i];
+    const released = THR != null && c.prob_r <= THR;
+    const isR = c.truth === 'R';
+    /* The only outcome that harms a patient: released as susceptible when the
+       laboratory found it resistant. Named, never softened. */
+    const harmful = released && isR;
+    const oc = $('#oc');
+    oc.className = 'outcome on' + (harmful ? ' bad' : '');
+    oc.innerHTML = 'Laboratory result: <b>'
+      + (isR ? 'Resistant' : 'Susceptible') + '</b>. '
+      + (harmful
+         ? '&#9888; This is a <b>very major error</b> \u2014 the isolate was '
+           + 'cleared early and should not have been.'
+         : released
+           ? 'Cleared early, and correctly.'
+           : 'Held for testing' + (isR ? ', correctly.'
+                                       : ' \u2014 safe, but no time was saved.'));
+    const key = c.genome_id + '|' + c.drug;
+    if(c.sampled && !seen.has(key)){
+      seen.add(key);
+      if(released) nRel++; else nAst++;
+      if(harmful) nErr++;
+    }
+    tally();
+  }
+
+  function tally(){
+    const t = $('#tal');
+    if(!t) return;
+    t.textContent = seen.size
+      ? seen.size + ' of ' + (DM.n_sampled || 0) + ' sampled \u00b7 ' + nRel
+        + ' released \u00b7 ' + nAst + ' to lab \u00b7 ' + nErr
+        + ' very major error' + (nErr === 1 ? '' : 's')
+      : (DM.n_sampled || 0) + ' isolates sampled at random from '
+        + (DM.pool_size || 0).toLocaleString() + ' real predictions';
+  }
+
+  render();
+  $('#demo-note').textContent =
+    'Every isolate here is a real public genome with its real detected '
+    + 'resistance genes, the model\u2019s real out-of-fold probability under '
+    + 'leakage-controlled (study-aware) splitting, and the real laboratory '
+    + 'result. The ' + (DM.n_sampled || 0) + ' browsable isolates are a '
+    + 'uniform random draw from ' + (DM.pool_size || 0).toLocaleString()
+    + ' real predictions, so the tally converges on the true release rate: of '
+    + 'them ' + (DM.sampled_released || 0) + ' would be released early and '
+    + (DM.sampled_released_errors || 0) + ' of those are very major errors. '
+    + 'Real failures are reachable on demand, flagged and excluded from the '
+    + 'tally, because a demonstration showing only successes misrepresents '
+    + 'the system.'
+    + (THR != null ? ' The release threshold is the median held-out threshold '
+        + 'for a 3% released-error target, read from the analysis rather than '
+        + 'chosen for the demonstration.' : '');
+})();
+
+/* ---------- what early release buys -------------------------------------- */
+(function(){
+  const host = $('#selective'), S = D.selective || {};
+  const ov = S.overstatement || {};
+  const keys = Object.keys(ov).sort((a,b)=>parseFloat(a)-parseFloat(b));
+  if(!keys.length){
+    host.innerHTML = '<p class="hint">Not yet computed.</p>'; return;
+  }
+  host.innerHTML = '<table class="tbl"><thead><tr>'
+    + '<th>Accepted error among released results</th>'
+    + '<th>Releasable, random split</th>'
+    + '<th>Releasable, study-aware</th>'
+    + '<th>Overstatement</th><th>n</th></tr></thead><tbody>'
+    + keys.map(k=>{
+        const e = ov[k];
+        return '<tr><th>' + (parseFloat(k)*100).toFixed(0) + '%</th><td>'
+          + (e.mean_coverage_random*100).toFixed(1) + '%</td><td>'
+          + (e.mean_coverage_study*100).toFixed(1) + '%</td><td>'
+          + (e.mean_overstatement>=0?'+':'')
+          + (e.mean_overstatement*100).toFixed(1) + ' pts</td><td>'
+          + e.n_paired_cohort_models + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  const mid = ov['0.03'];
+  $('#sel-note').textContent = mid
+    ? 'Read the middle row as the deployment question: accepting a 3% error '
+      + 'among early-released results, a random split suggests '
+      + (mid.mean_coverage_random*100).toFixed(1) + '% of isolates could be '
+      + 'cleared without waiting for culture, where leakage-controlled '
+      + 'splitting puts it at ' + (mid.mean_coverage_study*100).toFixed(1)
+      + '%. The gap is not an abstract accuracy difference: it is the share of '
+      + 'a laboratory\u2019s caseload that a deployment decision would be '
+      + 'made on. Paired over ' + mid.n_paired_cohort_models
+      + ' cohort-model pairs.'
+    : '';
 })();
 
 /* ---------- additivity of the splitting penalty ------------------------- */
