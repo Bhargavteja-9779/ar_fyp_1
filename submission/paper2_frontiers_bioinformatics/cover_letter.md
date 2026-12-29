@@ -53,9 +53,14 @@ from memory.
 
 **Related submission.** A companion manuscript by the same author, on dataset
 construction choices in resistance prediction, is being submitted concurrently to
-*Frontiers in Microbiology*. The two share no text, no figure and no result;
-neither cites the other and neither depends on the other. I mention it so the
-relationship is on the record.
+*Frontiers in Microbiology*. Neither cites the other and neither depends on the
+other: each stands and is read on its own. They are not wholly disjoint, and I
+would rather say so than let an editor discover it. One measurement appears in
+both — the count of records that a method-before-unit filter discards even
+though their values are genuine concentrations. The companion establishes that
+figure and is about it; this manuscript states it once, because a filter it
+applies to its own data has a cost and that cost should not go unreported. No
+other result, no figure and no passage of text is shared.
 
 The manuscript is original, is not under consideration elsewhere, and has no
 funding or competing interests to declare. I have no preferred or excluded

@@ -201,6 +201,7 @@ def collect() -> dict:
     sel = jload("results/selective_prediction.json")
     demo = jload("results/demo_cases.json")
     adj = jload("results/method_field_adjudication.json")
+    rob = jload("results/adjudication_robustness.json")
     pce = jload("results/paired_construction_effects.json")
     cov = jload("results/coverage_audit.json")
 
@@ -261,6 +262,22 @@ def collect() -> dict:
         } if pra else {},
         "species_clustered": ((pra.get("species_clustered_sensitivity") or {})
                               .get("by_model") or {}) if pra else {},
+        "robustness": {
+            "zone_share_range": (rob.get("threshold_sensitivity", {})
+                                 .get("share_zone_diameter_range_percent")),
+            "mic_share_range": (rob.get("threshold_sensitivity", {})
+                                .get("share_genuine_mic_range_percent")),
+            "grid_points": (rob.get("threshold_sensitivity", {})
+                            .get("n_grid_points")),
+            "ref_pairs": (rob.get("symmetric_error_audit", {})
+                          .get("n_reference_pairs_tested")),
+            "ref_flagged": (rob.get("symmetric_error_audit", {})
+                            .get("n_meeting_zone_criterion")),
+            "pheno": (rob.get("phenotype_presence_by_verdict", {})
+                      .get("by_verdict")),
+            "inv_zone_share": (rob.get("inversion_test_composition", {})
+                               .get("share_from_zone_diameter_pairs")),
+        } if rob else {},
         "adjudication": {
             "by_verdict": (adj.get("records_by_verdict") or {}),
             "n_pairs": len(adj.get("pairs") or []),
@@ -635,6 +652,8 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   <div class="adjbar" id="adjbar"></div>
   <div class="adjkey" id="adjkey"></div>
   <p class="hint" id="adj-note"></p>
+  <h3 class="sub">Checks the adjudication did not originally have</h3>
+  <div id="adjrob"></div>
 </div></section>
 
 <section><div class="wrap reveal">
@@ -1308,6 +1327,39 @@ drawSlope();
     + 'separates them. This project keeps the conservative rule and prefers the '
     + 'method field, which discards the '+(V.genuine_mic||0).toLocaleString()
     + ' sound records in the middle band rather than risk an inverted label.';
+
+  /* Three checks adversarial review asked for. All three are reported
+     whichever way they came out; the second is the one that went against the
+     first draft of the paper. */
+  const R = D.robustness || {};
+  const host = $('#adjrob');
+  if(host && R.zone_share_range){
+    const ph = R.pheno || {};
+    const z = ph.zone_diameter || {}, g = ph.genuine_mic || {};
+    const rows = [
+      ['Cutoffs moved over ' + (R.grid_points || 0) + ' combinations',
+       R.zone_share_range[0] === R.zone_share_range[1]
+         ? 'zone share unchanged at ' + R.zone_share_range[0].toFixed(1)
+           + '% at every point; MIC share ranges '
+           + R.mic_share_range[0].toFixed(1) + '-'
+           + R.mic_share_range[1].toFixed(1) + '%'
+         : 'zone share ranges ' + R.zone_share_range.join('-') + '%'],
+      ['Is the reference set itself contaminated?',
+       (R.ref_flagged === 0 ? 'no — 0 of ' : R.ref_flagged + ' of ')
+       + R.ref_pairs + ' reference pairs meet the zone criterion'],
+      ['Did the inversion test contain any zone diameters?',
+       (R.inv_zone_share === 0 ? 'none' : (100 * R.inv_zone_share).toFixed(1)
+        + '%') + ' — which is why it could not test what it was built to test'],
+      ['Depositor phenotype present',
+       (z.with_depositor_phenotype || 0).toLocaleString() + ' of '
+       + (z.n || 0).toLocaleString() + ' zone records, against '
+       + (100 * (g.fraction_with_phenotype || 0)).toFixed(1)
+       + '% of genuine-MIC records'],
+    ];
+    host.innerHTML = '<table class="tbl"><tbody>' + rows.map(
+      r => '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('')
+      + '</tbody></table>';
+  }
 })();
 
 /* ---------- provenance + chrome ---------- */

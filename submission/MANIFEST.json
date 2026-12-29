@@ -4,24 +4,24 @@
   "paper1_frontiers_microbiology": {
    "files": [
     {
-     "bytes": 69930,
+     "bytes": 69770,
      "path": "manuscript.md",
-     "sha256": "a25cce3d1130b3ead6b414b70a7a4bd8233ff37b9546d0b038e554566064fdbf"
+     "sha256": "471075c71d687091bc39c6561d97228bfcd06d4ef67e1dbc35a6230dde84f7d4"
     },
     {
-     "bytes": 41934,
+     "bytes": 41816,
      "path": "manuscript.docx",
-     "sha256": "ed031b44ee8d74878f791d27cc54bcbc8b12718059812b081d7311f2fc2051ba"
+     "sha256": "99eead5801e66238445f96db611a8b0ef2a2302c69484957195ea478e672617d"
     },
     {
-     "bytes": 3774,
+     "bytes": 4194,
      "path": "cover_letter.md",
-     "sha256": "5e2ccfa9325b17563f83b145f43618f4c7b797a464f905ea059b6ef4224d915f"
+     "sha256": "e26ec0564cd852f4eb8056c9f53d76ee0740882391ae7069c399ee5ca0e4a5ce"
     },
     {
-     "bytes": 11950,
+     "bytes": 12152,
      "path": "cover_letter.docx",
-     "sha256": "aefd5cc2d95f77b3034dd5084154a992b8be86177d8e9d6737e9cc1cccf91991"
+     "sha256": "d254fba88c94494a7d8fdc63d023e0c2016bbb12d69e17a75028d886cbbe0a58"
     },
     {
      "bytes": 367065,
@@ -31,7 +31,7 @@
     {
      "bytes": 24370,
      "path": "figures/figure_1_decomposition.pdf",
-     "sha256": "2bdf9bd10fcdfe07e4bf9a0a3d2842e324060d89d1ca4627394660132ff941b6"
+     "sha256": "ad2af04a6ad466de2c7206e8eb7d1ee60e3f6187fcd81e8cbd88da899af8d051"
     },
     {
      "bytes": 250721,
@@ -41,7 +41,7 @@
     {
      "bytes": 21951,
      "path": "figures/figure_2_metric_trap.pdf",
-     "sha256": "59250129343d567f896d86a0d19f2fb657756f74f331db5a68e18a3095413c30"
+     "sha256": "d3d1d3952c1395fdc9a019603216a11d4cfbcffac67e32c3fa3cf1cc34c00d25"
     },
     {
      "bytes": 193277,
@@ -51,7 +51,7 @@
     {
      "bytes": 16349,
      "path": "figures/figure_3_intermediate.pdf",
-     "sha256": "2f0a903efc4596be18cc7809b803b1642d78648a49415b84f2724ed9347269d1"
+     "sha256": "701e683d26f3e1084a75457e49ebe265f20b23f7e335fec89de5d7c7b3186b5a"
     },
     {
      "bytes": 225216,
@@ -61,7 +61,7 @@
     {
      "bytes": 22790,
      "path": "figures/figure_4_leakage.pdf",
-     "sha256": "a2f97c169c078cf9df6115078f089953b413a088979f304ec0964d5dcc33a540"
+     "sha256": "323ec9441a0b207321244bd68edee33bf861e30b857db4fb520a5546a594c384"
     },
     {
      "bytes": 349958,
@@ -71,7 +71,7 @@
     {
      "bytes": 24096,
      "path": "figures/figure_selective.pdf",
-     "sha256": "e4c8d457064c93453fd2a3179d49e2ce2e8aca5ecc29ce7e22032e72c06dab0f"
+     "sha256": "8fcc7a507845a88a21f5487931f501f40ac5a221867ea45ed2d0028560a62a26"
     },
     {
      "bytes": 3209,
@@ -84,24 +84,24 @@
   "paper2_frontiers_bioinformatics": {
    "files": [
     {
-     "bytes": 41537,
+     "bytes": 48297,
      "path": "manuscript.md",
-     "sha256": "f99f058425b1ae7cfa8904c2c0a5cc3ba78ff0e6176a6d58ead4a91f6a92f1cd"
+     "sha256": "a94c24ffbdb4a3356bde89725118a191836f4ed794ad7ca83698ba0636290cb9"
     },
     {
-     "bytes": 29094,
+     "bytes": 31858,
      "path": "manuscript.docx",
-     "sha256": "0ae3ccd4ae12502058d0bd2ddfce810125ee646315b3b8af0c7a5ac556a8fb79"
+     "sha256": "f5095d93fecfd09227b5406387810f2efb71593f2668e0a4c1a463fcce1d402f"
     },
     {
-     "bytes": 3548,
+     "bytes": 3968,
      "path": "cover_letter.md",
-     "sha256": "53bb73139254c5129daf617f7206d78a072ebf51053da10dd14a0dd30197d485"
+     "sha256": "0e4b2cb232ae9d72369133d273ce77db27ccd0de133f8bbfb67131099a6d0e66"
     },
     {
-     "bytes": 11856,
+     "bytes": 12052,
      "path": "cover_letter.docx",
-     "sha256": "bc931c79cdd5e786915761b77244bf8c9775ed034f1a795f19b781d8aa58eb0a"
+     "sha256": "0110ce94fa0cc89a3eb6b4b2fc862da704b8dd1310ed2b36bf6a3b0da450a281"
     },
     {
      "bytes": 210702,
@@ -111,7 +111,7 @@
     {
      "bytes": 20536,
      "path": "figures/figure_adjudication.pdf",
-     "sha256": "e9563338a5c06aa0fab1a3c0831de2586834b8d87678c25d1b53a40ffe38a833"
+     "sha256": "6874378831b7aced5eeb97d04993882e92a5e659d3af3a7e88dde44f88c01848"
     },
     {
      "bytes": 3209,
@@ -136,7 +136,7 @@
   {
    "from": "REVIEW/number_trace.json",
    "path": "supplementary/S3_number_trace.json",
-   "sha256": "5403c4d83d0cd861e9b7b6878721d9e4c92f9c74429488e69f2f118128db52db"
+   "sha256": "a94466a74697ba5a39b318a175c02b10aa01c41d89d89a4217df8fffc3a0b163"
   },
   {
    "from": "results/literature_matrix.csv",
@@ -162,6 +162,11 @@
    "from": "results/selective_prediction.json",
    "path": "supplementary/S8_selective_prediction.json",
    "sha256": "97fc9e79001faa1e64b05d7fc19e604b6431f29e1e7dd8180c0df42307d52853"
+  },
+  {
+   "from": "results/adjudication_robustness.json",
+   "path": "supplementary/S9_adjudication_robustness.json",
+   "sha256": "f02663a5822b75be1d452ccc126481c3f3b7eea428cdc670a219f34de904b577"
   }
  ]
 }

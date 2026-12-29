@@ -420,3 +420,77 @@ def test_demo_cases_tally_only_counts_the_random_sample():
     bad = [c for c in rel if c["truth"] == "R"]
     assert len(rel) == d["sampled_released"]
     assert len(bad) == d["sampled_released_errors"]
+
+
+# --------------------------------------------------------------------------
+# Paper 2's adjudication. Adversarial review found that its inversion test
+# contained no zone-diameter records at all, so the inference drawn from it
+# was invalid. These guard the checks that replaced it.
+# --------------------------------------------------------------------------
+
+def _robustness():
+    path = os.path.join(os.path.dirname(__file__), "..", "results",
+                        "adjudication_robustness.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def test_reference_set_is_not_contaminated_by_zone_diameters():
+    """The adjudication defines its reference with the field it calls
+    unreliable. If that field ever failed the other way, every median ratio
+    would be measured against a faulty ruler."""
+    rb = _robustness()
+    if rb is None:
+        return
+    sa = rb["symmetric_error_audit"]
+    assert sa["n_reference_pairs_tested"] > 0
+    assert sa["n_meeting_zone_criterion"] == 0, (
+        f"{sa['n_meeting_zone_criterion']} reference pairs look like zone "
+        "diameters; the adjudication's comparison distribution is "
+        "contaminated and Section 3.4 cannot stand as written")
+
+
+def test_zone_verdict_does_not_depend_on_where_the_cutoffs_were_drawn():
+    """The paper's primary claim is the zone-diameter share. If it moved with
+    the cutoffs it would be an artefact of four chosen numbers."""
+    rb = _robustness()
+    if rb is None:
+        return
+    lo, hi = rb["threshold_sensitivity"]["share_zone_diameter_range"]
+    assert abs(hi - lo) < 1e-9, (
+        f"zone share varies from {lo} to {hi} across the cutoff grid; the "
+        "manuscript states it is invariant")
+
+
+def test_inversion_test_composition_is_recorded_not_assumed():
+    """Section 3.4 must keep saying what the inversion test measured, because
+    the first draft read it as evidence it could not provide."""
+    rb = _robustness()
+    if rb is None:
+        return
+    ic = rb["inversion_test_composition"]
+    assert ic["total_usable"] > 0
+    assert ic["share_from_zone_diameter_pairs"] is not None
+    # If this ever becomes non-zero the manuscript's correction is out of date
+    # and the original inference may be recoverable -- either way the text has
+    # to be rewritten rather than left standing.
+    assert ic["share_from_zone_diameter_pairs"] == 0.0, (
+        "zone-diameter records now enter the inversion test; Section 3.4 "
+        "says none do")
+
+
+def test_phenotype_signature_matches_what_the_manuscript_claims():
+    rb = _robustness()
+    if rb is None:
+        return
+    by = rb["phenotype_presence_by_verdict"]["by_verdict"]
+    zone = by.get("zone_diameter")
+    mic = by.get("genuine_mic")
+    assert zone and mic
+    assert zone["with_depositor_phenotype"] == 0, (
+        "the manuscript says not one zone-diameter record carries a depositor "
+        "phenotype")
+    assert mic["fraction_with_phenotype"] > 0.2, (
+        "the contrast the manuscript reports has gone")

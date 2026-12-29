@@ -43,7 +43,10 @@ NECESSARY. See portfolio Section 8.4, which supersedes Section 7.
 STATUS OF THIS FILE. Complete. All sections written, the coverage audit and the
 per-pair adjudication have been run, and every numeric claim in the text has been
 machine-traced to a file under results/ by scripts/verify_manuscript_numbers.py
-(137 of 137 at the last run).
+(155 of 155 at the last run). Four robustness checks requested in adversarial review --
+threshold sensitivity, the symmetric metadata error, what the inversion test measured, and the
+phenotype-presence signature -- are in results/adjudication_robustness.json and are reported in
+Sections 2.6, 2.7 and 3.4. Review record: REVIEW/reviews/paper2_rounds_01_10.md.
 -->
 
 **Running title:** Neither AST metadata field is authoritative
@@ -72,16 +75,20 @@ of 31.0 against 2.0 for genuine MIC records of the same drug. Read as concentrat
 values invert the phenotype, because a large zone means susceptible and a large MIC means
 resistant.
 
-That account is incomplete, and testing it showed why. Scored against breakpoints, the disputed
-records call 3.62% of depositor-susceptible isolates resistant, *fewer* than the 7.79% seen in
-genuine-MIC controls. Adjudicating each species–antibiotic pair on its values rather than on
-either field partitions the block in both directions. Of the 28,960 disputed records, 28,561
-fall in pairs large enough to adjudicate; of those, 21,577 (75.5%) are zone diameters whose
-unit field is wrong, 6,502 (22.8%) are genuine MICs whose method field is wrong, and 482 (1.7%)
-are an inseparable mixture. The discriminator is physical rather than statistical — a
+That account is incomplete. Adjudicating each species–antibiotic pair on its values rather
+than on either field partitions the block in both directions. Of the 28,960 disputed records,
+28,561 fall in pairs large enough to adjudicate; of those, 21,577 (75.5%) are zone diameters
+whose unit field is wrong, 6,502 (22.8%) are genuine MICs whose method field is wrong, and 482
+(1.7%) are an inseparable mixture. Over a 400-point grid of the classification cutoffs the zone
+share is unchanged at every point, while the genuine-MIC share ranges from 14.8% to 22.8%, so
+the second figure is an upper end rather than a point estimate. A separate signature agrees
+from a third field: 100.0% of the zone-diameter records carry no depositor-assigned phenotype,
+against 43.0% of the genuine-MIC records that do. The discriminator is physical rather than statistical — a
 zone cannot be below 6 mm, and zone-verdict pairs have 0.0–0.1% of values below 6 against
-72.1–99.5% for MIC-verdict pairs. A Kolmogorov–Smirnov test classified nothing, rejecting the
-null for every pair including one whose medians agree to three decimal places.
+72.1–99.5% for MIC-verdict pairs. Applying that same criterion to the reference distributions
+finds 0 of 41 contaminated, so the method field fails in one direction only. A
+Kolmogorov–Smirnov test classified nothing, rejecting the null for every pair including one
+whose medians agree to three decimal places.
 
 **Conclusion.** Neither `measurement_unit` nor `laboratory_typing_method` is authoritative in
 this archive: each is wrong for a large block of records, in opposite directions, in the same
@@ -270,8 +277,36 @@ decide: a pair whose values straddle the 6 mm floor is consistent with two kinds
 recorded under one pair, which no per-record rule can separate. Ambiguous records stay
 excluded, because admitting a record that may be a zone diameter risks the inverted label.
 
+Values of zero are excluded before any of this. A recorded zero is ambiguous between "no zone
+of inhibition" and a missing entry, and under the first reading it would violate the 6 mm floor
+on which criterion 1 rests. There are 30 such records in the retrieved set, all of them on the
+genuine-MIC side and none in the disputed block, so the exclusion does not touch the
+adjudication; we state it because the floor is the decisive criterion and a reader is entitled
+to know it was checked rather than assumed. No negative values occur.
+
 A two-sample Kolmogorov–Smirnov statistic against the pair's genuine MICs is computed and
 reported, but is **not** used to decide. Section 3.4 explains why.
+
+### 2.7 Four checks on the adjudication
+
+The adjudication above makes two assumptions a reader should not be asked to grant, and both
+are tested in `scripts/adjudication_robustness.py`.
+
+**The cutoffs are judgement calls.** Under 5% below 6 with at least 90% whole numbers, and at
+least 70% below 6 with under 70% whole numbers, are defensible but not derived. Every pair is
+therefore re-classified over a 400-point grid spanning 0.01–0.15 and 0.80–0.99 for the two zone
+cutoffs and 0.50–0.80 for both MIC cutoffs, and we report how far the verdicts move.
+
+**The reference set is defined by the field the paper calls unreliable.** The comparison
+distribution is the set of records whose `laboratory_typing_method` names a genuine MIC method.
+If that field is also wrong in the opposite direction — zone diameters labelled with an MIC
+method — the reference is contaminated and every median ratio is measured against a faulty
+ruler. We therefore apply the paper's own zone-diameter criterion to the **reference** set and
+report how many reference pairs meet it.
+
+Two further checks follow from a failed prediction and are described where they arise: what the
+inversion test of Section 3.4 actually measured, and the phenotype-presence contrast that
+explains it.
 
 ---
 
@@ -388,14 +423,35 @@ The separation is shown in **Figure 1**.
 
 The account above is the one we expected to report, and it is incomplete. We tested it the way
 it ought to be tested — by asking whether reading the disputed records as MICs actually produces
-the inverted labels the argument predicts — and it did not.
+the inverted labels the argument predicts — and the test came back against us.
 
 For the disputed records that carry a depositor-assigned phenotype, reading the value as an MIC
 in mg/L and scoring it against the breakpoint table calls **3.62%** of susceptible isolates
 resistant. The identical computation on genuine-MIC records, scored against the same
-breakpoints, calls **7.79%** of susceptible isolates resistant. The disputed block inverts
-*fewer* labels than the control. A prediction that fails in the wrong direction is a reason to
-examine the premise, and the premise was wrong.
+breakpoints, calls **7.79%**. The disputed block appeared to invert *fewer* labels than the
+control.
+
+**That test does not mean what we first took it to mean, and the reason it does not is itself a
+result.** Counting the records that actually entered it by the verdict their pair later
+received, **0.0% come from pairs adjudicated as zone diameters and 98.9% from pairs adjudicated
+as genuine MICs**; 2,040 of the 2,071 susceptible records are a single pair, *S. pneumoniae*
+penicillin, which Table 2 classifies as a genuine MIC. Restricting both arms to pairs holding at
+least 30 susceptible records on each side leaves exactly one comparable pair. The test was run
+almost entirely on records that are not zone diameters, so it never had the opportunity to
+detect the inversion it was looking for. It is uninformative about the zone-diameter block
+rather than evidence against the simple account, and we report it because the first reading was
+ours and a reader deserves to see the correction rather than only its conclusion.
+
+**Why no zone-diameter record could enter it is the fourth signature.** Of the 21,577 records in
+pairs adjudicated as zone diameters, **not one carries a depositor-assigned phenotype**. Among
+records in pairs adjudicated as genuine MICs, **43.0%** carry one. That contrast comes from a third field,
+independent of the value distribution on which the adjudication is built, and it points the same
+way: the archive itself appears not to have been able to interpret the zone-diameter block
+either. The 482 ambiguous records also carry no phenotype, which is weak evidence that they lean
+towards the zone side, and we leave them excluded.
+
+The evidence that the block resolves in both directions is therefore the adjudication that
+follows, not the inversion test.
 
 **The block is not one phenomenon.** Adjudicating each species–antibiotic pair on the measured
 values rather than on either metadata field (Section 2.6) partitions it cleanly:
@@ -452,6 +508,22 @@ records, which is a real cost. The gate is therefore **conservative rather than 
 error it makes discards usable data, and none admits an inverted label. For a task where a very
 major error carries clinical weight that is the right direction in which to be wrong, but it
 should be adopted knowingly and not mistaken for a resolution of the contradiction.
+
+**The verdicts survive moving the cutoffs, and the two sides survive differently.** Across all
+400 grid points the zone-diameter share is **0.755471 — identical at every point**. Not one
+pair changes verdict when either zone cutoff is moved anywhere in its range, so the paper's
+larger claim does not depend on where those lines were drawn. The genuine-MIC share is not
+invariant: it ranges from **14.79% to 22.77%**, and the 22.8% reported above is the upper end
+rather than a point estimate. The only pairs that ever move are *N. gonorrhoeae* ciprofloxacin,
+penicillin and tetracycline, whose values fall below 6 in 72.1%, 79.9% and 73.9% of cases and
+which therefore fail a stricter 80% rule. One hundred and fifty of the 400 grid points leave
+every verdict unchanged and no grid point moves more than 3 of the 15 classified pairs.
+
+**The reference set is not contaminated.** Applying the zone-diameter criterion to the
+reference distributions themselves, **0 of 41 reference pairs** meet it. The method field
+fails in one direction in this archive and not in the other, so the comparison distribution is
+sound by the same standard used to judge the disputed records. This matters because the
+adjudication would otherwise be measuring a suspect ruler against itself.
 
 **Neither field can be preferred.** That is the finding. `measurement_unit` is wrong for 75.5%
 of the adjudicated disputed records and `laboratory_typing_method` is wrong for 22.8% of them,
@@ -561,10 +633,30 @@ step, and a schema migration are all consistent with what we observe, and we hav
 distinguish them. We describe the state of the data, not its history.
 
 **Our correction is conservative and that has a cost.** Rejecting every record whose method
-cannot produce an MIC also discards the small number in that block whose value *is* a genuine
-concentration and whose method field is the wrong one. We prefer this to attempting to
+cannot produce an MIC also discards the records in that block whose value *is* a genuine
+concentration and whose method field is the wrong one — and that is not a small number. It is
+6,502 records, 22.8% of the adjudicated block, and it is one of this paper's two headline
+findings rather than an incidental loss. We prefer this to attempting to
 adjudicate individual records, but it is a loss of real data and it is not symmetric with
 respect to resistance, since censoring and method choice both vary across the dilution range.
+
+**The classification cutoffs are ours, and one side of the partition depends on them.** The
+sensitivity analysis in Section 3.4 shows the zone-diameter verdict is invariant across every
+cutoff we tried, but the genuine-MIC share moves between 14.79% and 22.77% depending on where
+the lines are drawn, and three *N. gonorrhoeae* pairs sit near the boundary. Our 22.8% is the
+upper end of that range. A reader who preferred stricter cutoffs would report a smaller
+secondary finding and the same primary one.
+
+**The phenotype-presence contrast is correlational.** That no zone-diameter record carries a
+depositor phenotype while 43.0% of genuine-MIC records do is a strong and independent
+signature, but it is consistent with more than one history — the archive failing to interpret
+those records, the depositor never supplying a phenotype, or an upstream step dropping it. It
+corroborates the partition; it does not explain it, and we make no causal claim.
+
+**The reference set is defined by the field we argue is unreliable.** We test for this
+directly and find no contamination (0 of 41 pairs), but the test uses our own criterion, so it
+can only rule out the failure mode we anticipated. A different kind of error in the method
+field would not be caught by it.
 
 **One judgement in the correction is ours, not the data's.** Which methods belong on the denylist
 is an interpretive choice. We include disc diffusion and the explicit millimetre marker, and we

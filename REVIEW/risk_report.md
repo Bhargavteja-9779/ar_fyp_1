@@ -25,6 +25,16 @@ and the assembly of both submission packages.
 → *Frontiers in Bioinformatics*. READY TO SUBMIT. Expected first decision: major revision,
 with a real chance of minor.**
 
+*Updated after Paper 2's own ten-round adversarial review, which it had not previously had.
+Two blockers were found and fixed, one of them substantive: the inversion test in Section 3.4
+contained no zone-diameter records at all, so the inference the section drew from it was
+invalid. The conclusion was unaffected — it rests on the adjudication — but the argument had to
+be rewritten. The review also added three measurements the paper lacked, and all three came
+back in its favour: the classification cutoffs leave the primary verdict invariant across a
+400-point grid, the reference set is uncontaminated (0 of 41 pairs), and a phenotype-presence
+signature from an independent field corroborates the partition. On balance the paper is
+stronger than before the review and my expectation for it is unchanged.*
+
 Neither is a candidate for acceptance without revision, and I would distrust any assessment
 that said otherwise. The target set in the brief was *major revision or better* at first
 decision, and I judge both to meet it. Paper 2 is the safer of the two: its claim is narrower,
@@ -116,6 +126,42 @@ state that a laboratory could not infer its own achievable coverage from the mea
 per-cohort values ship as supplementary S8. The paired Wilcoxon is computed over all 42 pairs
 including the ties, which is the conservative choice: dropping them would raise the apparent
 effect.
+
+---
+
+**2.8 "Your Section 3.4 inference does not follow." (WAS A BLOCKER — now fixed)**
+The published draft read a failed inversion prediction as evidence against the all-zones
+account. Counting the test's records by verdict showed 0.0% came from zone-diameter pairs and
+98.9% from genuine-MIC pairs, with 2,040 of 2,071 susceptible records in a single pair that the
+paper itself classifies as a genuine MIC.
+*Standing:* a competent reviewer would have found this, and it would have been the most
+damaging single comment the paper could receive, because it attacks the pivot of the results
+section. It is now corrected in the text, the reason is given (no zone-diameter record carries
+a depositor phenotype), and the failure is reported as the authors' own rather than smoothed
+away. The residual risk is that a reviewer reads the correction as evidence of carelessness
+rather than of checking; I judge that less likely than the alternative, but it is real.
+
+**2.9 "The 22.8% figure is cutoff-dependent." (LOW — disclosed)**
+The genuine-MIC share ranges 14.79%–22.77% across the cutoff grid.
+*Standing:* fair, now stated in the abstract, the results and the limitations, with 22.8%
+labelled as the upper end. The primary claim, the 75.5% zone share, is identical at all 400
+grid points, which is the stronger half of the finding and the half the title rests on.
+
+**2.10 Concurrent submission overlap — found late, and it had made a cover letter untrue.**
+Both cover letters stated that the two manuscripts "share no text, no figure and no result".
+That was false. Paper 1's Section 2.1 reproduced Paper 2's central result in prose — the
+three-way partition, its shares, the 6 mm discriminator and the adjudicated total — without
+citing it, while both papers were to be submitted at the same time. Simultaneous submission of
+two papers reporting the same novel measurement, neither acknowledging the other, is the
+pattern editors screen for, and the cover-letter sentence would have turned an overlap problem
+into a candour problem.
+*Fixed in both directions.* Paper 1 now states only what its own filter requires: that
+adjudicating on values resolves the block in both directions, and that preferring the method
+field costs it 6,502 records. The partition, the shares and the mechanism are left to Paper 2,
+where they belong. Both cover letters now name the single shared figure explicitly, say which
+paper establishes it and why the other repeats it, and confirm that nothing else is shared.
+*Residual risk:* low, and lower than the risk of leaving it. The author's instruction that the
+papers not cite each other is preserved.
 
 ---
 

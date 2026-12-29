@@ -47,6 +47,10 @@ SHARED = [
     # rather than being available only on request.
     ("results/selective_prediction.json",
      "supplementary/S8_selective_prediction.json"),
+    # Paper 2's robustness checks: cutoff sensitivity, the symmetric metadata
+    # error, what the inversion test measured, and the phenotype signature.
+    ("results/adjudication_robustness.json",
+     "supplementary/S9_adjudication_robustness.json"),
 ]
 
 

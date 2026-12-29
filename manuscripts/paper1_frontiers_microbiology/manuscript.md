@@ -207,16 +207,14 @@ but it reads a genuine MIC in mg/L, and excluding it would discard valid data.
 
 **This rule is conservative, not correct, and we state the difference because it matters.** It
 would be convenient to conclude that the unit field is simply the untrustworthy one. It is not.
-Adjudicating each species–antibiotic pair on its measured values — a zone diameter is read from
-the edge of a 6 mm disc and so cannot be smaller than 6, whereas an MIC frequently is — shows
-the disputed block resolving in both directions. Of 28,561 disputed records in pairs large
-enough to adjudicate, 21,577 (75.5%) are zone diameters whose *unit* field is wrong, but 6,502
-(22.8%) are genuine MICs whose *method* field is wrong: their values sit on the
-gradient-diffusion scale and their distribution is indistinguishable from that pair's known
-MICs. A further 482 are an inseparable mixture.
+Adjudicating the disputed records on their measured values, rather than on either metadata
+field, shows the block resolving in both directions: some are indeed measurements whose unit
+field is wrong, but others are genuine concentrations whose *method* field is wrong, their
+values sitting on the gradient-diffusion scale and their distribution indistinguishable from
+that pair's known MICs.
 
-Preferring the method field therefore discards 6,502 sound records. We accept that cost
-deliberately: every error this rule makes throws away usable data, and none admits an inverted
+Preferring the method field therefore discards sound records, and for the cohorts built here
+that cost is **6,502 records**. We accept it deliberately: every error this rule makes throws away usable data, and none admits an inverted
 label, which for a task where a very major error carries clinical weight is the right direction
 in which to be wrong. But neither field is authoritative in this archive, and a reader should
 not take the ordering adopted here as a finding that one of them is. The archive's own API schema is consistent with this ordering rather
