@@ -478,11 +478,131 @@ def fig_leakage(prov: dict):
     return fig
 
 
+def fig_adjudication(prov: dict):
+    """Paper 2's central evidence: the disputed records separate on two measured
+    properties, not on either metadata field.
+
+    A zone diameter is read from the edge of a 6 mm disc and so cannot be below
+    6, and is reported as a whole number of millimetres. An MIC is a doubling
+    dilution, frequently below 6 mg/L and frequently fractional. Plotting each
+    disputed block on those two properties separates them without consulting
+    the method field or the unit field at all.
+    """
+    path = "results/method_field_adjudication.json"
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        adj = json.load(fh)
+    pairs = adj.get("pairs") or []
+    if not pairs:
+        return None
+    crit = adj.get("criteria") or {}
+
+    #: Blue / orange validated all-pairs CVD-safe (worst 25.4 protan); the
+    #: ambiguous class is a context gray, deliberately not a categorical hue.
+    COL = {"zone_diameter": "#0b5fa5", "genuine_mic": "#f47230",
+           "ambiguous": "#3d3d3d"}
+    #: Counts go in the legend because the zone-diameter pairs land on the
+    #: same coordinates and overplot: the reader would otherwise see one
+    #: marker where there are nine.
+    n_pairs: dict = {}
+    n_recs: dict = {}
+    for pr in pairs:
+        v = pr.get("verdict")
+        n_pairs[v] = n_pairs.get(v, 0) + 1
+        n_recs[v] = n_recs.get(v, 0) + (pr.get("n_disputed") or 0)
+
+    def lab(v, base):
+        n = n_pairs.get(v, 0)
+        return (f"{base}\n{n} pair{'' if n == 1 else 's'}, "
+                f"{n_recs.get(v, 0):,} records")
+
+    LAB = {"zone_diameter": lab("zone_diameter",
+                                "Zone diameter (unit field wrong)"),
+           "genuine_mic": lab("genuine_mic",
+                              "Genuine MIC (method field wrong)"),
+           "ambiguous": lab("ambiguous", "Inseparable mixture")}
+
+    fig, ax = plt.subplots(figsize=(7.4, 5.2))
+
+    zf = crit.get("sub6_fraction_for_zone")
+    mf = crit.get("sub6_fraction_for_mic")
+    if zf is not None:
+        ax.axvspan(-0.03, zf, color="#0b5fa5", alpha=0.055, lw=0)
+    if mf is not None:
+        ax.axvspan(mf, 1.03, color="#f47230", alpha=0.055, lw=0)
+    for v, lab in ((zf, "zone gate"), (mf, "MIC gate")):
+        if v is not None:
+            ax.axvline(v, color=GRID, lw=1, ls=(0, (4, 3)), zorder=1)
+            ax.text(v, 1.055, lab, ha="center", va="bottom", fontsize=8,
+                    color="#666666")
+
+    seen = set()
+    for pr in pairs:
+        v = pr.get("verdict")
+        n = pr.get("n_disputed") or 0
+        ax.scatter(pr.get("disputed_fraction_below_6"),
+                   pr.get("disputed_integer_fraction"),
+                   s=28 + (n / 12.0), c=COL.get(v, "#999999"), alpha=0.8,
+                   edgecolors="white", linewidths=1.1, zorder=3,
+                   label=LAB.get(v) if v not in seen else None)
+        seen.add(v)
+
+    amb = [q for q in pairs if q.get("verdict") == "ambiguous"]
+    for q in amb:
+        ax.annotate(
+            q["species"].split()[0][0] + ". " + q["species"].split()[1]
+            + "\n" + q["antibiotic"],
+            (q["disputed_fraction_below_6"], q["disputed_integer_fraction"]),
+            textcoords="offset points", xytext=(13, -4), fontsize=8.5,
+            color="#3d3d3d", style="italic",
+            arrowprops=dict(arrowstyle="-", color="#3d3d3d", lw=0.8,
+                            shrinkA=0, shrinkB=5))
+
+    ax.set_xlabel("Fraction of values below the 6 mm disc floor\n"
+                  "(a zone diameter cannot be; an MIC frequently is)")
+    ax.set_ylabel("Fraction of values that are whole numbers")
+    ax.set_xlim(-0.03, 1.08)
+    ax.set_ylim(-0.04, 1.1)
+    ax.grid(color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    #: The nine zone-diameter pairs sit on one point; say so on the plot.
+    zp = [q for q in pairs if q.get("verdict") == "zone_diameter"]
+    if len(zp) > 1:
+        ax.annotate(f"{len(zp)} pairs here",
+                    (max(q["disputed_fraction_below_6"] for q in zp), 1.0),
+                    textcoords="offset points", xytext=(16, 4), fontsize=8.5,
+                    color="#0b5fa5",
+                    arrowprops=dict(arrowstyle="-", color="#0b5fa5", lw=0.8,
+                                    shrinkA=0, shrinkB=6))
+    ax.legend(loc="center left", frameon=False, fontsize=8.5,
+              borderaxespad=0.6, handletextpad=0.7, labelspacing=1.1)
+
+    by_v: dict = {}
+    for pr in pairs:
+        by_v[pr.get("verdict")] = by_v.get(pr.get("verdict"), 0) + 1
+    prov["figure_adjudication"] = {
+        "source": path,
+        "n_pairs_plotted": len(pairs),
+        "pairs_by_verdict": by_v,
+        "records_by_verdict": adj.get("records_by_verdict"),
+        "axes": ["disputed_fraction_below_6", "disputed_integer_fraction"],
+        "gates": {"sub6_fraction_for_zone": zf, "sub6_fraction_for_mic": mf},
+        "note": ("Marker area is proportional to the number of disputed "
+                 "records in that pair. Decided on measured values only; "
+                 "neither metadata field is consulted."),
+    }
+    return fig
+
+
 FIGURES = [
     ("figure_1_decomposition", fig_decomposition),
     ("figure_2_metric_trap", fig_metric_trap),
     ("figure_3_intermediate", fig_intermediate),
     ("figure_4_leakage", fig_leakage),
+    ("figure_adjudication", fig_adjudication),
 ]
 
 

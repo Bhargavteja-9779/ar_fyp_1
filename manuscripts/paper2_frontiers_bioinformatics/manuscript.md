@@ -384,6 +384,8 @@ field protects against them.
 
 ### 3.4 The disagreement resolves in both directions
 
+The separation is shown in **Figure 1**.
+
 The account above is the one we expected to report, and it is incomplete. We tested it the way
 it ought to be tested — by asking whether reading the disputed records as MICs actually produces
 the inverted labels the argument predicts — and it did not.
@@ -610,6 +612,24 @@ in the expectation that it is useful to the archive's maintainers and users; the
 a resource we rely on.
 
 ---
+
+## Figure caption
+
+**Figure 1. The disputed records separate on their measured values, not on either
+metadata field.** Each marker is one species–antibiotic pair whose testing-method and
+measurement-unit fields contradict each other, positioned by two properties of its values
+alone: the fraction falling below the 6 mm disc floor, which a zone diameter cannot do and an
+MIC frequently does, and the fraction that are whole numbers, since zone diameters are read in
+whole millimetres while MICs are doubling dilutions. Marker area is proportional to the number
+of disputed records in the pair. Shaded bands mark the decision gates. Nine pairs, 21,577
+records, land together at the bottom-left extreme and are unambiguously zone diameters whose
+unit field is wrong; five pairs, 6,502 records, land at the opposite extreme and are genuine
+MICs whose method field is wrong. One pair, *S. pneumoniae* with erythromycin, 482 records,
+falls between the gates and is an inseparable mixture. Neither metadata field is consulted
+anywhere in this figure. Drawn from `results/method_field_adjudication.json` by
+`scripts/make_figures.py`, which records the gate values and per-verdict counts in
+`results/figures/figure_provenance.json`.
+*File:* `figure_adjudication.png` / `.pdf`.
 
 ## References
 

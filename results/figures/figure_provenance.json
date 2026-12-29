@@ -6,7 +6,8 @@
    "figure_1_decomposition",
    "figure_2_metric_trap",
    "figure_3_intermediate",
-   "figure_4_leakage"
+   "figure_4_leakage",
+   "figure_adjudication"
   ]
  },
  "figure_1_decomposition": {
@@ -89,5 +90,28 @@
    "temporal"
   ],
   "source": "results/paired_regime_analysis.json"
+ },
+ "figure_adjudication": {
+  "axes": [
+   "disputed_fraction_below_6",
+   "disputed_integer_fraction"
+  ],
+  "gates": {
+   "sub6_fraction_for_mic": 0.7,
+   "sub6_fraction_for_zone": 0.05
+  },
+  "n_pairs_plotted": 15,
+  "note": "Marker area is proportional to the number of disputed records in that pair. Decided on measured values only; neither metadata field is consulted.",
+  "pairs_by_verdict": {
+   "ambiguous": 1,
+   "genuine_mic": 5,
+   "zone_diameter": 9
+  },
+  "records_by_verdict": {
+   "ambiguous": 482,
+   "genuine_mic": 6502,
+   "zone_diameter": 21577
+  },
+  "source": "results/method_field_adjudication.json"
  }
 }

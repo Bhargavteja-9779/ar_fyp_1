@@ -1,0 +1,117 @@
+{
+ "_meta": {
+  "note": "A skipped figure has no data yet; it is NOT a null result. Nothing is drawn to fill a panel.",
+  "skipped": {},
+  "written": [
+   "figure_1_decomposition",
+   "figure_2_metric_trap",
+   "figure_3_intermediate",
+   "figure_4_leakage",
+   "figure_adjudication"
+  ]
+ },
+ "figure_1_decomposition": {
+  "mean_spread": {
+   "Cohort admission rule": {
+    "metric": "very_major_error",
+    "value": 0.0735
+   },
+   "Labelling convention": {
+    "metric": "very_major_error",
+    "value": 0.1126
+   },
+   "Split regime": {
+    "metric": "very_major_error",
+    "value": 0.2722
+   }
+  },
+  "paired_cells_per_panel": {
+   "Cohort admission rule": 340,
+   "Labelling convention": 48,
+   "Split regime": 16
+  },
+  "panels": [
+   "Labelling convention",
+   "Cohort admission rule",
+   "Split regime"
+  ],
+  "source_tables": [
+   "e2_label_effect.csv",
+   "e3_cohort_effect.csv"
+  ]
+ },
+ "figure_2_metric_trap": {
+  "conventions": [
+   "deposited",
+   "record_own_standard",
+   "uniform_clsi",
+   "uniform_eucast"
+  ],
+  "n_classes_present": [
+   2,
+   3
+  ],
+  "paired_cells": 48,
+  "regimes": [
+   "random",
+   "lineage",
+   "study",
+   "temporal"
+  ],
+  "source_tables": [
+   "e2_label_effect.csv"
+  ]
+ },
+ "figure_3_intermediate": {
+  "paired_cells": 224,
+  "rules": [
+   "three_class",
+   "exclude",
+   "merge_to_s",
+   "merge_to_r"
+  ],
+  "source_tables": [
+   "e4_intermediate.csv"
+  ]
+ },
+ "figure_4_leakage": {
+  "models": [
+   "logreg_elasticnet",
+   "random_forest",
+   "lightgbm",
+   "catalogue"
+  ],
+  "n_cohorts_paired": 93,
+  "note": "Paired across cohorts where every regime is defined. The catalogue is the control: it does not train, so it cannot leak, and it is bit-identical under random, lineage and study splitting.",
+  "regimes": [
+   "random",
+   "lineage",
+   "study",
+   "temporal"
+  ],
+  "source": "results/paired_regime_analysis.json"
+ },
+ "figure_adjudication": {
+  "axes": [
+   "disputed_fraction_below_6",
+   "disputed_integer_fraction"
+  ],
+  "gates": {
+   "sub6_fraction_for_mic": 0.7,
+   "sub6_fraction_for_zone": 0.05
+  },
+  "n_pairs_plotted": 15,
+  "note": "Marker area is proportional to the number of disputed records in that pair. Decided on measured values only; neither metadata field is consulted.",
+  "pairs_by_verdict": {
+   "ambiguous": 1,
+   "genuine_mic": 5,
+   "zone_diameter": 9
+  },
+  "records_by_verdict": {
+   "ambiguous": 482,
+   "genuine_mic": 6502,
+   "zone_diameter": 21577
+  },
+  "source": "results/method_field_adjudication.json"
+ }
+}
