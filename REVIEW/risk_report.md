@@ -1,0 +1,188 @@
+# Phase L — reviewer-risk report and readiness verdict
+
+| Field | Value |
+| --- | --- |
+| Semester | WINSEM2026-27 |
+| Class number | VL2026270505365 |
+| Course code | BCSE498J |
+| Course title | Project - II / Internship |
+| Project title | ResistNet: Decoding Antibiotic Resistance Directly from Bacterial DNA |
+| Type | PJT |
+| Student | 20118 - RAGAVAN K |
+| Credits | 5 |
+
+**Model:** Opus 5. **Written after** ten adversarial review rounds, the fixes they forced,
+and the assembly of both submission packages.
+
+---
+
+## 1 Verdict
+
+**Paper 1 — "How much of antimicrobial resistance prediction is the dataset?"
+→ *Frontiers in Microbiology*. READY TO SUBMIT. Expected first decision: major revision.**
+
+**Paper 2 — "Neither field is authoritative"
+→ *Frontiers in Bioinformatics*. READY TO SUBMIT, with one reference to locate first.
+Expected first decision: major revision, with a real chance of minor.**
+
+Neither is a candidate for acceptance without revision, and I would distrust any assessment
+that said otherwise. The target set in the brief was *major revision or better* at first
+decision, and I judge both to meet it. Paper 2 is the safer of the two: its claim is narrower,
+its evidence is a measurement rather than an inference, and its central finding contradicts
+the convenient answer, which reviewers tend to read as a sign the work was not steered.
+
+The honest reservation is that neither paper reports a new method or a better predictor. Both
+report that something widely assumed is not true. That is a real contribution and it is the
+kind a reviewer can also dismiss as negative or incremental if they are unsympathetic. The
+mitigation is not rhetorical: it is that the measurements are paired, controlled, pre-registered
+and traceable, and that the papers say plainly what they do not show.
+
+---
+
+## 2 The five things most likely to cost a recommendation
+
+**2.1 "This is not new — leakage in genomic AMR prediction is already documented." (HIGH)**
+Hu et al. 2024 benchmarked four tools across phylogeny- and homology-aware folds against a
+rules-based tool; Moradigaravand et al. 2018 showed population structure alone reaches 0.79 in
+*E. coli*. A reviewer who knows that literature will reach for it immediately.
+*Standing:* this is the single most likely objection, and it is partly fair. Section 4.2 now
+names both papers, states what they already established, and restricts our claim to the part
+that is ours — the relative magnitude of the splitting protocol against the other construction
+axes, with the genome set held fixed. We no longer claim the untrained-incumbent device as
+novel. If a reviewer still finds the remaining claim too thin, the paper survives only on the
+strength of the decomposition being useful, not on priority.
+
+**2.2 "Your cohorts are not independent, so your statistics are inflated." (MEDIUM, mitigated)**
+True, and we found it ourselves in review round 1. Several antibiotics within a species draw
+on overlapping genomes; *E. coli* alone supplies a large share. The cohort-level *p*-values are
+anticonservative.
+*Standing:* mitigated as well as it can be. The analysis is repeated with the species as the
+unit, where the effect survives at 7 of 7 species concordant, and the species-weighted effect
+is *larger*, not smaller. Both are reported. A reviewer may still want a mixed-effects model;
+that would be a reasonable revision request and is straightforward to supply.
+
+**2.3 "You did not tune anything, so your model comparison is meaningless." (MEDIUM)**
+Correct. No hyperparameter search was run for any family.
+*Standing:* disclosed in Limitations, and the paper explicitly disclaims the rankings *among*
+model families. The construction-choice claims are measured with the model held constant, so
+tuning does not threaten them. The risk is a reviewer who does not accept that separation.
+
+**2.4 "Four of eight pre-registered baselines are missing." (MEDIUM)**
+Including a pretrained genomic language model.
+*Standing:* disclosed, with the reason — compute. A reviewer entitled to insist would be asking
+for work this project cannot do on four CPUs. If insisted upon, the honest responses are to
+narrow the claims further or to decline the comparison explicitly.
+
+**2.5 "Your admission rule throws away 6,502 valid records." (LOW–MEDIUM, self-reported)**
+It does, and we proved it ourselves: the method field is wrong for 22.8% of adjudicated
+disputed records.
+*Standing:* this started as a contradiction between Paper 1 and our own evidence and was a
+blocker in review round 4. Section 2.1 now describes the rule as conservative rather than
+correct and names the cost. A reviewer raising it is agreeing with the paper.
+
+---
+
+## 3 What is unverified, and what was tried
+
+**3.1 Q1 status of both journals — PARTIAL, not VERIFIED.**
+Frontiers' own impact page states Q1 for JIF and CiteScore, attributed to JCR 2025 released
+2026, and several third parties agree, reporting rank 38/163 in Microbiology. The authoritative
+registry could not be read: Clarivate's Master Journal List renders client-side and returns a
+67-character body to a non-browser fetch, and its internal API was likewise unusable. **One
+third-party source disagrees and reports Q2**, one reports the 5.8 figure as a 2023 rather than
+2025 JIF, and one reports 4.5 for 2025. Those disagreements are recorded rather than smoothed.
+*Consequence:* the brief's Q1 requirement is met on publisher self-report corroborated by third
+parties, not on the registry. If a reader with Web of Science access finds anything other than
+Q1, the documented fallbacks apply.
+
+**3.2 Submission-to-acceptance is a probability, not a promise.**
+
+| Journal | n | Median | IQR | ≤45 d | ≤72 d |
+| --- | --- | --- | --- | --- | --- |
+| Frontiers in Microbiology | 374 | **61 d** | 42–85 | 31.3% | 63.1% |
+| Frontiers in Bioinformatics | 379 | **70 d** | 47–98 | 22.4% | 53.3% |
+
+Computed from publisher-deposited PubMed `<History>` dates, not from marketing claims. Both
+clear the 72-day hard ceiling **at the median**; neither clears the 45-day target at the median.
+Paper 2's venue sits 2 days inside the ceiling, and barely half its accepted papers cleared it.
+Two cautions a reader should carry: these are **accepted papers only**, so rejected and
+long-revision manuscripts are invisible, and submission-to-acceptance is **not** first-decision
+time. Frontiers publishes no decision-time figure on the pages fetched; a third-party "77 days"
+claim was seen and is **not used**.
+
+**3.3 One citation is missing and is not approximated.**
+Paper 1 Section 4.1 refers to a systematic review concluding that CLSI/EUCAST discrepancies
+significantly affect susceptibility interpretation. The finding was located during the
+literature survey but no resolvable identifier was recorded, and I will not write a citation I
+cannot verify. It is flagged in the manuscript text and in the reference list as outstanding.
+**This must be found before submission.** It is the one item standing between Paper 2's
+companion and a clean package.
+
+**3.4 Two papers in the literature matrix were never obtained.**
+`10.1016/j.cmi.2022.05.024` and `10.1093/bib/bbab313`, neither open access. Both exist and
+their metadata is CrossRef-verified; neither is characterised beyond its title and abstract
+anywhere in either manuscript.
+
+**3.5 A suspected competitor in Paper 2's target journal — CHECKED AND CLOSED.**
+`10.3389/fbinf.2026.1885813` was flagged in Phase B and left unexamined. Retrieved during this
+phase: it is a graph-neural-network versus classical-ML comparison for carbapenem resistance in
+*A. baumannii* on 2,448 genomes. It is a prediction-methods paper and competes with neither
+manuscript. It is mild positive evidence of scope fit.
+
+**3.6 BV-BRC circularity — OPEN.**
+Whether the archive's own resistance annotations were themselves derived from models trained on
+archive data could not be established. Relevant because 91.18% of susceptibility records in the
+archive carry computational rather than laboratory evidence. Both papers filter to laboratory
+evidence, which contains the risk but does not resolve the question.
+
+---
+
+## 4 What is incomplete, stated plainly
+
+- **Paper 1 reports no new predictor and makes no clinical claim.** Very major error runs
+  0.24–0.46. Nothing here is usable in a laboratory.
+- **Temporal splitting evaluates 44.8% of each cohort.** Forward-chaining never tests the
+  earliest block, so that column is not interchangeable with the other three. Disclosed in the
+  Results, the Limitations and the Figure 4 caption.
+- **The splitting effect is heterogeneous**, from +0.004 in *S. pneumoniae* to +0.298 in
+  *S. aureus*. The averages are not a constant to subtract from published figures, and the
+  papers say so.
+- **Features are gene presence and absence**, so point mutations driving fluoroquinolone and
+  rifampicin resistance cannot be represented.
+- **The repository is private**, at the user's instruction. A paper arguing for disclosure is
+  submitted without an open repository. Acknowledged in Paper 1 Section 4.5 rather than passed
+  over, and mitigated by shipping the pre-registration, the twelve-entry deviation log, the
+  number-trace report, the literature matrix with per-entry verification status, and the 66,589
+  genome accessions as supplementary files, so a reviewer can rebuild the cohort without it.
+
+---
+
+## 5 What would change the verdict
+
+| If this happened | Verdict becomes |
+| --- | --- |
+| The outstanding citation cannot be located | Paper 1 blocked until the claim is reworded or dropped |
+| A reader with WoS access finds either journal is not Q1 | Switch to the documented fallback venue |
+| A reviewer requires the four missing baselines | Negotiate scope, or narrow the claims; do not fabricate |
+| A reviewer requires a mixed-effects reanalysis | Supply it; the data supports it and it would strengthen 2.2 |
+
+---
+
+## 6 Integrity statement
+
+No number in either manuscript, in any figure, or on the dashboard was written before the code
+producing it had been run. All 248 numeric claims in Paper 1 and 155 in Paper 2 are
+machine-traced to generated files by a script shipped with the submission. That check caught
+two faults in my own drafting — three figures quoted from an unsaved interactive computation,
+and a set of percentages computed against an undeclared denominator that read as a partition
+while silently dropping 399 records.
+
+Twelve protocol deviations are logged, including two that invalidated completed work: a
+method/unit contradiction found after the full grid had run, which forced deletion of every
+completed cell and a re-run rather than a patch, and a change of primary cross-convention
+metric after we established the conventions do not share a label space.
+
+Negative and inconvenient results are retained, not discarded: the inversion hypothesis that
+failed in the wrong direction, the Kolmogorov–Smirnov test that classified nothing, the
+`exclude` rule that is flattered by deleting the hardest isolates, and the finding that our own
+conservative admission rule is wrong for 22.8% of the records it judges.
