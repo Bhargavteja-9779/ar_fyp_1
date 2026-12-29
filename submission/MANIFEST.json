@@ -11,7 +11,7 @@
     {
      "bytes": 35103,
      "path": "manuscript.docx",
-     "sha256": "cbf295772e36088bfa1231160be8a610a9de0c5f7f8f420cf3d6c362bda012f1"
+     "sha256": "1944f654e3053720d6d818c503dcd21048d527967fc871e761dca5ac8004dd07"
     },
     {
      "bytes": 3774,
@@ -21,7 +21,7 @@
     {
      "bytes": 11950,
      "path": "cover_letter.docx",
-     "sha256": "6d8922b9475ae4173762e6102d3781dc380c58fd022206be3ee9f62fdcfa4025"
+     "sha256": "d95ede460886a238a8038057863af291f26e888103710de0c63fb2a43d82c5b2"
     },
     {
      "bytes": 367065,
@@ -31,7 +31,7 @@
     {
      "bytes": 24370,
      "path": "figures/figure_1_decomposition.pdf",
-     "sha256": "6acb776d99e68134a27a8f71c54efa4a4f3fadb6e7bd7c97a23211f77c2f3426"
+     "sha256": "f1dbe0c2174d31cee9b729f649333e21908915f2dfcf981b2ee97d9018e26224"
     },
     {
      "bytes": 250721,
@@ -41,7 +41,7 @@
     {
      "bytes": 21951,
      "path": "figures/figure_2_metric_trap.pdf",
-     "sha256": "06e4a33668c9e0038eed1479f218d5fd3ea121918e5269fba962f3c97f6c24c7"
+     "sha256": "1a30fbe8b949f7110f977db1558abc6b17d09244d7f4f12e0811138c5a5a2a19"
     },
     {
      "bytes": 193277,
@@ -51,7 +51,7 @@
     {
      "bytes": 16349,
      "path": "figures/figure_3_intermediate.pdf",
-     "sha256": "3e9f58ab67c5f228ce0b05e2e19238f57aa061761885500398a778c2a1c938a7"
+     "sha256": "410c091513f171a666a68204752333b77571455289cb3dba3f29d8fba67aabb3"
     },
     {
      "bytes": 225216,
@@ -61,7 +61,7 @@
     {
      "bytes": 22790,
      "path": "figures/figure_4_leakage.pdf",
-     "sha256": "4aa0d94cdb4ae572a204a35aaeebfa62ad5f4f3e84d6fc6eb600c65089bd9f76"
+     "sha256": "e41a77cef7ad975d8d3a2aa0b04048fac213ca68033b329e85b293f1bc86dcc8"
     },
     {
      "bytes": 2503,
@@ -81,7 +81,7 @@
     {
      "bytes": 29094,
      "path": "manuscript.docx",
-     "sha256": "1d63c42c268f2d5846d440eb8772bc7644189b4ee80f58fa7cda575a13b62a0b"
+     "sha256": "d2e532a758f0c5a71acdc1de925c3ccfa559de9e2691e76f71bc1bb0853a8393"
     },
     {
      "bytes": 3548,
@@ -91,7 +91,7 @@
     {
      "bytes": 11856,
      "path": "cover_letter.docx",
-     "sha256": "bc988afc3b3b5ec2e1a5e3641e802e4fea35b3d100e02846ef589b20e82d6d0e"
+     "sha256": "8232c1b6a9065a2e2f8fce5ce49272db2d91bd68c0c0ff455d746c5c31eeccfa"
     },
     {
      "bytes": 210702,
@@ -101,7 +101,7 @@
     {
      "bytes": 20536,
      "path": "figures/figure_adjudication.pdf",
-     "sha256": "a56544de2f31e5afa335219cab4a7cb7a841978cdc93bff6796c7ba2156201f1"
+     "sha256": "51da1fa8dd4d285308745c1f2a0e1b6ddf24b3ef70a334a0f6b26b5504c2b76d"
     },
     {
      "bytes": 2503,
