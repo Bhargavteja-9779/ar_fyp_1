@@ -4,10 +4,10 @@
  "limit_original_research": 12000,
  "manuscripts": {
   "paper1_frontiers_microbiology": {
-   "counted_words": 10899,
-   "headroom": 1101,
+   "counted_words": 10903,
+   "headroom": 1097,
    "journal": "Frontiers in Microbiology",
-   "whole_file_words": 14746,
+   "whole_file_words": 14472,
    "within_limit": true
   },
   "paper2_frontiers_bioinformatics": {

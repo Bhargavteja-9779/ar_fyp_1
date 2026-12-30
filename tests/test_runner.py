@@ -796,3 +796,30 @@ def test_manuscript_states_drawn_and_realised_feature_counts():
     assert realised in text, (
         f"the realised feature count {realised} is not stated in the "
         "manuscript, so the capacity match is overstated")
+
+
+def test_abstract_is_structured_and_not_runaway():
+    """Frontiers requires a structured abstract and publishes no word limit
+    for it (checked against the author guidelines and the journal's article
+    types page; see REVIEW/risk_report.md). 482 words is long but defensible;
+    this guards against it drifting back toward the 768 it once was."""
+    import re as _re
+    path = os.path.join(ROOT, "manuscripts", "paper1_frontiers_microbiology",
+                        "manuscript.md")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    body = text[text.index("## Abstract"):text.index("**Keywords:**")]
+    for head in ("Introduction", "Methods", "Results", "Discussion"):
+        assert f"**{head}.**" in body, f"abstract lost its {head} heading"
+    words = len(_re.sub(r"\*\*\w+\.\*\*", "", body.replace("## Abstract", "")
+                        ).split())
+    assert words < 550, (
+        f"the abstract is {words} words; Frontiers states no limit but this "
+        "is past what an editor will accept without asking for cuts")
+    kw = text[text.index("**Keywords:**"):].split("\n\n")[0]
+    n_kw = len([x for x in kw.replace("**Keywords:**", "").split(",")
+                if x.strip()])
+    assert 5 <= n_kw <= 8, (
+        f"{n_kw} keywords; Frontiers requires between five and eight")

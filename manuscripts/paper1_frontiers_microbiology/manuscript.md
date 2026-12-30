@@ -39,67 +39,44 @@ Vellore, Tamil Nadu, 632014, India
 **Introduction.** Reported accuracies for genome-based prediction of antimicrobial
 susceptibility vary widely across studies, and the variation is usually attributed to the
 organism, the antibiotic or the model. Between the archived measurement and the trained
-classifier, however, sit a series of construction choices — which records are admitted, which
-breakpoint table defines the label, what is done with Intermediate isolates, and how the data
-are split — that are made differently by different groups and are rarely reported in full. We
-measured how much of the reported accuracy those choices determine.
+classifier, however, sit construction choices — which records are admitted, which breakpoint
+table defines the label, what is done with Intermediate isolates, and how the data are
+split — that different groups make differently and rarely report in full. We measured how
+much of the reported accuracy those choices determine.
 
 **Methods.** From 367,346 laboratory-evidence susceptibility records covering 17,449 annotated
 genomes, we built 15 organism–antibiotic cohorts and ran a factorial grid of 14,212 cells over
 four labelling conventions, five cohort-admission rules, four Intermediate rules, four
 splitting protocols and five models, including a majority-class baseline and an untrained
-catalogue of acquired resistance determinants, plus a higher-capacity gradient-boosted arm
-added afterwards to test whether the effects depend on weak learners. Every comparison is paired within cohort, so
-that a construction choice is never confounded with the cohort it changes. 13,311 cells carry
-results; the remainder are reported with the reason they do not.
+catalogue of acquired resistance determinants. Every comparison is paired within cohort, so a
+construction choice is never confounded with the cohort it changes.
 
-**Results.** Re-deriving labels from the raw measurements reproduces the depositor's own call
-for 90.10% of CLSI-scored and 94.29% of EUCAST-scored records. Varying only the Intermediate
-rule, restricted to the two rules that run on an identical genome set, moves balanced accuracy
-by 0.0094. Requiring that a record name its testing standard raises balanced accuracy by 0.017
-while shrinking the median cohort by 37%. The largest effect is the splitting protocol: replacing random splitting with
-study-aware splitting costs trained models 0.102–0.122 balanced accuracy (paired Wilcoxon,
-*p* < 2×10⁻¹⁶, n = 93 cohorts), while the untrained catalogue, which cannot leak population
-structure, scores bit-identically under both. Consequently the apparent advantage of learning
-over the rules catalogue falls from 0.17 balanced accuracy under random splitting to 0.05–0.07
-under study-aware splitting. The ranking of Intermediate rules **inverts** between
-metrics: balanced accuracy makes merging Intermediate into Resistant the worst rule, and very
-major error makes it the best. Finally, expressing the leakage effect in deployment terms —
-how much of a caseload a model could clear early while meeting an error budget — a random
-split indicates 24.95% of isolates releasable at a 3% error among released results where
-study-aware splitting supports 14.88% (difference 10.07 points, paired Wilcoxon
-*p* = 1.67×10⁻⁵, n = 42 cohort-models), with thresholds chosen on held-out calibration data.
-The effect is not a property of weak models: the highest-capacity model is the best under both
-protocols and still loses 0.1130 balanced accuracy
-(*p* = 3.34e-06, n = 22 cohorts). It is, however, a property of the feature set. For the one
-ciprofloxacin cohort balanced enough to measure it, replacing 364
-accessory-genome features with 13 quinolone-resistance-determining
-substitutions raises study-aware balanced accuracy from 0.6803 to
-0.9667 and collapses the leakage penalty from 0.1683 to
-0.0005. A capacity-matched control separates the two available explanations:
-10 feature sets of 13 accessory genes drawn at random retain a
-penalty of 0.1492, positive in all
-40 draw-models, so the count of features does not account for it. Those
-random features also reach 0.6779 balanced accuracy under a random
-split and 0.5287 — chance — under a study-aware one: what they appeared
-to know was the submitting laboratory.
+**Results.** The largest effect is the splitting protocol: replacing random splitting with study-aware splitting costs trained models
+0.102–0.122 balanced accuracy (paired Wilcoxon *p* < 2×10⁻¹⁶, n = 93 cohorts), while the
+untrained catalogue, which cannot leak population structure, scores bit-identically under
+both. The apparent advantage of learning over the catalogue consequently falls from 0.17
+balanced accuracy to 0.05–0.07. The ranking of Intermediate rules **inverts** between metrics.
+In deployment terms, a random split indicates 24.95% of isolates releasable at a 3% error
+among released results where study-aware splitting supports 14.88% (*p* = 1.67×10⁻⁵, n = 42
+cohort-models). The effect is not a property of weak models — the highest-capacity model is
+best under both protocols and still loses 0.1130 (*p* = 3.34 × 10⁻⁶, n = 22 cohorts) — but it
+is a property of the feature set. In the one ciprofloxacin cohort balanced enough to measure
+it, 13 quinolone-resistance-determining substitutions raise study-aware balanced accuracy from
+0.6803 to 0.9667 and collapse the penalty from 0.1683 to 0.0005. A capacity-matched control
+rules out the obvious alternative: 13 accessory genes drawn at random retain a penalty of
+0.1492 in all 40 draw-models, falling from 0.6779 to 0.5287, which is chance. What they
+appeared to know was the submitting laboratory.
 
 **Discussion.** No model here is clinically usable: very major error runs 0.24–0.46 on gene
-features, so a quarter to a half of resistant isolates would be reported susceptible, against
-regulatory expectations in the low single digits. Mutation-aware features narrow but do not
-close that gap — 0.0375 for the one cohort where they apply and can
-be measured — and that figure is one organism, one drug, and calibrated within the same
-archive. Restricting a model to the subset it is confident
-about does not rescue it either — in 19 of 42 cohort-models no subset meets a 3% error bound
-at all — but it does convert the leakage effect into the quantity a laboratory would plan
-against. The contribution is a measurement, not a predictor.
-Construction choices move the headline number by as much as the choice of model does, and in
-the case of the splitting protocol by more. Reported accuracies are therefore not
-comparable across studies that do not state these choices, and a benchmark table assembled from
-such numbers compares protocols rather than methods. We recommend that studies report the
-admission rule, the breakpoint standard and version, the Intermediate rule and the splitting
-protocol alongside any accuracy figure, and that an untrained incumbent be included as a
-control, since it measures leakage directly at no modelling cost.
+features, against regulatory expectations in the low single digits, and mutation-aware
+features narrow but do not close that gap. The contribution is a measurement, not a predictor.
+Construction choices move the headline number by as much as the choice of model does, and the
+splitting protocol by more, so reported accuracies are not comparable across studies that do
+not state them, and a benchmark table assembled from such numbers compares protocols rather
+than methods. We recommend reporting the admission rule, the breakpoint standard and version,
+the Intermediate rule and the splitting protocol alongside any accuracy figure, and including
+an untrained incumbent as a control, since it measures leakage directly at no modelling
+cost.
 
 **Keywords:** antimicrobial resistance, antimicrobial susceptibility testing, machine
 learning, clinical breakpoints, EUCAST, CLSI, data leakage, reproducibility
@@ -869,16 +846,16 @@ Section 2.8 and ordering all models by how well they do under the easiest protoc
 | --- | --- | --- | --- | --- | --- |
 | Majority class | 22 | 0.4992 | 0.4659 | 0.0332 | not applicable |
 | Catalogue (untrained) | 22 | 0.6153 | 0.6153 | 0.0000 | not applicable |
-| Elastic-net logistic regression | 22 | 0.7847 | 0.6692 | 0.1155 | 9.54e-07 |
-| Random forest | 22 | 0.7849 | 0.6616 | 0.1233 | 9.54e-07 |
-| Gradient boosting (300 trees) | 22 | 0.7857 | 0.6532 | 0.1325 | 9.54e-07 |
-| Gradient boosting (800 trees, 63 leaves) | 22 | 0.7911 | 0.6780 | 0.1130 | 3.34e-06 |
+| Elastic-net logistic regression | 22 | 0.7847 | 0.6692 | 0.1155 | 9.54 × 10⁻⁷ |
+| Random forest | 22 | 0.7849 | 0.6616 | 0.1233 | 9.54 × 10⁻⁷ |
+| Gradient boosting (300 trees) | 22 | 0.7857 | 0.6532 | 0.1325 | 9.54 × 10⁻⁷ |
+| Gradient boosting (800 trees, 63 leaves) | 22 | 0.7911 | 0.6780 | 0.1130 | 3.34 × 10⁻⁶ |
 
 The highest-capacity model is the best model under random splitting
 (0.7911) and also the best under study-aware splitting
 (0.6780) — and it still loses
 **0.1130 balanced accuracy** when the protocol changes
-(paired Wilcoxon p = 3.34e-06, n = 22
+(paired Wilcoxon p = 3.34 × 10⁻⁶, n = 22
 cohorts). Across the four trained models the penalty ranges from 0.1130 to
 0.1325.
 
@@ -977,7 +954,7 @@ They behave like the full gene set, not like the mechanism features. Their mean 
 penalty is 0.1492 against 0.1683 for all
 364 genes and 0.0005 for QRDR, it is positive in
 40 of 40 draw-models
-(*p* = 1.8e-12), and no single draw escapes it
+(*p* = 1.8 × 10⁻¹²), and no single draw escapes it
 (range 0.0017 to 0.2400). Capacity does not explain the
 QRDR result.
 

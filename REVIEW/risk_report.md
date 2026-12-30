@@ -188,6 +188,34 @@ it already answered with data.
 arguments, and the concession the first forces has been made in the
 abstract.**
 
+### 1.4 Abstract length — limit UNVERIFIED
+
+**What we tried.** Fetched https://www.frontiersin.org/guidelines/author-guidelines
+and the Frontiers in Microbiology article-types page. Neither states a word
+limit for the abstract. The guidelines say only "Please pay close attention
+to the word count limits" and defer to the article-types page, which gives
+only the whole-article figure of 12,000 words. **The abstract limit is
+therefore UNVERIFIED**, and we have not found it stated anywhere we can
+cite.
+
+**Where we landed.** The abstract was 768 words, which is far outside normal
+practice whatever the stated rule, and was cut to 482. It is structured, as
+the guidelines require, and carries eight keywords, the stated maximum.
+
+**Residual risk.** An editor may still ask for roughly 350. That is a
+request to shorten, not a rejection, and the paper should not lose findings
+pre-emptively against a limit nobody has published. If the request comes,
+cut in this order, which removes reporting detail and no claim:
+
+1. The deployment sentence (24.95% / 14.88%) — the finding survives in
+   Section 3.9 and in the Discussion.
+2. The Intermediate-rule inversion sentence — Section 3.7 carries it.
+3. The second half of the capacity-control sentence (the fall to chance),
+   keeping the penalty figure.
+
+That reaches approximately 360 words without touching the splitting result,
+the catalogue control or the feature-set finding.
+
 ## 2 The five things most likely to cost a recommendation
 
 **2.1 "This is not new — leakage in genomic AMR prediction is already documented." (HIGH)**
