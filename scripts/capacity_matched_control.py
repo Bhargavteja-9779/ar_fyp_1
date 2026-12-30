@@ -276,8 +276,13 @@ def main():
     #: The comparison the section turns on: does a capacity-matched but
     #: causally meaningless feature set behave like QRDR, or like the full
     #: gene set?
-    verdict = ("count_does_not_explain_it" if mean_pen > 0.02
-               else "capacity_explains_it")
+    CHANCE = 0.52
+    if max(st.mean(rands), st.mean(studies)) < CHANCE:
+        verdict = "control_degenerate_draws_at_chance"
+    elif mean_pen > 0.02:
+        verdict = "count_does_not_explain_it"
+    else:
+        verdict = "capacity_explains_it"
     out = {
         "_question": (
             "Does a feature set of 13 randomly chosen accessory genes show "
@@ -324,6 +329,23 @@ def main():
             "random_13_max_penalty": round(max(pens), 4),
         },
         "verdict": verdict,
+        "_verdict_meanings": {
+            "count_does_not_explain_it": (
+                "The matched but meaningless draws carry a leakage penalty, "
+                "so a feature set of this size can encode the laboratory "
+                "and the QRDR set's behaviour is not explained by its "
+                "size."),
+            "capacity_explains_it": (
+                "The draws rise above chance yet carry no penalty, so a "
+                "set of this size cannot encode the laboratory and the "
+                "QRDR result needs no further explanation."),
+            "control_degenerate_draws_at_chance": (
+                "The draws sit at chance under both regimes, so they "
+                "cannot exhibit a penalty whatever they encode. The "
+                "control does not discriminate here and supports neither "
+                "reading."),
+        }[verdict],
+        "mean_random_bacc_vs_chance": round(st.mean(rands) - 0.5, 6),
         "per_draw": per_draw,
         "_what_this_cannot_do": (
             "It cannot show that QRDR features are the only feature set "
