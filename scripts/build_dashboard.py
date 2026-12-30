@@ -1063,12 +1063,16 @@ drawTrap();
 /* ---------- limitations ---------- */
 (function(){
   const host = $('#limits');
-  [['Features are gene presence and absence.',
-    'They cannot represent point-mutation resistance, which is most fluoroquinolone '+
-    'resistance. Absolute performance here understates what a mutation-aware feature '+
-    'set would reach. It does not affect the comparisons on this page, because the '+
-    'features are identical across every convention and so cannot create a difference '+
-    'between them.'],
+  [['The main grid uses gene presence and absence.',
+    'Those features cannot represent point-mutation resistance, which is most '+
+    'fluoroquinolone resistance, so the absolute scores in every panel but one '+
+    'understate what a mutation-aware feature set reaches. The exception is the '+
+    'feature-set panel above, which reads the actual residues for a single '+
+    'Escherichia coli cohort and scores far higher. It does not affect the '+
+    'comparisons on this page, because the features are identical across every '+
+    'convention and so cannot create a difference between them. It does mean the '+
+    'error rates are partly a limit of the representation and not only of the '+
+    'method.'],
    ['Very major error is high throughout.',
     'The models are poor at catching resistance, which is the direction that matters '+
     'clinically. This is reported rather than buried, and it is consistent with the '+
