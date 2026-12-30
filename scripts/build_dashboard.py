@@ -405,6 +405,8 @@ def collect() -> dict:
                     .get("testing_standard") or {}) or None,
             "total_records":
                 (audit.get("evidence_split") or {}).get("total_records"),
+            "laboratory_method":
+                (audit.get("evidence_split") or {}).get("laboratory_method"),
         } if audit else {},
         "metrics": [{"key": k, "name": n, "note": d, "better": b}
                     for k, n, d, b in METRICS],
@@ -565,6 +567,7 @@ h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
 section{padding:46px 0;border-bottom:1px solid var(--line)}
 .grid{display:grid;gap:14px}
 .g3{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+@media(min-width:900px){.g-even{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;
   padding:20px}
 .stat{font:700 clamp(28px,4vw,40px)/1 var(--sans);letter-spacing:-.02em;
@@ -845,7 +848,7 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   <h2>What the source data actually contains</h2>
   <p class="lede">Measured by a read-only audit of the public archive before any
   modelling, and reported whether or not it flattered the project.</p>
-  <div class="grid g3" id="audit"></div>
+  <div class="grid g3 g-even" id="audit"></div>
 </div></section>
 
 <section><div class="wrap reveal">
@@ -1037,6 +1040,10 @@ drawTrap();
     items.push([a.pct_computational.toFixed(2)+'%',
       'of the '+(a.total_records||0).toLocaleString()+' archived susceptibility '+
       'records are model predictions already in the table, not laboratory results']);
+  if(a.laboratory_method!=null)
+    items.push([a.laboratory_method.toLocaleString(),
+      'laboratory records survive that filter. Every cohort in this project '+
+      'is drawn from these, and from no part of the 16.4 million predictions']);
   if(a.pct_with_measurement!=null)
     items.push([a.pct_with_measurement.toFixed(2)+'%',
       'of laboratory records carry a numeric MIC. Without one, a label cannot be '+
