@@ -77,6 +77,15 @@ SHARED = [
     # including the gene membership of every draw so it can be repeated.
     ("results/capacity_matched_control.json",
      "supplementary/S16_capacity_matched_control.json"),
+    # S15 holds E. coli alone. The cross-cohort result in Section 3.11
+    # cannot be reproduced without the residue calls for the other three
+    # organisms, whose wild-type references differ.
+    ("data/interim/qrdr_multi/neisseria_gonorrhoeae_calls.jsonl",
+     "supplementary/S17_qrdr_calls_n_gonorrhoeae.jsonl"),
+    ("data/interim/qrdr_multi/staphylococcus_aureus_calls.jsonl",
+     "supplementary/S18_qrdr_calls_s_aureus.jsonl"),
+    ("data/interim/qrdr_multi/pseudomonas_aeruginosa_calls.jsonl",
+     "supplementary/S19_qrdr_calls_p_aeruginosa.jsonl"),
 ]
 
 

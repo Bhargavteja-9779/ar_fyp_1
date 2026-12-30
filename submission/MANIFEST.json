@@ -4,14 +4,14 @@
   "paper1_frontiers_microbiology": {
    "files": [
     {
-     "bytes": 104698,
+     "bytes": 104243,
      "path": "manuscript.md",
-     "sha256": "7373e4d549645bd97631b3b4fe0748752499197de8cb17a6e441c545462fd2a5"
+     "sha256": "b13a837f78f8342932680e000344e02615ff1e14baf2e4aca1e7daab4f68f4d3"
     },
     {
-     "bytes": 57631,
+     "bytes": 57447,
      "path": "manuscript.docx",
-     "sha256": "066281e371a9fcb76d7f846c3dfea51255caff4354d34b74b221f73e5eb1cae6"
+     "sha256": "7d2bf0de49054462889d69ebfbade068414f4fd232e7cf30c1686d064e0613f5"
     },
     {
      "bytes": 6036,
@@ -21,7 +21,7 @@
     {
      "bytes": 13102,
      "path": "cover_letter.docx",
-     "sha256": "118f8226e3f78a169f1d685baacdd501141461b3ad5923ed7c026765fe462432"
+     "sha256": "ac83265733f08097ea4156f6818c4c31166f0226a8d2e770bffdc2af33c54c77"
     },
     {
      "bytes": 367065,
@@ -111,7 +111,7 @@
     {
      "bytes": 37854,
      "path": "manuscript.docx",
-     "sha256": "e8a01b09c58cda6874140110d529015cb62fde100d4351f5d97d2bc66bd2bcd1"
+     "sha256": "a570fab91c56ff38647dac00c94f577536036ebe8a0ed809ef4e12286e289c26"
     },
     {
      "bytes": 4144,
@@ -121,7 +121,7 @@
     {
      "bytes": 12171,
      "path": "cover_letter.docx",
-     "sha256": "74cdb4bae630e8bd023577bc8a2042e2878d3740eea6835f94ea0c433edd3d3a"
+     "sha256": "191eb4608495676354c5222529c9ebc6a8b27d1ca9da74d7f7bde135f6708865"
     },
     {
      "bytes": 210702,
@@ -216,7 +216,7 @@
   {
    "from": "results/qrdr_experiment.json",
    "path": "supplementary/S13_mutation_features.json",
-   "sha256": "9c9bc2fbeb787fde314b2e32fb32d4a03b26aa62236749e48058f3d4dd4a76b3"
+   "sha256": "8cb6082334a477cd02adb10f371e5544266deb6aa4dbc9636c6d54e145fc077b"
   },
   {
    "from": "results/qrdr_validation.json",
@@ -232,6 +232,21 @@
    "from": "results/capacity_matched_control.json",
    "path": "supplementary/S16_capacity_matched_control.json",
    "sha256": "200039dcf663d88f4e24110246da6e0afa919805981bcd7c31a3d4beebc110e3"
+  },
+  {
+   "from": "data/interim/qrdr_multi/neisseria_gonorrhoeae_calls.jsonl",
+   "path": "supplementary/S17_qrdr_calls_n_gonorrhoeae.jsonl",
+   "sha256": "b19a10874ef0c5c763deb562444a8c6bcb5e8502b02f04c92e04173cf305c635"
+  },
+  {
+   "from": "data/interim/qrdr_multi/staphylococcus_aureus_calls.jsonl",
+   "path": "supplementary/S18_qrdr_calls_s_aureus.jsonl",
+   "sha256": "492bfefc2df11fe44e891d7a4ba03275d8d1a1f293a3c2a2ac78cb7c354ed78f"
+  },
+  {
+   "from": "data/interim/qrdr_multi/pseudomonas_aeruginosa_calls.jsonl",
+   "path": "supplementary/S19_qrdr_calls_p_aeruginosa.jsonl",
+   "sha256": "12d82f04932bea13b906c971b3434603edb4a2d08e3079ba117395f6340ba066"
   }
  ]
 }

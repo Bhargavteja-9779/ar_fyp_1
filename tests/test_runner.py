@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
@@ -982,3 +983,54 @@ def test_every_figure_a_manuscript_cites_is_packaged_with_it():
                 assert os.path.exists(path), (
                     f"{slug} cites {stem}.{ext} but the submission "
                     "package does not contain it")
+
+
+def test_every_cached_cell_records_which_cohort_it_came_from():
+    """A cache keyed only by (draw, model, regime) pools every cohort's
+    cells into every cohort's aggregate as soon as a second organism is
+    run. That happened: the capacity-matched control reported a mean
+    feature count of 8.9 for a draw of 5, because it was averaging over
+    E. coli's 13-feature cells too. Any cell a script caches must say
+    which cohort produced it, so a later reader can tell."""
+    import glob as _g
+    import json as _j
+    roots = [d for d in _g.glob(os.path.join(ROOT, "results", "*cache*"))
+             if os.path.isdir(d)]
+    assert roots, "no result caches found; this test has gone stale"
+    checked = 0
+    for root in roots:
+        cells = _g.glob(os.path.join(root, "**", "*.json"), recursive=True)
+        for path in cells[:40]:
+            with open(path, encoding="utf-8") as fh:
+                cell = _j.load(fh)
+            names = set(cell)
+            assert "species" in names or "cohort" in names, (
+                f"{os.path.relpath(path, ROOT)} records no cohort, so "
+                "aggregating this directory cannot separate organisms")
+            checked += 1
+    assert checked, "no cached cells were inspected"
+
+
+def test_capacity_control_matches_each_cohorts_own_feature_count():
+    """A draw of 13 is capacity-matched in E. coli, whose QRDR set
+    realises 13 features, and is not matched anywhere else: the other
+    cohorts realise 5 to 9. A control that drew 13 everywhere would give
+    the comparison more capacity than the thing it controls for."""
+    path = os.path.join(ROOT, "results", "capacity_matched_control.json")
+    if not os.path.exists(path):
+        pytest.skip("capacity-matched control has not been run")
+    with open(path, encoding="utf-8") as fh:
+        got = json.load(fh)
+    by = got.get("by_cohort") or {}
+    assert by, "control reports no per-cohort results"
+    for key, rec in by.items():
+        drew = rec["draw_size"]
+        realised = rec["random_13_genes"]["mean_n_features"]
+        target = rec["qrdr_13_features"]["n_features"]
+        assert realised <= drew + 0.01, (
+            f"{key}: drew {drew} genes but realised {realised} features, "
+            "which is impossible unless cells from another cohort were "
+            "aggregated into this one")
+        assert abs(drew - target) <= 1, (
+            f"{key}: drew {drew} genes against a QRDR set of {target} "
+            "features, so the control is not capacity-matched")

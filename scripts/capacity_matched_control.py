@@ -48,17 +48,49 @@ from data.cohort import CohortSpec, build_cohort  # noqa: E402
 from evaluation.metrics import evaluate  # noqa: E402
 from training.runner import build_matrix, _fit_predict  # noqa: E402
 
-CACHE = os.path.join(ROOT, "results", "capmatch_cache")
+#: One directory per cohort. Keying cells by (draw, model, regime) alone
+#: pooled every cohort's cells into every cohort's aggregate once a second
+#: organism was run; a per-cohort directory makes that impossible rather
+#: than merely fixed.
+CACHE_ROOT = os.path.join(ROOT, "results", "capmatch_cache")
 OUT = os.path.join(ROOT, "results", "capacity_matched_control.json")
 
+#: Settable with --species. The cohort is part of every cell_id, so runs
+#: for different organisms share one cache without colliding, and the
+#: E. coli cells computed before this was parameterised are still valid.
 SPECIES, DRUG = "Escherichia coli", "ciprofloxacin"
+if "--species" in sys.argv:
+    SPECIES = sys.argv[sys.argv.index("--species") + 1]
 CONVENTION, ADMISSION, INTERMEDIATE = qe.CONVENTION, qe.ADMISSION, qe.INTERMEDIATE
 REGIMES = ["random", "study"]
 MODELS = qe.MODELS
 SEEDS = qe.SEEDS
 N_DRAWS = 10
-#: Matched to the QRDR feature count reported in Section 3.11.
+#: Matched to the QRDR feature count this cohort actually realises, which
+#: is 13 in E. coli but fewer elsewhere: a draw of 13 would not be
+#: capacity-matched in an organism whose QRDR set realises 6.
 DRAW_SIZE = 13
+
+
+def _qrdr_feature_count(species, drug):
+    path = os.path.join(ROOT, "results", "qrdr_experiment.json")
+    if not os.path.exists(path):
+        return DRAW_SIZE
+    with open(path, encoding="utf-8") as fh:
+        qr = json.load(fh)
+    if species == "Escherichia coli":
+        n = (qr.get("headline", {}).get("escherichia_coli_ciprofloxacin")
+             or {}).get("qrdr_n_features")
+    else:
+        n = ((qr.get("cross_cohort_replication", {}).get("per_cohort", {})
+              .get(f"{species}|{drug}") or {}).get("qrdr") or {}
+             ).get("n_features")
+    return int(round(n)) if n else DRAW_SIZE
+
+
+DRAW_SIZE = _qrdr_feature_count(SPECIES, DRUG)
+CACHE = os.path.join(CACHE_ROOT,
+                     SPECIES.lower().replace(" ", "_") + "_" + DRUG)
 #: build_matrix drops anything rarer than this, so drawing from rarer genes
 #: would silently produce feature sets smaller than DRAW_SIZE.
 MIN_COUNT = 5
@@ -98,7 +130,8 @@ def features_for_draw(k, genes):
 
 
 def cell_id(k, model, regime, seed):
-    key = f"capmatch|{SPECIES}|{DRUG}|{k}|{model}|{regime}|{seed}"
+    key = (f"capmatch|{SPECIES}|{DRUG}|n{DRAW_SIZE}|{k}"
+           f"|{model}|{regime}|{seed}")
     return hashlib.sha256(key.encode()).hexdigest()[:20]
 
 
@@ -148,7 +181,8 @@ def run_one(task):
     os.makedirs(CACHE, exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump({"draw": k, "model": model, "split_regime": regime,
+        json.dump({"cohort": f"{SPECIES}|{DRUG}",
+                   "draw": k, "model": model, "split_regime": regime,
                    "seed": seed, "genes": _DRAWS[k],
                    "n_features": st.mean(nfeat) if nfeat else 0,
                    **{kk: v for kk, v in m.items()
@@ -159,10 +193,18 @@ def run_one(task):
 
 def aggregate():
     cells = []
+    want = f"{SPECIES}|{DRUG}"
+    if not os.path.isdir(CACHE):
+        return [], [], [], [], {}, 0
     for fn in os.listdir(CACHE):
         if fn.endswith(".json"):
             with open(os.path.join(CACHE, fn), encoding="utf-8") as fh:
-                cells.append(json.load(fh))
+                c = json.load(fh)
+            #: A cell written before the cohort was recorded cannot be
+            #: shown to belong here, so it is recomputed rather than
+            #: trusted.
+            if c.get("cohort") == want:
+                cells.append(c)
     by = {}
     for c in cells:
         by.setdefault((c["draw"], c["model"], c["split_regime"]), []).append(c)
@@ -208,7 +250,21 @@ def main():
 
     qr = json.load(open(os.path.join(ROOT, "results",
                                      "qrdr_experiment.json")))
-    h = qr["headline"]["escherichia_coli_ciprofloxacin"]
+    if SPECIES == "Escherichia coli":
+        h = qr["headline"]["escherichia_coli_ciprofloxacin"]
+    else:
+        rep = qr["cross_cohort_replication"]["per_cohort"][
+            f"{SPECIES}|{DRUG}"]
+        h = {
+            "qrdr_random_bacc": rep["qrdr"]["random_bacc"],
+            "qrdr_study_bacc": rep["qrdr"]["study_bacc"],
+            "qrdr_gap": rep["qrdr"]["gap"],
+            "qrdr_n_features": rep["qrdr"].get("n_features"),
+            "genes_random_bacc": rep["genes"]["random_bacc"],
+            "genes_study_bacc": rep["genes"]["study_bacc"],
+            "genes_gap": rep["genes"]["gap"],
+            "genes_n_features": rep["genes"].get("n_features"),
+        }
 
     try:
         from scipy.stats import wilcoxon
@@ -275,9 +331,41 @@ def main():
             "one. It separates two explanations of one result; it does not "
             "establish that result's generality."),
     }
+    #: One file for every cohort. The top-level keys stay as E. coli's, so
+    #: the references already written against this file keep resolving, and
+    #: by_cohort carries the rest.
+    merged = {}
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as fh:
+            merged = json.load(fh)
+    by = merged.get("by_cohort") or {}
+    by[f"{SPECIES}|{DRUG}"] = out
+    if SPECIES == "Escherichia coli":
+        merged.update(out)
+    merged["by_cohort"] = by
+    merged["cohorts_run"] = sorted(by)
+    cross = {}
+    for key, rec in by.items():
+        cross[key] = {
+            "random_13_penalty": rec["random_13_genes"][
+                "mean_leakage_penalty"],
+            "qrdr_penalty": rec["qrdr_13_features"]["leakage_penalty"],
+            "full_genes_penalty": rec["full_gene_set"]["leakage_penalty"],
+            "verdict": rec["verdict"],
+        }
+    merged["cross_cohort_summary"] = {
+        "_description": (
+            "Whether a capacity-matched but causally meaningless feature "
+            "set carries the leakage penalty, in every cohort the "
+            "mutation comparison runs in. Where the random draws and the "
+            "mutations both carry it, the organism's resistance is "
+            "clonally distributed and no feature set separates mechanism "
+            "from population structure."),
+        "per_cohort": cross,
+    }
     with open(OUT, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1, sort_keys=True)
-    print(f"wrote {OUT}")
+        json.dump(merged, fh, indent=1, sort_keys=True)
+    print(f"wrote {OUT} ({SPECIES})")
     print(f"\n13 random accessory genes, {len(pens)} draw-models:")
     print(f"  random {st.mean(rands):.4f}  study {st.mean(studies):.4f}"
           f"  penalty {mean_pen:+.4f}  (p={p})")

@@ -202,30 +202,22 @@ accept, and shows that the answer measured on a randomly split dataset is roughl
 larger than the answer the same cohorts support once study structure is respected. That
 analysis was not pre-registered and is reported as exploratory.
 
-Section 3.11 then asks what the splitting penalty is made of. The explanation usually offered
-for it — that a model rewarded for recognising population structure will do so — is widely
-stated and rarely demonstrated inside a single cohort, and it carries a testable consequence:
-features that encode a resistance mechanism rather than a lineage should not carry the
-penalty. In *Escherichia coli* they do not.
+Section 3.11 then asks what the splitting penalty is made of. The usual explanation — that a
+model rewarded for recognising population structure will do so — is widely stated and rarely
+demonstrated inside a cohort, and it predicts that features encoding a mechanism rather than
+a lineage should not carry the penalty. In *Escherichia coli* they do not:
 13 quinolone-resistance-determining substitutions keep a penalty of
 0.0005 where 364 accessory-genome features keep
-0.1683, and they are the more accurate of the two. Because the obvious
-competing explanation is arithmetic rather than biological — thirteen inputs cannot memorise
-what 364 can — a capacity-matched control of 13 accessory genes drawn at random
-settles which it is: those keep a penalty of 0.1492 and fall from
-0.6779 to 0.5287, which is chance. What they had
-appeared to know was the submitting laboratory.
-
-Running the same comparison in every ciprofloxacin cohort balanced enough to carry it
-qualifies that. Mechanism features reduce the penalty in
+0.1683, and are the more accurate of the two. A capacity-matched control rules out the
+arithmetic reading of that, which is that thirteen inputs cannot memorise what 364 can.
+Repeating the comparison in every ciprofloxacin cohort balanced enough to carry it then
+bounds it: mechanism features reduce the penalty in
 3 of 4 cohorts and remove it in
-1; in *Neisseria gonorrhoeae* they do not reduce it at all,
-because that organism is clonal and its resistance mutations travel with the clone, so the
-mutations are a lineage label too. The result is therefore narrower than one cohort would
-suggest and more useful: what carries the penalty is what the features encode about
-population structure, and mechanism features escape it only where the mechanism is not
-clonally distributed. That work was prompted by an objection to our own draft, is restricted
-to a single drug class, and is reported as exploratory.
+1, and in *Neisseria gonorrhoeae*, a clonal organism whose
+resistance mutations travel with the clone, not at all. What carries the penalty is what the
+features encode about population structure, and mechanism features escape it only where the
+mechanism is not itself clonally distributed. That work was prompted by an objection to our
+own draft, covers one drug class, and is reported as exploratory.
 
 ## 2 Materials and Methods
 

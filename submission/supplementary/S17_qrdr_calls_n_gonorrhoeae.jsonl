@@ -1,0 +1,574 @@
+{"genome_id": "485.3083", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.3084", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.3085", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.3086", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.3087", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.362", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.363", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.364", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.365", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.375", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.378", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.383", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.385", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.386", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.387", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.388", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.391", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.392", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.393", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.394", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.396", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.404", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.405", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.406", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.408", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.409", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.411", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.414", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.415", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.421", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.422", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.425", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.427", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.428", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.431", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.433", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.434", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.435", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.436", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.441", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.442", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.443", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.446", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.447", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.448", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.449", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.586", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.697", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.698", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.699", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.700", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.702", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.703", "subs": ["gyrA_S91Y"], "called": {"gyrA": "YD", "parC": "SE"}}
+{"genome_id": "485.704", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.705", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.706", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.707", "subs": ["gyrA_S91F", "gyrA_D95N", "parC_S87R"], "called": {"gyrA": "FN", "parC": "RE"}}
+{"genome_id": "485.709", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.710", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.711", "subs": ["gyrA_S91F", "gyrA_D95N", "parC_S87R"], "called": {"gyrA": "FN", "parC": "RE"}}
+{"genome_id": "485.712", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.713", "subs": ["parC_S87R"], "called": {"gyrA": null, "parC": "RE"}}
+{"genome_id": "485.714", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.715", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.716", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.717", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.718", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.719", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.720", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.721", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.722", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": "SE"}}
+{"genome_id": "485.723", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.724", "subs": ["gyrA_S91F"], "called": {"gyrA": "FD", "parC": "SE"}}
+{"genome_id": "485.725", "subs": ["gyrA_S91F"], "called": {"gyrA": "FD", "parC": "SE"}}
+{"genome_id": "485.726", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.727", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.728", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.729", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.730", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.731", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.732", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.733", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.734", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.735", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.736", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.737", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.738", "subs": ["gyrA_S91F", "gyrA_D95N", "parC_S87R"], "called": {"gyrA": "FN", "parC": "RE"}}
+{"genome_id": "485.739", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.740", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.741", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.742", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.743", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.744", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.745", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.746", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.747", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.748", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.749", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.750", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": "SE"}}
+{"genome_id": "485.751", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.752", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.753", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.754", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.755", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7552", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7553", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7554", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7555", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7556", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7557", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7558", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7559", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.756", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7560", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7561", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7562", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7563", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7564", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7565", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7566", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7567", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7568", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7569", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.757", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7570", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7571", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7572", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7573", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7574", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7575", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7576", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7577", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7578", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7579", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.758", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7580", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7581", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": "SE"}}
+{"genome_id": "485.7582", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7583", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7584", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7585", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7586", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7587", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7588", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7589", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.759", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7590", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7591", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7592", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7593", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7594", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7595", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7596", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7597", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7598", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7599", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.760", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7600", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7601", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7602", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7603", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": null}}
+{"genome_id": "485.7604", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7605", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7606", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7607", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7608", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7609", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7610", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7612", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": null}}
+{"genome_id": "485.7613", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7614", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7615", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7616", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7617", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7618", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7619", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.762", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7620", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7621", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7622", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7623", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7624", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7625", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7626", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7627", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7628", "subs": [], "called": {"gyrA": "SD", "parC": null}}
+{"genome_id": "485.7629", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.763", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7630", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7632", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7633", "subs": ["gyrA_D95N"], "called": {"gyrA": "SN", "parC": "SE"}}
+{"genome_id": "485.7635", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.764", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.765", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.767", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7677", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7678", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7679", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.768", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7680", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7681", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7682", "subs": [], "called": {"gyrA": "SD", "parC": null}}
+{"genome_id": "485.7683", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7684", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7685", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7686", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7687", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7688", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7689", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.769", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7690", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87N"], "called": {"gyrA": "FA", "parC": "NE"}}
+{"genome_id": "485.7691", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7692", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7693", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7694", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7695", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7696", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7697", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7698", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7699", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.770", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7700", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": null}}
+{"genome_id": "485.7701", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7702", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7703", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7704", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7705", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7706", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7707", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7708", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7709", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.771", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7710", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7711", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7712", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87N", "parC_E91K"], "called": {"gyrA": "FA", "parC": "NK"}}
+{"genome_id": "485.7713", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87I", "parC_E91G"], "called": {"gyrA": "FG", "parC": "IG"}}
+{"genome_id": "485.7714", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7715", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7716", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7717", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7718", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7719", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.772", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7720", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7721", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7722", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7723", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7724", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7725", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7726", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7727", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7728", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7729", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.773", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7730", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7731", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7732", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7733", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87N", "parC_E91Q"], "called": {"gyrA": "FG", "parC": "NQ"}}
+{"genome_id": "485.7734", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7735", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7736", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7737", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7738", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7739", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": null}}
+{"genome_id": "485.774", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7740", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7741", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7742", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7743", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7744", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": null}}
+{"genome_id": "485.7745", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7746", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7747", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87N"], "called": {"gyrA": "FA", "parC": "NE"}}
+{"genome_id": "485.7748", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7749", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.775", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7750", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7751", "subs": [], "called": {"gyrA": "SD", "parC": null}}
+{"genome_id": "485.7752", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7753", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7754", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7755", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7756", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7757", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7758", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7759", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": "SE"}}
+{"genome_id": "485.776", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7760", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7761", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7762", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7763", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7764", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7765", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7766", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7767", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_E91G"], "called": {"gyrA": "FA", "parC": "SG"}}
+{"genome_id": "485.7768", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7769", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.777", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7770", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7771", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7772", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7773", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7774", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7775", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7776", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7777", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7778", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7779", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.778", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7780", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7781", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7782", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7783", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7784", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7785", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7786", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7787", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7788", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7789", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.779", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7790", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7791", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7792", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7793", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87N", "parC_E91Q"], "called": {"gyrA": "FA", "parC": "NQ"}}
+{"genome_id": "485.7794", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7795", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7796", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7797", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7798", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7799", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.780", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7800", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7801", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7802", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7803", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7804", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7805", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7806", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7807", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7808", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7809", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.781", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7810", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7811", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7812", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7813", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7814", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7815", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7816", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7817", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7818", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7819", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.782", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7820", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7821", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7822", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7823", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7824", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7825", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7826", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7827", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7828", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7829", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.783", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7830", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7831", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7832", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7833", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7834", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7835", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7836", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7837", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7838", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7839", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.784", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7840", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": null}}
+{"genome_id": "485.7841", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7843", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7844", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7845", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7846", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7847", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7848", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7849", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.785", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7850", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7851", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7852", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7853", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7854", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7855", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7856", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7857", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7858", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7859", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": null}}
+{"genome_id": "485.786", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7860", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7861", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7862", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7863", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7864", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7865", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7866", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7867", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7868", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7869", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.787", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7870", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7871", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7872", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7873", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7874", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7875", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7876", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7877", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7878", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7879", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.788", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7880", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7881", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7882", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7883", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7884", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7885", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7886", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7887", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7888", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7889", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.789", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7890", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7891", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7892", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7893", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7894", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7895", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7896", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87N", "parC_E91K"], "called": {"gyrA": "FA", "parC": "NK"}}
+{"genome_id": "485.7897", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7898", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7899", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.790", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7900", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7901", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7902", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7903", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7904", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7905", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7906", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7907", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7908", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7909", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.791", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7910", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7911", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7912", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7913", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7914", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7915", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7916", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7917", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.7918", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7919", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.792", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7920", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7921", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7922", "subs": ["gyrA_S91F", "gyrA_D95A"], "called": {"gyrA": "FA", "parC": null}}
+{"genome_id": "485.7923", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7924", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7925", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7926", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7927", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7928", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7929", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.793", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7930", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7931", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7932", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7933", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7934", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7935", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7936", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7937", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7938", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7939", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.794", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.7940", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7941", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7942", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7943", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7944", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.7945", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7946", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7947", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.7948", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_E91G"], "called": {"gyrA": "FG", "parC": "SG"}}
+{"genome_id": "485.7949", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.795", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.796", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.797", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.798", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.799", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.800", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.801", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.802", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.803", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.804", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.805", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.806", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.807", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.808", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.809", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.8097", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.8099", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.810", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.811", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.812", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.813", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.814", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.815", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.816", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.817", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.818", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.819", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.820", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R", "parC_E91V"], "called": {"gyrA": "FG", "parC": "RV"}}
+{"genome_id": "485.821", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.822", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.823", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.824", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.825", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.826", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.827", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.828", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.829", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.830", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.831", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.832", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.833", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.834", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.835", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.836", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.837", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.838", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.839", "subs": ["gyrA_S91F", "gyrA_D95A", "parC_S87R"], "called": {"gyrA": "FA", "parC": "RE"}}
+{"genome_id": "485.840", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.841", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.842", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.843", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.844", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.845", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.846", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.847", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.848", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.849", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": null}}
+{"genome_id": "485.850", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.851", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.852", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.853", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.854", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.855", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.856", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.857", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.858", "subs": ["gyrA_S91F", "gyrA_D95G", "parC_S87R"], "called": {"gyrA": "FG", "parC": "RE"}}
+{"genome_id": "485.859", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.860", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.861", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.862", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.863", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.864", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.865", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.866", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.867", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.869", "subs": ["gyrA_S91F", "gyrA_D95N", "parC_S87R"], "called": {"gyrA": "FN", "parC": "RE"}}
+{"genome_id": "485.870", "subs": ["gyrA_S91F", "gyrA_D95N"], "called": {"gyrA": "FN", "parC": null}}
+{"genome_id": "485.871", "subs": ["gyrA_S91F", "gyrA_D95G"], "called": {"gyrA": "FG", "parC": "SE"}}
+{"genome_id": "485.873", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}
+{"genome_id": "485.874", "subs": [], "called": {"gyrA": "SD", "parC": "SE"}}

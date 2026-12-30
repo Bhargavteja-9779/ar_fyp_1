@@ -400,6 +400,8 @@ def main():
                                      - t[m]["balanced_accuracy"]
                                      for m in shared), 6),
                 "n_models": len(shared),
+                "n_features": round(st.mean(
+                    r[m]["n_features"] for m in shared), 1),
             }
         if "genes" in row and "qrdr" in row:
             d = row["genes"]["gap"] - row["qrdr"]["gap"]
