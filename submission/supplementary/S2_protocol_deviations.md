@@ -741,3 +741,60 @@ extent that the mechanism is not clonally distributed in that organism.
 the four hold fewer than 700 genomes. It says nothing about drug classes
 where resistance is carried by acquired genes, where the accessory genome
 *is* the mechanism and no separation of the two is available.
+
+## D-019 — Running the capacity control in every cohort, and a cache bug it exposed
+
+**What changed.** D-017's capacity-matched control ran in *E. coli* only. It now runs in
+all 4 cohorts the mutation comparison covers, with the draw matched to each cohort's
+own realised QRDR feature count (13,
+9, 6 and
+5) rather than to *E. coli*'s thirteen everywhere.
+
+**A bug found on the way, reported because it was ours.** The control cached its cells
+keyed by draw, model and split regime. The organism appeared neither in the key nor in the
+cell, so the aggregator read the whole cache directory and averaged across cohorts. With one
+cohort this was harmless, which is why it survived earlier review; the second cohort made
+every number wrong. It announced itself arithmetically: *P. aeruginosa* reported a mean of
+8.9 features for a draw of 5. Each cohort now has its own cache directory and each cell
+records its cohort, so a cell that cannot prove its origin is recomputed rather than trusted.
+The 2,000 contaminated cells were discarded, not reused. **No published number was affected**:
+*E. coli* ran first, when no other cells existed, and reproduces to the digit
+(0.1492, positive in 40/40).
+Every other cache in the project already keys by species; this was the one script written
+for a single cohort.
+
+**What the corrected control found, which is against us.** It supports the dissociation in
+*E. coli* alone.
+
+| Cohort | Genes | QRDR | Matched random | Reading |
+| --- | --- | --- | --- | --- |
+| *E. coli* | 0.1683 | 0.0005 | 0.1492 | mutations beat the matched draws outright |
+| *S. aureus* | 0.4017 | 0.1203 | 0.1090 | mutations behave like any set of that size |
+| *N. gonorrhoeae* | 0.3587 | 0.3802 | 0.3551 | every feature set carries the same penalty |
+| *P. aeruginosa* | 0.0902 | 0.0693 | 0.0006 | control degenerate |
+
+In *S. aureus* the mutations land on the control, so the fall from the full gene set is
+explained by having few features and not by what they mean. In *N. gonorrhoeae* nine
+arbitrary genes reach
+0.8675 balanced accuracy
+under a random split and the penalty varies by
+0.0029
+across draws, so very nearly any nine genes identify the clone.
+
+**A verdict the script could not previously give.** *P. aeruginosa*'s draws score
+0.5002 under random
+splitting and 0.4995 under
+study-aware splitting: chance under both. A feature set with no accuracy cannot lose any, so
+reading its near-zero penalty as evidence that capacity explains the QRDR result inverts it.
+The script now detects draws at chance and returns `control_degenerate_draws_at_chance`
+instead of `capacity_explains_it`.
+
+**Status.** Post hoc and prompted by our own review. Like D-018 it weakened the claim, and
+further: the abstract, Introduction, Sections 3.11 and 4.2, the Limitations, the cover letter
+and the dashboard now state the dissociation as demonstrated in *E. coli* and **not
+established in general**. Figure 7 carries the control as a tick on each row, so a reader
+sees directly that the *S. aureus* arrow lands on it.
+
+**What it still cannot do.** It does not show the dissociation is absent elsewhere, only
+that these cohorts do not demonstrate it. *P. aeruginosa* remains untested rather than
+negative, and a larger cohort there would settle it.

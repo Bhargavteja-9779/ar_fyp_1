@@ -1036,14 +1036,23 @@ def fig_qrdr_cohorts(prov: dict):
     x = d.get("cross_cohort_replication")
     if not x:
         return None
+    ctrl = {}
+    cpath = "results/capacity_matched_control.json"
+    if os.path.exists(cpath):
+        with open(cpath, encoding="utf-8") as fh:
+            cd = json.load(fh).get("by_cohort") or {}
+        for key, v in cd.items():
+            ctrl[key] = (v["random_13_genes"]["mean_leakage_penalty"],
+                         "degenerate" in v["verdict"])
     rows = []
     for key, v in x["per_cohort"].items():
         if "genes" not in v or "qrdr" not in v:
             continue
         org = key.split("|")[0]
         short = f"{org.split()[0][0]}. {org.split()[1]}"
+        c, degen = ctrl.get(key, (None, False))
         rows.append((short, v["genes"]["gap"], v["qrdr"]["gap"],
-                     v["n_genomes"], v["fraction_resistant"]))
+                     v["n_genomes"], v["fraction_resistant"], c, degen))
     if len(rows) < 2:
         return None
     #: Worst penalty at the top, so the eye starts where the problem is.
@@ -1051,7 +1060,7 @@ def fig_qrdr_cohorts(prov: dict):
 
     fig, ax = plt.subplots(figsize=(9.4, 0.78 * len(rows) + 2.0))
     improved, worsened = SERIES[0], SERIES[1]
-    for i, (name, g, q, n, fr) in enumerate(rows):
+    for i, (name, g, q, n, fr, c, degen) in enumerate(rows):
         y = len(rows) - 1 - i
         better = q < g
         colour = improved if better else worsened
@@ -1069,6 +1078,16 @@ def fig_qrdr_cohorts(prov: dict):
         ax.annotate(f"{q:.3f}", xy=(q, y), xytext=(0, 11),
                     textcoords="offset points", ha="center", fontsize=8.5,
                     color=colour, fontweight="medium")
+        if c is not None:
+            ax.plot([c], [y], marker="|", color=MUTED,
+                    markersize=15, markeredgewidth=2.0, zorder=5)
+            if degen:
+                ax.annotate("control degenerate: these draws sit at "
+                            "chance, so they have no accuracy to lose",
+                            xy=(c, y), xytext=(2, -26),
+                            textcoords="offset points", ha="left",
+                            va="center", fontsize=7.5, color=MUTED,
+                            style="italic")
         ax.annotate(f"{name}   ", xy=(0, y), xytext=(-8, 0),
                     textcoords="offset points", ha="right", va="center",
                     fontsize=10, color=TEXT, style="italic")
@@ -1078,8 +1097,8 @@ def fig_qrdr_cohorts(prov: dict):
     ax.axvline(0, color=GRID, linewidth=1.2, zorder=0)
     ax.set_yticks([])
     ax.set_ylim(-0.6, len(rows) - 0.4)
-    lo = min(min(r[1], r[2]) for r in rows)
-    hi = max(max(r[1], r[2]) for r in rows)
+    vals = [v for r in rows for v in (r[1], r[2], r[5]) if v is not None]
+    lo, hi = min(vals), max(vals)
     ax.set_xlim(min(0, lo) - 0.05, hi + 0.07)
     ax.set_xlabel("Leakage penalty: balanced accuracy lost when whole "
                   "laboratories are held out", fontsize=9.5, color=TEXT)
@@ -1091,14 +1110,16 @@ def fig_qrdr_cohorts(prov: dict):
     ax.spines["bottom"].set_color(GRID)
     #: Two labels instead of a legend: the series are the ends of one arrow.
     ax.annotate("open circle: gene presence/absence      "
-                "filled: QRDR substitutions",
+                "filled: QRDR substitutions      "
+                "tick: size-matched random genes",
                 xy=(0.0, 1.0), xycoords="axes fraction", xytext=(0, 14),
                 textcoords="offset points", fontsize=9, color=MUTED)
     fig.tight_layout()
     prov["figure_qrdr_cohorts"] = {
         "source": path,
         "cohorts": {r[0]: {"genes_gap": r[1], "qrdr_gap": r[2],
-                           "n_genomes": r[3]} for r in rows},
+                           "n_genomes": r[3],
+                           "matched_random_gap": r[5]} for r in rows},
         "n_usable_cohorts": x["n_usable_cohorts"],
         "n_penalty_reduced": x["n_cohorts_penalty_reduced"],
         "n_penalty_removed": x["n_cohorts_penalty_removed"],

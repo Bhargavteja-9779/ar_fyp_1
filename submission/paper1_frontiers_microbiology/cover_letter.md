@@ -59,7 +59,12 @@ We then ran the same comparison in every ciprofloxacin cohort balanced enough to
 and report that it **does not replicate uniformly**: mechanism features reduce the penalty
 in 3 of 4 cohorts and remove it in
 1, and in *Neisseria gonorrhoeae* they do not reduce it at
-all (0.3587 with genes, 0.3802 with the mutations). The
+all (0.3587 with genes, 0.3802 with the mutations). Running the capacity-matched control in
+all four cohorts narrowed it again, and against us: in *S. aureus* the matched draws carry
+0.1090 against 0.1203 for the mutations, so there the mutations behave like any small
+feature set, and in *P. aeruginosa* the control is degenerate because its draws sit at
+chance under both regimes. We now state the dissociation as demonstrated in *E. coli* and
+not established in general, rather than report the one cohort that supports it. The
 model-free check passes there as elsewhere, so this is the argument's premise failing
 rather than the residue calls: *N. gonorrhoeae* is clonal and its resistant lineages have
 disseminated, so the mutations are close to a clone label there. We changed the claim to
@@ -76,7 +81,7 @@ under a random split imply otherwise.
 **On rigour.** The hypotheses, grid, metrics and seeds were registered before any
 model was fitted; eighteen subsequent deviations are logged with their reasons,
 including two that invalidated completed work and forced the full grid to be
-re-run rather than patched. Every numeric claim in the manuscript — 358 of them —
+re-run rather than patched. Every numeric claim in the manuscript — 366 of them —
 is machine-traced to a generated file by a script included with the submission;
 that check caught two faults in our own drafting before submission. Four of eight
 pre-registered baselines were not attempted for want of compute, and this is

@@ -7,8 +7,748 @@
   "random_13_study_bacc": 0.5287
  },
  "_question": "Does a feature set of 13 randomly chosen accessory genes show the leakage penalty that 13 QRDR substitutions do not? If it does, the absence of a penalty for QRDR is not explained by having only 13 features.",
+ "_verdict_meanings": "The matched but meaningless draws carry a leakage penalty, so a feature set of this size can encode the laboratory and the QRDR set's behaviour is not explained by its size.",
  "_what_this_cannot_do": "It cannot show that QRDR features are the only feature set without a penalty, and it does not test any cohort but this one. It separates two explanations of one result; it does not establish that result's generality.",
+ "by_cohort": {
+  "Escherichia coli|ciprofloxacin": {
+   "_as_reported_4dp": {
+    "random_13_max_penalty": 0.24,
+    "random_13_min_penalty": 0.0017,
+    "random_13_penalty": 0.1492,
+    "random_13_random_bacc": 0.6779,
+    "random_13_study_bacc": 0.5287
+   },
+   "_question": "Does a feature set of 13 randomly chosen accessory genes show the leakage penalty that 13 QRDR substitutions do not? If it does, the absence of a penalty for QRDR is not explained by having only 13 features.",
+   "_verdict_meanings": "The matched but meaningless draws carry a leakage penalty, so a feature set of this size can encode the laboratory and the QRDR set's behaviour is not explained by its size.",
+   "_what_this_cannot_do": "It cannot show that QRDR features are the only feature set without a penalty, and it does not test any cohort but this one. It separates two explanations of one result; it does not establish that result's generality.",
+   "cohort": "Escherichia coli|ciprofloxacin",
+   "draw_size": 13,
+   "full_gene_set": {
+    "leakage_penalty": 0.168315,
+    "mean_random_bacc": 0.848587,
+    "mean_study_bacc": 0.680272,
+    "n_features": 364.5
+   },
+   "mean_random_bacc_vs_chance": 0.177929,
+   "n_cells": 400,
+   "n_draw_models": 40,
+   "n_draws": 10,
+   "per_draw": {
+    "0": {
+     "genes": [
+      "AAC(3)-II,III,IV,VI,VIII,IX,X",
+      "CTX-M family",
+      "acrE",
+      "alaS",
+      "alr",
+      "arnT",
+      "ble",
+      "gyrB",
+      "leuO",
+      "leuO_2",
+      "marA_2",
+      "mdtI",
+      "uhpT"
+     ],
+     "mean_penalty": 0.177091
+    },
+    "1": {
+     "genes": [
+      "MurA",
+      "alaS",
+      "bcr_2",
+      "folA, Dfr",
+      "fosA",
+      "ileS",
+      "leuO_1",
+      "macB",
+      "sugE",
+      "sul1",
+      "tet(A)",
+      "yegM",
+      "yfbE"
+     ],
+     "mean_penalty": 0.161023
+    },
+    "2": {
+     "genes": [
+      "APH(3'')-Ib",
+      "Lnu(B)",
+      "OXA-1",
+      "PmrC",
+      "bla_2",
+      "dfrA",
+      "folA_1",
+      "lnuB",
+      "mdtC",
+      "patA",
+      "ramA",
+      "rplF",
+      "rpsJ"
+     ],
+     "mean_penalty": 0.164799
+    },
+    "3": {
+     "genes": [
+      "EmrAB-TolC",
+      "GadE",
+      "KPC family",
+      "MdtL",
+      "PhoP",
+      "acrE",
+      "baeS",
+      "bla_1",
+      "dfrA5",
+      "folA_1",
+      "fosA",
+      "mdfA",
+      "yfbW"
+     ],
+     "mean_penalty": 0.238292
+    },
+    "4": {
+     "genes": [
+      "CTX-M-55",
+      "MdtL",
+      "aadA1",
+      "acrF",
+      "emrB",
+      "emrB_1",
+      "emrE_2",
+      "eptA",
+      "etsA",
+      "gadE",
+      "ileS",
+      "tetM",
+      "vapB_3"
+     ],
+     "mean_penalty": 0.054884
+    },
+    "5": {
+     "genes": [
+      "CTX-M family",
+      "Lnu(B)",
+      "dfrA1",
+      "dfrA17",
+      "dfrA7",
+      "dxr",
+      "ebr",
+      "macA_2",
+      "mdtE",
+      "mdtP_2",
+      "pgsA",
+      "sul3",
+      "ugpQ"
+     ],
+     "mean_penalty": 0.168468
+    },
+    "6": {
+     "genes": [
+      "H-NS",
+      "MexAB-OprM",
+      "QnrB10",
+      "Tet(D)",
+      "arnB",
+      "arnT",
+      "basS",
+      "dfrA1",
+      "etsA",
+      "hns_1",
+      "marA_1",
+      "neo",
+      "ybhT"
+     ],
+     "mean_penalty": 0.120694
+    },
+    "7": {
+     "genes": [
+      "EmrE",
+      "PhoP",
+      "TEM-78",
+      "TolC/OpmH",
+      "cmr",
+      "crp",
+      "cysB",
+      "emrE_1",
+      "fusA",
+      "fyuA",
+      "ksgA",
+      "marR_2",
+      "qacL"
+     ],
+     "mean_penalty": 0.162551
+    },
+    "8": {
+     "genes": [
+      "CatA1/CatA4 family",
+      "CatB family",
+      "OxyR",
+      "aadA1",
+      "bla_2",
+      "emrB_3",
+      "folP2",
+      "macB",
+      "marR",
+      "nfsA",
+      "parC",
+      "ramA",
+      "yfbW"
+     ],
+     "mean_penalty": 0.167066
+    },
+    "9": {
+     "genes": [
+      "Alr",
+      "Ddl",
+      "GadE",
+      "TEM-33",
+      "aph(3'')-Ib",
+      "emrB",
+      "emrK",
+      "envR",
+      "kasA",
+      "mdtL",
+      "mgrB",
+      "neo",
+      "sdiA"
+     ],
+     "mean_penalty": 0.077018
+    }
+   },
+   "qrdr_13_features": {
+    "leakage_penalty": 0.000514,
+    "mean_random_bacc": 0.967252,
+    "mean_study_bacc": 0.966738,
+    "n_features": 13
+   },
+   "random_13_genes": {
+    "max_penalty": 0.240042,
+    "mean_leakage_penalty": 0.149189,
+    "mean_n_features": 12.46,
+    "mean_random_bacc": 0.677929,
+    "mean_study_bacc": 0.52874,
+    "min_penalty": 0.001683,
+    "n_draw_models_with_positive_penalty": 40,
+    "wilcoxon_p": 1.8189894035458565e-12
+   },
+   "verdict": "count_does_not_explain_it"
+  },
+  "Neisseria gonorrhoeae|ciprofloxacin": {
+   "_as_reported_4dp": {
+    "random_13_max_penalty": 0.3569,
+    "random_13_min_penalty": 0.354,
+    "random_13_penalty": 0.3551,
+    "random_13_random_bacc": 0.8675,
+    "random_13_study_bacc": 0.5124
+   },
+   "_question": "Does a feature set of 13 randomly chosen accessory genes show the leakage penalty that 13 QRDR substitutions do not? If it does, the absence of a penalty for QRDR is not explained by having only 13 features.",
+   "_verdict_meanings": "The matched but meaningless draws carry a leakage penalty, so a feature set of this size can encode the laboratory and the QRDR set's behaviour is not explained by its size.",
+   "_what_this_cannot_do": "It cannot show that QRDR features are the only feature set without a penalty, and it does not test any cohort but this one. It separates two explanations of one result; it does not establish that result's generality.",
+   "cohort": "Neisseria gonorrhoeae|ciprofloxacin",
+   "draw_size": 9,
+   "full_gene_set": {
+    "leakage_penalty": 0.358749,
+    "mean_random_bacc": 0.874768,
+    "mean_study_bacc": 0.516019,
+    "n_features": 38.6
+   },
+   "mean_random_bacc_vs_chance": 0.367527,
+   "n_cells": 400,
+   "n_draw_models": 40,
+   "n_draws": 10,
+   "per_draw": {
+    "0": {
+     "genes": [
+      "Alr",
+      "EF-Tu",
+      "TEM-1",
+      "TEM-135",
+      "dxr",
+      "farB",
+      "mtrD",
+      "parC",
+      "rpoC"
+     ],
+     "mean_penalty": 0.355045
+    },
+    "1": {
+     "genes": [
+      "MacA",
+      "OxyR",
+      "TEM-135",
+      "farA",
+      "kasA",
+      "macA",
+      "mtrC",
+      "mtrD",
+      "mtrR"
+     ],
+     "mean_penalty": 0.355101
+    },
+    "2": {
+     "genes": [
+      "Ddl",
+      "MacB",
+      "OxyR",
+      "PBP2",
+      "Tet(M)",
+      "farB",
+      "folP",
+      "kasA",
+      "mtrD"
+     ],
+     "mean_penalty": 0.355041
+    },
+    "3": {
+     "genes": [
+      "EmrAB-TolC",
+      "Iso-tRNA",
+      "MacA",
+      "PBP2",
+      "TEM-1",
+      "gidB",
+      "kasA",
+      "macA",
+      "parC"
+     ],
+     "mean_penalty": 0.355153
+    },
+    "4": {
+     "genes": [
+      "S10p",
+      "TEM family",
+      "TEM-1",
+      "gyrA",
+      "gyrB",
+      "inhA, fabI",
+      "macA",
+      "mtrC",
+      "rpoC"
+     ],
+     "mean_penalty": 0.355153
+    },
+    "5": {
+     "genes": [
+      "EF-Tu",
+      "MacB",
+      "TEM-135",
+      "folP",
+      "gidB",
+      "gyrA",
+      "rpoC",
+      "rpsJ",
+      "tetM"
+     ],
+     "mean_penalty": 0.355541
+    },
+    "6": {
+     "genes": [
+      "MacA",
+      "MurA",
+      "S12p",
+      "TEM-1",
+      "Tet(M)",
+      "dxr",
+      "folP",
+      "inhA, fabI",
+      "mtrR"
+     ],
+     "mean_penalty": 0.355153
+    },
+    "7": {
+     "genes": [
+      "Iso-tRNA",
+      "PBP2",
+      "S12p",
+      "folA, Dfr",
+      "gyrB",
+      "macA",
+      "mtrD",
+      "rpoC",
+      "rpsJ"
+     ],
+     "mean_penalty": 0.355153
+    },
+    "8": {
+     "genes": [
+      "EF-G",
+      "EmrAB-TolC",
+      "PBP2",
+      "TEM family",
+      "farB",
+      "gyrB",
+      "macA",
+      "mtrR",
+      "parC"
+     ],
+     "mean_penalty": 0.35521
+    },
+    "9": {
+     "genes": [
+      "EF-G",
+      "EmrAB-TolC",
+      "MacA",
+      "S10p",
+      "TEM-135",
+      "gyrA",
+      "gyrB",
+      "inhA, fabI",
+      "rpoC"
+     ],
+     "mean_penalty": 0.354707
+    }
+   },
+   "qrdr_13_features": {
+    "leakage_penalty": 0.380246,
+    "mean_random_bacc": 0.866113,
+    "mean_study_bacc": 0.485867,
+    "n_features": 9.3
+   },
+   "random_13_genes": {
+    "max_penalty": 0.356933,
+    "mean_leakage_penalty": 0.355126,
+    "mean_n_features": 8.84,
+    "mean_random_bacc": 0.867527,
+    "mean_study_bacc": 0.512401,
+    "min_penalty": 0.354032,
+    "n_draw_models_with_positive_penalty": 40,
+    "wilcoxon_p": 1.178761180403053e-08
+   },
+   "verdict": "count_does_not_explain_it"
+  },
+  "Pseudomonas aeruginosa|ciprofloxacin": {
+   "_as_reported_4dp": {
+    "random_13_max_penalty": 0.0123,
+    "random_13_min_penalty": -0.0137,
+    "random_13_penalty": 0.0006,
+    "random_13_random_bacc": 0.5002,
+    "random_13_study_bacc": 0.4995
+   },
+   "_question": "Does a feature set of 13 randomly chosen accessory genes show the leakage penalty that 13 QRDR substitutions do not? If it does, the absence of a penalty for QRDR is not explained by having only 13 features.",
+   "_verdict_meanings": "The draws sit at chance under both regimes, so they cannot exhibit a penalty whatever they encode. The control does not discriminate here and supports neither reading.",
+   "_what_this_cannot_do": "It cannot show that QRDR features are the only feature set without a penalty, and it does not test any cohort but this one. It separates two explanations of one result; it does not establish that result's generality.",
+   "cohort": "Pseudomonas aeruginosa|ciprofloxacin",
+   "draw_size": 5,
+   "full_gene_set": {
+    "leakage_penalty": 0.090171,
+    "mean_random_bacc": 0.597432,
+    "mean_study_bacc": 0.507261,
+    "n_features": 185.1
+   },
+   "mean_random_bacc_vs_chance": 0.000162,
+   "n_cells": 400,
+   "n_draw_models": 40,
+   "n_draws": 10,
+   "per_draw": {
+    "0": {
+     "genes": [
+      "AAC(3)-II,III,IV,VI,VIII,IX,X",
+      "OccK11/OpdR",
+      "OccK4/OpdL",
+      "folA, Dfr",
+      "ileS"
+     ],
+     "mean_penalty": 0.0
+    },
+    "1": {
+     "genes": [
+      "amrA",
+      "aph(3')-II",
+      "oprN",
+      "parE",
+      "sul1"
+     ],
+     "mean_penalty": 0.006509
+    },
+    "2": {
+     "genes": [
+      "MexHI-OpmD system",
+      "S12p",
+      "folP",
+      "opmB",
+      "opmE"
+     ],
+     "mean_penalty": 0.002273
+    },
+    "3": {
+     "genes": [
+      "MexPQ-OpmE system",
+      "OccK11/OpdR",
+      "Tet(G)",
+      "amrB",
+      "aph(3')-II"
+     ],
+     "mean_penalty": -0.0054
+    },
+    "4": {
+     "genes": [
+      "OccK11/OpdR",
+      "aadA1",
+      "bla",
+      "phoQ",
+      "rpsJ"
+     ],
+     "mean_penalty": 0.0
+    },
+    "5": {
+     "genes": [
+      "CatB family",
+      "Tet(G)",
+      "TriB",
+      "mexJ",
+      "parC"
+     ],
+     "mean_penalty": 0.0
+    },
+    "6": {
+     "genes": [
+      "OccD1/OprD",
+      "OpmH",
+      "aadA6",
+      "gyrB",
+      "mexR"
+     ],
+     "mean_penalty": 0.000591
+    },
+    "7": {
+     "genes": [
+      "FabG",
+      "MexPQ-OpmE system",
+      "PgsA",
+      "VIM-2",
+      "fabV"
+     ],
+     "mean_penalty": -0.003346
+    },
+    "8": {
+     "genes": [
+      "aph(3'')-Ib",
+      "gidB",
+      "inhA, fabI",
+      "mexS",
+      "mexY"
+     ],
+     "mean_penalty": 0.000394
+    },
+    "9": {
+     "genes": [
+      "APH(3')-IIb",
+      "FosA",
+      "OccK5/OpdH",
+      "TriC",
+      "mexR"
+     ],
+     "mean_penalty": 0.005315
+    }
+   },
+   "qrdr_13_features": {
+    "leakage_penalty": 0.069255,
+    "mean_random_bacc": 0.863547,
+    "mean_study_bacc": 0.794291,
+    "n_features": 5.3
+   },
+   "random_13_genes": {
+    "max_penalty": 0.012294,
+    "mean_leakage_penalty": 0.000634,
+    "mean_n_features": 4.87,
+    "mean_random_bacc": 0.500162,
+    "mean_study_bacc": 0.499528,
+    "min_penalty": -0.013726,
+    "n_draw_models_with_positive_penalty": 10,
+    "wilcoxon_p": 0.34022068415344786
+   },
+   "verdict": "control_degenerate_draws_at_chance"
+  },
+  "Staphylococcus aureus|ciprofloxacin": {
+   "_as_reported_4dp": {
+    "random_13_max_penalty": 0.4667,
+    "random_13_min_penalty": -0.1029,
+    "random_13_penalty": 0.109,
+    "random_13_random_bacc": 0.6155,
+    "random_13_study_bacc": 0.5066
+   },
+   "_question": "Does a feature set of 13 randomly chosen accessory genes show the leakage penalty that 13 QRDR substitutions do not? If it does, the absence of a penalty for QRDR is not explained by having only 13 features.",
+   "_verdict_meanings": "The matched but meaningless draws carry a leakage penalty, so a feature set of this size can encode the laboratory and the QRDR set's behaviour is not explained by its size.",
+   "_what_this_cannot_do": "It cannot show that QRDR features are the only feature set without a penalty, and it does not test any cohort but this one. It separates two explanations of one result; it does not establish that result's generality.",
+   "cohort": "Staphylococcus aureus|ciprofloxacin",
+   "draw_size": 6,
+   "full_gene_set": {
+    "leakage_penalty": 0.401672,
+    "mean_random_bacc": 0.963974,
+    "mean_study_bacc": 0.562302,
+    "n_features": 111.8
+   },
+   "mean_random_bacc_vs_chance": 0.11553,
+   "n_cells": 400,
+   "n_draw_models": 40,
+   "n_draws": 10,
+   "per_draw": {
+    "0": {
+     "genes": [
+      "16S",
+      "MurA",
+      "PgsA",
+      "fabF",
+      "folA, Dfr",
+      "sdrM"
+     ],
+     "mean_penalty": 0.002028
+    },
+    "1": {
+     "genes": [
+      "blaZ",
+      "bleO",
+      "erm",
+      "mgrA",
+      "mph(C)",
+      "parC"
+     ],
+     "mean_penalty": 0.465674
+    },
+    "2": {
+     "genes": [
+      "ErmC",
+      "aad(6)",
+      "fabF",
+      "mecR1",
+      "mepA",
+      "rpoB"
+     ],
+     "mean_penalty": -0.074895
+    },
+    "3": {
+     "genes": [
+      "FexA family",
+      "aadD1",
+      "blaZ",
+      "bleO",
+      "sdrM",
+      "tet38"
+     ],
+     "mean_penalty": 0.02007
+    },
+    "4": {
+     "genes": [
+      "MurA",
+      "arlS",
+      "cls",
+      "msr(A)",
+      "norB",
+      "tet38"
+     ],
+     "mean_penalty": 0.137195
+    },
+    "5": {
+     "genes": [
+      "Alr",
+      "aadD1",
+      "alr",
+      "ant(6)-Ia",
+      "gidB",
+      "mph(C)"
+     ],
+     "mean_penalty": 0.168458
+    },
+    "6": {
+     "genes": [
+      "LiaS",
+      "TcaA",
+      "blaI",
+      "fexA",
+      "qacA",
+      "tet(L)"
+     ],
+     "mean_penalty": 0.002827
+    },
+    "7": {
+     "genes": [
+      "BceS",
+      "FexA family",
+      "Lnu(A)",
+      "Tet(M)",
+      "aph(3')-IIIa",
+      "erm(C)"
+     ],
+     "mean_penalty": 0.199985
+    },
+    "8": {
+     "genes": [
+      "bleO",
+      "fabI",
+      "folA, Dfr",
+      "inhA, fabI",
+      "lmrS",
+      "sat4"
+     ],
+     "mean_penalty": 0.163273
+    },
+    "9": {
+     "genes": [
+      "BlaZ family",
+      "PgsA",
+      "aph(2'')-Ia",
+      "inhA, fabI",
+      "qacA",
+      "rho"
+     ],
+     "mean_penalty": 0.005023
+    }
+   },
+   "qrdr_13_features": {
+    "leakage_penalty": 0.120299,
+    "mean_random_bacc": 0.985081,
+    "mean_study_bacc": 0.864782,
+    "n_features": 6.0
+   },
+   "random_13_genes": {
+    "max_penalty": 0.466725,
+    "mean_leakage_penalty": 0.108964,
+    "mean_n_features": 5.82,
+    "mean_random_bacc": 0.61553,
+    "mean_study_bacc": 0.506566,
+    "min_penalty": -0.102943,
+    "n_draw_models_with_positive_penalty": 33,
+    "wilcoxon_p": 6.699590440832724e-06
+   },
+   "verdict": "count_does_not_explain_it"
+  }
+ },
  "cohort": "Escherichia coli|ciprofloxacin",
+ "cohorts_run": [
+  "Escherichia coli|ciprofloxacin",
+  "Neisseria gonorrhoeae|ciprofloxacin",
+  "Pseudomonas aeruginosa|ciprofloxacin",
+  "Staphylococcus aureus|ciprofloxacin"
+ ],
+ "cross_cohort_summary": {
+  "_description": "Whether a capacity-matched but causally meaningless feature set carries the leakage penalty, in every cohort the mutation comparison runs in. Where the random draws and the mutations both carry it, the organism's resistance is clonally distributed and no feature set separates mechanism from population structure.",
+  "per_cohort": {
+   "Escherichia coli|ciprofloxacin": {
+    "full_genes_penalty": 0.168315,
+    "qrdr_penalty": 0.000514,
+    "random_13_penalty": 0.149189,
+    "verdict": "count_does_not_explain_it"
+   },
+   "Neisseria gonorrhoeae|ciprofloxacin": {
+    "full_genes_penalty": 0.358749,
+    "qrdr_penalty": 0.380246,
+    "random_13_penalty": 0.355126,
+    "verdict": "count_does_not_explain_it"
+   },
+   "Pseudomonas aeruginosa|ciprofloxacin": {
+    "full_genes_penalty": 0.090171,
+    "qrdr_penalty": 0.069255,
+    "random_13_penalty": 0.000634,
+    "verdict": "control_degenerate_draws_at_chance"
+   },
+   "Staphylococcus aureus|ciprofloxacin": {
+    "full_genes_penalty": 0.401672,
+    "qrdr_penalty": 0.120299,
+    "random_13_penalty": 0.108964,
+    "verdict": "count_does_not_explain_it"
+   }
+  }
+ },
  "draw_size": 13,
  "full_gene_set": {
   "leakage_penalty": 0.168315,
@@ -16,6 +756,7 @@
   "mean_study_bacc": 0.680272,
   "n_features": 364.5
  },
+ "mean_random_bacc_vs_chance": 0.177929,
  "n_cells": 400,
  "n_draw_models": 40,
  "n_draws": 10,
@@ -36,7 +777,7 @@
     "mdtI",
     "uhpT"
    ],
-   "mean_penalty": 0.177066
+   "mean_penalty": 0.177091
   },
   "1": {
    "genes": [
@@ -209,10 +950,10 @@
  },
  "random_13_genes": {
   "max_penalty": 0.240042,
-  "mean_leakage_penalty": 0.149186,
+  "mean_leakage_penalty": 0.149189,
   "mean_n_features": 12.46,
   "mean_random_bacc": 0.677929,
-  "mean_study_bacc": 0.528743,
+  "mean_study_bacc": 0.52874,
   "min_penalty": 0.001683,
   "n_draw_models_with_positive_penalty": 40,
   "wilcoxon_p": 1.8189894035458565e-12

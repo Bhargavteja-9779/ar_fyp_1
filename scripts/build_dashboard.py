@@ -361,6 +361,7 @@ def collect() -> dict:
             #: Without the control a reader cannot tell whether the QRDR row
             #: differs by being causal or merely by being small.
             "control": (capm or {}).get("random_13_genes"),
+            "control_by_cohort": (capm or {}).get("by_cohort"),
             "control_draws": (capm or {}).get("n_draws"),
             "control_size": (capm or {}).get("draw_size"),
             "control_n": (capm or {}).get("n_draw_models"),
@@ -574,6 +575,8 @@ section{padding:46px 0;border-bottom:1px solid var(--line)}
   background:var(--cap-a)}
 .gapbar.good{background:var(--dot-test)}
 .gapbar.bad{background:var(--warn,#c2410c)}
+.gapbar.ctrl{background:var(--muted,#8a8f98);opacity:.55}
+.degen{font-size:.74rem;font-style:italic;color:var(--muted,#8a8f98)}
 .delta-good{color:var(--dot-test);font-variant-numeric:tabular-nums}
 .delta-bad{color:var(--warn,#c2410c);font-variant-numeric:tabular-nums}
 @media(min-width:900px){.g-even{grid-template-columns:repeat(3,1fr)}}
@@ -812,7 +815,7 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
 </div></section>
 
 <section><div class="wrap reveal">
-  <h2>It is not how many features. It is what they encode.</h2>
+  <h2>Is it how many features, or what they encode?</h2>
   <p class="lede">Fluoroquinolone resistance is caused by a handful of point
   mutations, and a catalogue of which genes a genome carries cannot express
   them at all. So we read the actual residues out of the archive &mdash; two
@@ -828,9 +831,9 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   <div id="qrdr"></div>
   <p class="hint" id="qrdr-note"></p>
   <h3 class="sub">And where it does not hold</h3>
-  <p class="lede">The same comparison in every cohort balanced enough to
-  carry it. Each row runs from the penalty on gene presence/absence to the
-  penalty on the mutations. One row runs the wrong way.</p>
+  <p class="lede">The same comparison, and the same control, in every cohort
+  balanced enough to carry them. One row runs the wrong way, and in another
+  the mutations do no better than the same number of random genes.</p>
   <div id="qrdrcohorts"></div>
   <p class="hint" id="qrdrcohorts-note"></p>
   <h3 class="sub">The check that says the residue calls are real</h3>
@@ -1908,8 +1911,9 @@ drawSlope();
            + 'size and meaningless for resistance, keep a penalty of '
            + C.mean_leakage_penalty.toFixed(4) + ' in all ' + Q.control_n
            + ' draw-models \u2014 and fall from '
-           + C.mean_random_bacc.toFixed(4) + ' to chance. It is not how many '
-           + 'features there are; it is what they encode. ' : '')
+           + C.mean_random_bacc.toFixed(4) + ' to chance. In this cohort the '
+           + 'answer is what they encode, not how many there are. '
+           : '')
       + (bad.length ? 'Two further cohorts, ' + bad.join(' and ')
           + ', are too imbalanced for balanced accuracy to mean anything '
           + 'and are excluded. ' : '')
@@ -1925,10 +1929,11 @@ drawSlope();
   (function(){
     const host = $('#qrdrcohorts');
     if(!host || !X) return;
+    const CB = Q.control_by_cohort || null;
     const rows = Object.keys(X.per_cohort).map(function(k){
       const v = X.per_cohort[k];
       const org = k.split('|')[0];
-      return {org: org, g: v.genes.gap, q: v.qrdr.gap,
+      return {org: org, key: k, g: v.genes.gap, q: v.qrdr.gap,
               n: v.n_genomes, fr: v.fraction_resistant};
     }).filter(r => r.g != null && r.q != null)
       .sort((a, b) => b.g - a.g);
@@ -1938,10 +1943,14 @@ drawSlope();
       '<table class="t"><thead><tr><th>Cohort</th>'
       + '<th>Genomes</th><th>% R</th>'
       + '<th>Gene presence/absence</th><th>QRDR substitutions</th>'
+      + '<th>Same size, random genes</th>'
       + '<th>Change</th></tr></thead><tbody>'
       + rows.map(function(r){
           const better = r.q < r.g;
           const w = v => (100 * v / (max * 1.04)).toFixed(1) + '%';
+          const cc = CB ? CB[r.key] : null;
+          const cv = cc ? cc.random_13_genes.mean_leakage_penalty : null;
+          const degen = cc && cc.verdict.indexOf('degenerate') >= 0;
           return '<tr><td><em>' + r.org + '</em></td>'
             + '<td>' + r.n.toLocaleString() + '</td>'
             + '<td>' + (100 * r.fr).toFixed(0) + '</td>'
@@ -1950,6 +1959,11 @@ drawSlope();
             + '<td><span class="gapbar' + (better ? ' good' : ' bad')
             + '" style="width:' + w(r.q) + '"></span>'
             + r.q.toFixed(4) + '</td>'
+            + '<td>' + (cv == null ? '\u2014'
+                : '<span class="gapbar ctrl" style="width:' + w(cv)
+                  + '"></span>' + cv.toFixed(4)
+                  + (degen ? ' <span class="degen">degenerate</span>' : ''))
+            + '</td>'
             + '<td class="' + (better ? 'delta-good' : 'delta-bad') + '">'
             + (better ? '\u2193 ' : '\u2191 ')
             + Math.abs(r.g - r.q).toFixed(4) + '</td></tr>';
@@ -1961,14 +1975,17 @@ drawSlope();
       + 'costs the model less, because it was relying on them less. The '
       + 'mutations help in ' + X.n_cohorts_penalty_reduced + ' of '
       + X.n_usable_cohorts + ' cohorts and remove the penalty in '
-      + X.n_cohorts_penalty_removed + '. In Neisseria gonorrhoeae they do '
-      + 'not help at all. That is not a failure of the residue calls, '
-      + 'which pass the same check below. N. gonorrhoeae is a clonal '
-      + 'organism whose resistant lineages have spread, so there the '
-      + 'mutations are close to a label for the clone, and a model given '
-      + 'them is still being given population structure. Mechanism '
-      + 'features escape the penalty only where the mechanism is not '
-      + 'itself clonal.';
+      + X.n_cohorts_penalty_removed + '. The last column is the test that '
+      + 'matters: the same number of genes, picked at random and '
+      + 'meaningless for resistance. Where the mutations land on that '
+      + 'number they have shown nothing except that few features help, '
+      + 'and in S. aureus they do. Only in E. coli do the mutations beat '
+      + 'the random draws outright. In Neisseria gonorrhoeae all three '
+      + 'columns agree, which is what a clonal organism looks like: its '
+      + 'resistant lineages have spread, so any nine genes label the '
+      + 'clone and so do the mutations. The dissociation between meaning '
+      + 'and count is demonstrated in E. coli and not established in '
+      + 'general.';
   })();
 
   /* dose-response: the model-free check */

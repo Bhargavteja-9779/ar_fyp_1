@@ -38,10 +38,11 @@ Vellore, Tamil Nadu, 632014, India
 
 **Introduction.** Reported accuracies for genome-based prediction of antimicrobial
 susceptibility vary widely across studies, and the variation is usually attributed to the
-organism, the antibiotic or the model. Between the archived measurement and the trained classifier, however, sit construction
-choices — which records are admitted, which breakpoint table defines the label, what is done
-with Intermediate isolates, how the data are split — that groups make differently and rarely
-report in full. We measured how much of the reported accuracy they determine.
+organism, the antibiotic or the model. Between the archived measurement and the trained
+classifier, however, sit construction choices — which records are admitted, which breakpoint
+table defines the label, what is done with Intermediate isolates, how the data are split —
+that groups make differently and rarely report. We measured how much of the reported
+accuracy they determine.
 
 **Methods.** From 367,346 laboratory-evidence susceptibility records covering 17,449 annotated
 genomes, we built 15 organism–antibiotic cohorts and ran a factorial grid of 14,212 cells over
@@ -54,24 +55,25 @@ changes.
 **Results.** The largest effect is the splitting protocol: replacing random splitting with study-aware splitting costs trained models
 0.102–0.122 balanced accuracy (paired Wilcoxon *p* < 2×10⁻¹⁶, n = 93 cohorts), while the
 untrained catalogue, which cannot leak population structure, scores bit-identically under
-both. The apparent advantage of learning over the catalogue consequently falls from 0.17
-balanced accuracy to 0.05–0.07. The ranking of Intermediate rules **inverts** between metrics.
-In deployment terms, a random split indicates 24.95% of isolates releasable at a 3% error
-among released where study-aware splitting supports 14.88% (*p* = 1.67×10⁻⁵, n = 42). The effect is not a property of weak models — the highest-capacity model is
-best under both protocols and still loses 0.1130 (*p* = 3.34 × 10⁻⁶, n = 22 cohorts) — but it
+both. Learning's apparent advantage over the catalogue consequently falls from 0.17 balanced
+accuracy to 0.05–0.07, and the ranking of Intermediate rules **inverts** between metrics. In
+deployment terms, a random split indicates 24.95% of isolates releasable at a 3% error among
+released where study-aware splitting supports 14.88% (*p* = 1.67×10⁻⁵, n = 42). The effect
+is not a property of weak models — the highest-capacity model is best under both protocols
+and still loses 0.1130 (*p* = 3.34 × 10⁻⁶, n = 22 cohorts) — but it
 is partly a property of the feature set. In *Escherichia coli*, 13
 quinolone-resistance-determining substitutions raise study-aware balanced accuracy from
-0.6803 to 0.9667 and collapse the penalty from 0.1683 to 0.0005. A capacity-matched control
-rules out the obvious alternative: 13 accessory genes drawn at random retain a penalty of
-0.1492 in all 40 draw-models, falling from 0.6779 to 0.5287 — chance. What they appeared to
-know was the submitting laboratory. Across the
-4 ciprofloxacin cohorts balanced enough to measure, however, mechanism
-features reduce the penalty in 3 and remove it in
-1: in *Neisseria gonorrhoeae*, a clonal organism in which
-resistant lineages have disseminated, the penalty is unchanged at
-0.3802 because there the mutations are themselves a clone label. Mechanism
-features escape the penalty only to the extent that the mechanism is not clonally
-distributed.
+0.6803 to 0.9667 and collapse the penalty from 0.1683 to 0.0005. A capacity-matched control rules
+that out there: 13 accessory genes drawn at random retain a penalty of 0.1492 in all 40
+draw-models, falling from 0.6779 to 0.5287 — chance, so what they appeared to know was the
+submitting laboratory. Across the 4 ciprofloxacin cohorts balanced
+enough to measure, mechanism features reduce the penalty in
+3 and remove it in 1, but the
+control supports the dissociation in *E. coli* only: in the clonal *Neisseria gonorrhoeae*
+matched random draws carry 0.3551 against
+0.3802 for the mutations, and in *Staphylococcus aureus*
+0.1090 against 0.1203. The
+dissociation is demonstrated in *E. coli* and not established in general.
 
 **Discussion.** No model here is clinically usable: very major error runs 0.24–0.46 on gene
 features, against regulatory expectations in the low single digits, and mutation-aware
@@ -209,14 +211,15 @@ a lineage should not carry the penalty. In *Escherichia coli* they do not:
 13 quinolone-resistance-determining substitutions keep a penalty of
 0.0005 where 364 accessory-genome features keep
 0.1683, and are the more accurate of the two. A capacity-matched control rules out the
-arithmetic reading of that, which is that thirteen inputs cannot memorise what 364 can.
-Repeating the comparison in every ciprofloxacin cohort balanced enough to carry it then
-bounds it: mechanism features reduce the penalty in
+arithmetic reading there, which is that thirteen inputs cannot memorise what 364 can.
+Repeating both in every ciprofloxacin cohort balanced enough to carry them bounds the result
+sharply: mechanism features reduce the penalty in
 3 of 4 cohorts and remove it in
-1, and in *Neisseria gonorrhoeae*, a clonal organism whose
-resistance mutations travel with the clone, not at all. What carries the penalty is what the
-features encode about population structure, and mechanism features escape it only where the
-mechanism is not itself clonally distributed. That work was prompted by an objection to our
+1, but the control supports the dissociation in *E. coli* alone. In
+*Neisseria gonorrhoeae*, a clonal organism whose resistance mutations travel with the clone,
+arbitrary genes and causal mutations are equally good clone labels. What carries the penalty
+is what the features encode about population structure; that mechanism features escape it we
+demonstrate in one organism and do not establish in general. That work was prompted by an objection to our
 own draft, covers one drug class, and is reported as exploratory.
 
 ## 2 Materials and Methods
@@ -957,48 +960,49 @@ penalty is what the features encode, not how many there are.** With gene presenc
 the penalty in this cohort is 0.1683; with mechanism features alone it is
 0.0005 — not merely smaller but absent.
 
-The obvious competing explanation is capacity. Thirteen inputs cannot memorise what
-364 inputs can, so the missing penalty might be a property of the
-count and not of the biology. We tested that directly by drawing
-10 feature sets of 13 accessory genes at random from the same
-cohort's vocabulary and running them through identical folds, models and seeds. The draws
-are capacity-matched to the QRDR set and causally meaningless. They realise
+The obvious competing explanation is capacity: thirteen inputs cannot memorise what
+364 inputs can, so the missing penalty might be a property of
+the count rather than the biology. We drew
+10 feature sets of 13 accessory genes at random from the
+cohort's vocabulary and ran them through identical folds, models and seeds, giving feature
+sets capacity-matched to the QRDR set and causally meaningless. They realise
 12.5 features on average rather than 13, because the
-same rarity filter that applies to every feature set in this paper drops a drawn gene that
-falls below it inside a given training fold; the comparison is therefore very slightly in
-the control's disfavour on capacity, which does not affect the direction of the result.
+rarity filter applied to every feature set here drops a drawn gene that falls below it
+inside a training fold, putting the comparison very slightly in the control's disfavour on
+capacity.
 
 They behave like the full gene set, not like the mechanism features. Their mean leakage
 penalty is 0.1492 against 0.1683 for all
 364 genes and 0.0005 for QRDR, it is positive in
 40 of 40 draw-models
 (*p* = 1.8 × 10⁻¹²), and no single draw escapes it
-(range 0.0017 to 0.2400). Capacity does not explain the
-QRDR result.
-
-The random draws also show the effect in its purest form. Thirteen arbitrary accessory genes
+(range 0.0017 to 0.2400). Thirteen arbitrary accessory genes
 reach 0.6779 balanced accuracy under a random split, which looks like
 a working classifier, and 0.5287 under a study-aware one, which is
-chance. Essentially everything they appeared to know about resistance was the laboratory the
-isolate came from.
-
-This is the mechanism behind the paper's headline effect, demonstrated rather than inferred,
-and it is the behaviour of the untrained catalogue control in Section 3.6, which scored
-bit-identically under both regimes because it cannot encode population structure. The
-accessory genome tracks lineage; a model given the accessory genome learns the lineage;
-study-aware splitting removes the lineage shortcut and the model falls back to what little
-mechanism it encoded. Give it the mechanism instead and the shortcut is not worth taking.
+chance: essentially everything they appeared to know about resistance was the laboratory the
+isolate came from. That is the behaviour of the untrained catalogue control in Section 3.6,
+which scored bit-identically under both regimes because it cannot encode population
+structure. The accessory genome tracks lineage; a model given it learns the lineage;
+study-aware splitting removes the shortcut and the model falls back to what little mechanism
+it encoded.
 
 **The effect replicates in direction but not in magnitude, and in one cohort not at all.**
 Running the same comparison in every cohort whose class balance can carry it gives four
 answers rather than one.
 
-| Cohort | Genomes | % R | Genes | QRDR | Reduction |
-| --- | --- | --- | --- | --- | --- |
-| *Escherichia coli* | 2,734 | 36.0 | 0.1683 | **0.0005** | 0.1678 |
-| *Staphylococcus aureus* | 694 | 36.7 | 0.4017 | 0.1203 | 0.2814 |
-| *Pseudomonas aeruginosa* | 171 | 74.3 | 0.0902 | 0.0693 | 0.0209 |
-| *Neisseria gonorrhoeae* | 574 | 22.3 | 0.3587 | 0.3802 | **-0.0215** |
+| Cohort | Genomes | % R | Genes | QRDR | Matched random | Reduction |
+| --- | --- | --- | --- | --- | --- | --- |
+| *Escherichia coli* | 2,734 | 36.0 | 0.1683 | **0.0005** | 0.1492 (n=13) | 0.1678 |
+| *Staphylococcus aureus* | 694 | 36.7 | 0.4017 | 0.1203 | 0.1090 (n=6) | 0.2814 |
+| *Pseudomonas aeruginosa* | 171 | 74.3 | 0.0902 | 0.0693 | 0.0006 (n=5)* | 0.0209 |
+| *Neisseria gonorrhoeae* | 574 | 22.3 | 0.3587 | 0.3802 | 0.3551 (n=9) | **-0.0215** |
+
+The matched-random column draws that cohort's own realised QRDR feature count at
+random from its accessory genome, so it is capacity-matched and causally
+meaningless. \* Degenerate: the *P. aeruginosa* draws score 0.5002 under
+random splitting and 0.4995 under
+study-aware splitting, so they have no accuracy to lose and their near-zero penalty
+carries no information.
 
 Figure 7 shows the four cohorts together. Mechanism features reduce the leakage penalty in
 3 of the 4 cohorts, by
@@ -1021,16 +1025,46 @@ study-aware splitting still takes something away from it. Where the same mutatio
 repeatedly across unrelated backgrounds, as in *E. coli*, they carry mechanism without
 carrying lineage and the penalty goes.
 
-The honest statement of the result is therefore narrower than the *E. coli* cohort alone
-would support, and more useful: **what carries the leakage penalty is what the features
-encode about population structure, not how many features there are** — and mechanism
-features escape it only to the extent that the mechanism is not clonally distributed in that
-organism. The capacity-matched control establishes the first half within *E. coli*; the
-four-cohort comparison establishes that the second half is a real constraint and not a
-hedge.
+**Run in all four cohorts, the capacity control narrows this further, and in one cohort
+argues against us.** It was first run in *E. coli* alone. Only *E. coli* supports the
+reading we drew from it.
 
-**Three cautions.** For drug classes where resistance is carried by acquired genes the
-accessory genome *is* the mechanism and no such separation is available, so nothing here
+In *Staphylococcus aureus* the matched draws carry
+0.1090 and the mutations
+0.1203. The mutations there behave like
+any arbitrary set of the same size, so the fall from
+0.4017 for the full gene set is
+explained by having few features, not by what they mean. In *Neisseria gonorrhoeae*
+the draws carry 0.3551 against
+0.3587 for the full gene set and
+0.3802 for the mutations:
+every feature set carries the same penalty, which is what clonality looks like. Nine
+arbitrary accessory genes reach
+0.8675 balanced accuracy
+there under a random split, and the penalty barely varies across draws
+(0.3540 to
+0.3569), so very nearly any
+nine genes identify the clone.
+
+In *Pseudomonas aeruginosa* the control does not discriminate at all, for the reason the
+table notes: a feature set at chance under both regimes has no accuracy to lose, so its
+near-zero penalty is not evidence that a set of that size cannot encode a laboratory.
+
+The honest statement is therefore narrower than either the *E. coli* cohort or our earlier
+draft claimed. **Within *E. coli*, what carries the leakage penalty is what the features
+encode about population structure and not how many features there are**: there the matched
+draws keep 0.1492 against
+0.1683 for the full gene set while
+the mutations keep 0.0005. That
+dissociation is clean in one cohort of four; in the others the control either reproduces the
+mutations' behaviour with meaningless features of the same size, shows every feature set
+carrying the same penalty, or fails to discriminate. We therefore report the mechanism as
+demonstrated in *E. coli* and **not established in general**. The condition under which it
+fails — a clonally distributed mechanism — is itself supported by the *N. gonorrhoeae*
+draws, where arbitrary genes and causal mutations are equally good clone labels.
+
+**Three cautions.** Where resistance is carried by acquired genes the accessory genome *is*
+the mechanism and no such separation is available, so nothing here
 extends beyond mechanisms that are point mutations. The QRDR feature set is incomplete
 (Section 2.11); *gyrB* and *parE* carry their own QRDRs, and efflux-mediated resistance is
 not represented at all — which is the most likely reason *P. aeruginosa*, where efflux is
@@ -1103,27 +1137,30 @@ reports it.
 Third, **we show what the penalty is made of rather than only how large it is**. The
 explanation offered for leakage in this literature — that models recognise population
 structure instead of resistance — is widely stated and, as far as we can find, not directly
-demonstrated within a single cohort. Section 3.11 demonstrates it constructively: a feature
-set of causal resistance determinants carries a penalty of 0.0005 where the
-accessory genome carries 0.1683, and a capacity-matched control of
-13 randomly drawn accessory genes carries 0.1492,
-which rules out the count of features as the cause. Those random features reach
+demonstrated within a single cohort. Section 3.11 demonstrates it constructively in *E. coli*: causal
+resistance determinants carry a penalty of 0.0005 where the accessory
+genome carries 0.1683, and a capacity-matched control of
+13 randomly drawn genes carries 0.1492,
+ruling out the feature count as the cause. Those random features reach
 0.6779 under a random split and 0.5287 under a
-study-aware one; the whole of their apparent skill was the submitting laboratory. Moradigaravand
-et al. [7] showed that population structure alone predicts well; the
-complementary statement — that removing population structure from the features removes the
-leakage penalty while *improving* accuracy — is the one we have not seen made.
+study-aware one; the whole of their apparent skill was the submitting laboratory. Moradigaravand et al.
+[7] showed that population structure alone predicts well; the complementary
+statement — that removing it from the features removes the penalty while *improving*
+accuracy — is the one we have not seen made.
 
-The same comparison across 4 cohorts supplies the condition under
-which it holds, which we think is the more useful half. It reduces the penalty in
-3 and removes it in 1, and in
-*N. gonorrhoeae* it does nothing at all
+Running the same comparison, and the same control, across
+4 cohorts supplies the condition under which it holds, which
+is the more useful half. The mutations reduce the penalty in
+3 cohorts and remove it in 1,
+and in *N. gonorrhoeae* do nothing
 (0.3587 with genes,
-0.3802 with mutations). A mechanism feature escapes population structure
-only when the mechanism is not itself clonally distributed, and in a clonal organism with
-disseminated resistant lineages it is not. We report that because it bounds the claim, and
-because a reader who takes the *E. coli* row alone would draw a conclusion the rest of the
-table does not support.
+0.3802 with mutations). The control is the stricter test and it passes
+in *E. coli* only: in *S. aureus* the matched draws carry
+0.1090 against
+0.1203 for the mutations, so there the
+mutations behave like any small feature set. We state the dissociation as demonstrated in
+*E. coli* and not established in general, because a reader who took the *E. coli* row alone
+would draw a conclusion the rest of the table does not support.
 
 A fourth claim concerns the units the effect is reported in. The leakage literature reports it
 as a drop in a classification metric, which leaves the reader to guess what the drop costs.
@@ -1249,12 +1286,9 @@ and this paper's claims are restricted to the *relative* effect of construction 
 the feature set cannot bias because it is held constant across them. Section 3.11 quantifies
 how pessimistic for one case: thirteen QRDR features raise study-aware balanced accuracy in
 *E. coli* ciprofloxacin from 0.6803 to 0.9667, so the
-main grid's absolute figures should be read as a floor set by the representation rather than
-as the achievable level. The same section shows the leakage penalty in that cohort falling
-from 0.1683 to 0.0005 with mechanism features, which is a
-limitation of the generality of the headline effect as much as a confirmation of its cause:
-where resistance is carried by acquired genes rather than point mutations, no such separation
-between mechanism and population structure is available.
+main grid's absolute figures are a floor set by the representation rather than the
+achievable level. Where resistance is carried by acquired genes rather than point mutations,
+no separation between mechanism and population structure is available at all.
 
 **Breakpoints come from a third-party encoding** of CLSI and EUCAST rather than from the
 primary documents, which were not reachable from our environment. Errors in that encoding would
@@ -1423,7 +1457,15 @@ to 0.0005). In
 *N. gonorrhoeae* is strongly clonal and its resistant lineages have disseminated, so there
 the QRDR genotype is close to a clone label and substituting it for the accessory genome
 does not remove population structure from the features. Direction is carried by the
-arrowhead as well as by colour. The two cohorts excluded for class imbalance
+arrowhead as well as by colour. The grey tick on each row is the capacity-matched control:
+that cohort's own realised QRDR feature count, drawn at random from its accessory genome and
+causally meaningless. An arrow that lands on its tick has not shown that meaning matters,
+only that few features do. In *E. coli* the mutations land far left of the tick
+(0.1492); in *S. aureus* they land on it
+(0.1090 against 0.1203); in *N. gonorrhoeae* the tick, the open
+circle and the filled circle coincide (0.3551, 0.3587, 0.3802),
+which is what clonality looks like. The *P. aeruginosa* control is degenerate and is
+labelled as such. The two cohorts excluded for class imbalance
 (*K. pneumoniae* at 98.6% and *S. enterica* at 3.8% resistant) are not shown. Drawn from
 `results/qrdr_experiment.json` by `scripts/make_figures.py`.
 *File:* `figure_qrdr_cohorts.png` / `.pdf`.

@@ -1457,7 +1457,15 @@ to 0.0005). In
 *N. gonorrhoeae* is strongly clonal and its resistant lineages have disseminated, so there
 the QRDR genotype is close to a clone label and substituting it for the accessory genome
 does not remove population structure from the features. Direction is carried by the
-arrowhead as well as by colour. The two cohorts excluded for class imbalance
+arrowhead as well as by colour. The grey tick on each row is the capacity-matched control:
+that cohort's own realised QRDR feature count, drawn at random from its accessory genome and
+causally meaningless. An arrow that lands on its tick has not shown that meaning matters,
+only that few features do. In *E. coli* the mutations land far left of the tick
+(0.1492); in *S. aureus* they land on it
+(0.1090 against 0.1203); in *N. gonorrhoeae* the tick, the open
+circle and the filled circle coincide (0.3551, 0.3587, 0.3802),
+which is what clonality looks like. The *P. aeruginosa* control is degenerate and is
+labelled as such. The two cohorts excluded for class imbalance
 (*K. pneumoniae* at 98.6% and *S. enterica* at 3.8% resistant) are not shown. Drawn from
 `results/qrdr_experiment.json` by `scripts/make_figures.py`.
 *File:* `figure_qrdr_cohorts.png` / `.pdf`.

@@ -148,9 +148,9 @@
   "n_genomes": 2734,
   "panel_a": {
    "Accessory genes drawn at random 12.5 features on average": {
-    "penalty": 0.149186,
+    "penalty": 0.149189,
     "random": 0.677929,
-    "study": 0.528743
+    "study": 0.52874
    },
    "Both 378 features": {
     "penalty": 0.006765,
@@ -187,21 +187,25 @@
   "cohorts": {
    "E. coli": {
     "genes_gap": 0.168314,
+    "matched_random_gap": 0.149189,
     "n_genomes": 2734,
     "qrdr_gap": 0.000515
    },
    "N. gonorrhoeae": {
     "genes_gap": 0.358749,
+    "matched_random_gap": 0.355126,
     "n_genomes": 574,
     "qrdr_gap": 0.380246
    },
    "P. aeruginosa": {
     "genes_gap": 0.090171,
+    "matched_random_gap": 0.000634,
     "n_genomes": 171,
     "qrdr_gap": 0.069255
    },
    "S. aureus": {
     "genes_gap": 0.401672,
+    "matched_random_gap": 0.108964,
     "n_genomes": 694,
     "qrdr_gap": 0.120299
    }

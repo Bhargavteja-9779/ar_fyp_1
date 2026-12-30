@@ -23,8 +23,14 @@ and the assembly of both submission packages.
 
 *Verdict unchanged after the mutation-feature work (D-016), its capacity-matched
 control (D-017) and its extension to three further cohorts (D-018), but the paper is
-stronger and its risk profile has shifted. The extension is the one change in this round
-that **weakened** a claim: mechanism features reduce the leakage penalty in
+stronger and its risk profile has shifted. Two changes in this round **weakened** claims, and both are
+reported in full. Running the capacity control in all four cohorts (D-019) showed that it
+supports the mechanism dissociation in* E. coli *alone: in* S. aureus *the matched random
+draws carry 0.1090 against 0.1203 for the mutations, so there the
+mutations behave like any set of that size, and in* P. aeruginosa *the control is degenerate
+because its draws sit at chance under both regimes. Fixing a cache bug that pooled cohorts
+was what made that visible; no published number changed, and the bug is recorded in D-019
+rather than quietly corrected. The four-cohort extension (D-018) was the other: mechanism features reduce the leakage penalty in
 3 of 4 cohorts and remove it in
 1, and in* N. gonorrhoeae *they do not reduce it at all
 (0.3587 to 0.3802). The manuscript was changed to the
