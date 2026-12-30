@@ -864,7 +864,7 @@ const meta = $('#meta');
 [['cells', D.cells.toLocaleString()+' result cells'],
  ['pairs', D.pairs.length+' organism-antibiotic pairs'],
  ['species', D.species.length+' species'],
- ['models', D.models.length+' model families'],
+ ['models', D.models.length+' model families in the main grid'],
  ['built', D.built_utc],
  ['commit', D.commit]].forEach(([k,v])=>meta.appendChild(el('span','chip',v)));
 

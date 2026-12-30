@@ -4,14 +4,14 @@
   "paper1_frontiers_microbiology": {
    "files": [
     {
-     "bytes": 96179,
+     "bytes": 96293,
      "path": "manuscript.md",
-     "sha256": "bccdcfe2c698e8d9a9c522775686dd61c0d9629aebfab410e11766a45ed2eebb"
+     "sha256": "01cb45046142f82ac107714b264199041fcded0a0eb1365acb69d1c053c9d11f"
     },
     {
-     "bytes": 53889,
+     "bytes": 53948,
      "path": "manuscript.docx",
-     "sha256": "752fee2165b7cd5543f24c918df173461b4d69a33ec6c75061c036771894cf6b"
+     "sha256": "f8a1717399cbfaeb79e703ff2e8aa226942ecd489a1c9aa0c5644df88b3dd378"
     },
     {
      "bytes": 4194,
@@ -19,9 +19,9 @@
      "sha256": "e26ec0564cd852f4eb8056c9f53d76ee0740882391ae7069c399ee5ca0e4a5ce"
     },
     {
-     "bytes": 12153,
+     "bytes": 12151,
      "path": "cover_letter.docx",
-     "sha256": "8d8b332e5c04c4c7ff6fcff97d53c44919e90d1662fc2b9a2ef1a6787f7be11a"
+     "sha256": "2d86f8ac36de4e5b327dfff7093813ab54ec650aa12c876745a52fded89e884c"
     },
     {
      "bytes": 367065,
@@ -31,7 +31,7 @@
     {
      "bytes": 24370,
      "path": "figures/figure_1_decomposition.pdf",
-     "sha256": "6d9d9cba0cd7a924ba0a5a369e216802e683f1fa000531b38b7b1a7f03fe6217"
+     "sha256": "54a0cfd7656f3b11ceac4522473654caa5c9e82cb7735dc603affae38f30e3d9"
     },
     {
      "bytes": 250721,
@@ -41,7 +41,7 @@
     {
      "bytes": 21951,
      "path": "figures/figure_2_metric_trap.pdf",
-     "sha256": "72376c52cb6e1b21168d770c840845dc14f1b859e86fcf479b2a801466ecadcf"
+     "sha256": "4abe0fbba10ac4b68e0e71653ffde5b31d25954fc151005e8b08355928952262"
     },
     {
      "bytes": 193277,
@@ -51,7 +51,7 @@
     {
      "bytes": 16349,
      "path": "figures/figure_3_intermediate.pdf",
-     "sha256": "758b8cd0af21445ca5e239cbd26237600beab35ea5c6ca6e87cdb84b45ff7661"
+     "sha256": "c873c6579ca40257bcbff8b2fb438b237f6e7683b08176ce59ac0295db90b5c3"
     },
     {
      "bytes": 225216,
@@ -61,7 +61,7 @@
     {
      "bytes": 22790,
      "path": "figures/figure_4_leakage.pdf",
-     "sha256": "5409a396730c2b0f6f136cd08419aba0bbdd99e021d7a59aff86b9376246af71"
+     "sha256": "187346db260d6525156e717c3cda8af8a8e37b5363741f9398f873d0a74f967f"
     },
     {
      "bytes": 349958,
@@ -71,7 +71,7 @@
     {
      "bytes": 24096,
      "path": "figures/figure_selective.pdf",
-     "sha256": "a397761a6afddfc7f7de53038515e0862d4a0ebea546cd0ff1a4b8040bfdc9b3"
+     "sha256": "e811f6d9a7299e243a2baf4cb90dade064da6db3724a84eb79d1e3e5f40b7447"
     },
     {
      "bytes": 295679,
@@ -81,7 +81,7 @@
     {
      "bytes": 26573,
      "path": "figures/figure_qrdr.pdf",
-     "sha256": "4b43fcebb873c077dbfa02b70936892841e78bee1864766a0bec1bce26341b39"
+     "sha256": "ba2c6e4e14c751a6d5cd8a1ae8788bd23e3a447a0906f4f35c502e1ab43e1cf0"
     },
     {
      "bytes": 4234,
@@ -99,9 +99,9 @@
      "sha256": "21ae1ab373290b55bc075769ab42632da04bce567410dd5b562d8b857714cbdd"
     },
     {
-     "bytes": 37148,
+     "bytes": 37146,
      "path": "manuscript.docx",
-     "sha256": "cf032b6083917fe0869fbafcd531adba555ec5ca066e9900c8a9740c753ab875"
+     "sha256": "6c1d76ae7332dc931c45351fead895c76c213cc15b4cb6e66739feace2672f79"
     },
     {
      "bytes": 3968,
@@ -109,9 +109,9 @@
      "sha256": "0e4b2cb232ae9d72369133d273ce77db27ccd0de133f8bbfb67131099a6d0e66"
     },
     {
-     "bytes": 12053,
+     "bytes": 12051,
      "path": "cover_letter.docx",
-     "sha256": "fad627236f359db6102f37c57b72552cf0479fc7a86b2bb3e0ad7ed8f392b8dd"
+     "sha256": "ca55ee97d524889a0cfa93b9f2a0a28ea008cb9823aec0af4df961bf88fdc830"
     },
     {
      "bytes": 210702,
@@ -121,7 +121,7 @@
     {
      "bytes": 20536,
      "path": "figures/figure_adjudication.pdf",
-     "sha256": "ca0cb9c17a672ae36c947858e80ef861523baa989d9a2437ef7987931a40511d"
+     "sha256": "d3038fc1b980c25a14057650b4125b6d8760d6c508aeac91e3543632259674d8"
     },
     {
      "bytes": 4234,

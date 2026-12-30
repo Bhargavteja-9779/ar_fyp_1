@@ -48,8 +48,10 @@ much of the reported accuracy those choices determine.
 genomes, we built 15 organism–antibiotic cohorts and ran a factorial grid of 14,212 cells over
 four labelling conventions, five cohort-admission rules, four Intermediate rules, four
 splitting protocols and five models, including a majority-class baseline and an untrained
-catalogue of acquired resistance determinants. Every comparison is paired within cohort, so a
-construction choice is never confounded with the cohort it changes.
+catalogue of acquired resistance determinants, with a higher-capacity gradient-boosted arm
+added afterwards to test whether the effects depend on weak learners. Every comparison is
+paired within cohort, so a construction choice is never confounded with the cohort it
+changes.
 
 **Results.** The largest effect is the splitting protocol: replacing random splitting with study-aware splitting costs trained models
 0.102–0.122 balanced accuracy (paired Wilcoxon *p* < 2×10⁻¹⁶, n = 93 cohorts), while the
