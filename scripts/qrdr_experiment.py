@@ -335,6 +335,13 @@ def main():
             "genes_qrdr_study_bacc": mean_of(b_s, "balanced_accuracy"),
             "genes_qrdr_random_bacc": mean_of(
                 _pick(ec, "random", "genes_qrdr", 0), "balanced_accuracy"),
+            "genes_qrdr_gap": round(
+                mean_of(_pick(ec, "random", "genes_qrdr", 0),
+                        "balanced_accuracy")
+                - mean_of(b_s, "balanced_accuracy"), 6),
+            "genes_qrdr_n_features": round(st.mean(
+                v["n_features"]
+                for v in _pick(ec, "random", "genes_qrdr", 0).values()), 1),
             "genes_qrdr_study_best_vme": round(
                 min(v["very_major_error"] for v in b_s.values()), 6),
             "genes_qrdr_study_best_vme_model": min(

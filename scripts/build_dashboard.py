@@ -1825,6 +1825,10 @@ drawSlope();
      r:C.mean_random_bacc, s:C.mean_study_bacc, g:C.mean_leakage_penalty});
   rows.push({nm:'QRDR substitutions only', n:H.qrdr_n_features,
      r:H.qrdr_random_bacc, s:H.qrdr_study_bacc, g:H.qrdr_gap});
+  if(H.genes_qrdr_random_bacc != null)
+    rows.push({nm:'Both together', n:H.genes_qrdr_n_features,
+       r:H.genes_qrdr_random_bacc, s:H.genes_qrdr_study_bacc,
+       g:H.genes_qrdr_gap});
   const max = Math.max.apply(null, rows.map(e => e.r));
   host.innerHTML = rows.map(function(e){
     const w = v => (100 * v / (max * 1.04)).toFixed(2) + '%';
@@ -1833,8 +1837,7 @@ drawSlope();
       + 'color:var(--text-2)">&middot; ' + e.n
       + ' features</span></span>'
       + '<span class="dl">' + e.r.toFixed(4) + ' &rarr; ' + e.s.toFixed(4)
-      + '  &nbsp;' + (Math.abs(e.g) < 0.005
-          ? 'no penalty' : '&minus;' + e.g.toFixed(4)) + '</span></div>'
+      + '  &nbsp;&minus;' + e.g.toFixed(4) + '</span></div>'
       + '<div class="capbars">'
       + '<div class="capbar r" data-w="' + w(e.r) + '"></div>'
       + '<div class="capbar s" data-w="' + w(e.s) + '"></div>'
