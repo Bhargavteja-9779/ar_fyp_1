@@ -178,9 +178,15 @@ def collect() -> dict:
     models = sorted({r["model"] for r in e2 + e3 + e4 if r["model"] != "majority"})
 
     cells = 0
+    cells_attempted = 0
     if os.path.exists("results/all_cells.jsonl"):
         with open("results/all_cells.jsonl") as fh:
-            cells = sum(1 for _ in fh)
+            for line in fh:
+                cells_attempted += 1
+                rec = json.loads(line)
+                if (rec.get("pooled") or {}).get(
+                        "balanced_accuracy") is not None:
+                    cells += 1
 
     prov = {}
     pp = "results/figures/figure_provenance.json"
@@ -254,6 +260,7 @@ def collect() -> dict:
                                     capture_output=True, text=True).stdout.strip(),
         "commit": git_commit(),
         "cells": cells,
+        "cells_attempted": cells_attempted,
         "rows": {"e2": len(e2), "e3": len(e3), "e4": len(e4)},
         "pairs": [f"{a} / {b}" for a, b in pairs],
         "species": species,
@@ -1894,7 +1901,8 @@ drawSlope();
 
 /* ---------- provenance + chrome ---------- */
 $('#prov').textContent = 'Built '+D.built_utc+' from commit '+D.commit+
-  ' - '+D.cells.toLocaleString()+' result cells, '+
+  ' - '+D.cells.toLocaleString()+' result cells of '+
+  D.cells_attempted.toLocaleString()+' attempted, '+
   D.rows.e2+' / '+D.rows.e3+' / '+D.rows.e4+' aggregated rows for the labelling, '+
   'cohort and Intermediate experiments respectively.';
 

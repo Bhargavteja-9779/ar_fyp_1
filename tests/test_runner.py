@@ -5,6 +5,7 @@ must never be fitted on a test fold, and a cell must be resumable without
 recomputation.
 """
 import json
+import re
 import os
 import shutil
 import sys
@@ -881,3 +882,51 @@ def test_no_manuscript_heading_wraps_across_source_lines():
                     f"{slug} line {i + 1}: heading {ln[:50]!r} is followed "
                     f"directly by {nxt[:40]!r}; a heading must be one line "
                     "followed by a blank")
+
+
+def test_dashboard_and_manuscript_count_cells_the_same_way():
+    """The grid holds 13,855 attempted cells, 544 of which produced no
+    metrics. The paper's denominator is the 13,311 that carry a result.
+    The dashboard labelled all 13,855 "result cells" and the two
+    deliverables disagreed in public."""
+    page = os.path.join(ROOT, "dashboard", "index.html")
+    src = os.path.join(ROOT, "manuscripts", "paper1_frontiers_microbiology",
+                       "manuscript.src.md")
+    if not (os.path.exists(page) and os.path.exists(src)):
+        return
+    cells_path = os.path.join(ROOT, "results", "all_cells.jsonl")
+    if not os.path.exists(cells_path):
+        return
+    attempted = with_result = 0
+    with open(cells_path, encoding="utf-8") as fh:
+        for line in fh:
+            attempted += 1
+            rec = json.loads(line)
+            if (rec.get("pooled") or {}).get("balanced_accuracy") is not None:
+                with_result += 1
+    with open(page, encoding="utf-8") as fh:
+        html = fh.read()
+    assert f'"cells": {with_result}' in html or \
+        f'"cells":{with_result}' in html, (
+            "the dashboard does not report the manuscript's result-cell "
+            f"denominator of {with_result}")
+    with open(src, encoding="utf-8") as fh:
+        text = fh.read()
+    assert f"{with_result:,} cells carry results" in text, (
+        f"the manuscript no longer states {with_result:,} result cells")
+    grid = re.search(r"grid holds ([\d,]+) cell records", text)
+    assert grid, "the manuscript no longer states the size of the grid"
+    planned = int(grid.group(1).replace(",", ""))
+    unrunnable = re.search(r"([\d,]+) could not be run", text)
+    nometrics = re.search(r"([\d,]+) ran but produced no metrics", text)
+    assert unrunnable and nometrics, (
+        "the manuscript no longer accounts for the cells that did not "
+        "produce a result")
+    u = int(unrunnable.group(1).replace(",", ""))
+    n = int(nometrics.group(1).replace(",", ""))
+    assert planned - u == attempted, (
+        f"{planned:,} planned minus {u:,} unrunnable is "
+        f"{planned - u:,}, but all_cells.jsonl holds {attempted:,}")
+    assert attempted - n == with_result, (
+        f"{attempted:,} attempted minus {n:,} without metrics is "
+        f"{attempted - n:,}, but {with_result:,} carry a result")
