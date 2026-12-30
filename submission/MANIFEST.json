@@ -9,19 +9,19 @@
      "sha256": "01cb45046142f82ac107714b264199041fcded0a0eb1365acb69d1c053c9d11f"
     },
     {
-     "bytes": 53948,
+     "bytes": 53949,
      "path": "manuscript.docx",
-     "sha256": "f8a1717399cbfaeb79e703ff2e8aa226942ecd489a1c9aa0c5644df88b3dd378"
+     "sha256": "9766ffcaf9e997c58491adef7d3cb0316d6e0968431285f4df10ad3a5961495f"
     },
     {
-     "bytes": 4194,
+     "bytes": 5235,
      "path": "cover_letter.md",
-     "sha256": "e26ec0564cd852f4eb8056c9f53d76ee0740882391ae7069c399ee5ca0e4a5ce"
+     "sha256": "e8413c20ce3016f08af7233ef9693cc9938a3beeea4cb78fc45a8bb6d237b538"
     },
     {
-     "bytes": 12151,
+     "bytes": 12739,
      "path": "cover_letter.docx",
-     "sha256": "2d86f8ac36de4e5b327dfff7093813ab54ec650aa12c876745a52fded89e884c"
+     "sha256": "83c10cebdfb0761c124b86404e82d2a628ef4f3d75f4cc7377957a5cf0c4f061"
     },
     {
      "bytes": 367065,
@@ -99,19 +99,19 @@
      "sha256": "21ae1ab373290b55bc075769ab42632da04bce567410dd5b562d8b857714cbdd"
     },
     {
-     "bytes": 37146,
+     "bytes": 37147,
      "path": "manuscript.docx",
-     "sha256": "6c1d76ae7332dc931c45351fead895c76c213cc15b4cb6e66739feace2672f79"
+     "sha256": "533553a95d4563807797dc9bd73f7be80aa6a15bfecf6a8184ffce99c3dc29fc"
     },
     {
-     "bytes": 3968,
+     "bytes": 4158,
      "path": "cover_letter.md",
-     "sha256": "0e4b2cb232ae9d72369133d273ce77db27ccd0de133f8bbfb67131099a6d0e66"
+     "sha256": "4147640d28e0941de0c8ed0a8e17ee4befc394d589a7f29c2c312daead81725d"
     },
     {
-     "bytes": 12051,
+     "bytes": 12178,
      "path": "cover_letter.docx",
-     "sha256": "ca55ee97d524889a0cfa93b9f2a0a28ea008cb9823aec0af4df961bf88fdc830"
+     "sha256": "57ac2cf2a197e95183bfd10cf972a1f1adf0823d31dadac5d2179df9a37622ad"
     },
     {
      "bytes": 210702,

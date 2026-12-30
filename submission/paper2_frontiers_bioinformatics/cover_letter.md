@@ -1,6 +1,9 @@
-**Ragavan K**
+**Ragavan K** (corresponding author)
+ragavan.k@vit.ac.in
 School of Computer Science and Engineering
-Vellore Institute of Technology
+Vellore Institute of Technology, Vellore, Tamil Nadu 632014, India
+
+On behalf of: Bhargav Teja P N, Lanka Sree Chathurya, K. Arun Reddy, Ragavan K
 
 To the Editors, *Frontiers in Bioinformatics*
 
@@ -8,7 +11,7 @@ To the Editors, *Frontiers in Bioinformatics*
 
 Dear Editors,
 
-I am submitting **"Neither field is authoritative: a testing-method and
+We are submitting **"Neither field is authoritative: a testing-method and
 measurement-unit contradiction in a major public genome archive resolves in both
 directions"** for consideration as an Original Research article.
 
@@ -31,7 +34,7 @@ uniformly will corrupt part of its dataset.
 
 The discriminator is physical rather than statistical. A zone diameter is read
 from the edge of a 6 mm disc and therefore cannot be smaller than 6; an MIC
-frequently is. I want to draw attention to a negative result that shaped the
+frequently is. We want to draw attention to a negative result that shaped the
 method: **a Kolmogorov–Smirnov test was tried first and discarded as useless here**.
 At this sample size it rejected every pair, including one whose medians agreed to
 three decimal places at p = 5 × 10⁻¹⁵⁸. The paper reports that failure and the
@@ -44,14 +47,14 @@ and how much data each candidate rule discards. It also states the cost of the
 conservative choice — preferring the method field throws away 6,502 sound records —
 rather than presenting that rule as free.
 
-**On rigour.** Every numeric claim in the manuscript, 155 of them, is machine-traced
+**On rigour.** Every numeric claim in the manuscript, 154 of them, is machine-traced
 to a generated result file by a script included with the submission. An error in
-my own drafting was caught that way: a set of percentages computed against an
+our own drafting was caught that way: a set of percentages computed against an
 undeclared denominator that read as a partition while silently excluding 399
 records. Reference metadata was retrieved from CrossRef by DOI rather than written
 from memory.
 
-**Related submission.** A companion manuscript by the same author, on dataset
+**Related submission.** A companion manuscript by the same authors, on dataset
 construction choices in resistance prediction, is being submitted concurrently to
 *Frontiers in Microbiology*. Neither cites the other and neither depends on the
 other: each stands and is read on its own. They are not wholly disjoint, and I
@@ -63,11 +66,11 @@ applies to its own data has a cost and that cost should not go unreported. No
 other result, no figure and no passage of text is shared.
 
 The manuscript is original, is not under consideration elsewhere, and has no
-funding or competing interests to declare. I have no preferred or excluded
+funding or competing interests to declare. We have no preferred or excluded
 reviewers.
 
 Thank you for your consideration.
 
 Yours sincerely,
 
-**Ragavan K**
+**Ragavan K**, on behalf of all authors

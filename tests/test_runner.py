@@ -823,3 +823,40 @@ def test_abstract_is_structured_and_not_runaway():
                 if x.strip()])
     assert 5 <= n_kw <= 8, (
         f"{n_kw} keywords; Frontiers requires between five and eight")
+
+
+def test_cover_letters_match_the_manuscripts_they_accompany():
+    """A cover letter quoting a title the paper no longer has, or a claim
+    count from three revisions ago, is the first thing an editor sees. This
+    drifted once and would drift again."""
+    import json as _json
+    trace_path = os.path.join(ROOT, "REVIEW", "number_trace.json")
+    traces = {}
+    if os.path.exists(trace_path):
+        with open(trace_path, encoding="utf-8") as fh:
+            traces = _json.load(fh)
+    for slug in ("paper1_frontiers_microbiology",
+                 "paper2_frontiers_bioinformatics"):
+        base = os.path.join(ROOT, "manuscripts", slug)
+        src = os.path.join(base, "manuscript.src.md")
+        letter = os.path.join(base, "cover_letter.md")
+        if not (os.path.exists(src) and os.path.exists(letter)):
+            continue
+        with open(src, encoding="utf-8") as fh:
+            title = fh.readline().lstrip("# ").strip()
+        with open(letter, encoding="utf-8") as fh:
+            text = fh.read()
+        flat = " ".join(text.split())
+        assert " ".join(title.split()) in flat, (
+            f"{slug}: the cover letter does not quote the manuscript's "
+            f"current title")
+        assert "the same authors" in text or "companion" not in text, (
+            f"{slug}: the cover letter still refers to a single author")
+        assert " I " not in text and " my " not in text, (
+            f"{slug}: the cover letter is still in the first-person "
+            "singular but the paper has four authors")
+        for key, tr in traces.items():
+            if slug in key and isinstance(tr, dict) and "n_checked" in tr:
+                assert str(tr["n_checked"]) in text, (
+                    f"{slug}: the cover letter quotes a numeric-claim count "
+                    f"that is not the current {tr['n_checked']}")

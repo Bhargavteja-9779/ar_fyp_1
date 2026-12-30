@@ -1,6 +1,9 @@
-**Ragavan K**
+**Ragavan K** (corresponding author)
+ragavan.k@vit.ac.in
 School of Computer Science and Engineering
-Vellore Institute of Technology
+Vellore Institute of Technology, Vellore, Tamil Nadu 632014, India
+
+On behalf of: Bhargav Teja P N, Lanka Sree Chathurya, K. Arun Reddy, Ragavan K
 
 To the Editors, *Frontiers in Microbiology*
 Section: Antimicrobials, Resistance and Chemotherapy
@@ -9,9 +12,9 @@ Section: Antimicrobials, Resistance and Chemotherapy
 
 Dear Editors,
 
-I am submitting **"How much of antimicrobial resistance prediction is the dataset?
-A fixed-genome decomposition of four construction choices"** for consideration as
-an Original Research article.
+We are submitting **"Construction choices, not only genotype, determine reported
+accuracy in genome-based antimicrobial susceptibility prediction"** for
+consideration as an Original Research article.
 
 **The problem.** Published accuracies for genome-based resistance prediction are
 routinely compared with one another although the studies behind them admitted
@@ -39,22 +42,37 @@ category for several of these agents, so in every complete cell one convention
 yields two classes where another yields three, and a class-averaged metric would
 compare chance levels of 1/2 and 1/3 as well as methods.
 
+Third, and added late, the paper asks whether its own headline effect is an
+artefact of a feature set that cannot express point mutations. For the one
+ciprofloxacin cohort balanced enough to measure it, 13
+quinolone-resistance-determining substitutions raise study-aware balanced accuracy
+from 0.6803 to 0.9667 and collapse the
+leakage penalty from 0.1683 to 0.0005. Because the
+obvious reading of that — thirteen features cannot memorise what
+364 can — would have been a mechanism we had asserted
+rather than measured, we ran a **capacity-matched control**: 10 sets of
+13 accessory genes drawn at random keep a penalty of
+0.1492 in all 40 draw-models, and fall
+from 0.6779 to 0.5287, which is chance.
+What those features appeared to know was the submitting laboratory. The penalty
+follows what the features encode, not how many there are.
+
 **What the paper does not claim.** No model here is clinically usable, and the
 Discussion says so plainly. Very major error runs 0.24–0.46 against regulatory
 expectations in the low single digits. The contribution is a measurement, not a
-predictor, and I would rather state that than let a balanced accuracy of 0.79
+predictor, and we would rather state that than let a balanced accuracy of 0.79
 under a random split imply otherwise.
 
 **On rigour.** The hypotheses, grid, metrics and seeds were registered before any
-model was fitted; twelve subsequent deviations are logged with their reasons,
+model was fitted; seventeen subsequent deviations are logged with their reasons,
 including two that invalidated completed work and forced the full grid to be
-re-run rather than patched. Every numeric claim in the manuscript — 248 of them —
+re-run rather than patched. Every numeric claim in the manuscript — 336 of them —
 is machine-traced to a generated file by a script included with the submission;
-that check caught two faults in my own drafting before submission. Four of eight
+that check caught two faults in our own drafting before submission. Four of eight
 pre-registered baselines were not attempted for want of compute, and this is
 stated in the Limitations rather than passed over.
 
-**Related submission.** A companion manuscript by the same author, on metadata
+**Related submission.** A companion manuscript by the same authors, on metadata
 contradictions in the same public archive, is being submitted concurrently to
 *Frontiers in Bioinformatics*. Neither cites the other and neither depends on the
 other: each stands and is read on its own. They are not wholly disjoint, and I
@@ -66,11 +84,11 @@ applies to its own data has a cost and that cost should not go unreported. No
 other result, no figure and no passage of text is shared.
 
 The manuscript is original, is not under consideration elsewhere, and has no
-funding or competing interests to declare. I have no preferred or excluded
+funding or competing interests to declare. We have no preferred or excluded
 reviewers.
 
 Thank you for your consideration.
 
 Yours sincerely,
 
-**Ragavan K**
+**Ragavan K**, on behalf of all authors
