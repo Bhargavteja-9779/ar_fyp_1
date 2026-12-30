@@ -661,13 +661,15 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
 <header><div class="wrap">
   <div class="eyebrow">BCSE498J &middot; Project II &middot; Bhargav Teja P N &middot;
   Lanka Sree Chathurya &middot; K. Arun Reddy &middot; Ragavan K</div>
-  <h1>How much of antimicrobial resistance prediction is<br><em>the data pipeline</em>, not the genome?</h1>
-  <p class="sub">Genome-based susceptibility prediction is usually reported as one number.
-  That number is produced only after a chain of construction choices &mdash; which
-  breakpoint standard labels the isolate, which records are admitted, how the
-  Intermediate category is handled, how the data is split. This dashboard measures
-  how far the reported score moves when only those choices change and the genomes
-  stay fixed.</p>
+  <h1>What the model learned was<br><em>the laboratory</em>, not the resistance.</h1>
+  <p class="sub">Genome-based susceptibility prediction is usually reported as one
+  number. That number is produced only after a chain of construction choices &mdash;
+  which breakpoint standard labels the isolate, which records are admitted, how the
+  Intermediate category is handled, how the data is split. This dashboard measures how
+  far the reported score moves when only those choices change and the genomes stay
+  fixed. The largest of them turns out to be the one nobody reports, and a model that
+  looks skilful under the usual protocol is partly recognising which laboratory sent
+  the sample.</p>
   <div class="meta" id="meta"></div>
 </div></header>
 

@@ -12,8 +12,7 @@ Section: Antimicrobials, Resistance and Chemotherapy
 
 Dear Editors,
 
-We are submitting **"Construction choices, not only genotype, determine reported
-accuracy in genome-based antimicrobial susceptibility prediction"** for
+We are submitting **"Predicting the laboratory, not the resistance: data construction choices set reported accuracy in genome-based antimicrobial susceptibility prediction"** for
 consideration as an Original Research article.
 
 **The problem.** Published accuracies for genome-based resistance prediction are

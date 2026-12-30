@@ -4,24 +4,24 @@
   "paper1_frontiers_microbiology": {
    "files": [
     {
-     "bytes": 96293,
+     "bytes": 98022,
      "path": "manuscript.md",
-     "sha256": "01cb45046142f82ac107714b264199041fcded0a0eb1365acb69d1c053c9d11f"
+     "sha256": "dfe061e41c99d3673efd473e853acd1c3076550b0f04b43dac1baa8f89d6043e"
     },
     {
-     "bytes": 53949,
+     "bytes": 54620,
      "path": "manuscript.docx",
-     "sha256": "7bedaee13da0bb68a6d4036e57e95bf462c13a989d8826a5664f27109c6a7051"
+     "sha256": "e274bffe5bf3f59427ed307e5f9818ffda733cf226fd8c3ddd92c02ee27b0ab0"
     },
     {
-     "bytes": 5235,
+     "bytes": 5261,
      "path": "cover_letter.md",
-     "sha256": "e8413c20ce3016f08af7233ef9693cc9938a3beeea4cb78fc45a8bb6d237b538"
+     "sha256": "b068f43cc0fe868dac4c3812ec138f94a714b9e1d51b208b5c4300e99c10a768"
     },
     {
-     "bytes": 12739,
+     "bytes": 12733,
      "path": "cover_letter.docx",
-     "sha256": "b63ff4a9de76c4ee29d3ce66d81b49755a1196f2702997f1c0ace4cb1f4fdf42"
+     "sha256": "374a981785a7cc248ea289fc2209f44e4178b99824eab3b416d89366e75031be"
     },
     {
      "bytes": 367065,
@@ -94,24 +94,24 @@
   "paper2_frontiers_bioinformatics": {
    "files": [
     {
-     "bytes": 60401,
+     "bytes": 60387,
      "path": "manuscript.md",
-     "sha256": "21ae1ab373290b55bc075769ab42632da04bce567410dd5b562d8b857714cbdd"
+     "sha256": "014215a85e06db52da32a571de311a5470e8a74e274e2c3cc819c5e2784892e1"
     },
     {
-     "bytes": 37147,
+     "bytes": 37151,
      "path": "manuscript.docx",
-     "sha256": "573cb4c98421241c5cfa04d5e4942a96ceab4cbcf982d4e3e98418ff67a67cb9"
+     "sha256": "87ecec1be54e5f167526534c75a7b9c110e10d410d7ff6af495a23a53f2c188d"
     },
     {
-     "bytes": 4158,
+     "bytes": 4144,
      "path": "cover_letter.md",
-     "sha256": "4147640d28e0941de0c8ed0a8e17ee4befc394d589a7f29c2c312daead81725d"
+     "sha256": "61f8ad880e8a8446fb8757e0539a18146692e4a4fb58d8d8576f1b67a323e50e"
     },
     {
-     "bytes": 12178,
+     "bytes": 12171,
      "path": "cover_letter.docx",
-     "sha256": "cdf0f579ad165370d2b4c6dfc63860e56855bfda54e2e9f703ea43f2b763ef69"
+     "sha256": "853d9b17450219c4f105c0e73a605dee9c1dd6333c997fc38ea9bd100fc1054a"
     },
     {
      "bytes": 210702,

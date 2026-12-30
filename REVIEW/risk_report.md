@@ -18,8 +18,7 @@ and the assembly of both submission packages.
 
 ## 1 Verdict
 
-**Paper 1 — "Construction choices, not only genotype, determine reported accuracy in
-genome-based antimicrobial susceptibility prediction"
+**Paper 1 — "Predicting the laboratory, not the resistance: data construction choices set reported accuracy in genome-based antimicrobial susceptibility prediction"
 → *Frontiers in Microbiology*. READY TO SUBMIT. Expected first decision: major revision.**
 
 *Verdict unchanged after the mutation-feature work (D-016) and its capacity-matched
@@ -36,7 +35,7 @@ keep 0.0005, so the mechanism is measured. What has not changed is the
 honest weakness: that result is one cohort, one organism, one drug class, and the
 paper says so three times.*
 
-**Paper 2 — "Neither field is authoritative"
+**Paper 2 — "A disc is six millimetres across"
 → *Frontiers in Bioinformatics*. READY TO SUBMIT. Expected first decision: major revision,
 with a real chance of minor.**
 

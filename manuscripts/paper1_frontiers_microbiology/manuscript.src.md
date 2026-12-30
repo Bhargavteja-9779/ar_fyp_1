@@ -1,4 +1,4 @@
-# Construction choices, not only genotype, determine reported accuracy in genome-based antimicrobial susceptibility prediction
+# Predicting the laboratory, not the resistance: data construction choices set reported accuracy in genome-based antimicrobial susceptibility prediction
 
 <!--
 | Field | Value |
@@ -23,7 +23,7 @@ number that enters Section 3 will be read from results/tables/ and will be
 traceable to results/all_cells.jsonl.
 -->
 
-**Running title:** Construction choices in genome-based AST prediction
+**Running title:** Predicting the laboratory, not the resistance
 
 **Authors:** Bhargav Teja P N, Lanka Sree Chathurya, K. Arun Reddy, Ragavan K\*
 
@@ -996,6 +996,16 @@ reader comparing two published accuracy figures should therefore ask first how e
 split its data, and only then about its breakpoint standard or its handling of Intermediate
 isolates. That ordering is the result; the existence of any one effect is not new.
 
+The feature set behaves like a fifth axis, and in the one cohort where it can be measured it
+is larger than three of the four. Replacing 364 accessory-genome
+features with 13 mechanism features moves study-aware balanced
+accuracy by 0.2865 (Section 3.11), against
+0.1683 for the splitting protocol in that cohort. We did not pre-register it as
+an axis and cannot place it on the common scale, because it is available for one drug class
+and measurable in one cohort. It belongs in the ordering a reader asks about all the same:
+*which features* is a construction choice, it is reported as rarely as the others, and where
+the mechanism is a point mutation it is the one that matters most.
+
 The labelling-convention axis is a different kind of problem. It is not that the conventions
 produce different accuracies — it is that for every one of the 44 complete cells they produce
 a different *number of classes*, because EUCAST has withdrawn the Intermediate category for
@@ -1035,7 +1045,21 @@ rules. That is what makes a common scale legitimate rather than merely convenien
 converts a known phenomenon into transferable advice. We are not aware of a prior study that
 reports it.
 
-A third claim concerns the units the effect is reported in. The leakage literature reports it
+Third, **we show what the penalty is made of rather than only how large it is**. The
+explanation offered for leakage in this literature — that models recognise population
+structure instead of resistance — is widely stated and, as far as we can find, not directly
+demonstrated within a single cohort. Section 3.11 demonstrates it constructively: a feature
+set of causal resistance determinants carries a penalty of 0.0005 where the
+accessory genome carries 0.1683, and a capacity-matched control of
+13 randomly drawn accessory genes carries 0.1492,
+which rules out the count of features as the cause. Those random features reach
+0.6779 under a random split and 0.5287 under a
+study-aware one; the whole of their apparent skill was the submitting laboratory. Moradigaravand
+et al. {@moradigaravand} showed that population structure alone predicts well; the
+complementary statement — that removing population structure from the features removes the
+leakage penalty while *improving* accuracy — is the one we have not seen made.
+
+A fourth claim concerns the units the effect is reported in. The leakage literature reports it
 as a drop in a classification metric, which leaves the reader to guess what the drop costs.
 Section 3.9 converts it into coverage under an error budget: the share of a caseload a model
 could clear early. Expressed that way the effect is 10.07 percentage points of caseload at a

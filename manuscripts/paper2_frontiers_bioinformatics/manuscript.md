@@ -1,4 +1,4 @@
-# Neither field is authoritative: a testing-method and measurement-unit contradiction in a major public genome archive resolves in both directions
+# A disc is six millimetres across: a method-unit contradiction in a major public susceptibility archive resolves in both directions
 
 <!--
 | Field | Value |

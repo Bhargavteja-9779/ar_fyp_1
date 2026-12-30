@@ -64,8 +64,8 @@ contradiction **resolves in both directions** — neither field is authoritative
 
 | What | Where |
 | --- | --- |
-| Paper 1 → *Frontiers in Microbiology* | `manuscripts/paper1_frontiers_microbiology/` |
-| Paper 2 → *Frontiers in Bioinformatics* | `manuscripts/paper2_frontiers_bioinformatics/` |
+| Paper 1 — *Predicting the laboratory, not the resistance* → *Frontiers in Microbiology* | `manuscripts/paper1_frontiers_microbiology/` |
+| Paper 2 — *A disc is six millimetres across* → *Frontiers in Bioinformatics* | `manuscripts/paper2_frontiers_bioinformatics/` |
 | Submission packages (DOCX, figures, cover letters) | `submission/` |
 | Interactive dashboard (offline-capable, single file) | `dashboard/index.html` |
 | Reviewer-risk report and readiness verdict | `REVIEW/risk_report.md` |

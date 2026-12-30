@@ -11,9 +11,7 @@ To the Editors, *Frontiers in Bioinformatics*
 
 Dear Editors,
 
-We are submitting **"Neither field is authoritative: a testing-method and
-measurement-unit contradiction in a major public genome archive resolves in both
-directions"** for consideration as an Original Research article.
+We are submitting **"A disc is six millimetres across: a method-unit contradiction in a major public susceptibility archive resolves in both directions"** for consideration as an Original Research article.
 
 **The problem.** A widely used public archive of bacterial genomes with laboratory
 susceptibility results carries, for each record, a field naming the testing method
