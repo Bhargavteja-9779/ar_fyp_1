@@ -119,6 +119,13 @@ def main() -> int:
             text = text[:text.index("## References")]
         text = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", "", text)
         text = re.sub(r"\bdoi:\S+", "", text, flags=re.I)
+        #: The affiliation block is address metadata, not a claim about this
+        #: work: a postcode has nothing to trace to. Dropped by line so that
+        #: nothing else on the page is exempted by accident.
+        text = "\n".join(
+            ln for ln in text.split("\n")
+            if not ln.lstrip().startswith(("**Affiliation:**", "Vellore,"))
+            and "Vellore Institute of Technology" not in ln)
         found, missing = [], []
         for tok in sorted(set(NUM.findall(text))):
             if tok in IGNORE_EXACT:

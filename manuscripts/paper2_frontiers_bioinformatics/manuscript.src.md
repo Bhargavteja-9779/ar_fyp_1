@@ -51,9 +51,12 @@ Sections 2.6, 2.7 and 3.4. Review record: REVIEW/reviews/paper2_rounds_01_10.md.
 
 **Running title:** Neither AST metadata field is authoritative
 
-**Author:** Ragavan K
+**Authors:** Bhargav Teja P N, Lanka Sree Chathurya, K. Arun Reddy, Ragavan K\*
 
-**Affiliation:** School of Computer Science and Engineering, Vellore Institute of Technology
+**Affiliation:** School of Computer Science and Engineering, Vellore Institute of Technology,
+Vellore, Tamil Nadu, 632014, India
+
+**\*Correspondence:** Ragavan K, ragavan.k@vit.ac.in
 
 ---
 
@@ -746,11 +749,24 @@ project's risk report rather than presented as resolved.
 
 ## 6 Author contributions, funding and conflicts
 
-**Author contributions:** RK designed and performed the analysis and wrote the manuscript.
+<!-- AUTHORS: CONFIRM OR CORRECT the contribution split and the funding
+statement before submission. Frontiers requires a CRediT statement every named
+author has agreed to; this document cannot establish who did what. -->
 
-**Funding:** This work received no external funding.
+**Author contributions:** **BTPN:** conceptualization, methodology, software, formal
+analysis, investigation, data curation, visualization, writing — original draft.
+**LSC:** methodology, validation, investigation, writing — review and editing.
+**KAR:** software, validation, data curation, writing — review and editing.
+**RK:** conceptualization, methodology, supervision, project administration, writing —
+review and editing. All authors contributed to the article and approved the submitted
+version.
 
-**Conflict of interest:** The author declares no competing interests.
+**Funding:** The authors declare that no financial support was received for the research,
+authorship, or publication of this article.
+
+**Conflict of interest:** The authors declare that the research was conducted in the absence
+of any commercial or financial relationships that could be construed as a potential conflict
+of interest.
 
 **Acknowledgements:** This work uses susceptibility records from the BV-BRC public archive and
 breakpoint values from the CLSI M100 standard. Neither the archive maintainers nor the standards

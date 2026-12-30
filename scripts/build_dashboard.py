@@ -196,6 +196,26 @@ def collect() -> dict:
         except (OSError, json.JSONDecodeError):
             return {}
 
+    def _splitdemo(cap):
+        if not cap:
+            return {}
+        by = {r["model"]: r for r in
+              cap.get("ladder_sorted_by_random_split_skill", [])}
+        best = by.get("lightgbm_large")
+        ctrl = by.get("catalogue")
+        if not (best and ctrl):
+            return {}
+        return {
+            "model": "lightgbm_large",
+            "n_cohorts": best["n_cohorts"],
+            "random": best["mean_random"],
+            "study": best["mean_study"],
+            "gap": best["mean_gap"],
+            "p": best.get("wilcoxon_p"),
+            "catalogue_random": ctrl["mean_random"],
+            "catalogue_study": ctrl["mean_study"],
+        }
+
     def _round_feature_counts(h):
         if not h:
             return h
@@ -305,6 +325,10 @@ def collect() -> dict:
         "demo": demo if demo else {},
         #: The answer to "your models are just weak", with the honest caveat
         #: that it tests capacity and not feature richness.
+        #: The opening demonstration. Real paired means over the 22 cohorts
+        #: that every regime drew, for the strongest model in the study and
+        #: for the untrained control that cannot memorise a lineage.
+        "splitdemo": _splitdemo(cap),
         "capacity": {
             "ladder": cap.get("ladder_sorted_by_random_split_skill"),
             "trained": cap.get("trained_models"),
@@ -398,6 +422,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   --m1:#0b5fa5; --m2:#f47230; --m3:#45a8d8; --mc:#3d3d3d;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --cap-a:#0b4a80; --cap-b:#a8cdf0;
+  --dot-train:#c3c3c3; --dot-test:#1565c0; --dot-ring:#ffffff;
+  --plate:#eeeeee; --plate-hot:#dce9f8;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 html[data-theme="dark"]{
@@ -407,6 +433,8 @@ html[data-theme="dark"]{
   --warn:#f59e0b; --good:#0aac23;
   /* dark: #1a68bb,#e2641f,#52a6d8 -> all checks pass, worst pair 16.3 tritan */
   --m1:#1a68bb; --m2:#e2641f; --m3:#52a6d8; --mc:#c9c9c9;
+  --dot-train:#555555; --dot-test:#4d9bf0; --dot-ring:#191919;
+  --plate:#232323; --plate-hot:#17344f;
 }
 /* --- slope chart ------------------------------------------------------- */
 .chartwrap{position:relative;margin:26px 0 8px}
@@ -582,6 +610,28 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
 }
 
 /* capacity ladder: two bars per model, so the reader sees every model lose */
+/* ---- the opening demonstration ---- */
+.demo{background:var(--surface-1);border-bottom:1px solid var(--line)}
+.demowrap{position:relative;display:grid;grid-template-columns:1fr 172px;
+  gap:14px;align-items:center;margin:10px 0 6px}
+.demoleg{margin-top:20px}
+#splitcanvas{width:100%;height:300px;display:block}
+.demoscore{text-align:left;border-left:3px solid var(--cap-a);padding-left:16px}
+.dsnum{font-size:46px;line-height:1;font-weight:650;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;color:var(--text-1)}
+.dslab{font-size:12px;color:var(--text-2);margin-top:6px;letter-spacing:.02em}
+.dsdelta{margin-top:12px;font-size:13px;font-weight:600;min-height:20px;
+  color:var(--cap-a);font-variant-numeric:tabular-nums}
+.demotabs{margin-top:4px}
+.demonote{font-size:13.5px;color:var(--text-2);margin:14px 0 0;max-width:62ch;
+  min-height:42px;line-height:1.55}
+.demotable{margin-top:18px}
+@media (max-width:760px){
+  .demowrap{grid-template-columns:1fr;gap:10px}
+  .demoscore{border-left:0;border-top:3px solid var(--cap-a);
+    padding-left:0;padding-top:12px}
+}
+@media (prefers-reduced-motion:reduce){#splitcanvas{transition:none}}
 .caprow{display:grid;grid-template-columns:1fr;gap:3px;margin:0 0 14px}
 .caphead{display:flex;justify-content:space-between;align-items:baseline;
   font-size:.82rem}
@@ -602,7 +652,8 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
 <button class="tgl" id="theme" aria-label="Switch between light and dark">Dark</button>
 
 <header><div class="wrap">
-  <div class="eyebrow">BCSE498J &middot; Project II &middot; 20118 Ragavan K</div>
+  <div class="eyebrow">BCSE498J &middot; Project II &middot; Bhargav Teja P N &middot;
+  Lanka Sree Chathurya &middot; K. Arun Reddy &middot; Ragavan K</div>
   <h1>How much of antimicrobial resistance prediction is<br><em>the data pipeline</em>, not the genome?</h1>
   <p class="sub">Genome-based susceptibility prediction is usually reported as one number.
   That number is produced only after a chain of construction choices &mdash; which
@@ -612,6 +663,34 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   stay fixed.</p>
   <div class="meta" id="meta"></div>
 </div></header>
+
+<section class="demo"><div class="wrap">
+  <h2>Watch it happen</h2>
+  <p class="lede">Nothing below changes the genomes, the model, or a single line of
+  code. The only thing that changes is <b>which isolates are allowed into the
+  training set</b>. Each dot is one bacterial genome; each cluster is one
+  laboratory&rsquo;s submission to the archive. Blue dots are held back for testing.</p>
+
+  <div class="capleg demoleg">
+    <span><i style="background:var(--dot-train)"></i>In the training set</span>
+    <span><i style="background:var(--dot-test)"></i>Held out for testing</span>
+  </div>
+  <div class="demowrap">
+    <canvas id="splitcanvas" height="300" aria-hidden="true"></canvas>
+    <div class="demoscore">
+      <div class="dsnum" id="ds-score">0.000</div>
+      <div class="dslab">balanced accuracy</div>
+      <div class="dsdelta" id="ds-delta"></div>
+    </div>
+  </div>
+
+  <div class="toolbar demotabs" id="split-tabs" role="group"
+       aria-label="Choose how the data is divided"></div>
+  <p class="demonote" id="ds-note"></p>
+  <table class="tbl demotable" id="ds-table"><thead><tr>
+    <th>How the data is divided</th><th>Balanced accuracy</th><th>What the test set contains</th>
+  </tr></thead><tbody></tbody></table>
+</div></section>
 
 <section><div class="wrap reveal">
   <h2>The short answer</h2>
@@ -1510,6 +1589,210 @@ drawSlope();
   }
 })();
 
+/* ---------- the opening demonstration ----------
+   Each dot is a genome; each cluster is one laboratory's submission. Under a
+   random split every cluster is speckled, so the model meets each laboratory's
+   isolates in training and is then tested on more of the same. Under a
+   study-aware split whole clusters are held out, which is the question a
+   laboratory actually asks. Two colours, because what matters is mixed
+   against clustered, not which study is which. */
+(function(){
+  const S = D.splitdemo || {};
+  const cv = $('#splitcanvas');
+  if(!cv || S.random == null) return;
+
+  const NCLUST = 12, PERCLUST = 26, HELDOUT = [2, 7];
+  const reduce = window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Deterministic layout: the same picture every load, so a screenshot in
+     the report matches what a reviewer sees. */
+  let seed = 20118;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff)
+                    / 0x7fffffff;
+
+  const dots = [];
+  for(let c = 0; c < NCLUST; c++){
+    for(let i = 0; i < PERCLUST; i++){
+      const a_ = rnd() * Math.PI * 2, r_ = Math.sqrt(rnd());
+      dots.push({c:c, ox:Math.cos(a_)*r_, oy:Math.sin(a_)*r_,
+                 rnd:rnd(), t:0, cur:0});
+    }
+  }
+  /* Random split holds out the same SHARE as the study-aware split, so the
+     two pictures differ in arrangement and not in how much is held back. */
+  const share = HELDOUT.length / NCLUST;
+  dots.forEach(d => { d.isRandTest = d.rnd < share; });
+
+  const STATES = [
+    {key:'random', name:'Random split', score:S.random,
+     test:d => d.isRandTest,
+     note:'Every laboratory appears on both sides. The model has already seen '
+        + 'isolates from each submission it is tested on, so it can recognise '
+        + 'the submission instead of the resistance.',
+     contains:'isolates from laboratories already in training'},
+    {key:'study', name:'Study-aware split', score:S.study,
+     test:d => HELDOUT.indexOf(d.c) >= 0,
+     note:'Whole laboratories are held back. Nothing about those submissions '
+        + 'was available in training \u2014 which is the situation a laboratory '
+        + 'is actually in when it sequences a new isolate.',
+     contains:'laboratories never seen in training'}
+  ];
+
+  let idx = 0, raf = null, timer = null, locked = false;
+
+  const css = n => getComputedStyle(document.documentElement)
+                     .getPropertyValue(n).trim();
+  let COL = {};
+  const readColours = () => {
+    COL = {train:css('--dot-train'), test:css('--dot-test'),
+           ring:css('--dot-ring'), line:css('--line'),
+           text:css('--text-2'), plate:css('--plate'),
+           plateHot:css('--plate-hot')};
+  };
+  readColours();
+
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, geom = [];
+  function layout(){
+    const dpr = window.devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    /* Clusters on a grid; 6 x 2 when there is room, 4 x 3 when there is not. */
+    const cols = W < 560 ? 4 : 6, rows = Math.ceil(NCLUST / cols);
+    const padX = 10, padY = 14;
+    const cw = (W - padX * 2) / cols, ch = (H - padY * 2) / rows;
+    const rad = Math.min(cw, ch) * 0.30;
+    geom = [];
+    for(let c = 0; c < NCLUST; c++){
+      geom.push({x: padX + cw * (c % cols) + cw / 2,
+                 y: padY + ch * Math.floor(c / cols) + ch / 2, r: rad});
+    }
+  }
+
+  function mix(a_, b_, t){
+    const pc = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16),
+                     parseInt(h.slice(5,7),16)];
+    const A = pc(a_), B = pc(b_);
+    return 'rgb(' + A.map((v,i) => Math.round(v + (B[i]-v)*t)).join(',') + ')';
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    /* A plate behind each cluster. It is what makes "a whole laboratory
+       moved" readable at a glance instead of "some dots changed colour". */
+    const held = [];
+    for(let c = 0; c < NCLUST; c++) held.push(0);
+    dots.forEach(d => { held[d.c] += d.cur; });
+    for(let c = 0; c < NCLUST; c++){
+      const g = geom[c], frac = held[c] / PERCLUST;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.r * 1.52, 0, Math.PI * 2);
+      ctx.fillStyle = mix(COL.plate, COL.plateHot, frac);
+      ctx.fill();
+    }
+    for(let i = 0; i < dots.length; i++){
+      const d = dots[i], g = geom[d.c];
+      const x = g.x + d.ox * g.r, y = g.y + d.oy * g.r;
+      /* A held-out dot lifts very slightly: the change is never colour alone. */
+      const lift = d.cur * 2.5;
+      ctx.beginPath();
+      ctx.arc(x, y - lift, 3.1 + d.cur * 1.1, 0, Math.PI * 2);
+      ctx.fillStyle = mix(COL.train, COL.test, d.cur);
+      ctx.fill();
+      if(d.cur > 0.5){
+        ctx.lineWidth = 1; ctx.strokeStyle = COL.ring; ctx.stroke();
+      }
+    }
+  }
+
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const scoreEl = $('#ds-score'), deltaEl = $('#ds-delta'),
+        noteEl = $('#ds-note');
+
+  function apply(n, animate){
+    const st = STATES[n];
+    dots.forEach(d => { d.t = st.test(d) ? 1 : 0; });
+    const from = dots.map(d => d.cur);
+    const sFrom = parseFloat(scoreEl.textContent) || st.score;
+    if(raf) cancelAnimationFrame(raf);
+    const t0 = performance.now(), DUR = animate && !reduce ? 950 : 0;
+    function step(now){
+      const raw = DUR ? Math.min(1, (now - t0) / DUR) : 1;
+      for(let i = 0; i < dots.length; i++){
+        const d = dots[i];
+        /* Stagger by cluster so the held-out groups light up as a wave. */
+        const lag = (d.c % 6) * 0.05;
+        const u = ease(Math.max(0, Math.min(1, (raw - lag) / (1 - lag || 1))));
+        d.cur = from[i] + (d.t - from[i]) * u;
+      }
+      const e = ease(raw);
+      scoreEl.textContent = (sFrom + (st.score - sFrom) * e).toFixed(4);
+      draw();
+      if(raw < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+
+    noteEl.textContent = st.note;
+    if(st.key === 'study'){
+      deltaEl.textContent = '\u2212' + S.gap.toFixed(4)
+        + ' against the random split';
+    } else {
+      deltaEl.textContent = '';
+    }
+    tabs.forEach((b_, i) => {
+      b_.setAttribute('aria-pressed', String(i === n));
+      b_.classList.toggle('on', i === n);
+    });
+  }
+
+  const tabhost = $('#split-tabs');
+  const tabs = STATES.map((st, i) => {
+    const b_ = document.createElement('button');
+    b_.textContent = st.name;
+    b_.addEventListener('click', () => {
+      locked = true;
+      if(timer) { clearInterval(timer); timer = null; }
+      idx = i; apply(i, true);
+    });
+    tabhost.appendChild(b_);
+    return b_;
+  });
+
+  /* Table view: the same two numbers without the animation. */
+  const tb = $('#ds-table').querySelector('tbody');
+  tb.innerHTML = STATES.map(st =>
+    '<tr><th>' + st.name + '</th><td>' + st.score.toFixed(4)
+    + '</td><td>' + st.contains + '</td></tr>').join('')
+    + '<tr><th>Untrained catalogue control</th><td>'
+    + S.catalogue_random.toFixed(4) + ' either way</td>'
+    + '<td>unchanged \u2014 it cannot memorise a laboratory</td></tr>';
+
+  function resize(){ layout(); draw(); }
+  window.addEventListener('resize', resize);
+  document.addEventListener('themechange', () => { readColours(); draw(); });
+
+  layout();
+  scoreEl.textContent = S.random.toFixed(4);
+  apply(0, false);
+
+  /* Play once when it first comes into view, then alternate gently until the
+     reviewer takes over. */
+  if(!reduce && 'IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if(en.isIntersecting && !locked && !timer){
+        setTimeout(() => { if(!locked){ idx = 1; apply(1, true); } }, 900);
+        timer = setInterval(() => {
+          if(locked){ clearInterval(timer); timer = null; return; }
+          idx = 1 - idx; apply(idx, true);
+        }, 4600);
+      }
+    }), {threshold:0.35});
+    io.observe(cv);
+  }
+})();
+
 /* ---------- mechanism features versus the accessory genome ---------- */
 (function(){
   const Q = D.qrdr || {};
@@ -1599,6 +1882,9 @@ tgl.onclick = ()=>{
   const dark = document.documentElement.getAttribute('data-theme')==='dark';
   document.documentElement.setAttribute('data-theme', dark?'light':'dark');
   tgl.textContent = dark?'Dark':'Light';
+  /* The canvas reads its colours from CSS variables once, so it has to be
+     told when they change; everything else restyles itself. */
+  document.dispatchEvent(new CustomEvent('themechange'));
 };
 if(matchMedia('(prefers-color-scheme:dark)').matches){ tgl.click(); }
 

@@ -25,9 +25,12 @@ traceable to results/all_cells.jsonl.
 
 **Running title:** Construction choices in genome-based AST prediction
 
-**Author:** Ragavan K
+**Authors:** Bhargav Teja P N, Lanka Sree Chathurya, K. Arun Reddy, Ragavan K\*
 
-**Affiliation:** School of Computer Science and Engineering, Vellore Institute of Technology
+**Affiliation:** School of Computer Science and Engineering, Vellore Institute of Technology,
+Vellore, Tamil Nadu, 632014, India
+
+**\*Correspondence:** Ragavan K, ragavan.k@vit.ac.in
 
 ---
 
@@ -1218,6 +1221,33 @@ apply to published figures.
 The analysis uses only public data. Accession lists sufficient to reconstruct the cohort, and
 all code required to reproduce every figure and table, are included with the submission.
 Derived data will be made available on request.
+
+## Author contributions
+
+<!-- AUTHORS: CONFIRM OR CORRECT THIS BEFORE SUBMISSION. Frontiers requires a
+CRediT statement that every named author has agreed to. It is written here in
+the form the journal expects; the division of labour below is the one the
+submitting author must verify, not one this document can establish. -->
+
+**BTPN:** conceptualization, methodology, software, formal analysis, investigation, data
+curation, visualization, writing — original draft. **LSC:** methodology, validation,
+investigation, writing — review and editing. **KAR:** software, validation, data curation,
+writing — review and editing. **RK:** conceptualization, methodology, supervision, project
+administration, writing — review and editing. All authors contributed to the article and
+approved the submitted version.
+
+## Funding
+
+<!-- AUTHORS: CONFIRM. The statement below declares no external funding, which is the
+correct wording only if no grant supported this work. -->
+
+The authors declare that no financial support was received for the research, authorship, or
+publication of this article.
+
+## Conflict of interest
+
+The authors declare that the research was conducted in the absence of any commercial or
+financial relationships that could be construed as a potential conflict of interest.
 
 ## Figure captions
 

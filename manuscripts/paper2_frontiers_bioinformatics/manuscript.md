@@ -51,9 +51,12 @@ Sections 2.6, 2.7 and 3.4. Review record: REVIEW/reviews/paper2_rounds_01_10.md.
 
 **Running title:** Neither AST metadata field is authoritative
 
-**Author:** Ragavan K
+**Authors:** Bhargav Teja P N, Lanka Sree Chathurya, K. Arun Reddy, Ragavan K\*
 
-**Affiliation:** School of Computer Science and Engineering, Vellore Institute of Technology
+**Affiliation:** School of Computer Science and Engineering, Vellore Institute of Technology,
+Vellore, Tamil Nadu, 632014, India
+
+**\*Correspondence:** Ragavan K, ragavan.k@vit.ac.in
 
 ---
 

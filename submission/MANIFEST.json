@@ -4,14 +4,14 @@
   "paper1_frontiers_microbiology": {
    "files": [
     {
-     "bytes": 94714,
+     "bytes": 96154,
      "path": "manuscript.md",
-     "sha256": "08402a8cb75d9fc3bea46f6152c1148d13f24a2d4254afcd0128d14222e70ec3"
+     "sha256": "946997c56f550d548b132dc50e308c81463f4dbbef4f7096a123aad47ad39c65"
     },
     {
-     "bytes": 53310,
+     "bytes": 53828,
      "path": "manuscript.docx",
-     "sha256": "85c2d92ee23b9185dbdfae2d51bc3c9f731ad34679be01554fc5c7b46579c860"
+     "sha256": "9fac258c25364e978e1b5533fb22d8447b49775816c3cddcd634c7e0690cf811"
     },
     {
      "bytes": 4194,
@@ -21,7 +21,7 @@
     {
      "bytes": 12152,
      "path": "cover_letter.docx",
-     "sha256": "d1a2fa18aac326d02b55229f086caabcb994ad18b153fbda08dec1406fb3e101"
+     "sha256": "d90af9c218d1e382026dd78e1664def6e9c2b1ee8df04e4f7b3801b2a5f0d277"
     },
     {
      "bytes": 367065,
@@ -94,14 +94,14 @@
   "paper2_frontiers_bioinformatics": {
    "files": [
     {
-     "bytes": 59400,
+     "bytes": 59548,
      "path": "manuscript.md",
-     "sha256": "effd7f3f957ddf08cac8a9bf8b456fd27948f79e34389d363301fa941052cc62"
+     "sha256": "8d2ab37e81361f22c591994bcca630c1fb0b971098d6c2284ec6eac3f7cf555c"
     },
     {
-     "bytes": 36775,
+     "bytes": 36885,
      "path": "manuscript.docx",
-     "sha256": "e9e500161830d51c0128bd18940036b5db868fe913359b29170def78d5983219"
+     "sha256": "921c1bc07e8619b1b552490ab8028f77e66ee3441f1747a90bbcba405982be6d"
     },
     {
      "bytes": 3968,
@@ -111,7 +111,7 @@
     {
      "bytes": 12052,
      "path": "cover_letter.docx",
-     "sha256": "2444ee6672e0fec6ef0ab64e6f0f5331be208c20675cc95a0e5532c15c9a2996"
+     "sha256": "d3050976e72cf18fc729a02d2e4c114e205b4086fbf0678fb1d1a201a4a93377"
     },
     {
      "bytes": 210702,
@@ -146,7 +146,7 @@
   {
    "from": "REVIEW/number_trace.json",
    "path": "supplementary/S3_number_trace.json",
-   "sha256": "2f168be321f93d5764a04fbff3da970f5b66ecb055efa973695230022de7728e"
+   "sha256": "09dab70ab7f2b78149803427e427fcf498494c1a93b4c22e360ca9913e6a43a9"
   },
   {
    "from": "results/literature_matrix.csv",
