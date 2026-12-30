@@ -451,7 +451,14 @@ field protects against them.
 
 ### 3.4 The disagreement resolves in both directions
 
-The separation is shown in **Figure 1**.
+The separation is shown in **Figure 1**, and **Figure 2** shows the values it is drawn from.
+Both panels of Figure 2 hold records the archive labels mg/L and attributes to disc diffusion,
+so every record in both is disputed; they differ only in what the numbers turn out to be.
+Escherichia coli / ceftazidime has 2,901 such records, 0.0% of them below 6, piled on
+whole millimetres from 6 to 45. Streptococcus pneumoniae / penicillin has 2,772, of which
+99.5% fall below 6 on a doubling ladder reaching down to
+0.0016. No statistical test is needed to tell these apart, and that is the point of the
+section that follows.
 
 The account above is the one we expected to report, and it is incomplete. We tested it the way
 it ought to be tested — by asking whether reading the disputed records as MICs actually produces
@@ -776,7 +783,7 @@ a resource we rely on.
 
 ---
 
-## Figure caption
+## Figure captions
 
 **Figure 1. The disputed records separate on their measured values, not on either
 metadata field.** Each marker is one species–antibiotic pair whose testing-method and
@@ -793,6 +800,21 @@ anywhere in this figure. Drawn from `results/method_field_adjudication.json` by
 `scripts/make_figures.py`, which records the gate values and per-verdict counts in
 `results/figures/figure_provenance.json`.
 *File:* `figure_adjudication.png` / `.pdf`.
+
+**Figure 2. The same dispute, as the values themselves.** Every record in both panels declares
+a measurement unit of mg/L and a testing method of disc diffusion, so every record in both is
+disputed; the panels are the largest pair adjudicated in each direction. Values are binned in
+half-octaves on a log-2 axis and the dashed rule marks 6, the diameter of an antibiotic disc
+and therefore the smallest zone a laboratory can read. **Left:** Escherichia coli / ceftazidime,
+2,901 records, 0.0% below 6, spanning 6 to
+45 on whole millimetres — zone diameters whose unit field is wrong. **Right:**
+Streptococcus pneumoniae / penicillin, 2,772 records, 99.5% below 6 and spaced as doubling
+dilutions from 0.0016 — genuine minimum inhibitory concentrations whose method field is
+wrong. The two distributions do not overlap in the property that decides them. Drawn from
+`results/method_field_adjudication.json` and `data/interim/ast_records.csv` by
+`scripts/make_figures.py`, which records each panel's counts in
+`results/figures/figure_provenance.json`.
+*File:* `figure_disputed_values.png` / `.pdf`.
 
 ## References
 

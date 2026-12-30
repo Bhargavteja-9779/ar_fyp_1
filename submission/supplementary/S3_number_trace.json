@@ -16,8 +16,8 @@
   }
  },
  "manuscripts/paper2_frontiers_bioinformatics/manuscript.md": {
-  "n_checked": 154,
-  "n_traced": 154,
+  "n_checked": 158,
+  "n_traced": 158,
   "untraced": [],
   "derived_with_explanation": {
    "28,561": "21577 + 6502 + 482 -- method_field_adjudication.json, records_by_verdict",

@@ -8,6 +8,7 @@
    "figure_3_intermediate",
    "figure_4_leakage",
    "figure_adjudication",
+   "figure_disputed_values",
    "figure_selective",
    "figure_qrdr"
   ]
@@ -115,6 +116,29 @@
    "zone_diameter": 21577
   },
   "source": "results/method_field_adjudication.json"
+ },
+ "figure_disputed_values": {
+  "note": "Every record shown declares a unit of mg/L and a disc diffusion method, so every one is disputed. The panels differ only in what the values turn out to be. Bins are half-octaves on a log-2 axis; the dashed line is the 6 mm physical floor.",
+  "panels": {
+   "Escherichia coli / ceftazidime": {
+    "fraction_below_6": 0.0,
+    "max": 45.0,
+    "min": 6.0,
+    "n_values": 2901,
+    "verdict": "zone_diameter"
+   },
+   "Streptococcus pneumoniae / penicillin": {
+    "fraction_below_6": 0.994949,
+    "max": 25.0,
+    "min": 0.0016,
+    "n_values": 2772,
+    "verdict": "genuine_mic"
+   }
+  },
+  "source": [
+   "results/method_field_adjudication.json",
+   "data/interim/ast_records.csv"
+  ]
  },
  "figure_qrdr": {
   "_why_one_cohort": "The other two ciprofloxacin cohorts are 98.6% and 3.8% resistant; balanced accuracy sits near chance there and the comparison would not mean anything.",

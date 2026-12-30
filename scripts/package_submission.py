@@ -24,7 +24,7 @@ PAPERS = {
     },
     "paper2_frontiers_bioinformatics": {
         "journal": "Frontiers in Bioinformatics",
-        "figures": ["figure_adjudication"],
+        "figures": ["figure_adjudication", "figure_disputed_values"],
     },
 }
 

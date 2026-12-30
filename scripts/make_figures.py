@@ -597,6 +597,127 @@ def fig_adjudication(prov: dict):
     return fig
 
 
+def fig_disputed_values(prov: dict):
+    """The raw evidence the adjudication runs on.
+
+    Figure 1 plots two summary statistics per pair. A reader is entitled to
+    ask what the underlying values look like, and the answer is the whole
+    argument: one block piles up on integers from 6 upward and never goes
+    below 6, the other is a doubling ladder that spends most of its mass
+    below 6. Both are labelled mg/L by the archive.
+    """
+    import csv
+
+    adj_path = "results/method_field_adjudication.json"
+    rec_path = "data/interim/ast_records.csv"
+    if not (os.path.exists(adj_path) and os.path.exists(rec_path)):
+        return None
+    with open(adj_path, encoding="utf-8") as fh:
+        adj = json.load(fh)
+
+    pairs = adj.get("pairs") or []
+    zone = [p for p in pairs if p.get("verdict") == "zone_diameter"]
+    mic = [p for p in pairs if p.get("verdict") == "genuine_mic"]
+    if not (zone and mic):
+        return None
+    #: The largest pair of each verdict, so the panels carry the most
+    #: evidence rather than the prettiest.
+    zone = max(zone, key=lambda p: p["n_disputed"])
+    mic = max(mic, key=lambda p: p["n_disputed"])
+
+    want = {(zone["species"], zone["antibiotic"]): [],
+            (mic["species"], mic["antibiotic"]): []}
+    disc = ("disk diffusion", "disc diffusion", "agar diffusion")
+    with open(rec_path, encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            key = (row.get("_species_queried") or row.get("genome_name", ""),
+                   row.get("antibiotic", ""))
+            for k in want:
+                if key[1] != k[1]:
+                    continue
+                if not (row.get("genome_name", "").startswith(k[0])
+                        or key[0] == k[0]):
+                    continue
+                unit = (row.get("measurement_unit") or "").strip().lower()
+                meth = (row.get("laboratory_typing_method") or "").lower()
+                if unit != "mg/l":
+                    continue
+                if not any(d in meth for d in disc):
+                    continue
+                try:
+                    v = float(row.get("measurement_value") or "")
+                except ValueError:
+                    continue
+                if v > 0:
+                    want[k].append(v)
+
+    panels = [
+        (zone, want[(zone["species"], zone["antibiotic"])], SERIES[0],
+         "Adjudicated: zone diameters, unit field wrong"),
+        (mic, want[(mic["species"], mic["antibiotic"])], SERIES[1],
+         "Adjudicated: genuine MICs, method field wrong"),
+    ]
+    if any(len(v) < 20 for _, v, _, _ in panels):
+        return None
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.9))
+    plotted = {}
+    for ax, (pr, vals, colour, title) in zip(axes, panels):
+        bins = [0.5 * (2 ** (i / 2.0)) for i in range(-16, 20)]
+        bins = [b for b in bins
+                if min(vals) / 1.6 <= b <= max(vals) * 1.6]
+        counts, edges, _ = ax.hist(
+            vals, bins=bins, color=colour, edgecolor="white", linewidth=0.8)
+        ax.set_xscale("log", base=2)
+        ax.set_xlim(min(vals) / 1.5, max(vals) * 1.5)
+        ax.axvline(6, ymin=0, ymax=0.86, color=TEXT, linewidth=1.2,
+                   linestyle=(0, (4, 2)))
+        below = sum(1 for v in vals if v < 6) / len(vals)
+        #: Put the label and the statistics wherever the bars are not.
+        mid = len(counts) // 2
+        left_heavy = sum(counts[:mid]) >= sum(counts[mid:])
+        corner, ha = (0.97, "right") if left_heavy else (0.03, "left")
+        ax.annotate(
+            "6 mm disc", xy=(6, 0.0), xycoords=("data", "axes fraction"),
+            xytext=(4 if left_heavy else -4, 6),
+            textcoords="offset points",
+            ha="left" if left_heavy else "right", va="bottom",
+            fontsize=8.5, color=TEXT)
+        ax.set_title(
+            f"{pr['species'].split()[0][0]}. "
+            f"{pr['species'].split()[1]} / {pr['antibiotic']}\n{title}",
+            fontsize=9.5, color=TEXT, loc="left", pad=8)
+        ax.annotate(
+            f"{below:.1%} below 6 mm\n{len(vals):,} records",
+            xy=(corner, 0.97), xycoords="axes fraction", ha=ha,
+            va="top", fontsize=9, color=MUTED)
+        ax.set_xlabel("Value as deposited, labelled mg/L", fontsize=9,
+                      color=TEXT)
+        ax.tick_params(labelsize=8.5, colors=MUTED)
+        ax.grid(axis="y", color=GRID, linewidth=0.7)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_color(GRID)
+        plotted[f"{pr['species']} / {pr['antibiotic']}"] = {
+            "n_values": len(vals), "fraction_below_6": round(below, 6),
+            "min": min(vals), "max": max(vals), "verdict": pr["verdict"],
+        }
+    axes[0].set_ylabel("Records", fontsize=9, color=TEXT)
+    fig.tight_layout()
+    prov["figure_disputed_values"] = {
+        "source": [adj_path, rec_path],
+        "panels": plotted,
+        "note": ("Every record shown declares a unit of mg/L and a disc "
+                 "diffusion method, so every one is disputed. The panels "
+                 "differ only in what the values turn out to be. Bins are "
+                 "half-octaves on a log-2 axis; the dashed line is the "
+                 "6 mm physical floor."),
+    }
+    return fig
+
+
 def fig_selective(prov: dict):
     """What a laboratory could actually automate, and what leakage hides.
 
@@ -902,6 +1023,7 @@ FIGURES = [
     ("figure_3_intermediate", fig_intermediate),
     ("figure_4_leakage", fig_leakage),
     ("figure_adjudication", fig_adjudication),
+    ("figure_disputed_values", fig_disputed_values),
     ("figure_selective", fig_selective),
     ("figure_qrdr", fig_qrdr),
 ]

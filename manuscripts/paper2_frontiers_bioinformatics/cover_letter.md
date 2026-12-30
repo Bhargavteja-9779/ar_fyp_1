@@ -45,7 +45,7 @@ and how much data each candidate rule discards. It also states the cost of the
 conservative choice — preferring the method field throws away 6,502 sound records —
 rather than presenting that rule as free.
 
-**On rigour.** Every numeric claim in the manuscript, 154 of them, is machine-traced
+**On rigour.** Every numeric claim in the manuscript, 158 of them, is machine-traced
 to a generated result file by a script included with the submission. An error in
 our own drafting was caught that way: a set of percentages computed against an
 undeclared denominator that read as a partition while silently excluding 399

@@ -930,3 +930,34 @@ def test_dashboard_and_manuscript_count_cells_the_same_way():
     assert attempted - n == with_result, (
         f"{attempted:,} attempted minus {n:,} without metrics is "
         f"{attempted - n:,}, but {with_result:,} carry a result")
+
+
+
+def test_every_figure_a_manuscript_cites_is_packaged_with_it():
+    """A caption without a file, or a file without a caption, is found by
+    the editor rather than by us."""
+    import re as _re
+    spec = {
+        "paper1_frontiers_microbiology": "figures",
+        "paper2_frontiers_bioinformatics": "figures",
+    }
+    for slug in spec:
+        src = os.path.join(ROOT, "manuscripts", slug, "manuscript.src.md")
+        if not os.path.exists(src):
+            continue
+        with open(src, encoding="utf-8") as fh:
+            text = fh.read()
+        cited = set(_re.findall(r"\*\*Figure (\d+)\.", text))
+        files = set(_re.findall(r"\*File:\* `([a-z0-9_]+)\.png`", text))
+        assert len(cited) == len(files), (
+            f"{slug}: {len(cited)} numbered captions but {len(files)} "
+            f"named files")
+        figdir = os.path.join(ROOT, "submission", slug, "figures")
+        if not os.path.isdir(figdir):
+            continue
+        for stem in files:
+            for ext in ("png", "pdf"):
+                path = os.path.join(figdir, f"{stem}.{ext}")
+                assert os.path.exists(path), (
+                    f"{slug} cites {stem}.{ext} but the submission "
+                    "package does not contain it")
