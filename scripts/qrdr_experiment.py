@@ -333,6 +333,8 @@ def main():
             "qrdr_study_vme": mean_of(q_s, "very_major_error"),
             "genes_qrdr_study_vme": mean_of(b_s, "very_major_error"),
             "genes_qrdr_study_bacc": mean_of(b_s, "balanced_accuracy"),
+            "genes_qrdr_random_bacc": mean_of(
+                _pick(ec, "random", "genes_qrdr", 0), "balanced_accuracy"),
             "genes_qrdr_study_best_vme": round(
                 min(v["very_major_error"] for v in b_s.values()), 6),
             "genes_qrdr_study_best_vme_model": min(

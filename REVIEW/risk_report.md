@@ -173,8 +173,20 @@ fluoroquinolones and rifampicin, that we covered the first, and that for
 acquired-gene drug classes the accessory genome *is* the mechanism so no such
 separation exists to demonstrate.
 
-**Verdict: the objection is now answered with an experiment rather than an
-argument, and the concession it forces has been made in the abstract.**
+**A second objection, which we raised against ourselves.** The explanation
+above — that mechanism features carry no penalty because they cannot encode a
+lineage — had an untested competitor: 13 features simply cannot
+memorise what 364 can. We ran the control
+(D-017): 10 random draws of 13 accessory genes,
+identical folds, models and seeds. They retain a penalty of
+0.1492, positive in all 40
+draw-models, against 0.0005 for QRDR.
+Capacity does not explain it. A reviewer who raises this objection will find
+it already answered with data.
+
+**Verdict: both objections are now answered with experiments rather than
+arguments, and the concession the first forces has been made in the
+abstract.**
 
 ## 2 The five things most likely to cost a recommendation
 

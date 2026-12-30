@@ -780,8 +780,8 @@ def fig_qrdr(prov: dict):
         return None
 
     import numpy as np
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.4, 4.1),
-                                 gridspec_kw={"width_ratios": [1.25, 1]})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.9, 4.5),
+                                 gridspec_kw={"width_ratios": [1.32, 1]})
 
     # ---- Panel A ----
     pc = d["per_cohort"]["Escherichia coli|ciprofloxacin"]
@@ -799,6 +799,17 @@ def fig_qrdr(prov: dict):
         rows.append((f"{label}\n{nf:.0f} features",
                      _st.mean(x["balanced_accuracy"] for x in r.values()),
                      _st.mean(x["balanced_accuracy"] for x in t.values())))
+    #: The capacity-matched control sits between the two gene rows, because
+    #: without it a reader cannot tell whether the QRDR row differs by being
+    #: causal or merely by being small.
+    cmp_path = "results/capacity_matched_control.json"
+    if os.path.exists(cmp_path):
+        with open(cmp_path, encoding="utf-8") as fh:
+            cm = json.load(fh)["random_13_genes"]
+        rows.insert(1, (
+            f"Accessory genes drawn at random\n"
+            f"{cm['mean_n_features']:.1f} features on average",
+            cm["mean_random_bacc"], cm["mean_study_bacc"]))
     y = np.arange(len(rows))
     bh = 0.26
     ax.barh(y + bh / 2 + 0.018, [r[1] for r in rows], height=bh,
@@ -830,8 +841,8 @@ def fig_qrdr(prov: dict):
         ax.text(0.408, top - bh / 2 - 0.018, "Study-aware split", va="center",
                 ha="left", fontsize=8.5, color="#ffffff", zorder=4,
                 fontweight="medium")
-    ax.set_title("A  Mechanism features carry no leakage penalty",
-                 loc="left", fontsize=10)
+    ax.set_title("A  The penalty follows what the features encode, "
+                 "not how many there are", loc="left", fontsize=10)
     ax.grid(axis="x", color=GRID, lw=.7, zorder=0)
     ax.set_axisbelow(True)
     for sp_ in ("top", "right", "left"):
@@ -871,7 +882,8 @@ def fig_qrdr(prov: dict):
         "cohort": "Escherichia coli|ciprofloxacin",
         "n_genomes": h["n_genomes"],
         "fraction_resistant": h["fraction_resistant"],
-        "panel_a": {lbl.replace("\n", " "): {"random": r, "study": t}
+        "panel_a": {lbl.replace("\n", " "): {
+                        "random": r, "study": t, "penalty": round(r - t, 6)}
                     for lbl, r, t in rows},
         "panel_b_counts": dict(zip(ks, ns)),
         "panel_b_fraction_resistant": dict(zip(ks, [round(x / 100, 4)

@@ -122,15 +122,23 @@
   "fraction_resistant": 0.3603,
   "n_genomes": 2734,
   "panel_a": {
+   "Accessory genes drawn at random 12.5 features on average": {
+    "penalty": 0.149186,
+    "random": 0.677929,
+    "study": 0.528743
+   },
    "Both 378 features": {
+    "penalty": 0.006765,
     "random": 0.9793575,
     "study": 0.97259275
    },
    "Gene presence/absence 364 features": {
+    "penalty": 0.168314,
     "random": 0.8485865,
     "study": 0.68027225
    },
    "QRDR substitutions 13 features": {
+    "penalty": 0.000514,
     "random": 0.967252,
     "study": 0.9667375
    }

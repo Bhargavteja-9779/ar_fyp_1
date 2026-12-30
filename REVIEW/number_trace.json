@@ -1,7 +1,7 @@
 {
  "manuscripts/paper1_frontiers_microbiology/manuscript.md": {
-  "n_checked": 327,
-  "n_traced": 327,
+  "n_checked": 336,
+  "n_traced": 336,
   "untraced": [],
   "derived_with_explanation": {
    "0.4002": "round(0.400185, 4) -- paired_construction_effects.json, intermediate/very_major_error/lightgbm/exclude",

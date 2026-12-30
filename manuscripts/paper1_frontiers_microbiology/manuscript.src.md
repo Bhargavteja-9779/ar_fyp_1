@@ -76,9 +76,13 @@ ciprofloxacin cohort balanced enough to measure it, replacing 364
 accessory-genome features with 13 quinolone-resistance-determining
 substitutions raises study-aware balanced accuracy from 0.6803 to
 0.9667 and collapses the leakage penalty from 0.1683 to
-0.0005 — the behaviour of the untrained catalogue control, and direct evidence
-that the penalty is carried by features proxying population structure rather than by the
-task.
+0.0005. A capacity-matched control separates the two available explanations:
+10 feature sets of 13 accessory genes drawn at random retain a
+penalty of 0.1492, positive in all
+40 draw-models, so the count of features does not account for it. Those
+random features also reach 0.6779 balanced accuracy under a random
+split and 0.5287 — chance — under a study-aware one: what they appeared
+to know was the submitting laboratory.
 
 **Discussion.** No model here is clinically usable: very major error runs 0.24–0.46 on gene
 features, so a quarter to a half of resistant isolates would be reported susceptible, against
@@ -900,8 +904,8 @@ and finds that it behaves very differently indeed.
 
 Section 3.10 could not answer whether its result was bounded by the representation rather
 than the learner, and named that as open. For the fluoroquinolone cohorts it can now be
-answered, and the answer is the most consequential single result in this paper after the
-splitting effect itself.
+answered, and the answer bears on both the absolute error rates reported throughout and the
+explanation this paper gives for its own headline effect.
 
 **The residue calls are right, and this is checkable without reference to any model.** In
 *Escherichia coli* the proportion of isolates the laboratory called resistant rises with the
@@ -926,8 +930,9 @@ informative. The figures below are that cohort.
 | Feature set | Features | Random | Study-aware | Leakage penalty |
 | --- | --- | --- | --- | --- |
 | Gene presence/absence | 364 | 0.8486 | 0.6803 | **0.1683** |
+| Accessory genes drawn at random | 12.5 | 0.6779 | 0.5287 | **0.1492** |
 | QRDR substitutions only | 13 | 0.9673 | 0.9667 | **0.0005** |
-| Both | 378 | — | 0.9726 | — |
+| Both | 378 | 0.9794 | 0.9726 | 0.0068 |
 
 **Figure 6.** Mechanism features against the accessory genome, *Escherichia coli* /
 ciprofloxacin (2,734 genomes, 36.0% resistant).
@@ -952,25 +957,48 @@ cohort-models. Section 4.3's statement that these models are not clinically usab
 unchanged for the archive as a whole, but the reason it gave — that the representation cannot
 express the dominant fluoroquinolone mechanism — is now measured rather than conjectured.
 
-**Second, and more important for this paper's central claim, the leakage penalty is a
-property of the representation and not of the task.** With gene presence/absence the penalty
-in this cohort is 0.1683. With mechanism features alone it is
-0.0005 — not merely smaller but absent. That is precisely the behaviour of the
-untrained catalogue control in Section 3.6, which scored bit-identically under both regimes
-because it cannot encode population structure. A feature set containing only causal
-resistance determinants has nothing with which to recognise a lineage, so study-aware
-splitting costs it nothing.
+**Second, and more important for this paper's central claim, what carries the leakage
+penalty is what the features encode, not how many there are.** With gene presence/absence
+the penalty in this cohort is 0.1683; with mechanism features alone it is
+0.0005 — not merely smaller but absent.
 
-This is the mechanism behind the paper's headline effect, demonstrated directly rather than
-inferred. The accessory genome tracks lineage; a model given the accessory genome learns the
-lineage; study-aware splitting removes the lineage shortcut and the model falls back to what
-little mechanism it encoded. Give it the mechanism instead and the shortcut is not worth
-taking.
+The obvious competing explanation is capacity. Thirteen inputs cannot memorise what
+364 inputs can, so the missing penalty might be a property of the
+count and not of the biology. We tested that directly by drawing
+10 feature sets of 13 accessory genes at random from the same
+cohort's vocabulary and running them through identical folds, models and seeds. The draws
+are capacity-matched to the QRDR set and causally meaningless. They realise
+12.5 features on average rather than 13, because the
+same rarity filter that applies to every feature set in this paper drops a drawn gene that
+falls below it inside a given training fold; the comparison is therefore very slightly in
+the control's disfavour on capacity, which does not affect the direction of the result.
+
+They behave like the full gene set, not like the mechanism features. Their mean leakage
+penalty is 0.1492 against 0.1683 for all
+364 genes and 0.0005 for QRDR, it is positive in
+40 of 40 draw-models
+(*p* = 1.8e-12), and no single draw escapes it
+(range 0.0017 to 0.2400). Capacity does not explain the
+QRDR result.
+
+The random draws also show the effect in its purest form. Thirteen arbitrary accessory genes
+reach 0.6779 balanced accuracy under a random split, which looks like
+a working classifier, and 0.5287 under a study-aware one, which is
+chance. Essentially everything they appeared to know about resistance was the laboratory the
+isolate came from.
+
+This is the mechanism behind the paper's headline effect, demonstrated rather than inferred,
+and it is the behaviour of the untrained catalogue control in Section 3.6, which scored
+bit-identically under both regimes because it cannot encode population structure. The
+accessory genome tracks lineage; a model given the accessory genome learns the lineage;
+study-aware splitting removes the lineage shortcut and the model falls back to what little
+mechanism it encoded. Give it the mechanism instead and the shortcut is not worth taking.
 
 **Three cautions, because the result is attractive and attractive results invite
 overreading.** It rests on one cohort, one organism and one drug class, chosen because it is
-where point mutations dominate — it is not evidence that mechanism features eliminate leakage
-generally, and for drug classes where resistance is carried by acquired genes the accessory
+where point mutations dominate — the capacity control rules out one competing explanation
+within that cohort, it does not extend the finding beyond it, and this is not evidence that
+mechanism features eliminate leakage generally, and for drug classes where resistance is carried by acquired genes the accessory
 genome *is* the mechanism and no such separation is available. The QRDR feature set is
 incomplete (Section 2.11). And the absence of a penalty in the `qrdr` row is a single cohort's
 point estimate, not a demonstration that the penalty is zero; pooled across all three cohorts

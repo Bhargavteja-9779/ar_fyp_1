@@ -73,6 +73,10 @@ SHARED = [
      "supplementary/S14_qrdr_validation.json"),
     ("data/interim/qrdr_calls.jsonl",
      "supplementary/S15_qrdr_calls.jsonl"),
+    # The control that separates "causal features" from "few features",
+    # including the gene membership of every draw so it can be repeated.
+    ("results/capacity_matched_control.json",
+     "supplementary/S16_capacity_matched_control.json"),
 ]
 
 

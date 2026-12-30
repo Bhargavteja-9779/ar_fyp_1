@@ -719,3 +719,80 @@ def test_qrdr_feature_set_records_what_it_does_not_cover():
     nc = q["_what_is_not_covered"].lower()
     for term in ("gyrb", "pare", "efflux"):
         assert term in nc, f"{term} is no longer named as uncovered"
+
+
+def _capmatch():
+    p = os.path.join(ROOT, "results", "capacity_matched_control.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def test_capacity_matched_control_rules_out_the_count_explanation():
+    """Section 3.11 claims the leakage penalty follows what the features
+    encode rather than how many there are. That claim rests entirely on
+    13 random accessory genes retaining a penalty that 13 QRDR features do
+    not. If this inverts, the section's argument is wrong."""
+    c = _capmatch()
+    if c is None:
+        return
+    rnd = c["random_13_genes"]["mean_leakage_penalty"]
+    qrdr = c["qrdr_13_features"]["leakage_penalty"]
+    full = c["full_gene_set"]["leakage_penalty"]
+    assert rnd > 0.05, (
+        f"random {c['draw_size']}-gene draws now show a penalty of {rnd}; "
+        "the capacity explanation can no longer be ruled out and Section "
+        "3.11 needs rewriting rather than this test loosening")
+    assert rnd > 10 * abs(qrdr), (
+        "the random-draw penalty is no longer an order of magnitude above "
+        "the QRDR penalty")
+    assert abs(rnd - full) < 0.08, (
+        "the capacity-matched control no longer behaves like the full gene "
+        "set, which is the comparison the section draws")
+    assert c["verdict"] == "count_does_not_explain_it"
+
+
+def test_capacity_matched_control_penalty_is_consistent_across_draws():
+    """A mean penalty built from a few extreme draws would not support the
+    claim. Every draw-model must show it."""
+    c = _capmatch()
+    if c is None:
+        return
+    r = c["random_13_genes"]
+    assert r["n_draw_models_with_positive_penalty"] == c["n_draw_models"], (
+        "some draw-models no longer show a positive penalty; Section 3.11 "
+        "says no single draw escapes it")
+    assert r["min_penalty"] > 0
+
+
+def test_random_accessory_genes_collapse_to_chance_under_study_splitting():
+    """The sharpest form of the paper's claim, and the one most worth
+    guarding: arbitrary accessory genes look predictive under a random
+    split and are at chance once whole laboratories are held out."""
+    c = _capmatch()
+    if c is None:
+        return
+    r = c["random_13_genes"]
+    assert r["mean_random_bacc"] > 0.60, "the random draws no longer look skilful"
+    assert r["mean_study_bacc"] < 0.56, (
+        "the random draws no longer collapse to chance; the abstract says "
+        "they do")
+
+
+def test_manuscript_states_drawn_and_realised_feature_counts():
+    """The draws ask for 13 genes and realise fewer after the rarity filter.
+    Quoting only the convenient number would misstate the match."""
+    c = _capmatch()
+    if c is None:
+        return
+    src = os.path.join(ROOT, "manuscripts", "paper1_frontiers_microbiology",
+                       "manuscript.src.md")
+    if not os.path.exists(src):
+        return
+    with open(src, encoding="utf-8") as fh:
+        text = fh.read()
+    realised = f"{c['random_13_genes']['mean_n_features']:.1f}"
+    assert realised in text, (
+        f"the realised feature count {realised} is not stated in the "
+        "manuscript, so the capacity match is overstated")

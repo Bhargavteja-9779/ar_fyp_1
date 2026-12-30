@@ -35,3 +35,4 @@ results/selective_cache/
 # is committed.
 results/capacity_cache/
 results/qrdr_cache/
+results/capmatch_cache/

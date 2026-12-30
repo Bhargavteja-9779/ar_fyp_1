@@ -638,3 +638,57 @@ driven to zero by a model that calls everything resistant. Only *E. coli* is
 reported as informative; the pooled figures across all three
 (+0.1373 under study-aware splitting) are reported too,
 with that caveat attached.
+
+
+---
+
+## D-017 — Capacity-matched control for the mutation-feature result
+
+**Why it exists.** D-016 reported that 13
+QRDR features carry no leakage penalty where
+364 accessory-genome features carry
+0.1683, and explained it by saying a
+feature set of causal determinants cannot encode population structure.
+
+Reviewing our own draft, that explanation had a competitor we had not ruled
+out: **thirteen inputs cannot memorise what 364
+inputs can.** The absence of a penalty might have been a property of the
+count. Writing the causal explanation without testing it would have been
+asserting a mechanism we had not measured, which is the specific thing this
+project is about.
+
+**What was run.** 10 feature sets of 13 accessory
+genes drawn at random from the same cohort's vocabulary, through identical
+folds, models and seeds — 400 cells. Capacity-matched to the QRDR
+set, causally meaningless. Draw membership is fixed per draw and shared
+across every regime, model and seed, so a draw is a feature set rather than
+a per-fold resample.
+
+**Result.** The random draws behave like the full gene set, not like the
+mechanism features: penalty 0.1492 against
+0.1683 for all
+364 genes and
+0.0005 for QRDR. Positive in
+40 of 40
+draw-models (*p* = 1.8e-12), range 0.0017 to
+0.2400. Count does not explain the QRDR result.
+
+They also reach 0.6779 under a random split and
+0.5287 under a study-aware one, which is chance.
+Arbitrary accessory genes look like a working classifier until whole
+laboratories are held out.
+
+**Honesty note on the match.** The draws ask for 13 genes and
+realise 12.5 on average, because the rarity filter
+applied to every feature set in this paper drops a drawn gene that falls
+below it inside a training fold. The control therefore has slightly *less*
+capacity than the QRDR set, not more. The manuscript states both numbers.
+
+**Status.** Post hoc, like D-016, and prompted by our own review rather than
+a reviewer's. It strengthens a claim that was already made; it did not
+change the direction of any result. What it changed is that Section 3.11
+now reports a tested mechanism instead of a plausible one.
+
+**What it still cannot do.** It covers one cohort. It does not show that
+QRDR features are the only feature set without a penalty, and it says
+nothing about the other 21 cohorts in the main grid.

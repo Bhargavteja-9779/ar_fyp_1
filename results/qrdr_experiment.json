@@ -71,6 +71,7 @@
    "fraction_resistant": 0.3603,
    "genes_gap": 0.168315,
    "genes_n_features": 364.5,
+   "genes_qrdr_random_bacc": 0.979357,
    "genes_qrdr_study_bacc": 0.972593,
    "genes_qrdr_study_best_vme": 0.036142,
    "genes_qrdr_study_best_vme_model": "lightgbm_large",

@@ -237,6 +237,7 @@ def collect() -> dict:
     fit = jload("results/benchmark/journal_fit.json")
     qrdr = jload("results/qrdr_experiment.json")
     qval = jload("results/qrdr_validation.json")
+    capm = jload("results/capacity_matched_control.json")
 
     concord = {}
     cp = "results/label_concordance.json"
@@ -350,6 +351,12 @@ def collect() -> dict:
             "dose": ((qval.get("cohorts") or {}).get(
                 "Escherichia coli|ciprofloxacin") or {}).get(
                     "by_substitution_count"),
+            #: Without the control a reader cannot tell whether the QRDR row
+            #: differs by being causal or merely by being small.
+            "control": (capm or {}).get("random_13_genes"),
+            "control_draws": (capm or {}).get("n_draws"),
+            "control_size": (capm or {}).get("draw_size"),
+            "control_n": (capm or {}).get("n_draw_models"),
         } if qrdr else {},
         "additivity": {
             k.replace("interaction_with_", ""): {
@@ -784,7 +791,7 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
 </div></section>
 
 <section><div class="wrap reveal">
-  <h2>Thirteen features that beat three hundred and sixty-four</h2>
+  <h2>It is not how many features. It is what they encode.</h2>
   <p class="lede">Fluoroquinolone resistance is caused by a handful of point
   mutations, and a catalogue of which genes a genome carries cannot express
   them at all. So we read the actual residues out of the archive &mdash;
@@ -1799,12 +1806,16 @@ drawSlope();
   const H = Q.headline;
   const host = $('#qrdr');
   if(!host || !H) return;
+  const C = Q.control;
   const rows = [
     {nm:'Gene presence / absence', n:H.genes_n_features,
-     r:H.genes_random_bacc, s:H.genes_study_bacc, g:H.genes_gap},
-    {nm:'QRDR substitutions only', n:H.qrdr_n_features,
-     r:H.qrdr_random_bacc, s:H.qrdr_study_bacc, g:H.qrdr_gap}
+     r:H.genes_random_bacc, s:H.genes_study_bacc, g:H.genes_gap}
   ];
+  if(C) rows.push({nm:'Accessory genes drawn at random',
+     n:C.mean_n_features.toFixed(1),
+     r:C.mean_random_bacc, s:C.mean_study_bacc, g:C.mean_leakage_penalty});
+  rows.push({nm:'QRDR substitutions only', n:H.qrdr_n_features,
+     r:H.qrdr_random_bacc, s:H.qrdr_study_bacc, g:H.qrdr_gap});
   const max = Math.max.apply(null, rows.map(e => e.r));
   host.innerHTML = rows.map(function(e){
     const w = v => (100 * v / (max * 1.04)).toFixed(2) + '%';
@@ -1850,6 +1861,14 @@ drawSlope();
       + 'catalogue, which also cannot encode a lineage. Very major error with '
       + 'both feature sets is ' + H.genes_qrdr_study_vme.toFixed(4)
       + ', far better and still not a clinical result. '
+      + (C ? 'The middle row is the control that makes this an argument '
+           + 'rather than a coincidence: ' + Q.control_size
+           + ' accessory genes drawn at random, matched to the QRDR set for '
+           + 'size and meaningless for resistance, keep a penalty of '
+           + C.mean_leakage_penalty.toFixed(4) + ' in all ' + Q.control_n
+           + ' draw-models \u2014 and fall from '
+           + C.mean_random_bacc.toFixed(4) + ' to chance. It is not how many '
+           + 'features there are; it is what they encode. ' : '')
       + (bad.length ? 'Shown for one cohort only: ' + bad.join(' and ')
           + ' are too imbalanced for balanced accuracy to mean anything.'
           : '');
