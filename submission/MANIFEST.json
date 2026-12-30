@@ -11,17 +11,17 @@
     {
      "bytes": 57631,
      "path": "manuscript.docx",
-     "sha256": "343c0d4262779762734ef0f93e918c373747d6205de111b03634948217ee814b"
+     "sha256": "066281e371a9fcb76d7f846c3dfea51255caff4354d34b74b221f73e5eb1cae6"
     },
     {
-     "bytes": 5261,
+     "bytes": 6036,
      "path": "cover_letter.md",
-     "sha256": "ad0de21a78e016fda2c129d5a4bdd242961fffd8d7dd68c5d9a4e78ac945a173"
+     "sha256": "2364e3de8a6e95cfe221e57fe168e0fc67cb0cd8a32bb2b366e0e81c185e6a12"
     },
     {
-     "bytes": 12733,
+     "bytes": 13102,
      "path": "cover_letter.docx",
-     "sha256": "1e2b3d2df931f72ea0cdb8609622b83659a62b96399a067e11b90d348e22f240"
+     "sha256": "118f8226e3f78a169f1d685baacdd501141461b3ad5923ed7c026765fe462432"
     },
     {
      "bytes": 367065,
@@ -111,7 +111,7 @@
     {
      "bytes": 37854,
      "path": "manuscript.docx",
-     "sha256": "12333cb670df0ba512ab444689af8d7f92e091b5263361042482c2438b39de98"
+     "sha256": "e8a01b09c58cda6874140110d529015cb62fde100d4351f5d97d2bc66bd2bcd1"
     },
     {
      "bytes": 4144,
@@ -121,7 +121,7 @@
     {
      "bytes": 12171,
      "path": "cover_letter.docx",
-     "sha256": "5a9020284b78a09cc2c42ff6a3fd1c5672ae8a1169c729fcd1ae933ff056c758"
+     "sha256": "74cdb4bae630e8bd023577bc8a2042e2878d3740eea6835f94ea0c433edd3d3a"
     },
     {
      "bytes": 210702,
@@ -161,7 +161,7 @@
   {
    "from": "REVIEW/protocol_deviations.md",
    "path": "supplementary/S2_protocol_deviations.md",
-   "sha256": "3f90d06b0590d87869d1b257f0a3f567963de53429ebd5cff341e240d8bd1101"
+   "sha256": "5660758890ae72fe0d60ff6912a86f314283b0e52e974585b0603268b8a0c325"
   },
   {
    "from": "REVIEW/number_trace.json",

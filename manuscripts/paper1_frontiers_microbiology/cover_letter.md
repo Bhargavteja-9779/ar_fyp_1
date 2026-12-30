@@ -53,8 +53,19 @@ rather than measured, we ran a **capacity-matched control**: 10 sets of
 13 accessory genes drawn at random keep a penalty of
 0.1492 in all 40 draw-models, and fall
 from 0.6779 to 0.5287, which is chance.
-What those features appeared to know was the submitting laboratory. The penalty
-follows what the features encode, not how many there are.
+What those features appeared to know was the submitting laboratory.
+
+We then ran the same comparison in every ciprofloxacin cohort balanced enough to carry it,
+and report that it **does not replicate uniformly**: mechanism features reduce the penalty
+in 3 of 4 cohorts and remove it in
+1, and in *Neisseria gonorrhoeae* they do not reduce it at
+all (0.3587 with genes, 0.3802 with the mutations). The
+model-free check passes there as elsewhere, so this is the argument's premise failing
+rather than the residue calls: *N. gonorrhoeae* is clonal and its resistant lineages have
+disseminated, so the mutations are close to a clone label there. We changed the claim to
+the weaker one it supports — the penalty follows what the features encode about population
+structure, and mechanism features escape it only where the mechanism is not itself
+clonally distributed — rather than report the *E. coli* cohort alone.
 
 **What the paper does not claim.** No model here is clinically usable, and the
 Discussion says so plainly. Very major error runs 0.24–0.46 against regulatory
@@ -63,7 +74,7 @@ predictor, and we would rather state that than let a balanced accuracy of 0.79
 under a random split imply otherwise.
 
 **On rigour.** The hypotheses, grid, metrics and seeds were registered before any
-model was fitted; seventeen subsequent deviations are logged with their reasons,
+model was fitted; eighteen subsequent deviations are logged with their reasons,
 including two that invalidated completed work and forced the full grid to be
 re-run rather than patched. Every numeric claim in the manuscript — 358 of them —
 is machine-traced to a generated file by a script included with the submission;

@@ -364,6 +364,9 @@ def collect() -> dict:
             "control_draws": (capm or {}).get("n_draws"),
             "control_size": (capm or {}).get("draw_size"),
             "control_n": (capm or {}).get("n_draw_models"),
+            #: The result does not hold in every cohort, and the page says
+            #: so where a reader meets the claim rather than in a footnote.
+            "cross_cohort": qrdr.get("cross_cohort_replication"),
         } if qrdr else {},
         "additivity": {
             k.replace("interaction_with_", ""): {
@@ -567,6 +570,12 @@ h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
 section{padding:46px 0;border-bottom:1px solid var(--line)}
 .grid{display:grid;gap:14px}
 .g3{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+.gapbar{display:block;height:5px;border-radius:3px;margin-bottom:5px;
+  background:var(--cap-a)}
+.gapbar.good{background:var(--dot-test)}
+.gapbar.bad{background:var(--warn,#c2410c)}
+.delta-good{color:var(--dot-test);font-variant-numeric:tabular-nums}
+.delta-bad{color:var(--warn,#c2410c);font-variant-numeric:tabular-nums}
 @media(min-width:900px){.g-even{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;
   padding:20px}
@@ -806,16 +815,24 @@ code{font-family:var(--mono);font-size:.93em;background:var(--surface-2);
   <h2>It is not how many features. It is what they encode.</h2>
   <p class="lede">Fluoroquinolone resistance is caused by a handful of point
   mutations, and a catalogue of which genes a genome carries cannot express
-  them at all. So we read the actual residues out of the archive &mdash;
-  <em>gyrA</em> 83 and 87, <em>parC</em> 80 and 84 &mdash; and ran the whole
-  comparison again. The mutations do two things at once: they are far more
-  accurate, and the leakage penalty vanishes.</p>
+  them at all. So we read the actual residues out of the archive &mdash; two
+  codons each in <em>gyrA</em> and <em>parC</em>, at whichever positions that
+  organism numbers them &mdash; and ran the whole comparison again. In
+  <em>E. coli</em> the mutations do two things at once: they are far more
+  accurate, and the leakage penalty disappears. Then we checked whether that
+  holds elsewhere, and in one organism it does not.</p>
   <div class="capleg">
     <span><i style="background:var(--cap-b)"></i>Random split</span>
     <span><i style="background:var(--cap-a)"></i>Study-aware split</span>
   </div>
   <div id="qrdr"></div>
   <p class="hint" id="qrdr-note"></p>
+  <h3 class="sub">And where it does not hold</h3>
+  <p class="lede">The same comparison in every cohort balanced enough to
+  carry it. Each row runs from the penalty on gene presence/absence to the
+  penalty on the mutations. One row runs the wrong way.</p>
+  <div id="qrdrcohorts"></div>
+  <p class="hint" id="qrdrcohorts-note"></p>
   <h3 class="sub">The check that says the residue calls are real</h3>
   <p class="lede">Nothing to do with any model: resistance should accumulate
   step by step as mutations are added, and it does.</p>
@@ -1870,6 +1887,7 @@ drawSlope();
   const bad = Object.keys(bal).filter(k => !bal[k].usable_for_this_comparison)
     .map(k => k.split('|')[0] + ' ('
       + (100 * bal[k].fraction_resistant).toFixed(1) + '% resistant)');
+  const X = Q.cross_cohort || null;
   const note = $('#qrdr-note');
   if(note){
     note.textContent =
@@ -1892,10 +1910,66 @@ drawSlope();
            + ' draw-models \u2014 and fall from '
            + C.mean_random_bacc.toFixed(4) + ' to chance. It is not how many '
            + 'features there are; it is what they encode. ' : '')
-      + (bad.length ? 'Shown for one cohort only: ' + bad.join(' and ')
-          + ' are too imbalanced for balanced accuracy to mean anything.'
-          : '');
+      + (bad.length ? 'Two further cohorts, ' + bad.join(' and ')
+          + ', are too imbalanced for balanced accuracy to mean anything '
+          + 'and are excluded. ' : '')
+      + (X ? 'The bars above are E. coli. Running the same comparison in '
+           + 'every cohort balanced enough to carry it gives a narrower '
+           + 'answer, shown below: mechanism features reduce the penalty '
+           + 'in ' + X.n_cohorts_penalty_reduced + ' of '
+           + X.n_usable_cohorts + ' and remove it in '
+           + X.n_cohorts_penalty_removed + '.' : '');
   }
+
+  /* cross-cohort replication, including the cohort it fails in */
+  (function(){
+    const host = $('#qrdrcohorts');
+    if(!host || !X) return;
+    const rows = Object.keys(X.per_cohort).map(function(k){
+      const v = X.per_cohort[k];
+      const org = k.split('|')[0];
+      return {org: org, g: v.genes.gap, q: v.qrdr.gap,
+              n: v.n_genomes, fr: v.fraction_resistant};
+    }).filter(r => r.g != null && r.q != null)
+      .sort((a, b) => b.g - a.g);
+    if(!rows.length) return;
+    const max = Math.max.apply(null, rows.map(r => Math.max(r.g, r.q)));
+    host.innerHTML =
+      '<table class="t"><thead><tr><th>Cohort</th>'
+      + '<th>Genomes</th><th>% R</th>'
+      + '<th>Gene presence/absence</th><th>QRDR substitutions</th>'
+      + '<th>Change</th></tr></thead><tbody>'
+      + rows.map(function(r){
+          const better = r.q < r.g;
+          const w = v => (100 * v / (max * 1.04)).toFixed(1) + '%';
+          return '<tr><td><em>' + r.org + '</em></td>'
+            + '<td>' + r.n.toLocaleString() + '</td>'
+            + '<td>' + (100 * r.fr).toFixed(0) + '</td>'
+            + '<td><span class="gapbar" style="width:' + w(r.g)
+            + '"></span>' + r.g.toFixed(4) + '</td>'
+            + '<td><span class="gapbar' + (better ? ' good' : ' bad')
+            + '" style="width:' + w(r.q) + '"></span>'
+            + r.q.toFixed(4) + '</td>'
+            + '<td class="' + (better ? 'delta-good' : 'delta-bad') + '">'
+            + (better ? '\u2193 ' : '\u2191 ')
+            + Math.abs(r.g - r.q).toFixed(4) + '</td></tr>';
+        }).join('')
+      + '</tbody></table>';
+    const n2 = $('#qrdrcohorts-note');
+    if(n2) n2.textContent =
+      'A lower penalty is better: it means holding back whole laboratories '
+      + 'costs the model less, because it was relying on them less. The '
+      + 'mutations help in ' + X.n_cohorts_penalty_reduced + ' of '
+      + X.n_usable_cohorts + ' cohorts and remove the penalty in '
+      + X.n_cohorts_penalty_removed + '. In Neisseria gonorrhoeae they do '
+      + 'not help at all. That is not a failure of the residue calls, '
+      + 'which pass the same check below. N. gonorrhoeae is a clonal '
+      + 'organism whose resistant lineages have spread, so there the '
+      + 'mutations are close to a label for the clone, and a model given '
+      + 'them is still being given population structure. Mechanism '
+      + 'features escape the penalty only where the mechanism is not '
+      + 'itself clonal.';
+  })();
 
   /* dose-response: the model-free check */
   const dose = Q.dose || {};

@@ -21,19 +21,28 @@ and the assembly of both submission packages.
 **Paper 1 — "Predicting the laboratory, not the resistance: data construction choices set reported accuracy in genome-based antimicrobial susceptibility prediction"
 → *Frontiers in Microbiology*. READY TO SUBMIT. Expected first decision: major revision.**
 
-*Verdict unchanged after the mutation-feature work (D-016) and its capacity-matched
-control (D-017), but the paper is stronger and its risk profile has shifted. The
+*Verdict unchanged after the mutation-feature work (D-016), its capacity-matched
+control (D-017) and its extension to three further cohorts (D-018), but the paper is
+stronger and its risk profile has shifted. The extension is the one change in this round
+that **weakened** a claim: mechanism features reduce the leakage penalty in
+3 of 4 cohorts and remove it in
+1, and in* N. gonorrhoeae *they do not reduce it at all
+(0.3587 to 0.3802). The manuscript was changed to the
+weaker claim rather than the result set aside, and the exception is now the most
+reviewer-resistant part of the section, because it supplies the condition under which the
+mechanism holds instead of asserting that it always does. The
 single most predictable reviewer objection — "your feature set cannot represent
 point mutations, so your effect is an artefact of an impoverished
 representation" — is now answered with an experiment rather than a paragraph, and
 the concession it forces (the absolute error rates are partly a representation
 artefact) has been made in the abstract. The paper's explanation of its own
-headline effect is no longer an assertion: 10 capacity-matched draws of
+headline effect is no longer an assertion, and it is now bounded: 10 capacity-matched draws of
 13 random accessory genes keep a penalty of
 0.1492 where 13 causal features
 keep 0.0005, so the mechanism is measured. What has not changed is the
-honest weakness: that result is one cohort, one organism, one drug class, and the
-paper says so three times.*
+honest weakness: it is one drug class, three of the four cohorts hold fewer than 700
+genomes, and nothing here extends to resistance carried by acquired genes, where the
+accessory genome is the mechanism and no separation of the two exists.*
 
 *Paper 2 gained a second figure late: the value distributions of the two largest
 adjudicated pairs, which is the evidence the adjudication runs on and had been

@@ -692,3 +692,52 @@ now reports a tested mechanism instead of a plausible one.
 **What it still cannot do.** It covers one cohort. It does not show that
 QRDR features are the only feature set without a penalty, and it says
 nothing about the other 21 cohorts in the main grid.
+
+## D-018 — Extending the mutation-feature comparison to three more cohorts
+
+**What changed.** D-016 ran the mutation-aware comparison in the three
+ciprofloxacin cohorts the project already held, of which only *E. coli*
+was balanced enough to interpret. Re-checking the archive showed three
+further ciprofloxacin cohorts that pass the same admission rules and
+thresholds: *Neisseria gonorrhoeae* (574 genomes,
+22.3% resistant), *Staphylococcus aureus*
+(694, 36.7%) and
+*Pseudomonas aeruginosa* (171,
+74.3%). They were fetched and run.
+
+**Why.** Section 3.11 carried the caveat "one cohort, one organism" three
+times. Where the data to remove a caveat exists, removing it is better
+than repeating it.
+
+**What it needed.** Per-species wild-type residues. *S. aureus* carries
+glutamate where *E. coli* carries aspartate at the second gyrA codon, and
+*P. aeruginosa* carries threonine where *E. coli* carries serine at the
+first. The HPHGD anchor itself needed no change: it landed on each
+organism's published QRDR positions without being told them — gyrA 91/95
+and parC 87/91 in *N. gonorrhoeae*, 84/88 and 80/84 in *S. aureus*, 83/87
+and 87/91 in *P. aeruginosa* — and recovered the canonical substitutions
+for each (S91F, D95G/A, S87R, S84L, S80F/Y, T83I, S87L). That agreement
+was not designed in and is the strongest evidence available that the
+calling method is sound rather than tuned to one organism.
+
+**What it found, including against us.** Mechanism features reduce the
+leakage penalty in 3 of the
+4 usable cohorts and remove it in
+1. In *N. gonorrhoeae* they do not reduce
+it at all: 0.3587 with gene presence/absence and
+0.3802 with the mutations. The model-free dose-response
+passes there as elsewhere, so this is not a calling failure. It is the
+argument's premise failing, and it is reported as prominently as the
+*E. coli* result (0.1683 to 0.0005).
+
+**Status.** Post hoc, like D-016 and D-017, and prompted by our own review.
+Unlike those two it **weakened** the claim it tested, and the manuscript
+was changed to the weaker claim rather than the finding set aside. The
+abstract, the Introduction, Sections 3.11, 4.1 and 4.2 and the Limitations
+all now state that mechanism features escape the penalty only to the
+extent that the mechanism is not clonally distributed in that organism.
+
+**What it still cannot do.** Four cohorts, one drug class, and three of
+the four hold fewer than 700 genomes. It says nothing about drug classes
+where resistance is carried by acquired genes, where the accessory genome
+*is* the mechanism and no separation of the two is available.
