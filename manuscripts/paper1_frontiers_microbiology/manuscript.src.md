@@ -199,6 +199,21 @@ accept, and shows that the answer measured on a randomly split dataset is roughl
 larger than the answer the same cohorts support once study structure is respected. That
 analysis was not pre-registered and is reported as exploratory.
 
+Section 3.11 then asks what the splitting penalty is made of. The explanation usually offered
+for it — that a model rewarded for recognising population structure will do so — is widely
+stated and rarely demonstrated inside a single cohort, and it carries a testable consequence:
+features that encode a resistance mechanism rather than a lineage should not carry the
+penalty. For the one cohort balanced enough to measure it, they do not.
+13 quinolone-resistance-determining substitutions keep a penalty of
+0.0005 where 364 accessory-genome features keep
+0.1683, and they are the more accurate of the two. Because the obvious
+competing explanation is arithmetic rather than biological — thirteen inputs cannot memorise
+what 364 can — a capacity-matched control of 13 accessory genes drawn at random
+settles which it is: those keep a penalty of 0.1492 and fall from
+0.6779 to 0.5287, which is chance. What they had
+appeared to know was the submitting laboratory. That work was prompted by an objection to our
+own draft, is restricted to a single drug class, and is likewise reported as exploratory.
+
 ## 2 Materials and Methods
 
 ### 2.1 Data source, evidence filtering, and method–unit disagreement
