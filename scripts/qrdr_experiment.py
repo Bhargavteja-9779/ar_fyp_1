@@ -402,6 +402,10 @@ def main():
                 "n_models": len(shared),
                 "n_features": round(st.mean(
                     r[m]["n_features"] for m in shared), 1),
+                "study_vme": round(st.mean(
+                    t[m]["very_major_error"] for m in shared), 6),
+                "random_vme": round(st.mean(
+                    r[m]["very_major_error"] for m in shared), 6),
             }
         if "genes" in row and "qrdr" in row:
             d = row["genes"]["gap"] - row["qrdr"]["gap"]
@@ -416,6 +420,10 @@ def main():
             "gap_reduction_4dp": (
                 round(row["gap_reduction_genes_to_qrdr"], 4)
                 if "gap_reduction_genes_to_qrdr" in row else None),
+            "study_vme_4dp": {
+                fs: round(row[fs]["study_vme"], 4)
+                for fs in ("genes", "qrdr", "genes_qrdr")
+                if fs in row and "study_vme" in row[fs]},
         }
         replication[key] = row
     n_removed = sum(1 for v in replication.values()

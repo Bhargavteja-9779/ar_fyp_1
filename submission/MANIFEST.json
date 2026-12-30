@@ -4,24 +4,24 @@
   "paper1_frontiers_microbiology": {
    "files": [
     {
-     "bytes": 106260,
+     "bytes": 106254,
      "path": "manuscript.md",
-     "sha256": "f9c3471c3ec66ba759ce1fc534f73e026a9b231d0de4b0519593e489a2ba637a"
+     "sha256": "be1ae4809488460d255ffb40093aa3964693ccca307303a7cf7df5d64ea1dffa"
     },
     {
-     "bytes": 58503,
+     "bytes": 58444,
      "path": "manuscript.docx",
-     "sha256": "47c07a733e5184b8631c18583a8c68e2749a50e1729c5c41f6d60325b5d69c7f"
+     "sha256": "c7d92846fb8a31ab8fbe2014e708c2451af43f62644f6111bf3f4e608d29105d"
     },
     {
      "bytes": 6510,
      "path": "cover_letter.md",
-     "sha256": "8124678d9688ac8fc3870e0400aace26912ad413c07a538397acc82399b8c258"
+     "sha256": "58ac58242d1760df2ea55db7fb2754634828b822812dfb9ec9434981a74e5078"
     },
     {
-     "bytes": 13304,
+     "bytes": 13302,
      "path": "cover_letter.docx",
-     "sha256": "0824f5758e257acbc65d057ac1c316a029bce45ff6489ecc6948f085a54124ed"
+     "sha256": "0fe7dd8df85f435dc05ce3fcd46d929d36369d0214cedfe0605ba46d9cd4ff43"
     },
     {
      "bytes": 367065,
@@ -109,9 +109,9 @@
      "sha256": "882961cf9252b5e2059ff50d33c7b1be9d17f124a905ad6a92fd62305a2a8a82"
     },
     {
-     "bytes": 37855,
+     "bytes": 37854,
      "path": "manuscript.docx",
-     "sha256": "d22deedc8c059b21aef0d29dd37da6b6d6a5aa05c1113c7d082818dee7b08d63"
+     "sha256": "f5246d30e8ac2c6247fba0feeb97cea7edcd34d2cbf6a09d758fc832477207f6"
     },
     {
      "bytes": 4144,
@@ -119,9 +119,9 @@
      "sha256": "a7470b01eca9008fd976e5d564d00fd0ae6fd8e3fc485b96f1604d4b1f10133e"
     },
     {
-     "bytes": 12172,
+     "bytes": 12171,
      "path": "cover_letter.docx",
-     "sha256": "5e344b7c0b009a2721cdd6a585c90eece2e89cdfae0ae77ba4989b40cef4af54"
+     "sha256": "fc401841f57a2c2982f3f29997f79fe70f39e036ae65076cbb33cd920208b05a"
     },
     {
      "bytes": 210702,
@@ -166,7 +166,7 @@
   {
    "from": "REVIEW/number_trace.json",
    "path": "supplementary/S3_number_trace.json",
-   "sha256": "3ade1c8a36ca167a0e95147fa6a91a79960693c4f577ef2d50253765dfa2abb9"
+   "sha256": "928e0bc2733f4efeae9fc55cada7f61a3831ad45f7338d83177202fa30e644c5"
   },
   {
    "from": "results/literature_matrix.csv",
@@ -216,7 +216,7 @@
   {
    "from": "results/qrdr_experiment.json",
    "path": "supplementary/S13_mutation_features.json",
-   "sha256": "8cb6082334a477cd02adb10f371e5544266deb6aa4dbc9636c6d54e145fc077b"
+   "sha256": "94ae5c9224b422f1182dc81ba7f890f40c132ce9a7c81a4665eea4eee04736b9"
   },
   {
    "from": "results/qrdr_validation.json",

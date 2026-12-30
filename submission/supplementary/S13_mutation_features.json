@@ -57,7 +57,12 @@
    "Escherichia coli|ciprofloxacin": {
     "_as_reported": {
      "gap_reduction_4dp": 0.1678,
-     "pct_resistant": 36.0
+     "pct_resistant": 36.0,
+     "study_vme_4dp": {
+      "genes": 0.0993,
+      "genes_qrdr": 0.0375,
+      "qrdr": 0.0624
+     }
     },
     "fraction_resistant": 0.3603,
     "gap_reduction_genes_to_qrdr": 0.167799,
@@ -66,14 +71,18 @@
      "n_features": 364.5,
      "n_models": 4,
      "random_bacc": 0.848587,
-     "study_bacc": 0.680272
+     "random_vme": 0.268578,
+     "study_bacc": 0.680272,
+     "study_vme": 0.099289
     },
     "genes_qrdr": {
      "gap": 0.006765,
      "n_features": 377.5,
      "n_models": 4,
      "random_bacc": 0.979357,
-     "study_bacc": 0.972593
+     "random_vme": 0.032995,
+     "study_bacc": 0.972593,
+     "study_vme": 0.037462
     },
     "n_genomes": 2734,
     "penalty_removed": true,
@@ -82,13 +91,20 @@
      "n_features": 13,
      "n_models": 4,
      "random_bacc": 0.967252,
-     "study_bacc": 0.966738
+     "random_vme": 0.062436,
+     "study_bacc": 0.966738,
+     "study_vme": 0.062436
     }
    },
    "Neisseria gonorrhoeae|ciprofloxacin": {
     "_as_reported": {
      "gap_reduction_4dp": -0.0215,
-     "pct_resistant": 22.3
+     "pct_resistant": 22.3,
+     "study_vme_4dp": {
+      "genes": 0.8945,
+      "genes_qrdr": 0.9102,
+      "qrdr": 0.959
+     }
     },
     "fraction_resistant": 0.223,
     "gap_reduction_genes_to_qrdr": -0.021497,
@@ -97,14 +113,18 @@
      "n_features": 38.6,
      "n_models": 4,
      "random_bacc": 0.874768,
-     "study_bacc": 0.516019
+     "random_vme": 0.033985,
+     "study_bacc": 0.516019,
+     "study_vme": 0.894531
     },
     "genes_qrdr": {
      "gap": 0.418354,
      "n_features": 47.9,
      "n_models": 4,
      "random_bacc": 0.947076,
-     "study_bacc": 0.528722
+     "random_vme": 0.071094,
+     "study_bacc": 0.528722,
+     "study_vme": 0.910156
     },
     "n_genomes": 574,
     "penalty_removed": false,
@@ -113,13 +133,20 @@
      "n_features": 9.3,
      "n_models": 4,
      "random_bacc": 0.866113,
-     "study_bacc": 0.485867
+     "random_vme": 0.198828,
+     "study_bacc": 0.485867,
+     "study_vme": 0.958985
     }
    },
    "Pseudomonas aeruginosa|ciprofloxacin": {
     "_as_reported": {
      "gap_reduction_4dp": 0.0209,
-     "pct_resistant": 74.3
+     "pct_resistant": 74.3,
+     "study_vme_4dp": {
+      "genes": 0.0366,
+      "genes_qrdr": 0.0787,
+      "qrdr": 0.1614
+     }
     },
     "fraction_resistant": 0.7427,
     "gap_reduction_genes_to_qrdr": 0.020916,
@@ -128,14 +155,18 @@
      "n_features": 185.1,
      "n_models": 4,
      "random_bacc": 0.597432,
-     "study_bacc": 0.507261
+     "random_vme": 0.17559,
+     "study_bacc": 0.507261,
+     "study_vme": 0.036614
     },
     "genes_qrdr": {
      "gap": 0.060661,
      "n_features": 190.4,
      "n_models": 4,
      "random_bacc": 0.728677,
-     "study_bacc": 0.668017
+     "random_vme": 0.135827,
+     "study_bacc": 0.668017,
+     "study_vme": 0.07874
     },
     "n_genomes": 171,
     "penalty_removed": false,
@@ -144,13 +175,20 @@
      "n_features": 5.3,
      "n_models": 4,
      "random_bacc": 0.863547,
-     "study_bacc": 0.794291
+     "random_vme": 0.204724,
+     "study_bacc": 0.794291,
+     "study_vme": 0.161417
     }
    },
    "Staphylococcus aureus|ciprofloxacin": {
     "_as_reported": {
      "gap_reduction_4dp": 0.2814,
-     "pct_resistant": 36.7
+     "pct_resistant": 36.7,
+     "study_vme_4dp": {
+      "genes": 0.7261,
+      "genes_qrdr": 0.3125,
+      "qrdr": 0.2539
+     }
     },
     "fraction_resistant": 0.3674,
     "gap_reduction_genes_to_qrdr": 0.281373,
@@ -159,14 +197,18 @@
      "n_features": 111.8,
      "n_models": 4,
      "random_bacc": 0.963974,
-     "study_bacc": 0.562302
+     "random_vme": 0.047451,
+     "study_bacc": 0.562302,
+     "study_vme": 0.726078
     },
     "genes_qrdr": {
      "gap": 0.13973,
      "n_features": 117.8,
      "n_models": 4,
      "random_bacc": 0.977647,
-     "study_bacc": 0.837917
+     "random_vme": 0.025686,
+     "study_bacc": 0.837917,
+     "study_vme": 0.312549
     },
     "n_genomes": 694,
     "penalty_removed": false,
@@ -175,7 +217,9 @@
      "n_features": 6.0,
      "n_models": 4,
      "random_bacc": 0.985081,
-     "study_bacc": 0.864782
+     "random_vme": 0.007059,
+     "study_bacc": 0.864782,
+     "study_vme": 0.253922
     }
    }
   }

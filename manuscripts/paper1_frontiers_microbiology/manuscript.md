@@ -701,14 +701,12 @@ none of them.** The species-weighted effect is larger than the cohort-level one,
 
 The effect is nonetheless strongly heterogeneous, and averaging hides that. It ranges from
 +0.004 in *S. pneumoniae* — essentially nothing — to +0.298 in *S. aureus* and +0.281 in
-*A. baumannii*. Species whose archived isolates arrive in a few large, clonal, study-shaped
-deposits have the most to lose from a random split; species represented by more diffuse
-sampling have less. A reader should take the claim as *random splitting can inflate accuracy by
-this much*, not as a constant to subtract from published figures.
+*A. baumannii*. Species whose archived isolates arrive in a few large, clonal,
+study-shaped deposits have the most to lose from a random split. The claim is that random splitting *can* inflate accuracy by this much, not a constant to
+subtract from published figures.
 
-**The catalogue is the control that makes this interpretable, and it is worth being precise
-about what it does and does not establish.** Its score is *bit-identical* under random, lineage
-and study splitting. That is not a surprising empirical result — for a deterministic
+**The catalogue is the control that makes this interpretable, and it establishes less than
+it appears to.** Its score is *bit-identical* under random, lineage and study splitting. That is not a surprising empirical result — for a deterministic
 per-genome rule scored on a *complete* partition, the pooled metric is mathematically invariant
 to how the partition is drawn. Presenting the flat line as independent evidence of leakage
 would overstate it.
@@ -844,18 +842,16 @@ The corresponding very major error — the share of *resistant* isolates release
 still above device-regulatory expectations, which is why Section 4.3 does not retract its
 conclusion. Third, the in-sample optimism is real and substantial: choosing the threshold on
 the evaluation data would have added **4.95 percentage points** of apparent coverage under
-study-aware splitting, which is half the leakage effect itself. This is the same optimism that
-selecting any hyperparameter on the evaluation partition produces, documented for
-cross-validated model selection generally [37,38]; it is worth separating
-from the leakage effect because the two are additive here and a study could suffer both.
+study-aware splitting, which is half the leakage effect itself. This is the optimism that selecting any hyperparameter on the evaluation partition
+produces [37,38], and it is separable from the leakage effect: the two are
+additive here, and a study could suffer both.
 
 The ordering across regimes is not monotone everywhere (Figure 5B). At a 3% and 5% error
 budget coverage falls steadily from random through lineage-aware and study-aware to temporal.
 At a 1% budget temporal splitting (7.7%) exceeds study-aware (3.3%), on the 36 cohort-models
 evaluated under all four regimes. We do not have a confident explanation; temporal evaluation
 tests only 44.8% of each cohort (Section 3.6), and a different and smaller test population is
-the obvious candidate. We report the exception rather than describing a trend the data do not
-carry.
+the obvious candidate.
 
 ### 3.10 Is the splitting effect an artefact of weak models?
 
@@ -1063,16 +1059,27 @@ demonstrated in *E. coli* and **not established in general**. The condition unde
 fails — a clonally distributed mechanism — is itself supported by the *N. gonorrhoeae*
 draws, where arbitrary genes and causal mutations are equally good clone labels.
 
+**Clinical usefulness and freedom from leakage are separate properties, and they separate
+here.** Very major error under study-aware splitting — the number a laboratory would act on
+— improves with the mutations in 2 of the 4 cohorts, and
+the largest improvement is in the cohort where the control said the mutations are not
+special: *S. aureus* falls from 0.7261 to
+0.2539 on the mutations alone, against *E. coli*'s
+0.0993 to 0.0375. It worsens in
+the other two, to 0.9102 in *N. gonorrhoeae*, where
+almost no resistant isolate is caught under either feature set, and
+0.0787 in *P. aeruginosa*, whose
+74.3% prevalence makes a low very major error easy. A feature set can
+therefore be worth adding clinically where it does nothing for leakage, and the reverse.
+
 **Three cautions.** Where resistance is carried by acquired genes the accessory genome *is*
 the mechanism and no such separation is available, so nothing here
 extends beyond mechanisms that are point mutations. The QRDR feature set is incomplete
-(Section 2.11); *gyrB* and *parE* carry their own QRDRs, and efflux-mediated resistance is
-not represented at all — which is the most likely reason *P. aeruginosa*, where efflux is
-prominent, shows both the smallest gene-feature penalty and the smallest reduction, and
-38.8% of its isolates with no QRDR substitution are
-nonetheless resistant. And three of the four cohorts hold fewer than 700 genomes, so the
-individual gaps are point estimates on modest samples; the pattern across them, not any one
-of them, is what we claim.
+(Section 2.11): *gyrB* and *parE* carry their own QRDRs and efflux is not represented, which
+is the most likely reason *P. aeruginosa* shows the smallest penalty and
+38.8% of its isolates with no QRDR substitution are resistant
+anyway. And three of the four cohorts hold fewer than 700 genomes, so the individual gaps
+are point estimates on modest samples.
 
 ## 4 Discussion
 
@@ -1182,9 +1189,6 @@ more interpretable than either number alone.
 
 ### 4.3 These models are not clinically usable
 
-Nothing in this section should be read as suggesting otherwise, and we would rather say so
-in a heading than in a caveat a reader can skip.
-
 Very major error — a resistant isolate reported susceptible — runs between 0.24 and 0.46
 across every model and regime here. Roughly a quarter to a half of resistant isolates would be
 called susceptible. Regulatory expectations for a susceptibility testing device are in the low
@@ -1193,19 +1197,18 @@ accuracy of 0.79 under a random split should not be read as approaching one.
 
 This is partly a property of the feature set, which encodes gene presence and absence and so
 cannot represent the point mutations that drive fluoroquinolone and rifampicin resistance.
-**That explanation is no longer a conjecture.** Section 3.11 adds QRDR substitutions for the
-ciprofloxacin cohorts and, in *E. coli*, very major error
-under study-aware splitting falls from 0.0993 on gene features to
-0.0375 with the mutations included
-(0.0361 for the best single model), with balanced accuracy at
-0.9726.
+**That explanation is no longer a conjecture**, though it holds unevenly: Section 3.11 adds
+QRDR substitutions for the ciprofloxacin cohorts and very major error under study-aware
+splitting improves in two of the four, reaching
+0.0375 in *E. coli* with balanced accuracy at
+0.9726 and worsening in the other two.
 
-That is a large improvement and it does not change this section's conclusion, which is worth
-being exact about. A very major error of 0.0375 remains above the
+That is a large improvement where it occurs and it does not change this section's
+conclusion. A very major error of 0.0375 remains above the
 low-single-digit expectation for a susceptibility testing device, it is one organism and one
-drug, and it is calibrated and evaluated within the same archive. The honest statement is
-that the pessimism reported here is partly an artefact of the representation and partly
-real, that Section 3.11 separates the two for one cohort, and that even the better number is
+drug, and it is calibrated and evaluated within the same archive. The honest statement is that the pessimism reported here
+is partly an artefact of the representation and partly real, that Section 3.11 separates the
+two in the cohorts where the representation helps, and that even the better number is
 not a clinical result. It is also a property of the task as posed on archive data. We report the absolute level plainly
 because a reader who takes only the relative findings away could still leave with an inflated
 sense of how well the underlying problem is solved.
@@ -1258,9 +1261,6 @@ still check every figure in this paper against the files that generated it.
 
 ### 4.6 Limitations
 
-These are stated here rather than deferred, because they are known now and do not depend on
-the results.
-
 **The selective-prediction analysis is exploratory and narrow.** It was not pre-registered
 (deviation D-013), it was run at a single admission rule, labelling convention and
 Intermediate rule rather than across the factorial grid, and it rests on 811 of 900 attempted
@@ -1283,12 +1283,11 @@ explanation we are confident in.
 **The feature set is gene presence and absence** everywhere except Section 3.11. It cannot
 encode resistance-conferring point mutations. Absolute error rates are therefore pessimistic,
 and this paper's claims are restricted to the *relative* effect of construction choices, which
-the feature set cannot bias because it is held constant across them. Section 3.11 quantifies
-how pessimistic for one case: thirteen QRDR features raise study-aware balanced accuracy in
-*E. coli* ciprofloxacin from 0.6803 to 0.9667, so the
-main grid's absolute figures are a floor set by the representation rather than the
-achievable level. Where resistance is carried by acquired genes rather than point mutations,
-no separation between mechanism and population structure is available at all.
+the feature set cannot bias because it is held constant across them. Section 3.11 quantifies how
+pessimistic in the two cohorts where mutation features help, so the main grid's absolute
+figures are a floor set by the representation rather than the achievable level. Where
+resistance is carried by acquired genes, no separation between mechanism and population
+structure is available at all.
 
 **Breakpoints come from a third-party encoding** of CLSI and EUCAST rather than from the
 primary documents, which were not reachable from our environment. Errors in that encoding would
