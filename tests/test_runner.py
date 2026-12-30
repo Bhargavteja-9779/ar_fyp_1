@@ -860,3 +860,24 @@ def test_cover_letters_match_the_manuscripts_they_accompany():
                 assert str(tr["n_checked"]) in text, (
                     f"{slug}: the cover letter quotes a numeric-claim count "
                     f"that is not the current {tr['n_checked']}")
+
+
+def test_no_manuscript_heading_wraps_across_source_lines():
+    """A markdown heading is one line. A wrapped one renders its tail as a
+    separate paragraph, and in the DOCX the two jam together --
+    "...as suggestingotherwise" shipped in a built package before this
+    test existed."""
+    for slug in ("paper1_frontiers_microbiology",
+                 "paper2_frontiers_bioinformatics"):
+        path = os.path.join(ROOT, "manuscripts", slug, "manuscript.src.md")
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().split("\n")
+        for i, ln in enumerate(lines):
+            if ln.startswith("#") and i + 1 < len(lines):
+                nxt = lines[i + 1]
+                assert not (nxt.strip() and not nxt.startswith("#")), (
+                    f"{slug} line {i + 1}: heading {ln[:50]!r} is followed "
+                    f"directly by {nxt[:40]!r}; a heading must be one line "
+                    "followed by a blank")

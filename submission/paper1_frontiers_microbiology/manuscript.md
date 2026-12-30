@@ -1077,8 +1077,10 @@ is unchanged, so a drop in the trained models cannot be attributed to a differen
 test set. The contrast between a model that loses 0.12 and a catalogue that loses nothing is
 more interpretable than either number alone.
 
-### 4.3 These models are not clinically usable, and the paper should not be read as suggesting
-otherwise
+### 4.3 These models are not clinically usable
+
+Nothing in this section should be read as suggesting otherwise, and we would rather say so
+in a heading than in a caveat a reader can skip.
 
 Very major error — a resistant isolate reported susceptible — runs between 0.24 and 0.46
 across every model and regime here. Roughly a quarter to a half of resistant isolates would be
