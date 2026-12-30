@@ -18,8 +18,23 @@ and the assembly of both submission packages.
 
 ## 1 Verdict
 
-**Paper 1 — "How much of antimicrobial resistance prediction is the dataset?"
+**Paper 1 — "Construction choices, not only genotype, determine reported accuracy in
+genome-based antimicrobial susceptibility prediction"
 → *Frontiers in Microbiology*. READY TO SUBMIT. Expected first decision: major revision.**
+
+*Verdict unchanged after the mutation-feature work (D-016) and its capacity-matched
+control (D-017), but the paper is stronger and its risk profile has shifted. The
+single most predictable reviewer objection — "your feature set cannot represent
+point mutations, so your effect is an artefact of an impoverished
+representation" — is now answered with an experiment rather than a paragraph, and
+the concession it forces (the absolute error rates are partly a representation
+artefact) has been made in the abstract. The paper's explanation of its own
+headline effect is no longer an assertion: 10 capacity-matched draws of
+13 random accessory genes keep a penalty of
+0.1492 where 13 causal features
+keep 0.0005, so the mechanism is measured. What has not changed is the
+honest weakness: that result is one cohort, one organism, one drug class, and the
+paper says so three times.*
 
 **Paper 2 — "Neither field is authoritative"
 → *Frontiers in Bioinformatics*. READY TO SUBMIT. Expected first decision: major revision,
@@ -441,7 +456,7 @@ evidence, which contains the risk but does not resolve the question.
 ## 6 Integrity statement
 
 No number in either manuscript, in any figure, or on the dashboard was written before the code
-producing it had been run. All 248 numeric claims in Paper 1 and 155 in Paper 2 are
+producing it had been run. All 336 numeric claims in Paper 1 and 154 in Paper 2 are
 machine-traced to generated files by a script shipped with the submission. That check caught
 two faults in my own drafting — three figures quoted from an unsaved interactive computation,
 and a set of percentages computed against an undeclared denominator that read as a partition
