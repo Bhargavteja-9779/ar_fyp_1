@@ -1034,3 +1034,37 @@ def test_capacity_control_matches_each_cohorts_own_feature_count():
         assert abs(drew - target) <= 1, (
             f"{key}: drew {drew} genes against a QRDR set of {target} "
             "features, so the control is not capacity-matched")
+
+
+def test_submission_guide_counts_match_the_packaged_files():
+    """The guide tells a person what to upload. If it says six figures and
+    seven are packaged, they will upload six and the captions will point
+    at the wrong images. Every count in it is checked against the files."""
+    import glob as _g
+    guide = os.path.join(ROOT, "SUBMISSION.md")
+    if not os.path.exists(guide):
+        pytest.skip("submission guide has not been written")
+    with open(guide, encoding="utf-8") as fh:
+        text = fh.read()
+    papers = ["paper1_frontiers_microbiology",
+              "paper2_frontiers_bioinformatics"]
+    figs, tabs = [], []
+    for d in papers:
+        pdfs = _g.glob(os.path.join(ROOT, "submission", d, "figures", "*.pdf"))
+        figs.append(len(pdfs))
+        src = os.path.join(ROOT, "manuscripts", d, "manuscript.src.md")
+        with open(src, encoding="utf-8") as fh:
+            body = fh.read()
+        caps = len(re.findall(r"^\*\*Figure \d", body, re.M))
+        assert caps == len(pdfs), (
+            f"{d}: {caps} figure captions against {len(pdfs)} packaged "
+            "figures")
+        tabs.append(len(re.findall(r"^\| --- ", body, re.M)))
+    assert f"| Figures | {figs[0]} | {figs[1]} |" in text, (
+        f"guide's figure counts do not match the packaged {figs}")
+    assert f"| Tables | {tabs[0]} | {tabs[1]} |" in text, (
+        f"guide's table counts do not match the manuscripts' {tabs}")
+    #: Every file the guide names by name must exist.
+    for name in re.findall(r"`(figure_[a-z0-9_]+\.pdf)`", text):
+        found = _g.glob(os.path.join(ROOT, "submission", "*", "figures", name))
+        assert found, f"guide names {name}, which is not in any package"
