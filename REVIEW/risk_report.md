@@ -35,6 +35,13 @@ keep 0.0005, so the mechanism is measured. What has not changed is the
 honest weakness: that result is one cohort, one organism, one drug class, and the
 paper says so three times.*
 
+*Paper 2 gained a second figure late: the value distributions of the two largest
+adjudicated pairs, which is the evidence the adjudication runs on and had been
+left in prose. Both panels hold records the archive labels mg/L and attributes to
+disc diffusion, so both are disputed; one sits entirely above 6 on whole
+millimetres and the other is 99.5% below 6 on a doubling ladder. A reader can now
+see the discriminator rather than take the summary statistic on trust.*
+
 **Paper 2 — "A disc is six millimetres across"
 → *Frontiers in Bioinformatics*. READY TO SUBMIT. Expected first decision: major revision,
 with a real chance of minor.**
