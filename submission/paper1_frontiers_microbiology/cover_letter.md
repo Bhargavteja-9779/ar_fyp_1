@@ -65,7 +65,7 @@ under a random split imply otherwise.
 **On rigour.** The hypotheses, grid, metrics and seeds were registered before any
 model was fitted; seventeen subsequent deviations are logged with their reasons,
 including two that invalidated completed work and forced the full grid to be
-re-run rather than patched. Every numeric claim in the manuscript — 336 of them —
+re-run rather than patched. Every numeric claim in the manuscript — 358 of them —
 is machine-traced to a generated file by a script included with the submission;
 that check caught two faults in our own drafting before submission. Four of eight
 pre-registered baselines were not attempted for want of compute, and this is

@@ -655,15 +655,36 @@ def test_qrdr_calls_track_the_phenotype_stepwise():
 
 
 def test_qrdr_experiment_names_which_cohorts_are_degenerate():
-    """Two of the three cohorts are too imbalanced to carry the comparison,
-    and the manuscript reports that before the result rather than after."""
+    """Two of the six cohorts are too imbalanced to carry the comparison,
+    and the manuscript reports that before the result rather than after.
+    It must also state the number of cohorts it actually ran in: the
+    section was written for one and silently became four."""
     q = _qrdr()
     if q is None:
         return
     bal = q["cohort_class_balance"]
     usable = [k for k, v in bal.items() if v["usable_for_this_comparison"]]
-    assert len(usable) == 1, (
-        f"the set of informative cohorts has changed to {usable}; Section "
+    src = os.path.join(ROOT, "manuscripts", "paper1_frontiers_microbiology",
+                       "manuscript.src.md")
+    if os.path.exists(src):
+        with open(src, encoding="utf-8") as fh:
+            text = fh.read()
+        words = {1: "one", 2: "two", 3: "three", 4: "Four", 5: "five",
+                 6: "six"}
+        token = words.get(len(usable), str(len(usable)))
+        assert f"{token} of six cohorts can carry" in text or \
+            f"{token} of the six cohorts" in text or \
+            f"the {len(usable)} ciprofloxacin cohorts" in text, (
+                f"{len(usable)} cohorts are usable but Section 3.11 does "
+                "not say so")
+        for key in usable:
+            organism = key.split("|")[0]
+            short = organism.split()[0][0] + ". " + organism.split()[1]
+            assert organism in text or short in text, (
+                f"{organism} is usable for the comparison but the "
+                "manuscript never names it")
+    assert len(usable) >= 1, (
+        f"no cohort can carry the comparison: {usable}; Section "
         "3.11 states there is exactly one and reports that cohort alone")
     assert q["headline"]["n_cohorts_too_imbalanced"] == 2
 

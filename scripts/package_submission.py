@@ -20,7 +20,7 @@ PAPERS = {
         "journal": "Frontiers in Microbiology",
         "figures": ["figure_1_decomposition", "figure_2_metric_trap",
                     "figure_3_intermediate", "figure_4_leakage",
-                    "figure_selective", "figure_qrdr"],
+                    "figure_selective", "figure_qrdr", "figure_qrdr_cohorts"],
     },
     "paper2_frontiers_bioinformatics": {
         "journal": "Frontiers in Bioinformatics",

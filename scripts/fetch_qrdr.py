@@ -65,8 +65,25 @@ BATCH = 60
 ANCHOR = "HPHGD"
 #: offsets from the start of the anchor to the two QRDR codons
 OFFSETS = {"gyrA": (5, 9), "parC": (5, 9)}
-#: reference (wild-type, susceptible) residues, E. coli K-12 numbering
-WILDTYPE = {"gyrA": ("S", "D"), "parC": ("S", "E")}
+#: Reference (wild-type, susceptible) residues per species. The two codons
+#: are found by the anchor, not by a number, so position is computed rather
+#: than assumed; only these letters are a constant. Each was checked against
+#: the archive before use: the anchor lands on gyrA 83/87 and parC 80/84 in
+#: E. coli, 91/95 and 87/91 in N. gonorrhoeae, 84/88 and 80/84 in S. aureus,
+#: and 83/87 and 87/91 in P. aeruginosa -- the published QRDR positions for
+#: each -- and the substitutions seen are the canonical ones for that
+#: organism (S91F and D95G/A, S87R, S84L, S80F/Y, T83I, S87L).
+WILDTYPE_BY_SPECIES = {
+    "Escherichia coli": {"gyrA": ("S", "D"), "parC": ("S", "E")},
+    "Neisseria gonorrhoeae": {"gyrA": ("S", "D"), "parC": ("S", "E")},
+    #: S. aureus carries glutamate where E. coli carries aspartate at the
+    #: second gyrA codon, and its topoisomerase IV subunit A is GrlA.
+    "Staphylococcus aureus": {"gyrA": ("S", "E"), "parC": ("S", "E")},
+    #: P. aeruginosa gyrA is threonine at the first codon, not serine.
+    "Pseudomonas aeruginosa": {"gyrA": ("T", "D"), "parC": ("S", "E")},
+}
+#: Kept for the single-species path and for tests that pin E. coli.
+WILDTYPE = WILDTYPE_BY_SPECIES["Escherichia coli"]
 POSITIONS = {"gyrA": (83, 87), "parC": (80, 84)}
 
 
@@ -183,27 +200,51 @@ def step_sequences(feats):
     return cache
 
 
-def call_residues(gene, seq):
-    """Return (res1, res2) or None if the sequence cannot be called."""
+def call_residues(gene, seq, with_position=False):
+    """Return (res1, res2) or None if the sequence cannot be called.
+
+    With `with_position`, also return the 1-based residue number of the
+    first codon, which the anchor fixes and which differs between species.
+    """
     if not seq or seq.count(ANCHOR) != 1:
         return None
     a = seq.index(ANCHOR)
     o1, o2 = OFFSETS[gene]
     if a + o2 >= len(seq):
         return None
+    if with_position:
+        return seq[a + o1], seq[a + o2], a + o1 + 1
     return seq[a + o1], seq[a + o2]
 
 
 def main() -> int:
-    with open(IDS, encoding="utf-8") as fh:
+    #: Default is the original single-species run, so an existing
+    #: invocation keeps working. --species/--ids/--out add the cohorts
+    #: whose wild-type residues differ from E. coli's.
+    args = sys.argv[1:]
+
+    def opt(name, default=None):
+        return args[args.index(name) + 1] if name in args else default
+
+    species = opt("--species", "Escherichia coli")
+    ids_path = opt("--ids", IDS)
+    out_path = opt("--out", OUT)
+    if species not in WILDTYPE_BY_SPECIES:
+        print(f"no verified wild-type residues for {species!r}; refusing to "
+              f"call substitutions against another organism's reference")
+        return 2
+    wildtype = WILDTYPE_BY_SPECIES[species]
+
+    with open(ids_path, encoding="utf-8") as fh:
         gids = [x.strip() for x in fh if x.strip()]
-    print(f"{len(gids)} genomes")
+    print(f"{len(gids)} genomes, {species}")
 
     feats = step_features(gids)
     seqs = step_sequences(feats)
 
     stats = {"n": 0, "uncallable": 0, "missing_gene": 0, "ambiguous": 0}
-    with open(OUT, "w", encoding="utf-8") as fh:
+    positions_seen: dict = {}
+    with open(out_path, "w", encoding="utf-8") as fh:
         for gid in gids:
             rec = feats.get(gid, {"md5": {}})
             out = {"genome_id": gid, "subs": [], "called": {}}
@@ -219,15 +260,23 @@ def main() -> int:
                 #: strings. Call each copy and require them to agree; a
                 #: genome whose copies disagree is a genuine ambiguity and
                 #: is left uncalled rather than resolved by picking one.
-                calls = {call_residues(gene, seqs.get(m)) for m in md5s}
+                calls = {call_residues(gene, seqs.get(m), True)
+                         for m in md5s}
                 calls.discard(None)
                 if len(calls) != 1:
                     stats["ambiguous" if len(calls) > 1
                           else "uncallable"] += 1
                     out["called"][gene] = None
                     continue
-                res = calls.pop()
-                wt, pos = WILDTYPE[gene], POSITIONS[gene]
+                r1, r2, p1 = calls.pop()
+                res = (r1, r2)
+                wt = wildtype[gene]
+                #: The anchor fixes the residue number, so the feature name
+                #: carries this species' own numbering rather than
+                #: E. coli's.
+                pos = (p1, p1 + OFFSETS[gene][1] - OFFSETS[gene][0])
+                key = f"{gene}:{pos[0]}/{pos[1]}"
+                positions_seen[key] = positions_seen.get(key, 0) + 1
                 out["called"][gene] = "".join(res)
                 for k in (0, 1):
                     if res[k] != wt[k]:
@@ -235,10 +284,11 @@ def main() -> int:
                             f"{gene}_{wt[k]}{pos[k]}{res[k]}")
             stats["n"] += 1
             fh.write(json.dumps(out) + "\n")
-    print(f"\nwrote {OUT}")
+    print(f"\nwrote {out_path}")
     print(f"  genomes {stats['n']}, uncallable {stats['uncallable']}, "
           f"gene absent {stats['missing_gene']}, "
           f"copies disagree {stats['ambiguous']}")
+    print(f"  anchor landed at {positions_seen}")
     return 0
 
 

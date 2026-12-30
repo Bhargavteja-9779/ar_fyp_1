@@ -10,7 +10,8 @@
    "figure_adjudication",
    "figure_disputed_values",
    "figure_selective",
-   "figure_qrdr"
+   "figure_qrdr",
+   "figure_qrdr_cohorts"
   ]
  },
  "figure_1_decomposition": {
@@ -181,6 +182,35 @@
    "3": 0.998,
    "4": 1.0
   }
+ },
+ "figure_qrdr_cohorts": {
+  "cohorts": {
+   "E. coli": {
+    "genes_gap": 0.168314,
+    "n_genomes": 2734,
+    "qrdr_gap": 0.000515
+   },
+   "N. gonorrhoeae": {
+    "genes_gap": 0.358749,
+    "n_genomes": 574,
+    "qrdr_gap": 0.380246
+   },
+   "P. aeruginosa": {
+    "genes_gap": 0.090171,
+    "n_genomes": 171,
+    "qrdr_gap": 0.069255
+   },
+   "S. aureus": {
+    "genes_gap": 0.401672,
+    "n_genomes": 694,
+    "qrdr_gap": 0.120299
+   }
+  },
+  "n_penalty_reduced": 3,
+  "n_penalty_removed": 1,
+  "n_usable_cohorts": 4,
+  "note": "Each arrow runs from the leakage penalty carried by gene presence/absence to the penalty carried by QRDR substitutions in the same cohort, under identical folds, models and seeds. Orange marks the cohort where the mechanism features do not reduce it.",
+  "source": "results/qrdr_experiment.json"
  },
  "figure_selective": {
   "panel_a_mean_random": 0.249472,

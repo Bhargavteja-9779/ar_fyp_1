@@ -1,5 +1,5 @@
 {
- "_description": "Do mutation-aware features change the conclusions? Three feature sets on the three qualifying ciprofloxacin cohorts, where resistance is largely conferred by QRDR point mutations that gene presence/absence cannot express.",
+ "_description": "Do mutation-aware features change the conclusions? Three feature sets on the six ciprofloxacin cohorts, where resistance is largely conferred by QRDR point mutations that gene presence/absence cannot express.",
  "_what_is_not_covered": "gyrB and parE carry their own QRDRs and are not included; nor are efflux-mediated or plasmid-mediated quinolone resistance. This is a mutation-aware feature set for the dominant mechanism, not a complete one.",
  "cohort_class_balance": {
   "Escherichia coli|ciprofloxacin": {
@@ -14,18 +14,160 @@
    "n_resistant": 2394,
    "usable_for_this_comparison": false
   },
+  "Neisseria gonorrhoeae|ciprofloxacin": {
+   "fraction_resistant": 0.223,
+   "n": 574,
+   "n_resistant": 128,
+   "usable_for_this_comparison": true
+  },
+  "Pseudomonas aeruginosa|ciprofloxacin": {
+   "fraction_resistant": 0.7427,
+   "n": 171,
+   "n_resistant": 127,
+   "usable_for_this_comparison": true
+  },
   "Salmonella enterica|ciprofloxacin": {
    "fraction_resistant": 0.0383,
    "n": 1175,
    "n_resistant": 45,
    "usable_for_this_comparison": false
+  },
+  "Staphylococcus aureus|ciprofloxacin": {
+   "fraction_resistant": 0.3674,
+   "n": 694,
+   "n_resistant": 255,
+   "usable_for_this_comparison": true
   }
  },
  "cohorts": [
   "Escherichia coli|ciprofloxacin",
   "Klebsiella pneumoniae|ciprofloxacin",
-  "Salmonella enterica|ciprofloxacin"
+  "Salmonella enterica|ciprofloxacin",
+  "Neisseria gonorrhoeae|ciprofloxacin",
+  "Staphylococcus aureus|ciprofloxacin",
+  "Pseudomonas aeruginosa|ciprofloxacin"
  ],
+ "cross_cohort_replication": {
+  "_description": "The mutation-feature result across every cohort whose class balance can carry it. It does not replicate uniformly, and the exception is reported with the rest.",
+  "mean_gap_reduction": 0.112148,
+  "n_cohorts_penalty_reduced": 3,
+  "n_cohorts_penalty_removed": 1,
+  "n_usable_cohorts": 4,
+  "per_cohort": {
+   "Escherichia coli|ciprofloxacin": {
+    "_as_reported": {
+     "gap_reduction_4dp": 0.1678,
+     "pct_resistant": 36.0
+    },
+    "fraction_resistant": 0.3603,
+    "gap_reduction_genes_to_qrdr": 0.167799,
+    "genes": {
+     "gap": 0.168314,
+     "n_models": 4,
+     "random_bacc": 0.848587,
+     "study_bacc": 0.680272
+    },
+    "genes_qrdr": {
+     "gap": 0.006765,
+     "n_models": 4,
+     "random_bacc": 0.979357,
+     "study_bacc": 0.972593
+    },
+    "n_genomes": 2734,
+    "penalty_removed": true,
+    "qrdr": {
+     "gap": 0.000515,
+     "n_models": 4,
+     "random_bacc": 0.967252,
+     "study_bacc": 0.966738
+    }
+   },
+   "Neisseria gonorrhoeae|ciprofloxacin": {
+    "_as_reported": {
+     "gap_reduction_4dp": -0.0215,
+     "pct_resistant": 22.3
+    },
+    "fraction_resistant": 0.223,
+    "gap_reduction_genes_to_qrdr": -0.021497,
+    "genes": {
+     "gap": 0.358749,
+     "n_models": 4,
+     "random_bacc": 0.874768,
+     "study_bacc": 0.516019
+    },
+    "genes_qrdr": {
+     "gap": 0.418354,
+     "n_models": 4,
+     "random_bacc": 0.947076,
+     "study_bacc": 0.528722
+    },
+    "n_genomes": 574,
+    "penalty_removed": false,
+    "qrdr": {
+     "gap": 0.380246,
+     "n_models": 4,
+     "random_bacc": 0.866113,
+     "study_bacc": 0.485867
+    }
+   },
+   "Pseudomonas aeruginosa|ciprofloxacin": {
+    "_as_reported": {
+     "gap_reduction_4dp": 0.0209,
+     "pct_resistant": 74.3
+    },
+    "fraction_resistant": 0.7427,
+    "gap_reduction_genes_to_qrdr": 0.020916,
+    "genes": {
+     "gap": 0.090171,
+     "n_models": 4,
+     "random_bacc": 0.597432,
+     "study_bacc": 0.507261
+    },
+    "genes_qrdr": {
+     "gap": 0.060661,
+     "n_models": 4,
+     "random_bacc": 0.728677,
+     "study_bacc": 0.668017
+    },
+    "n_genomes": 171,
+    "penalty_removed": false,
+    "qrdr": {
+     "gap": 0.069255,
+     "n_models": 4,
+     "random_bacc": 0.863547,
+     "study_bacc": 0.794291
+    }
+   },
+   "Staphylococcus aureus|ciprofloxacin": {
+    "_as_reported": {
+     "gap_reduction_4dp": 0.2814,
+     "pct_resistant": 36.7
+    },
+    "fraction_resistant": 0.3674,
+    "gap_reduction_genes_to_qrdr": 0.281373,
+    "genes": {
+     "gap": 0.401672,
+     "n_models": 4,
+     "random_bacc": 0.963974,
+     "study_bacc": 0.562302
+    },
+    "genes_qrdr": {
+     "gap": 0.13973,
+     "n_models": 4,
+     "random_bacc": 0.977647,
+     "study_bacc": 0.837917
+    },
+    "n_genomes": 694,
+    "penalty_removed": false,
+    "qrdr": {
+     "gap": 0.120299,
+     "n_models": 4,
+     "random_bacc": 0.985081,
+     "study_bacc": 0.864782
+    }
+   }
+  }
+ },
  "feature_sets": [
   "genes",
   "qrdr",
@@ -33,36 +175,36 @@
  ],
  "gain_from_adding_qrdr_by_regime": {
   "lineage": {
-   "mean_gain": 0.126712,
-   "mean_genes": 0.633955,
-   "mean_genes_qrdr": 0.760667,
-   "n_cohort_models": 12,
-   "n_improved": 12,
-   "wilcoxon_p": 0.00048828125
+   "mean_gain": 0.138115,
+   "mean_genes": 0.680897,
+   "mean_genes_qrdr": 0.819011,
+   "n_cohort_models": 24,
+   "n_improved": 24,
+   "wilcoxon_p": 1.1920928955078125e-07
   },
   "random": {
-   "mean_gain": 0.095594,
-   "mean_genes": 0.694915,
-   "mean_genes_qrdr": 0.790509,
-   "n_cohort_models": 12,
-   "n_improved": 12,
-   "wilcoxon_p": 0.00048828125
+   "mean_gain": 0.084001,
+   "mean_genes": 0.753486,
+   "mean_genes_qrdr": 0.837488,
+   "n_cohort_models": 24,
+   "n_improved": 24,
+   "wilcoxon_p": 1.1920928955078125e-07
   },
   "study": {
-   "mean_gain": 0.137258,
-   "mean_genes": 0.594456,
-   "mean_genes_qrdr": 0.731714,
-   "n_cohort_models": 12,
-   "n_improved": 11,
-   "wilcoxon_p": 0.0009765625
+   "mean_gain": 0.143474,
+   "mean_genes": 0.561492,
+   "mean_genes_qrdr": 0.704966,
+   "n_cohort_models": 24,
+   "n_improved": 21,
+   "wilcoxon_p": 1.6689300537109375e-06
   },
   "temporal": {
-   "mean_gain": 0.0482,
-   "mean_genes": 0.615187,
-   "mean_genes_qrdr": 0.663387,
-   "n_cohort_models": 12,
-   "n_improved": 6,
-   "wilcoxon_p": 0.03125
+   "mean_gain": 0.06716,
+   "mean_genes": 0.655366,
+   "mean_genes_qrdr": 0.722526,
+   "n_cohort_models": 20,
+   "n_improved": 14,
+   "wilcoxon_p": 0.0001220703125
   }
  },
  "headline": {
@@ -89,31 +231,34 @@
    "qrdr_study_vme": 0.062436
   },
   "informative_cohorts": [
-   "Escherichia coli|ciprofloxacin"
+   "Escherichia coli|ciprofloxacin",
+   "Neisseria gonorrhoeae|ciprofloxacin",
+   "Staphylococcus aureus|ciprofloxacin",
+   "Pseudomonas aeruginosa|ciprofloxacin"
   ],
   "n_cohorts_too_imbalanced": 2
  },
  "leakage_gap_by_feature_set": {
   "genes": {
-   "mean_gap": 0.100459,
-   "mean_random": 0.694915,
-   "mean_study": 0.594456,
-   "n_cohort_models": 12,
-   "wilcoxon_p": 0.00048828125
+   "mean_gap": 0.191994,
+   "mean_random": 0.753486,
+   "mean_study": 0.561492,
+   "n_cohort_models": 24,
+   "wilcoxon_p": 1.1920928955078125e-07
   },
   "genes_qrdr": {
-   "mean_gap": 0.058794,
-   "mean_random": 0.790509,
-   "mean_study": 0.731714,
-   "n_cohort_models": 12,
-   "wilcoxon_p": 0.0048828125
+   "mean_gap": 0.132521,
+   "mean_random": 0.837488,
+   "mean_study": 0.704966,
+   "n_cohort_models": 24,
+   "wilcoxon_p": 3.0159950256347656e-05
   },
   "qrdr": {
-   "mean_gap": -0.030689,
-   "mean_random": 0.668501,
-   "mean_study": 0.69919,
-   "n_cohort_models": 12,
-   "wilcoxon_p": 0.46875
+   "mean_gap": 0.079622,
+   "mean_random": 0.786707,
+   "mean_study": 0.707085,
+   "n_cohort_models": 24,
+   "wilcoxon_p": 0.03857457647206642
   }
  },
  "models": [
@@ -122,7 +267,7 @@
   "lightgbm",
   "lightgbm_large"
  ],
- "n_cells": 144,
+ "n_cells": 284,
  "per_cohort": {
   "Escherichia coli|ciprofloxacin": {
    "lineage": {
@@ -864,6 +1009,716 @@
     }
    }
   },
+  "Neisseria gonorrhoeae|ciprofloxacin": {
+   "lineage": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.605192,
+      "major_error": 0.173991,
+      "n_features": 38.6,
+      "n_genomes": 574,
+      "very_major_error": 0.615625
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.599811,
+      "major_error": 0.184753,
+      "n_features": 38.6,
+      "n_genomes": 574,
+      "very_major_error": 0.615625
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.60138,
+      "major_error": 0.181614,
+      "n_features": 38.6,
+      "n_genomes": 574,
+      "very_major_error": 0.615625
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.60138,
+      "major_error": 0.181614,
+      "n_features": 38.6,
+      "n_genomes": 574,
+      "very_major_error": 0.615625
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.911967,
+      "major_error": 0.038565,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.1375
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.91141,
+      "major_error": 0.038117,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.139063
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.901594,
+      "major_error": 0.035874,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.160938
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.919454,
+      "major_error": 0.034529,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.126562
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.829684,
+      "major_error": 0.15157,
+      "n_features": 9.4,
+      "n_genomes": 574,
+      "very_major_error": 0.189062
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.844973,
+      "major_error": 0.102242,
+      "n_features": 9.4,
+      "n_genomes": 574,
+      "very_major_error": 0.207813
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.853465,
+      "major_error": 0.097758,
+      "n_features": 9.4,
+      "n_genomes": 574,
+      "very_major_error": 0.195312
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.848634,
+      "major_error": 0.112108,
+      "n_features": 9.4,
+      "n_genomes": 574,
+      "very_major_error": 0.190625
+     }
+    }
+   },
+   "random": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.868396,
+      "major_error": 0.20852,
+      "n_features": 38.6,
+      "n_genomes": 574,
+      "very_major_error": 0.054688
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.87451,
+      "major_error": 0.219731,
+      "n_features": 38.6,
+      "n_genomes": 574,
+      "very_major_error": 0.03125
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.875182,
+      "major_error": 0.218386,
+      "n_features": 38.6,
+      "n_genomes": 574,
+      "very_major_error": 0.03125
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.880984,
+      "major_error": 0.219283,
+      "n_features": 38.6,
+      "n_genomes": 574,
+      "very_major_error": 0.01875
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.946574,
+      "major_error": 0.034978,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.071875
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.945684,
+      "major_error": 0.033632,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.075
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.946342,
+      "major_error": 0.038565,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.06875
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.949706,
+      "major_error": 0.031839,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.06875
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.866701,
+      "major_error": 0.068161,
+      "n_features": 9.3,
+      "n_genomes": 574,
+      "very_major_error": 0.198437
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.867258,
+      "major_error": 0.06861,
+      "n_features": 9.3,
+      "n_genomes": 574,
+      "very_major_error": 0.196875
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.867142,
+      "major_error": 0.070404,
+      "n_features": 9.3,
+      "n_genomes": 574,
+      "very_major_error": 0.195312
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.863351,
+      "major_error": 0.06861,
+      "n_features": 9.3,
+      "n_genomes": 574,
+      "very_major_error": 0.204687
+     }
+    }
+   },
+   "study": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.513243,
+      "major_error": 0.067265,
+      "n_features": 38.5,
+      "n_genomes": 574,
+      "very_major_error": 0.90625
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.516795,
+      "major_error": 0.075785,
+      "n_features": 38.5,
+      "n_genomes": 574,
+      "very_major_error": 0.890625
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.517019,
+      "major_error": 0.075336,
+      "n_features": 38.5,
+      "n_genomes": 574,
+      "very_major_error": 0.890625
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.517019,
+      "major_error": 0.075336,
+      "n_features": 38.5,
+      "n_genomes": 574,
+      "very_major_error": 0.890625
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.511757,
+      "major_error": 0.032735,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.94375
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.530283,
+      "major_error": 0.033184,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.90625
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.540548,
+      "major_error": 0.034529,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.884375
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.532301,
+      "major_error": 0.029148,
+      "n_features": 47.9,
+      "n_genomes": 574,
+      "very_major_error": 0.90625
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.484778,
+      "major_error": 0.069507,
+      "n_features": 9.4,
+      "n_genomes": 574,
+      "very_major_error": 0.960938
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.484554,
+      "major_error": 0.069955,
+      "n_features": 9.4,
+      "n_genomes": 574,
+      "very_major_error": 0.960938
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.489357,
+      "major_error": 0.068161,
+      "n_features": 9.4,
+      "n_genomes": 574,
+      "very_major_error": 0.953125
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.484778,
+      "major_error": 0.069507,
+      "n_features": 9.4,
+      "n_genomes": 574,
+      "very_major_error": 0.960938
+     }
+    }
+   },
+   "temporal": {
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.873327,
+      "major_error": 0.175676,
+      "n_features": 5.8,
+      "n_genomes": 574,
+      "very_major_error": 0.07767
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.878182,
+      "major_error": 0.175676,
+      "n_features": 5.8,
+      "n_genomes": 574,
+      "very_major_error": 0.067961
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.878182,
+      "major_error": 0.175676,
+      "n_features": 5.8,
+      "n_genomes": 574,
+      "very_major_error": 0.067961
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.878182,
+      "major_error": 0.175676,
+      "n_features": 5.8,
+      "n_genomes": 574,
+      "very_major_error": 0.067961
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.873327,
+      "major_error": 0.175676,
+      "n_features": 5.8,
+      "n_genomes": 574,
+      "very_major_error": 0.07767
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.878182,
+      "major_error": 0.175676,
+      "n_features": 5.8,
+      "n_genomes": 574,
+      "very_major_error": 0.067961
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.878182,
+      "major_error": 0.175676,
+      "n_features": 5.8,
+      "n_genomes": 574,
+      "very_major_error": 0.067961
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.878182,
+      "major_error": 0.175676,
+      "n_features": 5.8,
+      "n_genomes": 574,
+      "very_major_error": 0.067961
+     }
+    }
+   }
+  },
+  "Pseudomonas aeruginosa|ciprofloxacin": {
+   "lineage": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.64864,
+      "major_error": 0.590909,
+      "n_features": 184.3,
+      "n_genomes": 171,
+      "very_major_error": 0.111811
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.595383,
+      "major_error": 0.645455,
+      "n_features": 184.3,
+      "n_genomes": 171,
+      "very_major_error": 0.16378
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.648712,
+      "major_error": 0.554545,
+      "n_features": 184.3,
+      "n_genomes": 171,
+      "very_major_error": 0.148031
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.601772,
+      "major_error": 0.65,
+      "n_features": 184.3,
+      "n_genomes": 171,
+      "very_major_error": 0.146457
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.799069,
+      "major_error": 0.272727,
+      "n_features": 189.8,
+      "n_genomes": 171,
+      "very_major_error": 0.129134
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.760612,
+      "major_error": 0.359091,
+      "n_features": 189.8,
+      "n_genomes": 171,
+      "very_major_error": 0.119685
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.730279,
+      "major_error": 0.418182,
+      "n_features": 189.8,
+      "n_genomes": 171,
+      "very_major_error": 0.12126
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.706854,
+      "major_error": 0.468182,
+      "n_features": 189.8,
+      "n_genomes": 171,
+      "very_major_error": 0.11811
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.5,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.5,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.5,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.5,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     }
+    }
+   },
+   "random": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.638583,
+      "major_error": 0.6,
+      "n_features": 185.1,
+      "n_genomes": 171,
+      "very_major_error": 0.122835
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.565301,
+      "major_error": 0.677273,
+      "n_features": 185.1,
+      "n_genomes": 171,
+      "very_major_error": 0.192126
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.625787,
+      "major_error": 0.55,
+      "n_features": 185.1,
+      "n_genomes": 171,
+      "very_major_error": 0.198425
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.560057,
+      "major_error": 0.690909,
+      "n_features": 185.1,
+      "n_genomes": 171,
+      "very_major_error": 0.188976
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.762527,
+      "major_error": 0.336364,
+      "n_features": 190.4,
+      "n_genomes": 171,
+      "very_major_error": 0.138583
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.732981,
+      "major_error": 0.395455,
+      "n_features": 190.4,
+      "n_genomes": 171,
+      "very_major_error": 0.138583
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.733769,
+      "major_error": 0.395455,
+      "n_features": 190.4,
+      "n_genomes": 171,
+      "very_major_error": 0.137008
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.685433,
+      "major_error": 0.5,
+      "n_features": 190.4,
+      "n_genomes": 171,
+      "very_major_error": 0.129134
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.3,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.3,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.3,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.3,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     }
+    }
+   },
+   "study": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.517448,
+      "major_error": 0.886364,
+      "n_features": 180.8,
+      "n_genomes": 171,
+      "very_major_error": 0.07874
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.514406,
+      "major_error": 0.931818,
+      "n_features": 180.8,
+      "n_genomes": 171,
+      "very_major_error": 0.03937
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.499553,
+      "major_error": 0.977273,
+      "n_features": 180.8,
+      "n_genomes": 171,
+      "very_major_error": 0.023622
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.497638,
+      "major_error": 1.0,
+      "n_features": 180.8,
+      "n_genomes": 171,
+      "very_major_error": 0.004724
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.627595,
+      "major_error": 0.681818,
+      "n_features": 186,
+      "n_genomes": 171,
+      "very_major_error": 0.062992
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.777917,
+      "major_error": 0.318182,
+      "n_features": 186,
+      "n_genomes": 171,
+      "very_major_error": 0.125984
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.578651,
+      "major_error": 0.795455,
+      "n_features": 186,
+      "n_genomes": 171,
+      "very_major_error": 0.047244
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.687903,
+      "major_error": 0.545455,
+      "n_features": 186,
+      "n_genomes": 171,
+      "very_major_error": 0.07874
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.586525,
+      "major_error": 0.795455,
+      "n_features": 5.2,
+      "n_genomes": 171,
+      "very_major_error": 0.031496
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.2,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.2,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.863547,
+      "major_error": 0.068182,
+      "n_features": 5.2,
+      "n_genomes": 171,
+      "very_major_error": 0.204724
+     }
+    }
+   },
+   "temporal": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.574074,
+      "major_error": 0.444444,
+      "n_features": 151,
+      "n_genomes": 171,
+      "very_major_error": 0.407407
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.37037,
+      "major_error": 0.666667,
+      "n_features": 151,
+      "n_genomes": 171,
+      "very_major_error": 0.592593
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.444444,
+      "major_error": 0.333333,
+      "n_features": 151,
+      "n_genomes": 171,
+      "very_major_error": 0.777778
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.485185,
+      "major_error": 0.555556,
+      "n_features": 151,
+      "n_genomes": 171,
+      "very_major_error": 0.474074
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.685185,
+      "major_error": 0.444444,
+      "n_features": 155,
+      "n_genomes": 171,
+      "very_major_error": 0.185185
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.611111,
+      "major_error": 0.444444,
+      "n_features": 155,
+      "n_genomes": 171,
+      "very_major_error": 0.333333
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.648148,
+      "major_error": 0.222222,
+      "n_features": 155,
+      "n_genomes": 171,
+      "very_major_error": 0.481481
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.614815,
+      "major_error": 0.444444,
+      "n_features": 155,
+      "n_genomes": 171,
+      "very_major_error": 0.325926
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.5,
+      "major_error": 1.0,
+      "n_features": 4,
+      "n_genomes": 171,
+      "very_major_error": 0.0
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.814815,
+      "major_error": 0.0,
+      "n_features": 4,
+      "n_genomes": 171,
+      "very_major_error": 0.37037
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.814815,
+      "major_error": 0.0,
+      "n_features": 4,
+      "n_genomes": 171,
+      "very_major_error": 0.37037
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.814815,
+      "major_error": 0.0,
+      "n_features": 4,
+      "n_genomes": 171,
+      "very_major_error": 0.37037
+     }
+    }
+   }
+  },
   "Salmonella enterica|ciprofloxacin": {
    "lineage": {
     "genes": {
@@ -1230,6 +2085,376 @@
       "n_features": 2,
       "n_genomes": 1175,
       "very_major_error": 0.925
+     }
+    }
+   }
+  },
+  "Staphylococcus aureus|ciprofloxacin": {
+   "lineage": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.966635,
+      "major_error": 0.031435,
+      "n_features": 111.2,
+      "n_genomes": 694,
+      "very_major_error": 0.035294
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.96451,
+      "major_error": 0.030979,
+      "n_features": 111.2,
+      "n_genomes": 694,
+      "very_major_error": 0.04
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.937489,
+      "major_error": 0.033257,
+      "n_features": 111.2,
+      "n_genomes": 694,
+      "very_major_error": 0.091765
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.963158,
+      "major_error": 0.025057,
+      "n_features": 111.2,
+      "n_genomes": 694,
+      "very_major_error": 0.048627
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.976681,
+      "major_error": 0.022323,
+      "n_features": 117.2,
+      "n_genomes": 694,
+      "very_major_error": 0.024314
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.973709,
+      "major_error": 0.022779,
+      "n_features": 117.2,
+      "n_genomes": 694,
+      "very_major_error": 0.029804
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.959337,
+      "major_error": 0.026424,
+      "n_features": 117.2,
+      "n_genomes": 694,
+      "very_major_error": 0.054902
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.977301,
+      "major_error": 0.021868,
+      "n_features": 117.2,
+      "n_genomes": 694,
+      "very_major_error": 0.023529
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.985865,
+      "major_error": 0.022779,
+      "n_features": 6,
+      "n_genomes": 694,
+      "very_major_error": 0.00549
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.985865,
+      "major_error": 0.022779,
+      "n_features": 6,
+      "n_genomes": 694,
+      "very_major_error": 0.00549
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.985865,
+      "major_error": 0.022779,
+      "n_features": 6,
+      "n_genomes": 694,
+      "very_major_error": 0.00549
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.985865,
+      "major_error": 0.022779,
+      "n_features": 6,
+      "n_genomes": 694,
+      "very_major_error": 0.00549
+     }
+    }
+   },
+   "random": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.966295,
+      "major_error": 0.025057,
+      "n_features": 111.8,
+      "n_genomes": 694,
+      "very_major_error": 0.042353
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.965511,
+      "major_error": 0.025057,
+      "n_features": 111.8,
+      "n_genomes": 694,
+      "very_major_error": 0.043922
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.958452,
+      "major_error": 0.025057,
+      "n_features": 111.8,
+      "n_genomes": 694,
+      "very_major_error": 0.058039
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.965638,
+      "major_error": 0.023235,
+      "n_features": 111.8,
+      "n_genomes": 694,
+      "very_major_error": 0.04549
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.979415,
+      "major_error": 0.016856,
+      "n_features": 117.8,
+      "n_genomes": 694,
+      "very_major_error": 0.024314
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.980528,
+      "major_error": 0.017768,
+      "n_features": 117.8,
+      "n_genomes": 694,
+      "very_major_error": 0.021176
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.970508,
+      "major_error": 0.02369,
+      "n_features": 117.8,
+      "n_genomes": 694,
+      "very_major_error": 0.035294
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.980136,
+      "major_error": 0.017768,
+      "n_features": 117.8,
+      "n_genomes": 694,
+      "very_major_error": 0.021961
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.985081,
+      "major_error": 0.022779,
+      "n_features": 6.0,
+      "n_genomes": 694,
+      "very_major_error": 0.007059
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.985081,
+      "major_error": 0.022779,
+      "n_features": 6.0,
+      "n_genomes": 694,
+      "very_major_error": 0.007059
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.985081,
+      "major_error": 0.022779,
+      "n_features": 6.0,
+      "n_genomes": 694,
+      "very_major_error": 0.007059
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.985081,
+      "major_error": 0.022779,
+      "n_features": 6.0,
+      "n_genomes": 694,
+      "very_major_error": 0.007059
+     }
+    }
+   },
+   "study": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.505655,
+      "major_error": 0.000456,
+      "n_features": 103.0,
+      "n_genomes": 694,
+      "very_major_error": 0.988235
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.605547,
+      "major_error": 0.365376,
+      "n_features": 103.0,
+      "n_genomes": 694,
+      "very_major_error": 0.423529
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.639535,
+      "major_error": 0.181321,
+      "n_features": 103.0,
+      "n_genomes": 694,
+      "very_major_error": 0.539608
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.498472,
+      "major_error": 0.050114,
+      "n_features": 103.0,
+      "n_genomes": 694,
+      "very_major_error": 0.952941
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.50549,
+      "major_error": 0.0,
+      "n_features": 108.6,
+      "n_genomes": 694,
+      "very_major_error": 0.98902
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.976188,
+      "major_error": 0.020957,
+      "n_features": 108.6,
+      "n_genomes": 694,
+      "very_major_error": 0.026667
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.964147,
+      "major_error": 0.013667,
+      "n_features": 108.6,
+      "n_genomes": 694,
+      "very_major_error": 0.058039
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.905842,
+      "major_error": 0.011845,
+      "n_features": 108.6,
+      "n_genomes": 694,
+      "very_major_error": 0.176471
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.509804,
+      "major_error": 0.0,
+      "n_features": 5.6,
+      "n_genomes": 694,
+      "very_major_error": 0.980392
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.983867,
+      "major_error": 0.020501,
+      "n_features": 5.6,
+      "n_genomes": 694,
+      "very_major_error": 0.011765
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.982728,
+      "major_error": 0.022779,
+      "n_features": 5.6,
+      "n_genomes": 694,
+      "very_major_error": 0.011765
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.982728,
+      "major_error": 0.022779,
+      "n_features": 5.6,
+      "n_genomes": 694,
+      "very_major_error": 0.011765
+     }
+    }
+   },
+   "temporal": {
+    "genes": {
+     "lightgbm": {
+      "balanced_accuracy": 0.962302,
+      "major_error": 0.047619,
+      "n_features": 106,
+      "n_genomes": 694,
+      "very_major_error": 0.027778
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.966931,
+      "major_error": 0.047619,
+      "n_features": 106,
+      "n_genomes": 694,
+      "very_major_error": 0.018519
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.953042,
+      "major_error": 0.047619,
+      "n_features": 106,
+      "n_genomes": 694,
+      "very_major_error": 0.046296
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.968726,
+      "major_error": 0.042177,
+      "n_features": 106,
+      "n_genomes": 694,
+      "very_major_error": 0.02037
+     }
+    },
+    "genes_qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.983938,
+      "major_error": 0.013605,
+      "n_features": 111,
+      "n_genomes": 694,
+      "very_major_error": 0.018519
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.983938,
+      "major_error": 0.013605,
+      "n_features": 111,
+      "n_genomes": 694,
+      "very_major_error": 0.018519
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.980537,
+      "major_error": 0.020408,
+      "n_features": 111,
+      "n_genomes": 694,
+      "very_major_error": 0.018519
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.9822,
+      "major_error": 0.02449,
+      "n_features": 111,
+      "n_genomes": 694,
+      "very_major_error": 0.011111
+     }
+    },
+    "qrdr": {
+     "lightgbm": {
+      "balanced_accuracy": 0.988568,
+      "major_error": 0.013605,
+      "n_features": 5,
+      "n_genomes": 694,
+      "very_major_error": 0.009259
+     },
+     "lightgbm_large": {
+      "balanced_accuracy": 0.988568,
+      "major_error": 0.013605,
+      "n_features": 5,
+      "n_genomes": 694,
+      "very_major_error": 0.009259
+     },
+     "logreg_elasticnet": {
+      "balanced_accuracy": 0.988568,
+      "major_error": 0.013605,
+      "n_features": 5,
+      "n_genomes": 694,
+      "very_major_error": 0.009259
+     },
+     "random_forest": {
+      "balanced_accuracy": 0.988568,
+      "major_error": 0.013605,
+      "n_features": 5,
+      "n_genomes": 694,
+      "very_major_error": 0.009259
      }
     }
    }

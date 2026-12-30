@@ -2,6 +2,14 @@
  "_description": "Association between called QRDR substitutions and the laboratory ciprofloxacin phenotype. A check on the residue calling, independent of any model.",
  "cohorts": {
   "Escherichia coli|ciprofloxacin": {
+   "_as_reported_pct": {
+    "gyrA=0,parC=0": 1.8,
+    "gyrA=1,parC=0": 15.7,
+    "gyrA=1,parC=1": 94.7,
+    "gyrA=2,parC=0": 33.3,
+    "gyrA=2,parC=1": 99.8,
+    "gyrA=2,parC=2": 100.0
+   },
    "by_gyrA_parC_pattern": {
     "gyrA=0,parC=0": {
      "fraction_resistant": 0.0182,
@@ -134,6 +142,12 @@
    "n_genomes": 2734
   },
   "Klebsiella pneumoniae|ciprofloxacin": {
+   "_as_reported_pct": {
+    "gyrA=0,parC=0": 90.4,
+    "gyrA=1,parC=0": 97.6,
+    "gyrA=1,parC=1": 100.0,
+    "gyrA=2,parC=1": 100.0
+   },
    "by_gyrA_parC_pattern": {
     "gyrA=0,parC=0": {
      "fraction_resistant": 0.9038,
@@ -247,7 +261,256 @@
    },
    "n_genomes": 2428
   },
+  "Neisseria gonorrhoeae|ciprofloxacin": {
+   "_as_reported_pct": {
+    "gyrA=0,parC=0": 2.2,
+    "gyrA=1,parC=0": 50.0,
+    "gyrA=2,parC=0": 60.0,
+    "gyrA=2,parC=1": 52.7,
+    "gyrA=2,parC=2": 16.7
+   },
+   "by_gyrA_parC_pattern": {
+    "gyrA=0,parC=0": {
+     "fraction_resistant": 0.0218,
+     "n": 321
+    },
+    "gyrA=1,parC=0": {
+     "fraction_resistant": 0.5,
+     "n": 4
+    },
+    "gyrA=2,parC=0": {
+     "fraction_resistant": 0.6,
+     "n": 5
+    },
+    "gyrA=2,parC=1": {
+     "fraction_resistant": 0.5271,
+     "n": 203
+    },
+    "gyrA=2,parC=2": {
+     "fraction_resistant": 0.1667,
+     "n": 6
+    }
+   },
+   "by_substitution": {
+    "gyrA_D95A": {
+     "fraction_resistant": 0.2128,
+     "n": 47
+    },
+    "gyrA_D95G": {
+     "fraction_resistant": 0.5337,
+     "n": 193
+    },
+    "gyrA_D95N": {
+     "fraction_resistant": 0.8333,
+     "n": 6
+    },
+    "gyrA_S91F": {
+     "fraction_resistant": 0.4858,
+     "n": 247
+    },
+    "gyrA_S91Y": {
+     "fraction_resistant": 0.0,
+     "n": 1
+    },
+    "parC_E91G": {
+     "fraction_resistant": 0.0217,
+     "n": 46
+    },
+    "parC_E91K": {
+     "fraction_resistant": 0.0,
+     "n": 2
+    },
+    "parC_E91Q": {
+     "fraction_resistant": 0.0,
+     "n": 2
+    },
+    "parC_E91V": {
+     "fraction_resistant": 1.0,
+     "n": 1
+    },
+    "parC_S87I": {
+     "fraction_resistant": 0.0,
+     "n": 1
+    },
+    "parC_S87N": {
+     "fraction_resistant": 0.0,
+     "n": 6
+    },
+    "parC_S87R": {
+     "fraction_resistant": 0.6835,
+     "n": 158
+    }
+   },
+   "by_substitution_count": {
+    "0": {
+     "fraction_resistant": 0.0218,
+     "labels": {
+      "R": 7,
+      "S": 314
+     },
+     "n": 321
+    },
+    "1": {
+     "fraction_resistant": 0.5,
+     "labels": {
+      "R": 2,
+      "S": 2
+     },
+     "n": 4
+    },
+    "2": {
+     "fraction_resistant": 0.6,
+     "labels": {
+      "R": 3,
+      "S": 2
+     },
+     "n": 5
+    },
+    "3": {
+     "fraction_resistant": 0.5271,
+     "labels": {
+      "R": 107,
+      "S": 96
+     },
+     "n": 203
+    },
+    "4": {
+     "fraction_resistant": 0.1667,
+     "labels": {
+      "R": 1,
+      "S": 5
+     },
+     "n": 6
+    },
+    "uncalled": {
+     "fraction_resistant": 0.2286,
+     "labels": {
+      "R": 8,
+      "S": 27
+     },
+     "n": 35
+    }
+   },
+   "label_distribution": {
+    "R": 128,
+    "S": 446
+   },
+   "n_genomes": 574
+  },
+  "Pseudomonas aeruginosa|ciprofloxacin": {
+   "_as_reported_pct": {
+    "gyrA=0,parC=0": 38.8,
+    "gyrA=1,parC=0": 100.0,
+    "gyrA=1,parC=1": 94.9,
+    "gyrA=2,parC=1": 100.0
+   },
+   "by_gyrA_parC_pattern": {
+    "gyrA=0,parC=0": {
+     "fraction_resistant": 0.3881,
+     "n": 67
+    },
+    "gyrA=1,parC=0": {
+     "fraction_resistant": 1.0,
+     "n": 38
+    },
+    "gyrA=1,parC=1": {
+     "fraction_resistant": 0.9492,
+     "n": 59
+    },
+    "gyrA=2,parC=1": {
+     "fraction_resistant": 1.0,
+     "n": 4
+    }
+   },
+   "by_substitution": {
+    "gyrA_D87A": {
+     "fraction_resistant": 1.0,
+     "n": 1
+    },
+    "gyrA_D87H": {
+     "fraction_resistant": 1.0,
+     "n": 3
+    },
+    "gyrA_D87N": {
+     "fraction_resistant": 1.0,
+     "n": 11
+    },
+    "gyrA_D87Y": {
+     "fraction_resistant": 1.0,
+     "n": 2
+    },
+    "gyrA_T83A": {
+     "fraction_resistant": 1.0,
+     "n": 1
+    },
+    "gyrA_T83I": {
+     "fraction_resistant": 0.9663,
+     "n": 89
+    },
+    "parC_E91K": {
+     "fraction_resistant": 1.0,
+     "n": 1
+    },
+    "parC_S87L": {
+     "fraction_resistant": 0.9483,
+     "n": 58
+    },
+    "parC_S87W": {
+     "fraction_resistant": 1.0,
+     "n": 5
+    }
+   },
+   "by_substitution_count": {
+    "0": {
+     "fraction_resistant": 0.3881,
+     "labels": {
+      "R": 26,
+      "S": 41
+     },
+     "n": 67
+    },
+    "1": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 38
+     },
+     "n": 38
+    },
+    "2": {
+     "fraction_resistant": 0.9492,
+     "labels": {
+      "R": 56,
+      "S": 3
+     },
+     "n": 59
+    },
+    "3": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 4
+     },
+     "n": 4
+    },
+    "uncalled": {
+     "fraction_resistant": 1.0,
+     "labels": {
+      "R": 3
+     },
+     "n": 3
+    }
+   },
+   "label_distribution": {
+    "R": 127,
+    "S": 44
+   },
+   "n_genomes": 171
+  },
   "Salmonella enterica|ciprofloxacin": {
+   "_as_reported_pct": {
+    "gyrA=0,parC=0": 2.1,
+    "gyrA=1,parC=0": 28.1,
+    "gyrA=2,parC=1": 100.0
+   },
    "by_gyrA_parC_pattern": {
     "gyrA=0,parC=0": {
      "fraction_resistant": 0.0207,
@@ -325,6 +588,100 @@
     "S": 1130
    },
    "n_genomes": 1175
+  },
+  "Staphylococcus aureus|ciprofloxacin": {
+   "_as_reported_pct": {
+    "gyrA=0,parC=0": 0.2,
+    "gyrA=0,parC=1": 0.0,
+    "gyrA=1,parC=1": 96.9,
+    "gyrA=1,parC=2": 80.0
+   },
+   "by_gyrA_parC_pattern": {
+    "gyrA=0,parC=0": {
+     "fraction_resistant": 0.0024,
+     "n": 418
+    },
+    "gyrA=0,parC=1": {
+     "fraction_resistant": 0.0,
+     "n": 7
+    },
+    "gyrA=1,parC=1": {
+     "fraction_resistant": 0.9686,
+     "n": 255
+    },
+    "gyrA=1,parC=2": {
+     "fraction_resistant": 0.8,
+     "n": 5
+    }
+   },
+   "by_substitution": {
+    "gyrA_S84L": {
+     "fraction_resistant": 0.9655,
+     "n": 261
+    },
+    "parC_E84A": {
+     "fraction_resistant": 0.75,
+     "n": 4
+    },
+    "parC_E84K": {
+     "fraction_resistant": 0.5,
+     "n": 2
+    },
+    "parC_S80F": {
+     "fraction_resistant": 0.9306,
+     "n": 173
+    },
+    "parC_S80Y": {
+     "fraction_resistant": 0.9574,
+     "n": 94
+    }
+   },
+   "by_substitution_count": {
+    "0": {
+     "fraction_resistant": 0.0024,
+     "labels": {
+      "R": 1,
+      "S": 417
+     },
+     "n": 418
+    },
+    "1": {
+     "fraction_resistant": 0.0,
+     "labels": {
+      "S": 7
+     },
+     "n": 7
+    },
+    "2": {
+     "fraction_resistant": 0.9686,
+     "labels": {
+      "R": 247,
+      "S": 8
+     },
+     "n": 255
+    },
+    "3": {
+     "fraction_resistant": 0.8,
+     "labels": {
+      "R": 4,
+      "S": 1
+     },
+     "n": 5
+    },
+    "uncalled": {
+     "fraction_resistant": 0.3333,
+     "labels": {
+      "R": 3,
+      "S": 6
+     },
+     "n": 9
+    }
+   },
+   "label_distribution": {
+    "R": 255,
+    "S": 439
+   },
+   "n_genomes": 694
   }
  }
 }

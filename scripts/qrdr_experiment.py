@@ -56,7 +56,17 @@ OUT = os.path.join(ROOT, "results", "qrdr_experiment.json")
 
 PAIRS = [("Escherichia coli", "ciprofloxacin"),
          ("Klebsiella pneumoniae", "ciprofloxacin"),
-         ("Salmonella enterica", "ciprofloxacin")]
+         ("Salmonella enterica", "ciprofloxacin"),
+         ("Neisseria gonorrhoeae", "ciprofloxacin"),
+         ("Staphylococcus aureus", "ciprofloxacin"),
+         ("Pseudomonas aeruginosa", "ciprofloxacin")]
+#: Residue calls for the species whose wild-type residues differ from
+#: E. coli's live in their own files, written by the same script with
+#: --species. The anchor fixes the codon, so each landed on that
+#: organism's published QRDR positions: 91/95 and 87/91 in
+#: N. gonorrhoeae, 84/88 and 80/84 in S. aureus, 83/87 and 87/91 in
+#: P. aeruginosa.
+CALLS_EXTRA = os.path.join(ROOT, "data", "interim", "qrdr_multi")
 REGIMES = ["random", "lineage", "study", "temporal"]
 MODELS = ["logreg_elasticnet", "random_forest", "lightgbm", "lightgbm_large"]
 FEATURE_SETS = ["genes", "qrdr", "genes_qrdr"]
@@ -67,9 +77,23 @@ MIN_MINORITY = 20
 _QRDR: dict[str, list[str]] = {}
 
 
+def _call_files():
+    paths = [CALLS]
+    if os.path.isdir(CALLS_EXTRA):
+        paths += sorted(os.path.join(CALLS_EXTRA, f)
+                        for f in os.listdir(CALLS_EXTRA)
+                        if f.endswith("_calls.jsonl"))
+    return paths
+
+
 def load_qrdr():
     out = {}
-    with open(CALLS, encoding="utf-8") as fh:
+    lines = []
+    for path in _call_files():
+        with open(path, encoding="utf-8") as fh:
+            lines.extend(fh.readlines())
+    if True:
+        fh = lines
         for line in fh:
             d = json.loads(line)
             toks = [f"QRDR:{s}" for s in d["subs"]]
@@ -347,10 +371,71 @@ def main():
             "genes_qrdr_study_best_vme_model": min(
                 b_s.items(), key=lambda kv: kv[1]["very_major_error"])[0],
         }
+    #: The pooled gap mixes cohorts the paper itself calls uninformative:
+    #: at 98.6% and 3.8% resistant, balanced accuracy on K. pneumoniae and
+    #: S. enterica says little. This block restricts to the cohorts whose
+    #: class balance can carry the comparison, and reports each one, because
+    #: the effect turns out not to be uniform across them.
+    usable = [k for k, v in balance.items()
+              if v.get("usable_for_this_comparison")]
+    replication = {}
+    deltas = []
+    for key in sorted(usable):
+        v = per_cohort.get(key, {})
+        row = {}
+        for fs in FEATURE_SETS:
+            r = v.get("random", {}).get(fs, {})
+            t = v.get("study", {}).get(fs, {})
+            if not (r and t):
+                continue
+            shared = sorted(set(r) & set(t))
+            if not shared:
+                continue
+            row[fs] = {
+                "random_bacc": round(st.mean(
+                    r[m]["balanced_accuracy"] for m in shared), 6),
+                "study_bacc": round(st.mean(
+                    t[m]["balanced_accuracy"] for m in shared), 6),
+                "gap": round(st.mean(r[m]["balanced_accuracy"]
+                                     - t[m]["balanced_accuracy"]
+                                     for m in shared), 6),
+                "n_models": len(shared),
+            }
+        if "genes" in row and "qrdr" in row:
+            d = row["genes"]["gap"] - row["qrdr"]["gap"]
+            row["gap_reduction_genes_to_qrdr"] = round(d, 6)
+            row["penalty_removed"] = bool(row["qrdr"]["gap"] < 0.01)
+            deltas.append(d)
+        row["n_genomes"] = balance[key]["n"]
+        row["fraction_resistant"] = balance[key]["fraction_resistant"]
+        row["_as_reported"] = {
+            "pct_resistant": round(
+                balance[key]["fraction_resistant"] * 100, 1),
+            "gap_reduction_4dp": (
+                round(row["gap_reduction_genes_to_qrdr"], 4)
+                if "gap_reduction_genes_to_qrdr" in row else None),
+        }
+        replication[key] = row
+    n_removed = sum(1 for v in replication.values()
+                    if v.get("penalty_removed"))
+    n_reduced = sum(1 for v in replication.values()
+                    if v.get("gap_reduction_genes_to_qrdr", 0) > 0)
+    cross = {
+        "_description": (
+            "The mutation-feature result across every cohort whose class "
+            "balance can carry it. It does not replicate uniformly, and "
+            "the exception is reported with the rest."),
+        "n_usable_cohorts": len(replication),
+        "n_cohorts_penalty_removed": n_removed,
+        "n_cohorts_penalty_reduced": n_reduced,
+        "mean_gap_reduction": round(st.mean(deltas), 6) if deltas else None,
+        "per_cohort": replication,
+    }
+
     out = {
         "_description": (
             "Do mutation-aware features change the conclusions? Three "
-            "feature sets on the three qualifying ciprofloxacin cohorts, "
+            "feature sets on the six ciprofloxacin cohorts, "
             "where resistance is largely conferred by QRDR point mutations "
             "that gene presence/absence cannot express."),
         "_what_is_not_covered": (
@@ -364,6 +449,7 @@ def main():
         "gain_from_adding_qrdr_by_regime": gain,
         "leakage_gap_by_feature_set": gaps,
         "cohort_class_balance": balance,
+        "cross_cohort_replication": cross,
         "headline": headline,
         "per_cohort": per_cohort,
     }

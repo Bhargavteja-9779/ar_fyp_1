@@ -1017,6 +1017,100 @@ def fig_qrdr(prov: dict):
     return fig
 
 
+def fig_qrdr_cohorts(prov: dict):
+    """Does the mechanism-feature result hold outside E. coli?
+
+    A dumbbell per cohort, from the leakage penalty on gene presence/absence
+    to the penalty on QRDR substitutions. Three cohorts move left, one
+    does not, and the one that does not is the finding: in a clonal
+    organism the resistance mutations are themselves a clone label.
+
+    Direction is carried by an arrowhead as well as by colour, so the
+    exception survives greyscale and colour-vision deficiency.
+    """
+    path = "results/qrdr_experiment.json"
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    x = d.get("cross_cohort_replication")
+    if not x:
+        return None
+    rows = []
+    for key, v in x["per_cohort"].items():
+        if "genes" not in v or "qrdr" not in v:
+            continue
+        org = key.split("|")[0]
+        short = f"{org.split()[0][0]}. {org.split()[1]}"
+        rows.append((short, v["genes"]["gap"], v["qrdr"]["gap"],
+                     v["n_genomes"], v["fraction_resistant"]))
+    if len(rows) < 2:
+        return None
+    #: Worst penalty at the top, so the eye starts where the problem is.
+    rows.sort(key=lambda r: -r[1])
+
+    fig, ax = plt.subplots(figsize=(9.4, 0.78 * len(rows) + 2.0))
+    improved, worsened = SERIES[0], SERIES[1]
+    for i, (name, g, q, n, fr) in enumerate(rows):
+        y = len(rows) - 1 - i
+        better = q < g
+        colour = improved if better else worsened
+        ax.annotate(
+            "", xy=(q, y), xytext=(g, y),
+            arrowprops=dict(arrowstyle="-|>", color=colour, linewidth=2.0,
+                            shrinkA=5, shrinkB=5, mutation_scale=13))
+        ax.plot([g], [y], "o", color="white", markeredgecolor=MUTED,
+                markeredgewidth=1.4, markersize=9, zorder=3)
+        ax.plot([q], [y], "o", color=colour, markeredgecolor="white",
+                markeredgewidth=1.4, markersize=10, zorder=4)
+        ax.annotate(f"{g:.3f}", xy=(g, y), xytext=(0, 11),
+                    textcoords="offset points", ha="center", fontsize=8.5,
+                    color=MUTED)
+        ax.annotate(f"{q:.3f}", xy=(q, y), xytext=(0, 11),
+                    textcoords="offset points", ha="center", fontsize=8.5,
+                    color=colour, fontweight="medium")
+        ax.annotate(f"{name}   ", xy=(0, y), xytext=(-8, 0),
+                    textcoords="offset points", ha="right", va="center",
+                    fontsize=10, color=TEXT, style="italic")
+        ax.annotate(f"n={n:,}, {fr * 100:.0f}% R", xy=(0, y),
+                    xytext=(-8, -13), textcoords="offset points",
+                    ha="right", va="center", fontsize=8, color=MUTED)
+    ax.axvline(0, color=GRID, linewidth=1.2, zorder=0)
+    ax.set_yticks([])
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    lo = min(min(r[1], r[2]) for r in rows)
+    hi = max(max(r[1], r[2]) for r in rows)
+    ax.set_xlim(min(0, lo) - 0.05, hi + 0.07)
+    ax.set_xlabel("Leakage penalty: balanced accuracy lost when whole "
+                  "laboratories are held out", fontsize=9.5, color=TEXT)
+    ax.tick_params(labelsize=8.5, colors=MUTED)
+    ax.grid(axis="x", color=GRID, linewidth=0.7)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    #: Two labels instead of a legend: the series are the ends of one arrow.
+    ax.annotate("open circle: gene presence/absence      "
+                "filled: QRDR substitutions",
+                xy=(0.0, 1.0), xycoords="axes fraction", xytext=(0, 14),
+                textcoords="offset points", fontsize=9, color=MUTED)
+    fig.tight_layout()
+    prov["figure_qrdr_cohorts"] = {
+        "source": path,
+        "cohorts": {r[0]: {"genes_gap": r[1], "qrdr_gap": r[2],
+                           "n_genomes": r[3]} for r in rows},
+        "n_usable_cohorts": x["n_usable_cohorts"],
+        "n_penalty_reduced": x["n_cohorts_penalty_reduced"],
+        "n_penalty_removed": x["n_cohorts_penalty_removed"],
+        "note": ("Each arrow runs from the leakage penalty carried by gene "
+                 "presence/absence to the penalty carried by QRDR "
+                 "substitutions in the same cohort, under identical folds, "
+                 "models and seeds. Orange marks the cohort where the "
+                 "mechanism features do not reduce it."),
+    }
+    return fig
+
+
 FIGURES = [
     ("figure_1_decomposition", fig_decomposition),
     ("figure_2_metric_trap", fig_metric_trap),
@@ -1026,6 +1120,7 @@ FIGURES = [
     ("figure_disputed_values", fig_disputed_values),
     ("figure_selective", fig_selective),
     ("figure_qrdr", fig_qrdr),
+    ("figure_qrdr_cohorts", fig_qrdr_cohorts),
 ]
 
 

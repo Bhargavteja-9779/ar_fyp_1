@@ -28,7 +28,11 @@ OUT = os.path.join(ROOT, "results", "qrdr_validation.json")
 
 PAIRS = [("Escherichia coli", "ciprofloxacin"),
          ("Klebsiella pneumoniae", "ciprofloxacin"),
-         ("Salmonella enterica", "ciprofloxacin")]
+         ("Salmonella enterica", "ciprofloxacin"),
+         ("Neisseria gonorrhoeae", "ciprofloxacin"),
+         ("Staphylococcus aureus", "ciprofloxacin"),
+         ("Pseudomonas aeruginosa", "ciprofloxacin")]
+CALLS_EXTRA = os.path.join(ROOT, "data", "interim", "qrdr_multi")
 
 
 def main() -> int:
@@ -39,10 +43,16 @@ def main() -> int:
                               sp._WORKER["meta"], sp._WORKER["bps"])
 
     qrdr = {}
-    with open(CALLS, encoding="utf-8") as fh:
-        for line in fh:
-            d = json.loads(line)
-            qrdr[d["genome_id"]] = d
+    paths = [CALLS]
+    if os.path.isdir(CALLS_EXTRA):
+        paths += sorted(os.path.join(CALLS_EXTRA, f)
+                        for f in os.listdir(CALLS_EXTRA)
+                        if f.endswith("_calls.jsonl"))
+    for path in paths:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                d = json.loads(line)
+                qrdr[d["genome_id"]] = d
 
     report = {
         "_description": ("Association between called QRDR substitutions and "
@@ -94,6 +104,12 @@ def main() -> int:
                 for k, v in sorted(by_sub.items(),
                                    key=lambda kv: -sum(kv[1].values()))[:12]},
         }
+
+    for _k, _c in report.get("cohorts", {}).items():
+        pat = _c.get("by_gyrA_parC_pattern") or {}
+        _c["_as_reported_pct"] = {
+            k: round(v["fraction_resistant"] * 100, 1)
+            for k, v in pat.items()}
 
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1, sort_keys=True)
